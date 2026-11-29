@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://github.com/Sustainable-Concrete-Structures/al-folio/sitemap.xml
+Sitemap: https://sustainable-concrete-structures.github.io/sitemap.xml
