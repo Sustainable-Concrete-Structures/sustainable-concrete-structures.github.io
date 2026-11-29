@@ -11,7 +11,8 @@ members:
     github: NumaBertola
     orcid: 0000-0002-4151-3123
   - name: Francesco Fabbricatore
-    role: Doctoral researcher
+    role: Doctoral researcher in distributed fibre-optic sensing
+    orcid: 0009-0003-2198-6868
 ---
 
 {% for member in page.members %}
