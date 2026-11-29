@@ -1,65 +1,30 @@
 ---
 layout: page
-title: projects
+title: Research
 permalink: /projects/
-description: A growing collection of your cool projects.
 nav: true
-nav_order: 3
-display_categories: [work, fun]
-horizontal: false
+nav_order: 1
+description: Bridge assessment, strengthening and structural reuse.
 ---
 
-<!-- pages/projects.md -->
-<div class="projects">
-{% if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
-  </a>
-  {% assign categorized_projects = site.projects | where: "category", category %}
-  {% assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-  {% endfor %}
+## Ferpècle Bridge
 
-{% else %}
+A UHPFRC intervention changed the support conditions of a prestressed concrete bridge in Valais. Load tests and distributed strain measurements help us examine how the members share load and how the supports behave after strengthening.
 
-<!-- Display projects without categories -->
+[Read the structural study](https://doi.org/10.1061/JBENF2.BEENG-7234)
 
-{% assign sorted_projects = site.projects | sort: "importance" %}
+## Swiss bridge network
 
-  <!-- Generate cards for each project -->
+How often is strengthening feasible, and what does it save? A study of 3,903 bridges in the Swiss federal network links structural applicability with carbon and cost scenarios. The accompanying applet explores the paper’s comparison of two highway overpasses.
 
-{% if page.horizontal %}
+[Read the network study](https://doi.org/10.1038/s41467-026-69103-x) · [Explore the overpass comparison]({{ '/tools/' | relative_url }})
 
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-{% endif %}
-</div>
+## RESCUE
+
+We investigate how saw-cutting, prior loading and exposure affect the structural performance of recovered concrete elements. The project combines mechanical testing, durability assessment and sensing to support design for a second service life.
+
+## FLO:RE
+
+The 30 m² floor prototype combines reclaimed concrete elements and steel profiles. It demonstrates how available components can govern the layout, connections and assembly of a new floor.
+
+[Read the prototype study](https://doi.org/10.1007/s44150-025-00138-2)
