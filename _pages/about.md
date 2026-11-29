@@ -1,34 +1,26 @@
 ---
-layout: about
-title: about
+layout: page
+title: Sustainable Concrete Structures Laboratory
 permalink: /
-subtitle: <a href='#'>Affiliations</a>. Address. Contacts. Motto. Etc.
-
-profile:
-  align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>555 your office number</p>
-    <p>123 your address street</p>
-    <p>Your City, State 12345</p>
-
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
-
-announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
-
-latest_posts:
-  enabled: true
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+description: Department of Engineering · University of Luxembourg
 ---
 
-Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](https://www.reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
+How much longer can an existing bridge serve? Can a floor slab carry loads in a second building? We use field measurements, structural experiments and modelling to assess concrete structures, extend their service lives and reuse their elements.
 
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
+## Research
 
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them.
+**Assess existing structures.** On the Ferpècle Bridge, we use distributed fibre-optic sensing and load tests to study how a prestressed concrete bridge carries traffic after strengthening.
+
+**Strengthen concrete bridges.** We investigate how ultra-high-performance fibre-reinforced cementitious composites (UHPFRC) change structural behaviour and how strengthening affects carbon emissions and costs across a bridge network.
+
+**Reuse structural elements.** We study the strength and durability of concrete elements recovered by saw-cutting. Our work connects tests on reclaimed elements with the design of floors for a second service life.
+
+[Explore the research projects]({{ '/projects/' | relative_url }})
+
+## Explore a paper result
+
+How much embodied carbon separates strengthening from replacement in two comparable Swiss highway overpasses? Explore the published comparison, change the deck area and download the figures for your scenario.
+
+[Open the bridge carbon calculator]({{ '/tools/' | relative_url }}) · [Read the study](https://doi.org/10.1038/s41467-026-69103-x)
+
+[People]({{ '/people/' | relative_url }}) · [Publications]({{ '/publications/' | relative_url }}) · [University research group](https://www.uni.lu/fstm-en/research-groups/sustainable-concrete-structures/)
