@@ -1,28 +1,24 @@
 ---
-layout: profiles
+layout: page
+title: People
 permalink: /people/
-title: people
-description: members of the lab or group
 nav: true
-nav_order: 7
-
-profiles:
-  # if you want to include more than one profile, just replicate the following block
-  # and create one content file for each profile inside _pages/
-  - align: right
-    image: prof_pic.jpg
-    content: about_einstein.md
-    image_circular: false # crops the image to make it circular
-    more_info: >
-      <p>555 your office number</p>
-      <p>123 your address street</p>
-      <p>Your City, State 12345</p>
-  - align: left
-    image: prof_pic.jpg
-    content: about_einstein.md
-    image_circular: false # crops the image to make it circular
-    more_info: >
-      <p>555 your office number</p>
-      <p>123 your address street</p>
-      <p>Your City, State 12345</p>
+nav_order: 4
+description: Sustainable Concrete Structures Laboratory, University of Luxembourg.
+members:
+  - name: Numa Bertola
+    role: Group head
+    github: NumaBertola
+    orcid: 0000-0002-4151-3123
+  - name: Francesco Fabbricatore
+    role: Doctoral researcher
 ---
+
+{% for member in page.members %}
+### {{ member.name }}
+
+{{ member.role }}{% if member.github %} · [GitHub](https://github.com/{{ member.github }}){% endif %}{% if member.orcid %} · [ORCID](https://orcid.org/{{ member.orcid }}){% endif %}
+
+{% endfor %}
+
+[University group directory](https://www.uni.lu/fstm-en/research-groups/sustainable-concrete-structures/people/) · [Lab GitHub organization](https://github.com/Sustainable-Concrete-Structures)
