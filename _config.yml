@@ -7,16 +7,15 @@ first_name: Numa
 middle_name:
 last_name: Bertola
 contact_note: >
-  You can even add a little note about which of these is the best way to reach you.
+  Sustainable Concrete Structures Laboratory, University of Luxembourg.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Sustainable Concrete Structures - Prof Numa Bertola - University of Luxembourg 
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-  Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
 keywords: concrete structures, bridge monitoring, UHPFRC, structural reuse # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: 🏗️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
 
 url: https://sustainable-concrete-structures.github.io
@@ -245,6 +244,18 @@ exclude:
   - package.json
   - package-lock.json
   - _pages/about_einstein.md
+  - _pages/blog.md
+  - _pages/books.md
+  - _pages/cv.md
+  - _pages/dropdown.md
+  - _pages/teaching.md
+  - _pages/plugins.md
+  - _pages/news.md
+  - _books/
+  - _news/
+  - _posts/
+  - _projects/
+  - _teachings/
   - purgecss.config.js
   - README.md
   - readme_preview/
