@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensor placement · Sustainable Concrete Structures</title>
+<style>
+:root{color-scheme:light;--ink:#172f38;--teal:#006a64;--line:#ccd9d6}*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.52 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:clamp(1rem,4vw,3rem)}header{border-top:5px solid var(--teal);padding:1.25rem 0}h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.055em;line-height:1.1;margin:.6rem 0}h2{font-size:1.25rem;margin:0 0 .5rem}p{margin:.4rem 0 1rem}section,details{background:white;border:1px solid var(--line);border-radius:.65rem;padding:clamp(1rem,3vw,1.6rem);margin-bottom:1rem}textarea{display:block;width:100%;min-height:13rem;font:14px/1.55 ui-monospace,monospace;padding:.8rem;resize:vertical;border:1px solid #7c918c}label{font-weight:650}button,input[type=number]{font:inherit;padding:.4rem .7rem;border:1px solid #69817c;border-radius:.3rem;background:white;color:var(--ink)}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:var(--teal);color:white}.actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.75rem 0}.help,figcaption{font-size:.88rem;color:#455e64}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.45rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-size:.85rem}td:first-child{width:3rem}.scroll{overflow:auto}a{color:var(--teal)}summary{cursor:pointer;font-weight:650}meter{display:block;width:100%;accent-color:var(--teal)}[role=alert]{color:#962c10}button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #197ea3;outline-offset:2px}
+</style>
+<main>
+<header><small>Sustainable Concrete Structures Laboratory</small><h1>Sensor placement</h1><p>Choose a set of sensor locations that distinguishes as many plausible structural models as possible for the available sensor budget.</p></header>
+<section><h2>Model predictions</h2>
+<p>Try the synthetic bridge example or import your own comma-separated file. All calculations run in your browser.</p>
+<div class="actions"><label for="file">Import CSV</label><input type="file" id="file" accept=".csv,text/csv"><button id="example">Restore example</button><button id="template">Download example CSV</button></div>
+<label for="matrix">Prediction matrix</label><textarea id="matrix" spellcheck="false" aria-describedby="format"></textarea>
+<p id="format" class="help">One column per candidate sensor and one row per equally likely model. Use unique labels. The second row, <code>bin_width</code>, gives the full uncertainty interval for each sensor in the same units as its predictions. Use a decimal point. Labels may include units but cannot contain commas or line breaks.</p>
+<div class="actions"><label for="budget">Maximum sensors</label><input type="number" id="budget" min="1" step="1" value="3" style="width:5rem"><button id="run" class="primary">Rank locations</button></div>
+<p id="error" role="alert"></p></section>
+<section><h2>Selected locations</h2><p id="status" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>Step</th><th>Location</th><th>Added bits</th><th>Total bits</th><th>Distinct groups</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="actions"><button id="export" disabled>Download ranking CSV</button></div></section>
+<details><summary>Method and assumptions</summary><p>Each column is partitioned into equal-width bins starting at its lowest prediction. The first sensor maximises Shannon entropy. Each subsequent sensor maximises the joint entropy of the selected measurements. Identical response patterns belong to the same group. The ranking stops when the budget is reached or no sensor separates another group. Ties follow the input column order.</p>
+<p>Use predictions for one load case. The synthetic example illustrates redundant measurements at neighbouring locations and a complementary support measurement. The greedy ranking assumes equal candidate costs and equally likely models.</p>
+<p class="help">Research preview implemented from the published method. Comparison with the original research code is pending. <a href="https://doi.org/10.3390/s17122904">Bertola et al., Sensors (2017)</a></p></details>
+</main>
+<script>
+'use strict';
+const example = `model,Midspan strain (microstrain),Nearby strain (microstrain),Support rotation (mrad),Quarter-span deflection (mm)
+bin_width,5,5,0.1,0.5
+M1,50,51,0.20,2.0
+M2,50,51,0.20,2.7
+M3,50,51,0.41,2.0
+M4,50,51,0.41,2.7
+M5,65,66,0.20,2.0
+M6,65,66,0.20,2.7
+M7,65,66,0.41,2.0
+M8,65,66,0.41,2.7`;
+function parseMatrix(text) {
+  if (text.length > 1000000) throw Error('Use a CSV smaller than 1 MB.');
+  const lines = text.trim().split(/\r\n|\n|\r/).filter(line => line.trim());
+  if (lines.length < 4) throw Error('Include the header, bin_width and at least two model rows.');
+  const cells = lines.map(line => line.split(',').map(value => value.trim().replace(/^"([^"]*)"$/, '$1')));
+  const labels = cells[0].slice(1);
+  if (!labels.length || labels.length > 60 || lines.length > 5002) throw Error('Use 1–60 sensor columns and 2–5,000 model rows.');
+  if (labels.some(label => !label) || new Set(labels).size !== labels.length) throw Error('Give each candidate sensor a unique, non-empty label.');
+  if (cells[1][0].toLowerCase() !== 'bin_width') throw Error('Start the second row with bin_width.');
+  const ids = new Set();
+  const numbers = cells.slice(1).map((row,index) => {
+    if (row.length !== labels.length + 1) throw Error('Check the column count in row ' + (index + 2) + '.');
+    if (index > 0 && (!row[0] || ids.has(row[0]))) throw Error('Give each model a unique, non-empty label.');
+    if (index > 0) ids.add(row[0]);
+    return row.slice(1).map((cell,col) => {
+      const value = Number(cell);
+      if (cell === '' || !Number.isFinite(value) || (index === 0 && value <= 0)) throw Error('Check the value in row ' + (index + 2) + ' for ' + labels[col] + '. Widths must be positive.');
+      return value;
+    });
+  });
+  const [widths,...predictions] = numbers;
+  const bins = labels.map((label,col) => {
+    const minimum = Math.min(...predictions.map(row => row[col]));
+    return predictions.map(row => {
+      let position = (row[col] - minimum) / widths[col];
+      if (Math.abs(position - Math.round(position)) <= 4 * Number.EPSILON * Math.max(1, Math.abs(position))) position = Math.round(position);
+      const bin = Math.floor(position);
+      if (!Number.isSafeInteger(bin)) throw Error('Increase the interval width for ' + label + '.');
+      return bin;
+    });
+  });
+  return {labels,bins,count:predictions.length};
+}
+function rankSensors(model, budget) {
+  if (!Number.isInteger(budget) || budget < 1 || budget > model.labels.length) throw Error('Enter a sensor limit between 1 and ' + model.labels.length + '.');
+  const remaining = new Set(model.labels.keys());
+  const results = [];
+  let groups = Array(model.count).fill(0), previous = 0;
+  while (results.length < budget) {
+    let best;
+    for (const sensor of remaining) {
+      const patterns = new Map(), counts = [];
+      const refined = groups.map((group,i) => {
+        const key = group + '/' + model.bins[sensor][i];
+        if (!patterns.has(key)) { patterns.set(key,counts.length); counts.push(0); }
+        const id = patterns.get(key); counts[id]++; return id;
+      });
+      const total = counts.reduce((h,n) => h - (n/model.count) * Math.log2(n/model.count),0);
+      if (!best || total > best.total + 1e-12) best = {sensor,refined,total,groupCount:counts.length};
+    }
+    if (best.total <= previous + 1e-12) break;
+    results.push({label:model.labels[best.sensor],gain:best.total-previous,total:best.total,groups:best.groupCount});
+    groups = best.refined; previous = best.total; remaining.delete(best.sensor);
+  }
+  return results;
+}
+const el = id => document.getElementById(id);
+let ranking = [];
+function clearResults(message='Inputs changed. Select Rank locations to update.') {
+  ranking = []; el('rows').replaceChildren(); el('error').textContent=''; el('status').textContent=message; el('export').disabled=true;
+}
+function run() {
+  clearResults('');
+  try {
+    const model=parseMatrix(el('matrix').value);
+    ranking=rankSensors(model,Number(el('budget').value));
+    for (const [i,result] of ranking.entries()) {
+      const tr=el('rows').insertRow();
+      for (const value of [i+1,result.label,result.gain.toFixed(3),result.total.toFixed(3),result.groups]) tr.insertCell().textContent=value;
+    }
+    const last=ranking[ranking.length-1];
+    el('status').textContent=ranking.length+' of '+model.labels.length+' locations selected. '+(last?.groups || 1)+' distinguishable groups among '+model.count+' models.'+(ranking.length<Number(el('budget').value)?' Additional locations provide no further separation.':'');
+    el('export').disabled=!ranking.length;
+  } catch(error) {el('error').textContent=error.message;}
+}
+function download(name, contents) {
+  const url=URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a'); link.href=url; link.download=name; link.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function restore(){el('file').value='';el('matrix').value=example;el('budget').value=3;run();}
+el('run').onclick=run;el('example').onclick=restore;el('template').onclick=()=>download('sensor-example.csv',example+'\n');
+el('export').onclick=()=>{
+  const lines=ranking.map((r,i)=>{
+    const label=(/^[=+@-]/.test(r.label)?"'":'')+r.label;
+    return [i+1,'"'+label.replaceAll('"','""')+'"',r.gain,r.total,r.groups].join(',');
+  });
+  download('sensor-ranking.csv',['step,sensor,added_bits,total_bits,groups',...lines].join('\r\n'));
+};
+el('file').onchange=async()=>{
+  const file=el('file').files[0]; if (!file)return;
+  clearResults('');
+  try {if(file.size>1000000)throw Error('Use a CSV smaller than 1 MB.');const text=await file.text();if(file!==el('file').files[0])return;el('matrix').value=text;const model=parseMatrix(text);el('budget').value=Math.max(1,Math.min(Number(el('budget').value)||1,model.labels.length));run();}
+  catch(error){el('error').textContent=error.message;}
+};
+for(const id of ['matrix','budget'])el(id).oninput=()=>clearResults();
+restore();
+</script>
+</html>
