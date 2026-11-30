@@ -3,24 +3,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UHPFRC Bridge Network Assessment Tool</title>
+<title>UHPFRC bridge network assessment · Sustainable Concrete Structures Laboratory</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;background:#f7f5f0;color:#1a1a16}
-  .assessment-app { min-height:100vh }
-  .embedded .assessment-app { min-height:0 }
-  .assessment-grid > * { min-width:0 }
-  .assessment-period { flex-wrap:wrap }
-  .assessment-app pre { max-width:100%; overflow-x:auto }
-  @media(max-width:880px) {
-    .assessment-custom { grid-template-columns:minmax(0,1fr) !important }
-  }
-  @media(max-width:640px) {
-    .assessment-content { padding:12px !important }
-    .assessment-grid { grid-template-columns:minmax(0,1fr) !important }
-    .assessment-app table { display:block; overflow-x:auto }
-  }
+:root {
+  color-scheme: light;
+  --ink: #132e34;
+  --muted: #476068;
+  --accent: #00635a;
+  --line: #b8ccc7;
+  --pale: #e8f3ef;
+  --page: #f5f7f5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+.assessment-app { max-width: 68rem; margin: 0 auto; padding: clamp(1rem, 4vw, 3rem); }
+.standalone-header { border-top: .3rem solid var(--accent); padding-top: 1.25rem; }
+.embedded .standalone-header { display: none; }
+.embedded .assessment-app { padding: clamp(.65rem, 2vw, 1.4rem); border-top: .3rem solid var(--accent); }
+h1 { margin: .8rem 0; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -.04em; }
+h2 { font-size: 1.4rem; margin: .1rem 0 .6rem; line-height: 1.25; }
+h3 { font-size: 1.06rem; margin: 1rem 0 .5rem; line-height: 1.35; }
+p { max-width: 80ch; margin: .4rem 0 .8rem; }
+a { color: var(--accent); text-underline-offset: .15em; }
+button, select, input { font: inherit; color: var(--ink); }
+button, select, input:is([type=number], [type=text]) { background: white; border: 1px solid #718a83; padding: .45rem .55rem; border-radius: .3rem; }
+button { color: var(--accent); cursor: pointer; }
+button:hover { background: var(--pale); }
+:focus-visible { outline: 3px solid #146aab; outline-offset: 2px; }
+.assessment-nav, .toolbar { display: flex; align-items: center; gap: .45rem .65rem; flex-wrap: wrap; }
+.assessment-nav { margin: 1rem 0; }
+.embedded .assessment-nav { margin-top: 0; }
+.assessment-nav button { padding-inline: .85rem; font-weight: 600; }
+.assessment-nav [aria-pressed=true], .btn-primary { background: var(--accent); border-color: var(--accent); color: white; }
+.btn-primary:hover { background: #004d46; }
+.card { background: white; border: 1px solid var(--line); border-radius: .5rem; padding: clamp(.85rem, 2.5vw, 1.5rem); min-width: 0; }
+.assessment-period { margin: 0 0 1rem; }
+.assessment-period h2 { margin-bottom: .65rem; }
+.period-fields { display: flex; align-items: end; flex-wrap: wrap; gap: .55rem 1.4rem; }
+.period-fields label { display: grid; gap: .2rem; font-weight: 650; }
+.period-fields input[type=number] { width: 7rem; }
+.period-range { width: min(15rem, 100%); }
+.period-range input { accent-color: var(--accent); height: 2.35rem; margin: 0; width: 100%; }
+.period-fields p { margin: 0 0 .45rem; }
+.assessment-grid, .panel-stack, .chart-grid, .scenario-grid { display: grid; gap: 1rem; }
+.assessment-grid > *, .chart-grid > * { min-width: 0; }
+.chart-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); }
+.scenario-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.inputs, .metrics { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.field { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: .25rem; }
+.field label, .metric-label { font-weight: 650; }
+.input-unit { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.field input { width: 7rem; max-width: 100%; font-variant-numeric: tabular-nums; }
+.field input:disabled { color: #425b60; -webkit-text-fill-color: #425b60; opacity: 1; background: #f1f5f3; border-color: var(--line); }
+.help, .field-unit, .field-note { color: var(--muted); font-size: .92rem; }
+.field-note { font-size: .85rem; }
+.toggle { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .8rem; margin: .4rem 0 .9rem; }
+.toggle label { display: inline-flex; gap: .45rem; align-items: center; font-weight: 600; }
+.toggle input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--accent); }
+.field details, .toggle details { font-size: .88rem; color: var(--muted); }
+.field summary, .toggle summary { cursor: pointer; text-decoration: underline dotted; text-underline-offset: .18em; }
+.parameter-summary, .metric { background: var(--pale); border-radius: .35rem; padding: .7rem .8rem; }
+.parameter-summary { margin: 1rem 0 0; max-width: none; }
+.metric-label { font-size: .88rem; }
+.metric-value { font-size: 1.38rem; line-height: 1.35; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.metric-value small { font-size: .85rem; font-weight: 500; color: var(--muted); }
+.secondary-group > .field { margin-bottom: .65rem; }
+.assessment-app pre { max-width: 100%; }
+.assessment-app footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
+.embedded .assessment-app footer { display: none; }
+.scenario-card { border-top: .22rem solid var(--scenario-color); }
+.scenario-card h3 { margin-top: 0; }
+.scenario-grid .metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); }
+.lab-assessment-plot + .metrics { margin-top: 1rem; }
+.assessment-custom {
+  display: grid;
+  grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.secondary-custom > label,
+.secondary-upload > label {
+  display: block;
+  font-weight: 650;
+}
+.secondary-custom select {
+  display: block;
+  width: 100%;
+  margin: .25rem 0 .8rem;
+}
+.secondary-upload input[type=file] {
+  max-width: 100%;
+  font: inherit;
+}
+.secondary-group,
+.secondary-details {
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+  padding-top: .85rem;
+}
+.secondary-file-status {
+  background: var(--pale);
+  border-radius: .35rem;
+  padding: .65rem;
+  overflow-wrap: anywhere;
+}
+.secondary-empty {
+  align-self: start;
+  color: var(--muted);
+  margin-top: 0;
+}
+.secondary-doc > :first-child,
+.secondary-group h3 {
+  margin-top: 0;
+}
+.secondary-doc p,
+.secondary-definitions dd {
+  max-width: 80ch;
+}
+.secondary-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .65rem;
+  margin: 1rem 0;
+}
+.secondary-metrics dt {
+  font-size: .88rem;
+  font-weight: 600;
+}
+.secondary-metrics dd {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: .2rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.secondary-metrics small {
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.secondary-download {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+}
+.secondary-doc summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.secondary-doc ul {
+  padding-left: 1.35rem;
+}
+.secondary-code {
+  background: var(--pale);
+  color: var(--ink);
+  padding: .85rem;
+  border-radius: .35rem;
+  font-size: .9rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+.secondary-definitions { margin: .5rem 0 1rem; }
+.secondary-definitions dt { font-weight: 650; }
+.secondary-definitions dd { margin: 0 0 .6rem; }
+.secondary-table-wrap { max-width: 100%; overflow-x: auto; }
+.secondary-table-wrap table { border-collapse: collapse; width: 100%; }
+.secondary-table-wrap th, .secondary-table-wrap td {
+  text-align: left;
+  vertical-align: top;
+  padding: .55rem .7rem .55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.secondary-table-wrap thead { color: var(--muted); }
+@media (max-width: 880px) {
+  .assessment-custom { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <script crossorigin src="https://unpkg.com/react@18.2.0/umd/react.production.min.js"></script>
@@ -28,12 +185,21 @@
 <script crossorigin src="https://unpkg.com/prop-types@15.8.1/prop-types.min.js"></script>
 <script crossorigin src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
 <script crossorigin src="https://unpkg.com/@babel/standalone@7.23.9/babel.min.js"></script>
+<style>
+.lab-assessment-plot {min-width:0;margin:0;color:#193438;background:#fff;font:14px/1.4 system-ui,sans-serif}
+.lab-assessment-plot .recharts-wrapper:focus-visible {outline:2px solid #00635a;outline-offset:2px}
+.lab-assessment-unit {margin:.35rem 0 .1rem;font-weight:600}
+.lab-assessment-year {text-align:center;font-size:.85rem;color:#32484d}
+.lab-assessment-legend {display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.55rem 0 0;padding:0;list-style:none}
+.lab-assessment-legend li {display:flex;align-items:center;gap:.35rem;font-size:.85rem}
+.lab-assessment-legend svg {flex-shrink:0}
+</style>
 </head>
 <body>
 <div id="root"></div>
 <script type="text/babel">
 const{useState,useMemo,useCallback,useRef}=React;
-const{LineChart,Line,XAxis,YAxis,CartesianGrid,Tooltip,Legend,ResponsiveContainer,BarChart,Bar,ReferenceLine}=Recharts;
+const{LineChart,Line,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer,BarChart,Bar,ReferenceLine}=Recharts;
 
 const PAPER = {
   years: [2026,2027,2028,2029,2030,2031,2032,2033,2034,2035,2036,2037,2038,2039,2040,2041,2042,2043,2044,2045,2046,2047,2048,2049,2050,2051,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070,2071,2072,2073,2074,2075,2076,2077,2078,2079,2080,2081,2082,2083,2084,2085,2086,2087,2088,2089,2090,2091,2092,2093,2094,2095,2096,2097,2098,2099,2100,2101,2102,2103,2104,2105],
@@ -71,14 +237,118 @@ function calcCC(r,gR,gU,a,av,sY){let c=0;return r.map((n,i)=>{const s=(gR-gU)*a*
 function calcCCost(r,cR,cU,a,av,dr,sY){let c=0;return r.map((n,i)=>{const df=1/Math.pow(1+dr/100,i);const s=(cR-cU)*a*n*av*df/1e9;c+=s;return{year:sY+i,cumulative:c,nRepl:n}})}
 function calcCBMG(r,b,cr,sY){const uc=Math.round(b*cr);let cD=0,cU=0;return r.map((n,i)=>{cD+=(b-n);cU+=(uc-n);return{year:sY+i,cumDem:cD,cumUhp:cU}})}
 
-const TT=({text})=>{const[s,setS]=useState(false);return(<span style={{position:"relative",display:"inline-block",marginLeft:6}}><span onMouseEnter={()=>setS(true)} onMouseLeave={()=>setS(false)} style={{display:"inline-flex",alignItems:"center",justifyContent:"center",width:17,height:17,borderRadius:"50%",background:"rgba(26,77,46,0.10)",color:"#1a4d2e",fontSize:10,fontWeight:700,cursor:"help"}}>?</span>{s&&<div style={{position:"absolute",bottom:"calc(100% + 8px)",left:"50%",transform:"translateX(-50%)",width:290,padding:"10px 14px",background:"#1a1a16",color:"#e6e3da",borderRadius:6,fontSize:11.5,lineHeight:1.5,zIndex:100,boxShadow:"0 8px 24px rgba(0,0,0,0.35)"}}>{text}<div style={{position:"absolute",top:"100%",left:"50%",transform:"translateX(-50%)",borderLeft:"6px solid transparent",borderRight:"6px solid transparent",borderTop:"6px solid #1a1a16"}}/></div>}</span>)};
+function PI({label, value, onChange, unit, tooltip, min, max, step=1, disabled}) {
+  const id = React.useId();
+  return <div className="field">
+    <label htmlFor={id}>{label}</label>
+    <div className="input-unit">
+      <input id={id} type="number" value={value} min={min} max={max} step={step} disabled={disabled}
+        aria-describedby={unit ? id+"-unit" : undefined}
+        onChange={e=>onChange(parseFloat(e.target.value)||0)}/>
+      {unit && <span id={id+"-unit"} className="field-unit">{unit}</span>}
+    </div>
+    {tooltip && <details><summary aria-label={"Details for "+label}>Details</summary>{tooltip}</details>}
+  </div>;
+}
 
-const PI=({label,value,onChange,unit,tooltip,min,max,step=1,disabled})=>(<div style={{marginBottom:13}}><label style={{display:"flex",alignItems:"center",gap:3,fontSize:12.5,fontWeight:500,color:"#444",marginBottom:4}}>{label}{tooltip&&<TT text={tooltip}/>}</label><div style={{display:"flex",alignItems:"center",gap:5}}><input type="number" value={value} onChange={e=>onChange(parseFloat(e.target.value)||0)} min={min} max={max} step={step} disabled={disabled} style={{width:"100%",padding:"7px 9px",border:"1.5px solid "+(disabled?"#ddd":"#c4bfb3"),borderRadius:4,fontSize:13,fontFamily:"'IBM Plex Mono',monospace",background:disabled?"#f2f0eb":"#fff",color:disabled?"#aaa":"#1a1a16",outline:"none"}}/>{unit&&<span style={{fontSize:11,color:"#888",whiteSpace:"nowrap",fontFamily:"'IBM Plex Mono',monospace"}}>{unit}</span>}</div></div>);
+function Tog({label, checked, onChange, tooltip}) {
+  return <div className="toggle">
+    <label><input type="checkbox" checked={checked} onChange={e=>onChange(e.target.checked)}/>{label}</label>
+    {tooltip && <details><summary aria-label={"Source for "+label}>Source</summary>{tooltip}</details>}
+  </div>;
+}
 
-const Tog=({label,checked,onChange,tooltip})=>(<div style={{display:"flex",alignItems:"center",gap:8,marginBottom:9}}><div onClick={()=>onChange(!checked)} style={{width:36,height:19,borderRadius:10,cursor:"pointer",background:checked?"#2a6e3f":"#ccc",position:"relative",transition:"background 0.2s",flexShrink:0}}><div style={{width:15,height:15,borderRadius:"50%",background:"#fff",position:"absolute",top:2,left:checked?19:2,transition:"left 0.2s",boxShadow:"0 1px 3px rgba(0,0,0,0.2)"}}/></div><span style={{fontSize:12.5,color:"#444"}}>{label}</span>{tooltip&&<TT text={tooltip}/>}</div>);
-const SH=({children,sub})=>(<div style={{marginBottom:sub?10:16,marginTop:sub?14:0}}><h3 style={{fontSize:sub?14:17,fontWeight:sub?600:700,color:sub?"#666":"#1a4d2e",fontFamily:"'DM Serif Display',Georgia,serif",margin:0,borderBottom:sub?"none":"1.5px solid #d6d1c4",paddingBottom:sub?0:8}}>{children}</h3></div>);
-const SC=({label,value,unit,accent,color})=>{const bg=color||"#1a4d2e";const bg2=color?color.replace(/^#/,""):null;const grad=bg2?"linear-gradient(135deg,"+bg+","+bg+"dd)":"linear-gradient(135deg,#1a4d2e,#2a6e3f)";return(<div style={{padding:"14px 16px",borderRadius:8,background:accent?grad:"#faf9f6",border:accent?"none":"1.5px solid #d6d1c4"}}><div style={{fontSize:10,fontWeight:600,textTransform:"uppercase",letterSpacing:"0.07em",color:accent?"rgba(255,255,255,0.7)":"#999",fontFamily:"'IBM Plex Mono',monospace",marginBottom:5}}>{label}</div><div style={{fontSize:22,fontWeight:700,color:accent?"#fff":"#1a4d2e",fontFamily:"'IBM Plex Mono',monospace",lineHeight:1.1}}>{value}<span style={{fontSize:11,fontWeight:400,marginLeft:3,color:accent?"rgba(255,255,255,0.6)":"#999"}}>{unit}</span></div></div>)};
-const TB=({active,onClick,children})=>(<button onClick={onClick} style={{padding:"9px 18px",border:"none",cursor:"pointer",background:active?"#1a4d2e":"transparent",color:active?"#fff":"#777",fontSize:13,fontWeight:active?600:400,borderRadius:"6px 6px 0 0",transition:"all 0.2s",fontFamily:"'DM Sans',sans-serif"}}>{children}</button>);
+function SC({label, value, unit}) {
+  return <div className="metric"><div className="metric-label">{label}</div>
+    <div className="metric-value">{value} <small>{unit}</small></div></div>;
+}
+
+function Period({years, onChange}) {
+  const end = 2025 + years;
+  const [draft, setDraft] = useState(null);
+  function commit(input) {
+    const year = Number(input);
+    if (input.trim() && Number.isInteger(year)) onChange(Math.max(10, Math.min(80, year - 2025)));
+    setDraft(null);
+  }
+  return <section className="assessment-period card" aria-labelledby="period-heading">
+    <h2 id="period-heading">Analysis period</h2>
+    <div className="period-fields">
+      <label>End year<input type="number" min="2035" max="2105" step="1" value={draft ?? end}
+        onChange={e=>{const value=e.target.value; setDraft(value); if (+value>=2035 && +value<=2105 && Number.isInteger(+value)) onChange(+value-2025);}}
+        onBlur={e=>commit(e.target.value)} onKeyDown={e=>{if(e.key==="Enter") e.currentTarget.blur();}}/></label>
+      <label className="period-range">Duration in years<input type="range" min="10" max="80" value={years}
+        aria-valuetext={years+" years"} onChange={e=>{setDraft(null); onChange(+e.target.value);}}/></label>
+      <p className="help">2026–{end} · {years} years</p>
+    </div>
+  </section>;
+}
+
+const scenarios = [
+  {key:"S1", barKey:"S1 – Design", label:"S1 · Design-based", color:"#00635a"},
+  {key:"S2", barKey:"S2 – Degradation", label:"S2 · Degradation-based", color:"#834514", dash:"8 4"},
+  {key:"S3", barKey:"S3 – Budget", label:"S3 · Budget-based", color:"#285d82", dash:"2 4"}
+];
+const customScenario = {key:"Custom", label:"Custom", color:"#73508a", dash:"9 3 2 3"};
+const replacementScenarios = scenarios.map(series => ({...series, key:series.barKey}));
+const strategies = [
+  {key:"Demolition", label:"Demolition", color:"#834514", dash:"2 4"},
+  {key:"UHPFRC", label:"UHPFRC", color:"#00635a"}
+];
+const swissStrategies = [
+  {...strategies[0], key:"Demolition (Swiss)", label:"Swiss demolition", dash:"8 3 2 3"},
+  {...strategies[1], key:"UHPFRC (Swiss)", label:"Swiss UHPFRC", dash:"8 4"}
+];
+const customStrategies = [
+  {...strategies[1], key:"Custom UHPFRC", label:"Custom UHPFRC"},
+  {...strategies[0], key:"Custom Demolition", label:"Custom demolition"}
+];
+const chartTick = {fontSize:12, fill:"#32484d"};
+const chartAxis = {stroke:"#617578"};
+const chartTickValue = new Intl.NumberFormat("en", {notation:"compact", maximumSignificantDigits:3});
+const chartPointValue = new Intl.NumberFormat("en", {maximumSignificantDigits:6});
+
+function ResearchPlot({data, series, measure, unit, bars=false, zeroLine=false}) {
+  const Chart = bars ? BarChart : LineChart;
+  const shown = series.filter(s => data.some(row => row[s.key] != null));
+  return (
+    <figure className="lab-assessment-plot" aria-label={measure + " by year"}>
+      <div className="lab-assessment-unit">{measure}</div>
+      <ResponsiveContainer width="100%" height={250} minWidth={0}>
+        <Chart data={data} margin={{top:8,right:12,bottom:3,left:0}}
+          {...(bars ? {barGap:0,barCategoryGap:0} : {})} accessibilityLayer>
+          <CartesianGrid vertical={false} stroke="#d9e2e0"/>
+          <XAxis dataKey="year" tick={chartTick} axisLine={chartAxis} tickLine={chartAxis}
+            tickMargin={6} minTickGap={14} interval="preserveStartEnd" height={30}/>
+          <YAxis tick={chartTick} axisLine={chartAxis} tickLine={false} width={44}
+            tickMargin={5} tickFormatter={value => chartTickValue.format(value)}/>
+          <Tooltip labelFormatter={year => "Year " + year}
+            formatter={(value,name) => [chartPointValue.format(value) + " " + unit,name]}
+            contentStyle={{background:"#fff",border:"1px solid #aebdbc",borderRadius:5,
+              color:"#193438",font:"13px/1.4 system-ui, sans-serif",padding:"8px 10px"}}
+            cursor={bars ? {fill:"#00635a12"} : {stroke:"#708386",strokeDasharray:"2 5"}}/>
+          {zeroLine && <ReferenceLine y={0} stroke="#52696b" strokeWidth={1.5}/>}
+          {shown.map(s => bars
+            ? <Bar key={s.key} dataKey={s.key} name={s.label} fill={s.color} isAnimationActive={false}/>
+            : <Line key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={s.color}
+                strokeDasharray={s.dash} strokeWidth={s.key === "Custom" ? 3 : 2.25}
+                dot={data.length === 1 ? {r:3} : false} activeDot={{r:4}}
+                isAnimationActive={false}/>)}
+        </Chart>
+      </ResponsiveContainer>
+      <div className="lab-assessment-year">Year</div>
+      <ul className="lab-assessment-legend" aria-label="Chart legend">
+        {shown.map(s => <li key={s.key}>
+          <svg width="23" height="12" aria-hidden="true" focusable="false">
+            {bars ? <rect x="3" y="1" width="17" height="10" fill={s.color}/>
+              : <line x1="0" x2="23" y1="6" y2="6" stroke={s.color} strokeWidth="2.5" strokeDasharray={s.dash}/>}
+          </svg>
+          {s.label}
+        </li>)}
+      </ul>
+    </figure>
+  );
+}
 
 function App(){
   const[tab,setTab]=useState("parameters");
@@ -110,7 +380,7 @@ function App(){
     const reader=new FileReader();reader.onload=(ev)=>{
       const lines=ev.target.result.trim().split(/\r?\n/).filter(l=>l.trim()&&!l.trim().startsWith('#')&&!l.trim().startsWith('//'));
       const values=[];for(const line of lines){const parts=line.trim().split(/[,\t;\s]+/);const num=parseInt(parts.length>1?parts[parts.length-1]:parts[0]);if(!isNaN(num)&&num>=0)values.push(num);}
-      if(values.length>0){setCustomRepl(values);setNYears(prev=>Math.max(prev,values.length));}
+      if(values.length>0){setCustomRepl(values);setNYears(prev=>Math.min(80,Math.max(prev,values.length)));}
     };reader.readAsText(file);
   },[]);
 
@@ -160,9 +430,6 @@ function App(){
     return PAPER[keys[idx]][i];
   };
 
-  const sC={"S1":"#2563eb","S2":"#c2770e","S3":"#c62828"};
-  const sCF={"S1 – Design":"#2563eb","S2 – Degradation":"#c2770e","S3 – Budget":"#c62828","Custom":"#7c3aed"};
-
   const replCD=useMemo(()=>pY.map((y,i)=>({year:y,"S1 – Design":isDefaultParams?PAPER.s1_repl[i]:scaledRepl[0][i],"S2 – Degradation":isDefaultParams?PAPER.s2_repl[i]:scaledRepl[1][i],"S3 – Budget":isDefaultParams?PAPER.s3_repl[i]:scaledRepl[2][i]})),[pY,isDefaultParams,scaledRepl]);
   const custReplCD=useMemo(()=>pY.map((y,i)=>{const d={year:y};if(showSwiss){const r=isDefaultParams?[PAPER.s1_repl,PAPER.s2_repl,PAPER.s3_repl]:scaledRepl;d["S1 – Design"]=r[0][i];d["S2 – Degradation"]=r[1][i];d["S3 – Budget"]=r[2][i];}if(cRA)d["Custom"]=cRA[i]||0;return d;}),[pY,cRA,showSwiss,isDefaultParams,scaledRepl]);
   const custCarbMD=useMemo(()=>pY.map((y,i)=>{const d={year:y};if(showSwiss){d.S1=getC(0,i,"mean");d.S2=getC(1,i,"mean");d.S3=getC(2,i,"mean");}if(cCarb)d.Custom=cCarb.mean[i]?.cumulative||0;return d;}),[pY,cCarb,showSwiss,recalcCarbon]);
@@ -181,249 +448,230 @@ function App(){
   };
   const coMD0=useMemo(()=>pY.map((y,i)=>({year:y,S1:getCo0(0,i),S2:getCo0(1,i),S3:getCo0(2,i)})),[pY,costR,costU,appR,avgA]);
   const scaledBudget = Math.round(budgetRPY * netScale);
+  const usePaperGap = isDefaultParams && budgetRPY === DEF.replacementsPerYear;
   const scaledBmgD=useMemo(()=>{
-    if(isDefaultParams) return null;
+    if(usePaperGap) return null;
     const s2r=scaledRepl[1].slice(0,ny);
     const ucCap=Math.round(scaledBudget*(costR/costU));
     let cD=0,cU=0,cD3=0;
     return pY.map((y,i)=>{cD+=(scaledBudget-s2r[i]);cU+=(ucCap-s2r[i]);cD3+=(scaledBudget*3-s2r[i]);return{cumDem:cD,cumUhp:cU,cumDem3:cD3};});
-  },[isDefaultParams,scaledRepl,ny,pY,scaledBudget,costR,costU]);
-  const bmgD=useMemo(()=>pY.map((y,i)=>{const d={year:y};if(isDefaultParams){d.Demolition=PAPER.cbmg_demolition[i];d.UHPFRC=PAPER.cbmg_uhpfrc[i];}else if(scaledBmgD){d.Demolition=scaledBmgD[i].cumDem;d.UHPFRC=scaledBmgD[i].cumUhp;}if(cBmg){d["Custom UHPFRC"]=cBmg[i]?.cumUhp||0;d["Custom Demolition"]=cBmg[i]?.cumDem||0;}return d;}),[pY,cBmg,isDefaultParams,scaledBmgD]);
+  },[usePaperGap,scaledRepl,ny,pY,scaledBudget,costR,costU]);
+  const bmgD=useMemo(()=>pY.map((y,i)=>{const d={year:y};if(usePaperGap){d.Demolition=PAPER.cbmg_demolition[i];d.UHPFRC=PAPER.cbmg_uhpfrc[i];}else if(scaledBmgD){d.Demolition=scaledBmgD[i].cumDem;d.UHPFRC=scaledBmgD[i].cumUhp;}if(cBmg){d["Custom UHPFRC"]=cBmg[i]?.cumUhp||0;d["Custom Demolition"]=cBmg[i]?.cumDem||0;}return d;}),[pY,cBmg,usePaperGap,scaledBmgD]);
 
   const L=ny-1;
   const sums=useMemo(()=>{
     const b=[
-      {nm:"S1 – Design-based",cl:"#2563eb",rp:(isDefaultParams?PAPER.s1_repl:scaledRepl[0]).slice(0,ny).reduce((a,b)=>a+b,0),cm:getC(0,L,"mean"),cb:getC(0,L,"best"),co:getCo(0,L)},
-      {nm:"S2 – Degradation",cl:"#c2770e",rp:(isDefaultParams?PAPER.s2_repl:scaledRepl[1]).slice(0,ny).reduce((a,b)=>a+b,0),cm:getC(1,L,"mean"),cb:getC(1,L,"best"),co:getCo(1,L)},
-      {nm:"S3 – Budget-based",cl:"#c62828",rp:(isDefaultParams?PAPER.s3_repl:scaledRepl[2]).slice(0,ny).reduce((a,b)=>a+b,0),cm:getC(2,L,"mean"),cb:getC(2,L,"best"),co:getCo(2,L)},
+      {nm:"S1 – Design-based",cl:scenarios[0].color,rp:(isDefaultParams?PAPER.s1_repl:scaledRepl[0]).slice(0,ny).reduce((a,b)=>a+b,0),cm:getC(0,L,"mean"),cb:getC(0,L,"best"),co:getCo(0,L)},
+      {nm:"S2 – Degradation",cl:scenarios[1].color,rp:(isDefaultParams?PAPER.s2_repl:scaledRepl[1]).slice(0,ny).reduce((a,b)=>a+b,0),cm:getC(1,L,"mean"),cb:getC(1,L,"best"),co:getCo(1,L)},
+      {nm:"S3 – Budget-based",cl:scenarios[2].color,rp:(isDefaultParams?PAPER.s3_repl:scaledRepl[2]).slice(0,ny).reduce((a,b)=>a+b,0),cm:getC(2,L,"mean"),cb:getC(2,L,"best"),co:getCo(2,L)},
     ];return b;
   },[ny,L,recalcCarbon,recalcCost]);
 
-  const cs={background:"#fff",borderRadius:10,padding:22,border:"1.5px solid #e0dbd0",boxShadow:"0 1px 6px rgba(0,0,0,0.03)"};
-  const ttS={fontSize:11,fontFamily:"'IBM Plex Mono'"};
-
   return(
-    <div className="assessment-app" style={{background:"linear-gradient(180deg,#f7f5f0,#eeebe3)"}}>
-      <div style={{background:"linear-gradient(135deg,#0f2e1a,#1a4d2e,#2a6e3f)",padding:"30px 24px 26px",color:"#fff"}}><div style={{maxWidth:1200,margin:"0 auto"}}>
-        <div style={{fontSize:10,fontWeight:600,letterSpacing:"0.14em",textTransform:"uppercase",color:"rgba(255,255,255,0.45)",fontFamily:"'IBM Plex Mono',monospace",marginBottom:6}}>Bridge Network Assessment Tool</div>
-        <h1 style={{fontSize:26,fontWeight:400,margin:0,fontFamily:"'DM Serif Display',Georgia,serif"}}>UHPFRC Intervention Analysis</h1>
-        <p style={{fontSize:13,color:"rgba(255,255,255,0.65)",marginTop:6,maxWidth:700,lineHeight:1.5,marginBottom:0}}>Environmental and economic benefits of UHPFRC strengthening vs. demolition-reconstruction. Exact data from Bertola, Küpfer &amp; Brühwiler (2026), <em>Nature Communications</em>.</p>
-      </div></div>
-
-      <div style={{maxWidth:1200,margin:"0 auto",padding:"0 24px",background:"#e8e4da",borderBottom:"1.5px solid #d6d1c4",display:"flex",gap:2,flexWrap:"wrap"}}>
-        {[["parameters","Parameters"],["results","Results"],["custom","Custom Scenario"],["python","Python Code"],["about","About"]].map(([k,v])=><TB key={k} active={tab===k} onClick={()=>setTab(k)}>{v}</TB>)}
-      </div>
-
-      <div className="assessment-content" style={{maxWidth:1200,margin:"0 auto",padding:24}}>
-        <div className="assessment-period" style={{display:"flex",alignItems:"center",gap:16,marginBottom:20,padding:"12px 18px",background:"#fff",borderRadius:8,border:"1.5px solid #e0dbd0"}}>
-          <span style={{fontSize:13,fontWeight:600,color:"#1a4d2e"}}>Analysis period:</span>
-          <span style={{fontSize:12,color:"#888",fontFamily:"'IBM Plex Mono',monospace"}}>2026 –</span>
-          <input type="number" value={2026+nYears-1} min={2036} max={2105} onChange={e=>setNYears(Math.max(10,Math.min(80,parseInt(e.target.value)-2025)))} style={{width:80,padding:"5px 8px",border:"1.5px solid #c4bfb3",borderRadius:4,fontSize:13,fontFamily:"'IBM Plex Mono',monospace",textAlign:"center"}}/>
-          <span style={{fontSize:12,color:"#888"}}>({ny} years)</span>
-          <input type="range" min={10} max={80} value={nYears} onChange={e=>setNYears(parseInt(e.target.value))} style={{flex:1,maxWidth:300,accentColor:"#1a4d2e"}}/>
-        </div>
-
-        
-        {tab==="parameters"&&(<div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:22}}>
-          <div style={cs}><SH>Environmental Parameters</SH>
-            <Tog label="Use Swiss defaults" checked={useDefGwp} onChange={v=>{setUseDefGwp(v);if(v){setGwpU(DEF.gwpUhpfrc);setGwpRM(DEF.gwpReplacementMean);setGwpRB(DEF.gwpReplacementBest);}}} tooltip="Default values from 17 Swiss case studies and international literature (Bertola et al. 2026)"/>
-            <PI label="GWP of UHPFRC intervention" value={gwpU} onChange={setGwpU} unit="kgCO₂eq/m²" tooltip="Mean: 165. Range: 120–226. Future target: <100 with PE fibers." min={50} max={500} disabled={useDefGwp}/>
-            <PI label="GWP of new bridge (mean)" value={gwpRM} onChange={setGwpRM} unit="kgCO₂eq/m²" tooltip="Literature mean: 2250–2760. Varies with substructure, span, design." min={500} max={6000} disabled={useDefGwp}/>
-            <PI label="GWP of new bridge (best practice)" value={gwpRB} onChange={setGwpRB} unit="kgCO₂eq/m²" tooltip="Lower bound ~1000. Optimized low-carbon designs." min={300} max={3000} disabled={useDefGwp}/>
-            <div style={{marginTop:14,padding:12,borderRadius:6,background:"#f2faf5",fontSize:12,color:"#1a4d2e",lineHeight:1.5}}>
-              <strong>Carbon reduction:</strong> {((1-gwpU/gwpRM)*100).toFixed(1)}% (mean) / {((1-gwpU/gwpRB)*100).toFixed(1)}% (best practice)
+    <main className="assessment-app">
+      <header className="standalone-header">
+        <a href="/tools/">← Research tools</a>
+        <h1>UHPFRC bridge network assessment</h1>
+        <p>Compare strengthening with bridge replacement across a network. Explore carbon savings, discounted costs and the number of bridges the maintenance budget can cover.</p>
+      </header>
+      <nav className="assessment-nav" aria-label="Calculator views">
+        {[["parameters","Parameters"],["results","Results"],["custom","Custom scenario"],["python","Python code"],["about","About"]].map(([key,label])=>
+          <button type="button" key={key} aria-pressed={tab===key} onClick={()=>setTab(key)}>{label}</button>)}
+      </nav>
+      <div className="assessment-content">
+        <Period years={nYears} onChange={setNYears}/>
+        {tab==="parameters"&&(<div className="panel-stack">
+          <section className="card">
+            <h2>Environmental assumptions</h2>
+            <Tog label="Use Swiss environmental defaults" checked={useDefGwp} onChange={v=>{setUseDefGwp(v);if(v){setGwpU(DEF.gwpUhpfrc);setGwpRM(DEF.gwpReplacementMean);setGwpRB(DEF.gwpReplacementBest);}}} tooltip="Default values from 17 Swiss case studies and international literature (Bertola et al. 2026)"/>
+            <div className="inputs">
+            <PI label="GWP of UHPFRC intervention" value={gwpU} onChange={setGwpU} unit="kg CO₂e/m²" tooltip="Mean: 165. Range: 120–226. Future target: <100 with PE fibers." min={50} max={500} disabled={useDefGwp}/>
+            <PI label="GWP of replacement (mean)" value={gwpRM} onChange={setGwpRM} unit="kg CO₂e/m²" tooltip="Literature mean: 2250–2760. Varies with substructure, span, design." min={500} max={6000} disabled={useDefGwp}/>
+            <PI label="GWP of replacement (best practice)" value={gwpRB} onChange={setGwpRB} unit="kg CO₂e/m²" tooltip="Lower bound ~1000. Optimized low-carbon designs." min={300} max={3000} disabled={useDefGwp}/>
             </div>
-          </div>
-
-          <div style={cs}><SH>Economic Parameters</SH>
-            <Tog label="Use Swiss defaults" checked={useDefCost} onChange={v=>{setUseDefCost(v);if(v){setCostU(DEF.costUhpfrc);setCostR(DEF.costReplacement);setDr(DEF.discountRate);}}} tooltip="Costs from Swiss SIMAP procurement data"/>
+            <p className="parameter-summary"><strong>Carbon reduction</strong> · {((1-gwpU/gwpRM)*100).toFixed(1)}% against mean replacement emissions and {((1-gwpU/gwpRB)*100).toFixed(1)}% against best practice.</p>
+          </section>
+          <section className="card">
+            <h2>Economic assumptions</h2>
+            <Tog label="Use Swiss cost defaults" checked={useDefCost} onChange={v=>{setUseDefCost(v);if(v){setCostU(DEF.costUhpfrc);setCostR(DEF.costReplacement);setDr(DEF.discountRate);}}} tooltip="Costs from Swiss SIMAP procurement data"/>
+            <div className="inputs">
             <PI label="Cost of UHPFRC intervention" value={costU} onChange={setCostU} unit={currency+"/m²"} tooltip="Swiss: 2,500 CHF/m². Material 10–20% of total." min={500} max={20000} disabled={useDefCost}/>
             <PI label="Cost of demolition-reconstruction" value={costR} onChange={setCostR} unit={currency+"/m²"} tooltip="Swiss: ~10,000 CHF/m². Highly country-dependent." min={2000} max={50000} disabled={useDefCost}/>
             <PI label="Discount rate" value={dr} onChange={setDr} unit="%" tooltip="Swiss: 2%. Most influential economic parameter." min={0} max={10} step={0.5} disabled={useDefCost}/>
-            <div style={{marginTop:14,padding:12,borderRadius:6,background:"#f2faf5",fontSize:12,color:"#1a4d2e",lineHeight:1.5}}>
-              <strong>Cost ratio:</strong> 1:{(costR/costU).toFixed(1)} (UHPFRC : Replacement)
             </div>
-          </div>
-
-          <div style={cs}><SH>Network Parameters</SH>
-            <Tog label="Use Swiss Federal Road defaults" checked={useDefNet} onChange={v=>{setUseDefNet(v);if(v){setAvgA(DEF.avgDeckArea);setBudgetRPY(DEF.replacementsPerYear);setTotalBridges(DEF.totalBridges);setAppR(DEF.applicabilityRatio);}}} tooltip="Swiss Federal Road network: 3,903 bridges"/>
+            <p className="parameter-summary"><strong>Cost ratio</strong> · Replacing a bridge costs {(costR/costU).toFixed(1)} times as much per square metre as strengthening it.</p>
+          </section>
+          <section className="card">
+            <h2>Bridge network</h2>
+            <Tog label="Use Swiss motorway network defaults" checked={useDefNet} onChange={v=>{setUseDefNet(v);if(v){setAvgA(DEF.avgDeckArea);setBudgetRPY(DEF.replacementsPerYear);setTotalBridges(DEF.totalBridges);setAppR(DEF.applicabilityRatio);}}} tooltip="Swiss Federal Road network: 3,903 bridges"/>
+            <div className="inputs">
             <PI label="Total bridges in network" value={totalBridges} onChange={setTotalBridges} unit="bridges" tooltip="Swiss: 3,903. Changing this scales all replacement schedules proportionally." min={10} max={50000} disabled={useDefNet}/>
             <PI label="Average deck area per bridge" value={avgA} onChange={setAvgA} unit="m²" tooltip="Paper uses ~1005 m² functional (curb-to-curb) deck area." min={10} max={10000} disabled={useDefNet}/>
             <PI label="Applicability ratio" value={appR} onChange={setAppR} unit="" tooltip="Fraction of deck area suitable for UHPFRC. Swiss: 0.9975. Lower for non-RC networks." min={0} max={1} step={0.01} disabled={useDefNet}/>
-            <PI label="Replacements/year (budget)" value={budgetRPY} onChange={setBudgetRPY} unit="bridges/yr" tooltip="Swiss: ~10/yr (100 MCHF/yr budget). Used for Scenario 3 and BMG." min={1} max={500} disabled={useDefNet}/>
+            <PI label="Annual budget for the management gap" value={budgetRPY} onChange={setBudgetRPY} unit="bridges/yr" tooltip="The Swiss reference budget covers 10 replacements per year. This input sets the budget for the management-gap comparison." min={1} max={500} disabled={useDefNet}/>
+            </div>
+            <p className="parameter-summary"><strong>Network area</strong> · {totalBridges.toLocaleString()} bridges cover {(totalBridges*avgA/1e6).toFixed(1)} million m² of deck.</p>
+          </section>
+          <div className="toolbar">
+            <button type="button" className="btn-primary" onClick={()=>setTab("results")}>View results</button>
+            <button onClick={()=>{setGwpU(DEF.gwpUhpfrc);setGwpRM(DEF.gwpReplacementMean);setGwpRB(DEF.gwpReplacementBest);setCostU(DEF.costUhpfrc);setCostR(DEF.costReplacement);setDr(DEF.discountRate);setAppR(DEF.applicabilityRatio);setAvgA(DEF.avgDeckArea);setBudgetRPY(DEF.replacementsPerYear);setTotalBridges(DEF.totalBridges);setNYears(80);setUseDefGwp(true);setUseDefCost(true);setUseDefNet(true);}}>Reset all to Swiss defaults</button>
+          </div>
+        </div>)}
 
-            <div style={{borderTop:"1px solid #e0dbd0",marginTop:16,paddingTop:14}}>
-              <SH sub>Analysis Horizon</SH>
-              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
-                <PI label="Start year" value={2026} onChange={()=>{}} disabled={true}/>
-                <PI label="End year" value={2026+nYears-1} onChange={v=>setNYears(Math.max(10,Math.min(80,v-2025)))} min={2036} max={2105}/>
+        {tab==="results"&&(<div className="panel-stack">
+          {!usePaperGap && <section className="card">
+            <h2>Modified parameters</h2>
+            <p className="help">Results use your selected parameters.</p>
+            <button type="button" onClick={() => {
+              setGwpU(DEF.gwpUhpfrc); setGwpRM(DEF.gwpReplacementMean); setGwpRB(DEF.gwpReplacementBest);
+              setCostU(DEF.costUhpfrc); setCostR(DEF.costReplacement); setDr(DEF.discountRate);
+              setAppR(DEF.applicabilityRatio); setAvgA(DEF.avgDeckArea); setTotalBridges(DEF.totalBridges);
+              setBudgetRPY(DEF.replacementsPerYear); setUseDefGwp(true); setUseDefCost(true); setUseDefNet(true);
+            }}>Restore paper defaults</button>
+          </section>}
+          <section aria-labelledby="swiss-summary-heading">
+            <h2 id="swiss-summary-heading">Swiss scenarios through {pY[L]}</h2>
+            <div className="assessment-grid scenario-grid">
+              {sums.map((s,i) => <section className="card scenario-card" key={scenarios[i].key} style={{"--scenario-color":scenarios[i].color}}>
+                <h3>{scenarios[i].label}</h3>
+                <div className="metrics">
+                  <SC label="Replacements" value={s.rp.toLocaleString()} unit="bridges"/>
+                  <SC label="Carbon saved · mean GWP" value={s.cm.toFixed(2)} unit="Mt CO₂e"/>
+                  <SC label="Carbon saved · best-practice GWP" value={s.cb.toFixed(2)} unit="Mt CO₂e"/>
+                  <SC label="Cost savings" value={s.co.toFixed(2)} unit={"billion " + currency}/>
+                </div>
+              </section>)}
+            </div>
+          </section>
+          <section className="card">
+            <h2>Bridge replacements per year (Fig. 5a)</h2>
+            <ResearchPlot data={replCD} series={replacementScenarios} measure="Bridge replacements per year" unit="bridges" bars/>
+          </section>
+          <div className="assessment-grid chart-grid">
+            {[["Mean GWP",cMD],["Best-practice GWP",cBD]].map(([label,data]) => <section className="card" key={label}>
+              <h2>Cumulative carbon savings</h2>
+              <p className="help">{label} (Fig. 5b)</p>
+              <ResearchPlot data={data} series={scenarios} measure="Carbon savings (Mt CO₂e)" unit="Mt CO₂e"/>
+            </section>)}
+          </div>
+          <div className="assessment-grid chart-grid">
+            <section className="card">
+              <h2>Discounted cost savings</h2>
+              <p className="help">{dr}% annual discount rate (Fig. 5c)</p>
+              <ResearchPlot data={coMD} series={scenarios} measure={"Cost savings (billion " + currency + ")"} unit={"billion " + currency}/>
+            </section>
+            <section className="card">
+              <h2>Undiscounted cost savings</h2>
+              <p className="help">0% annual discount rate</p>
+              <ResearchPlot data={coMD0} series={scenarios} measure={"Cost savings (billion " + currency + ")"} unit={"billion " + currency}/>
+            </section>
+          </div>
+          <section className="card">
+            <h2>Bridge management gap (Fig. 6b)</h2>
+            <p className="help">Scenario 2 compares the bridges due for replacement with the number the budget can cover. A positive gap shows surplus capacity. A negative gap shows a backlog.</p>
+            <ResearchPlot data={bmgD} series={strategies} measure="Management gap (bridges)" unit="bridges" zeroLine/>
+            <div className="metrics" aria-label={"Management gap in " + pY[L]} role="group">
+              {[["Demolition and replacement", bmgD[L]?.Demolition], ["UHPFRC strengthening", bmgD[L]?.UHPFRC]].map(([label, value]) => {
+                const state = value < 0 ? "backlog" : value > 0 ? "surplus" : "balanced";
+                return <SC key={label} label={label + " in " + pY[L]}
+                  value={value == null ? "—" : value.toLocaleString("en", {signDisplay:"exceptZero"})}
+                  unit={value == null ? undefined : "bridges · " + state}/>;
+              })}
+            </div>
+          </section>
+        </div>)}
+
+        {tab==="custom"&&(<div className="assessment-grid assessment-custom">
+          <section className="card secondary-custom" aria-labelledby="custom-setup-title">
+            <h2 id="custom-setup-title">Custom replacement schedule</h2>
+            <Tog label="Enable custom scenario" checked={enableCustom} onChange={setEnableCustom}/>
+            {enableCustom&&<>
+              <label htmlFor="schedule-mode">Schedule input</label>
+              <select id="schedule-mode" value={customMode} onChange={e=>setCustomMode(e.target.value)}>
+                <option value="constant">Constant yearly rate</option>
+                <option value="file">Upload a schedule</option>
+              </select>
+              {customMode==="constant"&&<PI label="Replacements per year" value={customManualRPY} onChange={setCustomManualRPY} unit="bridges/yr" min={0} max={500}/>}
+              {customMode==="file"&&<div className="secondary-upload">
+                <label htmlFor="schedule-file">Replacement schedule (.txt or .csv)</label>
+                <p className="help" id="schedule-format">Use one row per year from 2026. Enter a count or a <code>year,count</code> pair. Use zero for a year with no replacements.</p>
+                <input id="schedule-file" type="file" aria-describedby="schedule-format" accept=".txt,.csv" ref={fileRef} onChange={handleFileUpload}/>
+                {customRepl&&<p className="secondary-file-status" role="status"><strong>{customFileName}</strong><br/>{customRepl.length} years · {customRepl.reduce((a,b)=>a+b,0)} bridges · {(customRepl.reduce((a,b)=>a+b,0)/customRepl.length).toFixed(1)} bridges/year</p>}
+              </div>}
+              <div className="secondary-group">
+                <h3>Chart comparison</h3>
+                <Tog label="Show Swiss reference scenarios" checked={showSwiss} onChange={setShowSwiss} tooltip="Overlay the design, degradation and budget scenarios on each comparison chart."/>
               </div>
-            </div>
-
-            <div style={{marginTop:14,padding:12,borderRadius:6,background:"#f2faf5",fontSize:12,color:"#1a4d2e",lineHeight:1.5}}>
-              <strong>Network summary:</strong> {totalBridges.toLocaleString()} bridges · {(totalBridges*avgA/1e6).toFixed(1)}M m² total deck area · {ny} year horizon
-            </div>
-          </div>
-
-          <div style={{gridColumn:"1 / -1",textAlign:"center",marginTop:6}}>
-            <button onClick={()=>{setGwpU(DEF.gwpUhpfrc);setGwpRM(DEF.gwpReplacementMean);setGwpRB(DEF.gwpReplacementBest);setCostU(DEF.costUhpfrc);setCostR(DEF.costReplacement);setDr(DEF.discountRate);setAppR(DEF.applicabilityRatio);setAvgA(DEF.avgDeckArea);setBudgetRPY(DEF.replacementsPerYear);setTotalBridges(DEF.totalBridges);setNYears(80);setUseDefGwp(true);setUseDefCost(true);setUseDefNet(true);}} style={{padding:"9px 26px",border:"1.5px solid #c4bfb3",borderRadius:6,background:"#fff",cursor:"pointer",fontSize:13,color:"#777",transition:"all 0.2s"}}>Reset all to Swiss defaults</button>
-            <p style={{fontSize:11,color:"#bbb",marginTop:8}}>Parameter changes recalculate all scenarios using the paper's replacement schedules with your values. Reset to Swiss defaults to see exact paper figures.</p>
-          </div>
-        </div>)}
-
-        {tab==="results"&&(<div>
-          {!isDefaultParams&&<div style={{padding:"10px 16px",marginBottom:16,borderRadius:6,background:"#fff8e6",border:"1.5px solid #f0d060",fontSize:12,color:"#8a6d00",lineHeight:1.5}}>⚠️ <strong>Custom parameters active</strong> — Results are recalculated using paper replacement schedules with your modified parameters. <span style={{cursor:"pointer",textDecoration:"underline"}} onClick={()=>{setGwpU(DEF.gwpUhpfrc);setGwpRM(DEF.gwpReplacementMean);setGwpRB(DEF.gwpReplacementBest);setCostU(DEF.costUhpfrc);setCostR(DEF.costReplacement);setDr(DEF.discountRate);setAppR(DEF.applicabilityRatio);setAvgA(DEF.avgDeckArea);setTotalBridges(DEF.totalBridges);setUseDefGwp(true);setUseDefCost(true);setUseDefNet(true);}}>Reset to paper defaults</span></div>}
-          <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:16,marginBottom:26}}>
-            {sums.map((s,i)=>(<div key={i} style={cs}><div style={{fontSize:13,fontWeight:700,color:s.cl,marginBottom:12,fontFamily:"'IBM Plex Mono',monospace"}}>{s.nm}</div><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
-              <SC label="Replacements" value={s.rp.toLocaleString()} unit="bridges" accent color={s.cl}/>
-              <SC label="CO₂ saved (mean)" value={s.cm.toFixed(2)} unit="Mt" accent color={s.cl}/>
-              <SC label="CO₂ saved (best)" value={s.cb.toFixed(2)} unit="Mt" accent color={s.cl}/>
-              <SC label="Cost saved" value={s.co.toFixed(2)} unit={"B"+currency} accent color={s.cl}/>
-            </div></div>))}
-          </div>
-          <div style={{...cs,marginBottom:22}}><h3 style={{fontSize:15,fontWeight:700,color:"#1a4d2e",margin:"0 0 14px",fontFamily:"'DM Serif Display',serif"}}>Bridge Replacements per Year (Fig. 5a)</h3>
-            <ResponsiveContainer width="100%" height={220}><BarChart data={replCD} barGap={0} barCategoryGap={0}><CartesianGrid strokeDasharray="3 3" stroke="#e8e4da"/><XAxis dataKey="year" fontSize={10} tick={{fill:"#999"}}/><YAxis fontSize={10} tick={{fill:"#999"}}/><Tooltip contentStyle={ttS}/><Legend wrapperStyle={{fontSize:11}}/>{Object.entries(sCF).map(([k,c])=>replCD[0]?.[k]!==undefined&&<Bar key={k} dataKey={k} fill={c} opacity={0.75}/>)}</BarChart></ResponsiveContainer></div>
-          <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(400px,1fr))",gap:22,marginBottom:22}}>
-            {[["Mean GWP (Fig. 5b)",cMD],["Best-practice GWP (Fig. 5b)",cBD]].map(([t,d],idx)=>(<div key={idx} style={cs}><h3 style={{fontSize:15,fontWeight:700,color:"#1a4d2e",margin:"0 0 14px",fontFamily:"'DM Serif Display',serif"}}>Cumulative Carbon Savings – {t}</h3>
-              <ResponsiveContainer width="100%" height={280}><LineChart data={d}><CartesianGrid strokeDasharray="3 3" stroke="#e8e4da"/><XAxis dataKey="year" fontSize={10} tick={{fill:"#999"}}/><YAxis fontSize={10} tick={{fill:"#999"}} label={{value:"MtCO₂eq",angle:-90,position:"insideLeft",style:{fontSize:10,fill:"#999"}}}/><Tooltip contentStyle={ttS}/><Legend wrapperStyle={{fontSize:11}}/>{Object.entries(sC).map(([k,c])=>d[0]?.[k]!==undefined&&<Line key={k} type="monotone" dataKey={k} stroke={c} strokeWidth={2} dot={false}/>)}</LineChart></ResponsiveContainer></div>))}
-          </div>
-          <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(400px,1fr))",gap:22}}>
-            <div style={cs}><h3 style={{fontSize:14,fontWeight:700,color:"#1a4d2e",margin:"0 0 12px",fontFamily:"'DM Serif Display',serif"}}>Cost Savings – {dr}% discount (Fig. 5c)</h3>
-              <ResponsiveContainer width="100%" height={280}><LineChart data={coMD}><CartesianGrid strokeDasharray="3 3" stroke="#e8e4da"/><XAxis dataKey="year" fontSize={10} tick={{fill:"#999"}}/><YAxis fontSize={10} tick={{fill:"#999"}} label={{value:"B"+currency,angle:-90,position:"insideLeft",style:{fontSize:10,fill:"#999"}}}/><Tooltip contentStyle={ttS}/><Legend wrapperStyle={{fontSize:10}}/>{Object.entries(sC).map(([k,c])=>coMD[0]?.[k]!==undefined&&<Line key={k} type="monotone" dataKey={k} stroke={c} strokeWidth={2} dot={false}/>)}</LineChart></ResponsiveContainer></div>
-            <div style={cs}><h3 style={{fontSize:14,fontWeight:700,color:"#1a4d2e",margin:"0 0 12px",fontFamily:"'DM Serif Display',serif"}}>Cost Savings – 0% discount (undiscounted)</h3>
-              <ResponsiveContainer width="100%" height={280}><LineChart data={coMD0}><CartesianGrid strokeDasharray="3 3" stroke="#e8e4da"/><XAxis dataKey="year" fontSize={10} tick={{fill:"#999"}}/><YAxis fontSize={10} tick={{fill:"#999"}} label={{value:"B"+currency,angle:-90,position:"insideLeft",style:{fontSize:10,fill:"#999"}}}/><Tooltip contentStyle={ttS}/><Legend wrapperStyle={{fontSize:10}}/>{Object.entries(sC).map(([k,c])=>coMD0[0]?.[k]!==undefined&&<Line key={k} type="monotone" dataKey={k} stroke={c} strokeWidth={2} dot={false}/>)}</LineChart></ResponsiveContainer></div>
-          </div>
-        
-          <div style={{...cs,marginTop:22}}><h3 style={{fontSize:15,fontWeight:700,color:"#1a4d2e",margin:"0 0 4px",fontFamily:"'DM Serif Display',serif"}}>Bridge Management Gap – Scenario 2 (Fig. 6b)</h3>
-            <p style={{fontSize:12,color:"#999",margin:"0 0 16px",lineHeight:1.5}}>Degradation-based replacement need vs. budget capacity. Positive = surplus · Negative = backlog.</p>
-            <ResponsiveContainer width="100%" height={300}><LineChart data={bmgD}><CartesianGrid strokeDasharray="3 3" stroke="#e8e4da"/><XAxis dataKey="year" fontSize={10} tick={{fill:"#999"}}/><YAxis fontSize={10} tick={{fill:"#999"}} label={{value:"# bridges",angle:-90,position:"insideLeft",style:{fontSize:10,fill:"#999"}}}/><Tooltip contentStyle={ttS}/><Legend wrapperStyle={{fontSize:11}}/>
-              <ReferenceLine y={0} stroke="#666" strokeWidth={1}/>
-              <Line type="monotone" dataKey="Demolition" stroke="#c62828" strokeWidth={2.5} dot={false}/>
-              <Line type="monotone" dataKey="UHPFRC" stroke="#1a4d2e" strokeWidth={2.5} dot={false}/>
-            </LineChart></ResponsiveContainer>
-            <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginTop:14}}>
-              <div style={{padding:"12px 14px",borderRadius:6,background:"#fef5f5",border:"1px solid #f5caca"}}><div style={{fontSize:11,fontWeight:600,color:"#c62828",marginBottom:4}}>Demolition strategy</div><div style={{fontSize:20,fontWeight:700,color:"#c62828",fontFamily:"'IBM Plex Mono',monospace"}}>{bmgD[L]?.Demolition?.toLocaleString()}<span style={{fontSize:11,fontWeight:400,color:"#999",marginLeft:4}}>bridges backlog</span></div></div>
-              <div style={{padding:"12px 14px",borderRadius:6,background:"#f2faf5",border:"1px solid #b8e6c8"}}><div style={{fontSize:11,fontWeight:600,color:"#1a4d2e",marginBottom:4}}>UHPFRC strategy</div><div style={{fontSize:20,fontWeight:700,color:"#1a4d2e",fontFamily:"'IBM Plex Mono',monospace"}}>{bmgD[L]?.UHPFRC?.toLocaleString()}<span style={{fontSize:11,fontWeight:400,color:"#999",marginLeft:4}}>bridges surplus</span></div></div>
-            </div>
-          </div>
-        </div>)}
-
-        
-                {tab==="custom"&&(<div className="assessment-grid assessment-custom" style={{display:"grid",gridTemplateColumns:"340px 1fr",gap:22}}>
+              <div className="secondary-group">
+                <h3>Carbon, costs and network assumptions</h3>
+                <p className="help">Changes here also update the Swiss comparison scenarios.</p>
+                <PI label="GWP of UHPFRC intervention" value={gwpU} onChange={setGwpU} unit="kg CO₂e/m²" min={50} max={500} tooltip="Swiss default of 165 kg CO₂e/m²"/>
+                <PI label="GWP of replacement (mean)" value={gwpRM} onChange={setGwpRM} unit="kg CO₂e/m²" min={500} max={6000}/>
+                <PI label="GWP of replacement (best practice)" value={gwpRB} onChange={setGwpRB} unit="kg CO₂e/m²" min={300} max={3000}/>
+                <PI label="Cost of UHPFRC intervention" value={costU} onChange={setCostU} unit={currency+"/m²"} min={500} max={20000}/>
+                <PI label="Cost of replacement" value={costR} onChange={setCostR} unit={currency+"/m²"} min={2000} max={50000}/>
+                <PI label="Discount rate" value={dr} onChange={setDr} unit="%" min={0} max={10} step={0.5}/>
+                <PI label="Average bridge deck area" value={avgA} onChange={setAvgA} unit="m²" min={10} max={10000} tooltip="The study used approximately 1,005 m² of deck area between curbs."/>
+                <PI label="Annual replacement budget" value={budgetRPY} onChange={setBudgetRPY} unit="bridges/yr" min={1} max={500} tooltip="Number of bridges the budget can replace per year, used to calculate the bridge management gap."/>
+              </div>
+            </>}
+          </section>
           <div>
-            <div style={cs}><SH>Custom Scenario Setup</SH>
-              <Tog label="Enable custom scenario" checked={enableCustom} onChange={setEnableCustom}/>
-              {enableCustom&&<>
-                <div style={{marginBottom:14}}><label style={{fontSize:12.5,fontWeight:500,display:"block",marginBottom:5}}>Input mode</label>
-                  <select value={customMode} onChange={e=>setCustomMode(e.target.value)} style={{width:"100%",padding:"7px 9px",border:"1.5px solid #c4bfb3",borderRadius:4,fontSize:13,fontFamily:"'IBM Plex Mono'"}}>
-                    <option value="constant">Constant rate (per year)</option><option value="file">Upload .txt file</option></select></div>
-                {customMode==="constant"&&<PI label="Replacements per year" value={customManualRPY} onChange={setCustomManualRPY} unit="bridges/yr" min={0} max={500}/>}
-                {customMode==="file"&&<div>
-                  <p style={{fontSize:11.5,color:"#888",lineHeight:1.5,marginBottom:10}}>Upload a .txt with one number per line (replacements/year from 2026). Lines starting with # are ignored. Format: <code>year,count</code> or just <code>count</code>.</p>
-                  <input type="file" accept=".txt,.csv" ref={fileRef} onChange={handleFileUpload} style={{fontSize:12,marginBottom:8}}/>
-                  {customRepl&&<div style={{fontSize:11,color:"#1a4d2e",padding:"6px 10px",background:"#f2faf5",borderRadius:4,marginTop:6}}>✓ Loaded {customRepl.length} years from <strong>{customFileName}</strong><br/>Total: {customRepl.reduce((a,b)=>a+b,0)} bridges · Avg: {(customRepl.reduce((a,b)=>a+b,0)/customRepl.length).toFixed(1)}/yr</div>}
-                </div>}
-                <div style={{borderTop:"1px solid #e0dbd0",marginTop:16,paddingTop:14}}>
-                  <SH sub>Display Options</SH>
-                  <Tog label="Show Swiss paper scenarios" checked={showSwiss} onChange={setShowSwiss} tooltip="Toggle S1/S2/S3 reference curves on custom charts"/>
+            {enableCustom&&cRA?(<div className="panel-stack">
+              <section className="card scenario-card" style={{"--scenario-color":customScenario.color}}>
+                <h2>Custom scenario through {pY[L]}</h2>
+                <div className="metrics">
+                  <SC label="Replacements" value={cRA.reduce((a,b)=>a+b,0).toLocaleString()} unit="bridges"/>
+                  <SC label="Carbon saved · mean GWP" value={(cCarb?.mean[L]?.cumulative||0).toFixed(2)} unit="Mt CO₂e"/>
+                  <SC label="Carbon saved · best-practice GWP" value={(cCarb?.best[L]?.cumulative||0).toFixed(2)} unit="Mt CO₂e"/>
+                  <SC label="Cost savings" value={(cCost?.[L]?.cumulative||0).toFixed(2)} unit={"billion " + currency}/>
                 </div>
-                <div style={{borderTop:"1px solid #e0dbd0",marginTop:16,paddingTop:14}}>
-                  <SH sub>Economic Parameters</SH>
-                  <PI label="GWP UHPFRC" value={gwpU} onChange={setGwpU} unit="kgCO₂eq/m²" min={50} max={500} tooltip="Default: 165"/>
-                  <PI label="GWP replacement (mean)" value={gwpRM} onChange={setGwpRM} unit="kgCO₂eq/m²" min={500} max={6000}/>
-                  <PI label="GWP replacement (best)" value={gwpRB} onChange={setGwpRB} unit="kgCO₂eq/m²" min={300} max={3000}/>
-                  <PI label="Cost UHPFRC" value={costU} onChange={setCostU} unit={currency+"/m²"} min={500} max={20000}/>
-                  <PI label="Cost replacement" value={costR} onChange={setCostR} unit={currency+"/m²"} min={2000} max={50000}/>
-                  <PI label="Discount rate" value={dr} onChange={setDr} unit="%" min={0} max={10} step={0.5}/>
-                  <PI label="Avg deck area" value={avgA} onChange={setAvgA} unit="m²" min={10} max={10000} tooltip="Paper: ~1005 m² functional deck area"/>
-                  <PI label="Budget repl./yr" value={budgetRPY} onChange={setBudgetRPY} unit="bridges/yr" min={1} max={500} tooltip="For BMG calculation"/>
+              </section>
+              <section className="card">
+                <h2>Bridge replacements per year</h2>
+                <ResearchPlot data={custReplCD} series={showSwiss ? [replacementScenarios[1],customScenario] : [customScenario]} measure="Bridge replacements per year" unit="bridges" bars/>
+              </section>
+              <div className="assessment-grid chart-grid">
+                {[["Mean GWP",custCarbMD],["Best-practice GWP",custCarbBD]].map(([label,data]) => <section className="card" key={label}>
+                  <h2>Cumulative carbon savings</h2>
+                  <p className="help">{label}</p>
+                  <ResearchPlot data={data} series={showSwiss ? [...scenarios,customScenario] : [customScenario]} measure="Carbon savings (Mt CO₂e)" unit="Mt CO₂e"/>
+                </section>)}
+              </div>
+              <section className="card">
+                <h2>Cumulative cost savings</h2>
+                <p className="help">{dr}% annual discount rate</p>
+                <ResearchPlot data={custCostMD} series={showSwiss ? [...scenarios,customScenario] : [customScenario]} measure={"Cost savings (billion " + currency + ")"} unit={"billion " + currency}/>
+              </section>
+              <section className="card">
+                <h2>Bridge management gap</h2>
+                <p className="help">The annual budget covers {budgetRPY} replacements or about {Math.round(budgetRPY*costR/costU)} UHPFRC interventions. A positive gap shows surplus capacity. A negative gap shows a backlog.</p>
+                <ResearchPlot data={custBmgD} series={showSwiss ? [...swissStrategies,...customStrategies] : customStrategies} measure="Management gap (bridges)" unit="bridges" zeroLine/>
+                <div className="metrics" aria-label={"Management gap in " + pY[L]} role="group">
+                  {[["Demolition and replacement", cBmg?.[L]?.cumDem], ["UHPFRC strengthening", cBmg?.[L]?.cumUhp]].map(([label, value]) => {
+                    const state = value < 0 ? "backlog" : value > 0 ? "surplus" : "balanced";
+                    return <SC key={label} label={label + " in " + pY[L]}
+                      value={value == null ? "—" : value.toLocaleString("en", {signDisplay:"exceptZero"})}
+                      unit={value == null ? undefined : "bridges · " + state}/>;
+                  })}
                 </div>
-              </>}
-            </div>
-            <div style={{...cs,marginTop:14,fontSize:12,color:"#888",lineHeight:1.6}}><strong style={{color:"#1a4d2e"}}>Note:</strong> Custom scenario uses your parameters. Swiss scenarios use exact paper values (or recalculated if params differ).</div>
-          </div>
-          <div>
-            {enableCustom&&cRA?(<div>
-              {/* Summary cards */}
-              <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:12,marginBottom:18}}>
-                <SC label="Total replacements" value={cRA.reduce((a,b)=>a+b,0).toLocaleString()} unit="bridges"/>
-                <SC label="CO₂ savings (mean)" value={(cCarb?.mean[L]?.cumulative||0).toFixed(2)} unit="MtCO₂eq" accent/>
-                <SC label="CO₂ savings (best)" value={(cCarb?.best[L]?.cumulative||0).toFixed(2)} unit="MtCO₂eq"/>
-                <SC label="Cost savings" value={(cCost?.[L]?.cumulative||0).toFixed(2)} unit={"B"+currency} accent/>
-              </div>
-
-              {/* Replacements chart */}
-              <div style={{...cs,marginBottom:18}}><h3 style={{fontSize:15,fontWeight:700,color:"#1a4d2e",margin:"0 0 14px",fontFamily:"'DM Serif Display',serif"}}>Replacements per Year</h3>
-                <ResponsiveContainer width="100%" height={200}><BarChart data={custReplCD} barGap={0} barCategoryGap={0}><CartesianGrid strokeDasharray="3 3" stroke="#e8e4da"/><XAxis dataKey="year" fontSize={10} tick={{fill:"#999"}}/><YAxis fontSize={10} tick={{fill:"#999"}}/><Tooltip contentStyle={ttS}/><Legend wrapperStyle={{fontSize:11}}/>
-                  {showSwiss&&<Bar dataKey="S2 – Degradation" fill="#c2770e" opacity={0.35}/>}
-                  <Bar dataKey="Custom" fill="#7c3aed" opacity={0.85}/>
-                </BarChart></ResponsiveContainer></div>
-
-              {/* Carbon savings */}
-              <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:18,marginBottom:18}}>
-                {[["mean","Mean GWP"],["best","Best-practice GWP"]].map(([type,lbl])=>{
-                  const data=type==="mean"?custCarbMD:custCarbBD;
-                  return(<div key={type} style={cs}><h3 style={{fontSize:14,fontWeight:700,color:"#1a4d2e",margin:"0 0 12px",fontFamily:"'DM Serif Display',serif"}}>Carbon Savings – {lbl}</h3>
-                    <ResponsiveContainer width="100%" height={240}><LineChart data={data}><CartesianGrid strokeDasharray="3 3" stroke="#e8e4da"/><XAxis dataKey="year" fontSize={10} tick={{fill:"#999"}}/><YAxis fontSize={10} tick={{fill:"#999"}} label={{value:"MtCO₂eq",angle:-90,position:"insideLeft",style:{fontSize:10,fill:"#999"}}}/><Tooltip contentStyle={ttS}/><Legend wrapperStyle={{fontSize:10}}/>
-                      {showSwiss&&<Line type="monotone" dataKey="S1" stroke="#2563eb" strokeWidth={1.2} dot={false} strokeDasharray="4 3"/>}
-                      {showSwiss&&<Line type="monotone" dataKey="S2" stroke="#c2770e" strokeWidth={1.2} dot={false} strokeDasharray="4 3"/>}
-                      {showSwiss&&<Line type="monotone" dataKey="S3" stroke="#c62828" strokeWidth={1.2} dot={false} strokeDasharray="4 3"/>}
-                      <Line type="monotone" dataKey="Custom" stroke="#7c3aed" strokeWidth={2.5} dot={false}/>
-                    </LineChart></ResponsiveContainer></div>);
-                })}
-              </div>
-
-              {/* Cost savings */}
-              <div style={{...cs,marginBottom:18}}><h3 style={{fontSize:15,fontWeight:700,color:"#1a4d2e",margin:"0 0 14px",fontFamily:"'DM Serif Display',serif"}}>Cumulative Cost Savings – {dr}% discount</h3>
-                <ResponsiveContainer width="100%" height={280}><LineChart data={custCostMD}><CartesianGrid strokeDasharray="3 3" stroke="#e8e4da"/><XAxis dataKey="year" fontSize={10} tick={{fill:"#999"}}/><YAxis fontSize={10} tick={{fill:"#999"}} label={{value:"Billion "+currency,angle:-90,position:"insideLeft",style:{fontSize:10,fill:"#999"}}}/><Tooltip contentStyle={ttS}/><Legend wrapperStyle={{fontSize:11}}/>
-                  {showSwiss&&<Line type="monotone" dataKey="S1" stroke="#2563eb" strokeWidth={1.2} dot={false} strokeDasharray="4 3"/>}
-                  {showSwiss&&<Line type="monotone" dataKey="S2" stroke="#c2770e" strokeWidth={1.2} dot={false} strokeDasharray="4 3"/>}
-                  {showSwiss&&<Line type="monotone" dataKey="S3" stroke="#c62828" strokeWidth={1.2} dot={false} strokeDasharray="4 3"/>}
-                  <Line type="monotone" dataKey="Custom" stroke="#7c3aed" strokeWidth={2.5} dot={false}/>
-                </LineChart></ResponsiveContainer></div>
-
-              {/* BMG */}
-              <div style={cs}><h3 style={{fontSize:15,fontWeight:700,color:"#1a4d2e",margin:"0 0 4px",fontFamily:"'DM Serif Display',serif"}}>Bridge Management Gap – Custom Scenario</h3>
-                <p style={{fontSize:12,color:"#999",margin:"0 0 16px",lineHeight:1.5}}>Budget: {budgetRPY} repl/yr. UHPFRC capacity: ~{Math.round(budgetRPY*costR/costU)} interventions/yr. Positive = surplus, Negative = backlog.</p>
-                <ResponsiveContainer width="100%" height={300}><LineChart data={custBmgD}><CartesianGrid strokeDasharray="3 3" stroke="#e8e4da"/><XAxis dataKey="year" fontSize={10} tick={{fill:"#999"}}/><YAxis fontSize={10} tick={{fill:"#999"}} label={{value:"# bridges",angle:-90,position:"insideLeft",style:{fontSize:10,fill:"#999"}}}/><Tooltip contentStyle={ttS}/><Legend wrapperStyle={{fontSize:10}}/>
-                  <ReferenceLine y={0} stroke="#666" strokeWidth={1}/>
-                  {showSwiss&&custBmgD[0]?.["Demolition (Swiss)"]!==undefined&&<Line type="monotone" dataKey="Demolition (Swiss)" stroke="#c62828" strokeWidth={1.5} dot={false} strokeDasharray="4 3"/>}
-                  {showSwiss&&custBmgD[0]?.["UHPFRC (Swiss)"]!==undefined&&<Line type="monotone" dataKey="UHPFRC (Swiss)" stroke="#1a4d2e" strokeWidth={1.5} dot={false} strokeDasharray="4 3"/>}
-                  {bmgD[0]?.["Custom UHPFRC"]!==undefined&&<Line type="monotone" dataKey="Custom UHPFRC" stroke="#7c3aed" strokeWidth={2.5} dot={false}/>}
-                  {bmgD[0]?.["Custom Demolition"]!==undefined&&<Line type="monotone" dataKey="Custom Demolition" stroke="#e53935" strokeWidth={2.5} dot={false}/>}
-                </LineChart></ResponsiveContainer>
-                <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginTop:16}}>
-                  <div style={{padding:"12px 14px",borderRadius:6,background:"#fef5f5",border:"1px solid #f5caca"}}><div style={{fontSize:11,fontWeight:600,color:"#c62828",marginBottom:4}}>Custom – Demolition strategy</div><div style={{fontSize:20,fontWeight:700,color:"#c62828",fontFamily:"'IBM Plex Mono',monospace"}}>{cBmg?cBmg[L]?.cumDem?.toLocaleString():"–"}<span style={{fontSize:11,fontWeight:400,color:"#999",marginLeft:4}}>bridges</span></div></div>
-                  <div style={{padding:"12px 14px",borderRadius:6,background:"#f2faf5",border:"1px solid #b8e6c8"}}><div style={{fontSize:11,fontWeight:600,color:"#1a4d2e",marginBottom:4}}>Custom – UHPFRC strategy</div><div style={{fontSize:20,fontWeight:700,color:"#1a4d2e",fontFamily:"'IBM Plex Mono',monospace"}}>{cBmg?cBmg[L]?.cumUhp?.toLocaleString():"–"}<span style={{fontSize:11,fontWeight:400,color:"#999",marginLeft:4}}>bridges</span></div></div>
-                </div>
-              </div>
-            </div>):(<div style={{...cs,display:"flex",alignItems:"center",justifyContent:"center",minHeight:400,color:"#bbb"}}><div style={{textAlign:"center"}}><div style={{fontSize:40,marginBottom:12}}>📊</div><p style={{fontSize:14}}>Enable a custom scenario to see comparison charts</p></div></div>)}
+              </section>
+            </div>):(<p className="card secondary-empty">Enable a custom scenario to compare its replacement schedule, carbon savings and costs with the Swiss scenarios.</p>)}
           </div>
         </div>)}
 
         
-        {tab==="python"&&(<div>
-          <div style={cs}>
-            <SH>Python Code for Carbon & Cost Savings</SH>
-            <p style={{fontSize:13,color:"#666",lineHeight:1.6,marginBottom:16}}>
-              Download this Python script to calculate carbon and cost savings with your current parameters.
-              Based on Supplementary Code 1 from Bertola et al. (2026).
-            </p>
-            <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:12,marginBottom:20}}>
-              <div style={{padding:"10px 14px",borderRadius:6,background:"#f2faf5",border:"1px solid #b8e6c8"}}>
-                <div style={{fontSize:10,fontWeight:600,color:"#1a4d2e",textTransform:"uppercase",letterSpacing:"0.05em",marginBottom:2}}>GWP UHPFRC</div>
-                <div style={{fontSize:16,fontWeight:700,color:"#1a4d2e",fontFamily:"'IBM Plex Mono',monospace"}}>{gwpU} <span style={{fontSize:10,color:"#888"}}>kgCO₂eq/m²</span></div>
-              </div>
-              <div style={{padding:"10px 14px",borderRadius:6,background:"#f2faf5",border:"1px solid #b8e6c8"}}>
-                <div style={{fontSize:10,fontWeight:600,color:"#1a4d2e",textTransform:"uppercase",letterSpacing:"0.05em",marginBottom:2}}>Cost ratio</div>
-                <div style={{fontSize:16,fontWeight:700,color:"#1a4d2e",fontFamily:"'IBM Plex Mono',monospace"}}>1:{(costR/costU).toFixed(1)}</div>
-              </div>
-              <div style={{padding:"10px 14px",borderRadius:6,background:"#f2faf5",border:"1px solid #b8e6c8"}}>
-                <div style={{fontSize:10,fontWeight:600,color:"#1a4d2e",textTransform:"uppercase",letterSpacing:"0.05em",marginBottom:2}}>Discount</div>
-                <div style={{fontSize:16,fontWeight:700,color:"#1a4d2e",fontFamily:"'IBM Plex Mono',monospace"}}>{dr}%</div>
-              </div>
-            </div>
-            <button onClick={()=>{
+        {tab==="python"&&(
+          <section className="card secondary-doc" aria-labelledby="python-heading">
+            <h2 id="python-heading">Python calculation</h2>
+            <p>Download the script to reproduce the carbon and cost calculations using your current inputs. It includes the three Swiss replacement schedules and accepts a custom schedule.</p>
+            <dl className="secondary-metrics">
+              <div className="metric"><dt>GWP of UHPFRC intervention</dt><dd>{gwpU} <small>kg CO₂e/m²</small></dd></div>
+              <div className="metric"><dt>UHPFRC to replacement cost</dt><dd>1:{(costR/costU).toFixed(1)}</dd></div>
+              <div className="metric"><dt>Discount rate</dt><dd>{dr}%</dd></div>
+            </dl>
+            <div className="toolbar secondary-download">
+              <button className="btn-primary" type="button" onClick={()=>{
               const code = `#!/usr/bin/env python3
 """
 UHPFRC Bridge Network Assessment – Carbon & Cost Savings Calculator
@@ -679,63 +927,65 @@ if __name__ == "__main__":
               const a = document.createElement('a');
               a.href = url; a.download = 'uhpfrc_savings.py'; a.click();
               URL.revokeObjectURL(url);
-            }} style={{padding:"12px 28px",border:"none",borderRadius:6,background:"linear-gradient(135deg,#1a4d2e,#2a6e3f)",color:"#fff",fontSize:14,fontWeight:600,cursor:"pointer",boxShadow:"0 2px 8px rgba(26,77,46,0.3)",transition:"all 0.2s",fontFamily:"'DM Sans',sans-serif"}}>
-              ⬇ Download Python Script
-            </button>
-            <span style={{fontSize:12,color:"#999",marginLeft:14}}>uhpfrc_savings.py · Requires numpy, matplotlib</span>
-
-            <div style={{marginTop:24,borderTop:"1px solid #e0dbd0",paddingTop:18}}>
-              <SH sub>What's included</SH>
-              <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,fontSize:13,color:"#555",lineHeight:1.7}}>
-                <div>
-                  <strong style={{color:"#1a4d2e"}}>Functions:</strong>
-                  <ul style={{paddingLeft:18,marginTop:4}}>
-                    <li><code>calculate_carbon_savings()</code> — Annual & cumulative CO₂ savings</li>
-                    <li><code>calculate_cost_savings()</code> — With discount factor</li>
-                    <li><code>calculate_bmg()</code> — Bridge Management Gap</li>
-                    <li><code>load_replacements()</code> — Load custom .txt file</li>
-                  </ul>
-                </div>
-                <div>
-                  <strong style={{color:"#1a4d2e"}}>Features:</strong>
-                  <ul style={{paddingLeft:18,marginTop:4}}>
-                    <li>All 3 paper scenarios pre-loaded</li>
-                    <li>Custom replacement via <code>--repl-file</code></li>
-                    <li>Auto-generates 6-panel figure</li>
-                    <li>Parameters match your current settings</li>
-                  </ul>
-                </div>
-              </div>
+              }}>Download Python script</button>
+              <span className="help"><code>uhpfrc_savings.py</code> · Requires NumPy and Matplotlib</span>
             </div>
+            <h3>Run the script</h3>
+            <pre className="secondary-code"><code>{"python uhpfrc_savings.py\npython uhpfrc_savings.py --repl-file my_schedule.txt\npython uhpfrc_savings.py --no-plots"}</code></pre>
+            <details className="secondary-details">
+              <summary>Functions included</summary>
+              <ul>
+                <li><code>calculate_carbon_savings()</code> calculates annual and cumulative CO₂ savings.</li>
+                <li><code>calculate_cost_savings()</code> discounts future cost savings.</li>
+                <li><code>calculate_bmg()</code> tracks the bridge management gap under each strategy.</li>
+                <li><code>load_replacements()</code> imports an annual replacement schedule.</li>
+              </ul>
+            </details>
+            <p className="help">Adapted from Supplementary Code 1 in <a href="https://doi.org/10.1038/s41467-026-69103-x">Bertola et al. (2026)</a>.</p>
+          </section>
+        )}
 
-            <div style={{marginTop:18,padding:14,borderRadius:6,background:"#1a1a16",color:"#e6e3da",fontSize:12,fontFamily:"'IBM Plex Mono',monospace",lineHeight:1.7}}>
-              <div style={{color:"#66bb6a",marginBottom:4}}># Usage examples:</div>
-              <div>python uhpfrc_savings.py</div>
-              <div>python uhpfrc_savings.py --repl-file my_schedule.txt</div>
-              <div>python uhpfrc_savings.py --no-plots</div>
+        {tab==="about"&&(
+          <section className="card secondary-doc" aria-labelledby="method-heading">
+            <h2 id="method-heading">Method and source data</h2>
+            <p>With Swiss default inputs, the three scenarios show the paper’s results, which use bridge-specific deck areas. With modified inputs or a custom replacement schedule, the calculator estimates savings using the average deck area entered under Parameters.</p>
+            <p><a href="https://doi.org/10.1038/s41467-026-69103-x">Environmental and economic benefits of UHPFRC intervention in bridge management for the Swiss network</a>. N. Bertola, C. Küpfer and E. Brühwiler, <em>Nature Communications</em> (2026).</p>
+            <h3>Replacement scenarios</h3>
+            <dl className="secondary-definitions">
+              <dt>S1 · Design-based</dt>
+              <dd>Bridges reach replacement at the end of an 80-year design life. The Swiss schedule contains 3,870 replacements over the full period.</dd>
+              <dt>S2 · Degradation-based</dt>
+              <dd>A Markov-chain model predicts when bridges reach condition grade 5. The schedule contains 3,042 replacements.</dd>
+              <dt>S3 · Budget-based</dt>
+              <dd>A budget of CHF 100 million per year allows 10 replacements per year, or 800 over the full period.</dd>
+            </dl>
+            <h3 id="defaults-heading">Swiss reference inputs</h3>
+            <div className="secondary-table-wrap" role="region" aria-labelledby="defaults-heading" tabIndex={0}>
+              <table>
+                <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col">Basis</th></tr></thead>
+                <tbody>
+                  {[
+                    ["GWP of UHPFRC intervention","165 kgCO₂eq/m²","Mean of 17 case studies"],
+                    ["GWP of replacement","2,250 / 1,000 kgCO₂eq/m²","Mean / best practice"],
+                    ["Cost of UHPFRC intervention","2,500 CHF/m²","Material accounts for approximately 10–20%"],
+                    ["Cost of replacement","10,000 CHF/m²","Four times the intervention cost"],
+                    ["Applicability ratio","99.75%","Swiss federal road network"],
+                    ["Discount rate","2%","Discounted cost scenarios"],
+                    ["Network size","3,903 bridges","Swiss federal roads"],
+                    ["Average deck area","1,005 m²","Deck area between curbs"],
+                    ["Analysis period","2026–2105","80 years"]
+                  ].map(([parameter,value,basis])=><tr key={parameter}><th scope="row">{parameter}</th><td>{value}</td><td>{basis}</td></tr>)}
+                </tbody>
+              </table>
             </div>
-          </div>
-        </div>)}
-
-        {tab==="about"&&(<div style={{...cs,maxWidth:880}}><SH>About This Tool</SH><div style={{fontSize:13.5,lineHeight:1.8,color:"#555"}}>
-          <p>This tool displays <strong>exact results</strong> from the source data of:</p>
-          <blockquote style={{borderLeft:"3px solid #1a4d2e",paddingLeft:16,margin:"14px 0",fontStyle:"italic",color:"#444"}}>Bertola, N., Küpfer, C. &amp; Brühwiler, E. (2026). "Environmental and economic benefits of UHPFRC intervention in bridge management for the Swiss Network." <em>Nature Communications</em>.</blockquote>
-          <p>Scenarios 1–3 use the paper's precomputed values (bridge-specific deck areas, Markov-chain models). The custom scenario recalculates using the paper's methodology with the network average deck area (~1005 m²).</p>
-          <h4 style={{color:"#1a4d2e",marginTop:22,fontFamily:"'DM Serif Display',serif"}}>Custom Scenario – File Format (.txt)</h4>
-          <p>One value per line: bridge replacements per year starting from 2026. # = comment. Optional: <code>year,count</code>.</p>
-          <pre style={{background:"#1a1a16",color:"#e6e3da",padding:16,borderRadius:6,fontSize:12,fontFamily:"'IBM Plex Mono',monospace",marginTop:8}}>{"# Custom scenario\n2026, 5\n2027, 8\n2028, 12\n2029, 15\n2030, 20\n..."}</pre>
-          <h4 style={{color:"#1a4d2e",marginTop:22,fontFamily:"'DM Serif Display',serif"}}>Three Replacement Scenarios</h4>
-          <p><strong>Scenario 1 (Design-based):</strong> All bridges replaced at 80-year service life end. 3,870 bridges. Upper bound.</p>
-          <p><strong>Scenario 2 (Degradation-based):</strong> Replaced at condition grade 5 via Markov-chain. 3,042 bridges (77.5%). Most realistic.</p>
-          <p><strong>Scenario 3 (Budget-based):</strong> Constant 10/year (100 MCHF budget). 800 bridges. Lower bound.</p>
-          <h4 style={{color:"#1a4d2e",marginTop:22,fontFamily:"'DM Serif Display',serif"}}>Key Parameters</h4>
-          <table style={{width:"100%",borderCollapse:"collapse",fontSize:12.5,fontFamily:"'IBM Plex Mono',monospace",marginTop:10}}><thead><tr style={{borderBottom:"2px solid #d6d1c4"}}><th style={{textAlign:"left",padding:"7px 10px",color:"#1a4d2e"}}>Parameter</th><th style={{textAlign:"left",padding:"7px 10px",color:"#1a4d2e"}}>Value</th><th style={{textAlign:"left",padding:"7px 10px",color:"#1a4d2e"}}>Notes</th></tr></thead><tbody>
-            {[["GWP UHPFRC","165 kgCO₂eq/m²","Mean of 17 case studies"],["GWP replacement","2250 / 1000","Mean / best-practice"],["Cost UHPFRC","2,500 CHF/m²","Material ~10-20%"],["Cost replacement","10,000 CHF/m²","1:4 ratio"],["Applicability","99.75%","RC deck bridges"],["Discount rate","2%","Most influential param"],["Network","3,903 bridges","Swiss Federal Roads"],["Avg deck area","~1,005 m²","Functional area"],["Horizon","2026–2105","80 years (adjustable)"]].map(([p,v,n],i)=><tr key={i} style={{borderBottom:"1px solid #eee"}}><td style={{padding:"7px 10px",fontWeight:600}}>{p}</td><td style={{padding:"7px 10px"}}>{v}</td><td style={{padding:"7px 10px",fontFamily:"'DM Sans'",fontSize:12,color:"#888"}}>{n}</td></tr>)}
-          </tbody></table>
-        </div></div>)}
+            <h3>Custom schedule format</h3>
+            <p>Start with 2026 and keep the rows in chronological order. Enter one replacement count per row, optionally preceded by its year. Lines beginning with <code>#</code> are ignored.</p>
+            <pre className="secondary-code"><code>{"# Annual replacements\n2026,5\n2027,8\n2028,12"}</code></pre>
+          </section>
+        )}
       </div>
-      <div style={{textAlign:"center",padding:"18px 24px",marginTop:30,borderTop:"1px solid #d6d1c4",color:"#bbb",fontSize:10,fontFamily:"'IBM Plex Mono',monospace"}}>Bertola, Küpfer &amp; Brühwiler (2026) · Nature Communications · UHPFRC Bridge Network Assessment Tool</div>
-    </div>
+      <footer>Based on the <a href="/papers/swiss-bridge-network/">Swiss bridge network study</a> by Bertola, Küpfer and Brühwiler.</footer>
+    </main>
   );
 }
 ReactDOM.render(<App/>,document.getElementById("root"));
