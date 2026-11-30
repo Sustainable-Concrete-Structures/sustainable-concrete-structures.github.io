@@ -7,6 +7,7 @@
 <style>
 :root{color-scheme:light;--ink:#193438;--teal:#09675e;--line:#c5d7d2;--soft:#eef5f2;--muted:#48605e}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:clamp(1rem,4vw,3rem)}header{border-top:5px solid var(--teal);padding:1.25rem 0}h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.045em;line-height:1.08;margin:.55rem 0}h2{font-size:1.42rem;margin:0 0 .55rem}h3{font-size:1.08rem;margin:1.2rem 0 .35rem}p{margin:.4rem 0 .8rem}section,details.card{background:white;border:1px solid var(--line);border-radius:.6rem;padding:clamp(1rem,3vw,1.55rem);margin-bottom:1rem}details{margin:.7rem 0}summary{cursor:pointer;font-weight:650}label{font-weight:620}button,select,input{font:inherit}button,select,input[type=number]{padding:.45rem .7rem;border:1px solid #74918a;border-radius:.3rem;background:white;color:var(--ink)}input[type=file]{max-width:100%;font-size:.9rem}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:var(--teal);color:white}.actions{display:flex;align-items:center;gap:.6rem .85rem;flex-wrap:wrap;margin:.75rem 0}.field{display:grid;gap:.2rem}textarea{display:block;width:100%;min-height:10rem;font:14px/1.5 ui-monospace,monospace;padding:.8rem;resize:vertical;border:1px solid #79918a;border-radius:.3rem}a{color:var(--teal)}.help,small{color:var(--muted);font-size:.9rem}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-size:.86rem}.scroll{overflow:auto;margin:.5rem 0 1rem}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin:.8rem 0}.metrics div{padding:.8rem;background:var(--soft);border-radius:.25rem}.metrics strong,.metrics small{display:block}.metrics strong{font-size:1.45rem}.checks{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;margin:.5rem 0}.checks label{font-weight:normal}progress{width:clamp(3rem,12vw,8rem);height:.7rem;accent-color:var(--teal);margin-left:.4rem}[role=alert]{color:#962c10;font-weight:600}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #197ea3;outline-offset:2px}[hidden]{display:none!important}code{overflow-wrap:anywhere}header p{max-width:76ch}#groups td:last-child{overflow-wrap:anywhere}
+#step{max-width:100%;min-width:0}
 </style>
 </head><body><main>
 <header><a href="/projects/measurement-system-design/">Measurement-system design research</a><h1>Sensor placement</h1><p>Use model predictions to choose sensor locations for a load test. Compare layouts, combine load cases and see which structural models a layout can distinguish.</p></header>
@@ -22,21 +23,34 @@
 <button id="run" class="primary">Rank locations</button><p id="error" role="alert"></p></section>
 <section aria-labelledby="result-title"><h2 id="result-title">Recommended layout</h2><p id="status" aria-live="polite"></p>
 <div id="results" hidden><div class="metrics"><div><strong id="installed"></strong><small>Installed sensors</small></div><div><strong id="group-count"></strong><small>Distinct response groups</small></div><div><strong id="pair-count"></strong><small>Model pairs distinguished</small></div></div>
+<div class="actions"><label for="step">Inspect a ranking step</label> <select id="step"></select></div>
+<div id="placement-map"></div>
+<div id="gain-curve"></div>
+<h3>Ranked sensor locations</h3>
 <div class="scroll"><table><thead><tr><th>Step</th><th>Location</th><th>Gain (bits)</th><th>Total (bits)</th><th>Groups</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="actions"><button id="export">Download ranking CSV</button></div>
 <div id="case-comparison"><h3>Value of combining tests</h3><p class="help">Each row shows the layout selected using only that test at the same sensor limit. The final column evaluates those locations using all imported tests.</p>
 <div class="scroll"><table><thead><tr><th>Test used for selection</th><th>Selected locations</th><th>Groups in that test</th><th>Groups across all tests</th></tr></thead><tbody id="case-rows"></tbody></table></div></div>
-<h3>Inspect the model groups</h3><label for="step">Ranking step</label> <select id="step"></select>
+<h3>Model groups at this step</h3>
 <p id="group-summary"></p><details><summary>Show grouped model IDs</summary><div class="scroll"><table id="groups"><thead><tr><th>Group</th><th>Size</th><th>Models</th></tr></thead><tbody id="group-rows"></tbody></table></div><p class="help">The table shows up to 30 groups and 12 IDs per group. The download includes every model.</p></details>
 <button id="export-groups">Download groups at this step</button>
 <details><summary>Compare a layout of your choice</summary><p>Select candidate locations to compare their combined information with the recommended layout of the same size. The comparison uses all imported tests.</p><div id="manual" class="checks"></div><p id="manual-result" aria-live="polite"></p></details>
+<details><summary>Check sensitivity to uncertainty</summary>
+<p>Keep the recommended locations fixed and compare their performance at half, current and double the entered uncertainty width. The last two columns show what changes when locations are selected again with the same sensor limit.</p>
+<button type="button" id="check-widths">Compare three uncertainty widths</button>
+<p id="widths-status" role="status"></p>
+<div id="widths-results" class="scroll" hidden><table><thead><tr><th>Width multiplier</th><th>Fixed layout · pairs distinguished</th><th>Newly selected locations</th><th>New layout · pairs distinguished</th></tr></thead><tbody id="widths-rows"></tbody></table></div>
+</details>
 </div></section>
 <details class="card"><summary>How the ranking works</summary>
 <p>For each sensor and load case, predictions are divided into equal-width bins starting at that column’s minimum. Installing a sensor gives one response per test. Models sharing the same sequence of bins remain in the same group.</p>
 <p>Starting with one group, the greedy search adds the sensor that maximises the joint Shannon entropy, H = −Σ p log₂ p, where p is each group’s fraction of the model population. The gain is the change in H. A gain of zero means the next sensor separates no further groups. Search stops at the sensor limit or when no further separation is possible. Ties follow input column order.</p>
 <p>The analysis assumes equally likely models, equal installation costs, and measurements available at every chosen location in every imported test. A group split depends on the bin boundaries. The fraction of separated model pairs measures discrimination within the uploaded ensemble. It gives no estimate of measurement accuracy or structural safety.</p>
 <p><a href="https://doi.org/10.3390/s17122904">Bertola et al., multi-type sensor placement for bridge load testing</a> · <a href="/papers/multi-type-sensors/#methodology">Figures and methodology</a> · <a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/assets/tools/sensor-placement-preview.html">Applet source</a></p></details>
-</main><script>
+</main>
+<script src="sensor-placement-map.js"></script>
+<script src="sensor-placement-gain.js"></script>
+<script>
 'use strict';
 const singleExample = `model,Midspan strain (microstrain),Nearby strain (microstrain),Support rotation (mrad),Quarter-span deflection (mm)
 bin_width,5,5,0.1,0.5
@@ -189,8 +203,15 @@ function addRow(table,values) {const tr=table.insertRow();for (const v of values
 function download(name,text) {const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function spreadsheetLabel(value) {return /^[\s]*[=+@-]/.test(value) ? "'"+value : value;}
 let analysis, revision=0;
+let usingExampleLayout = false;
+const placementMap = window.SensorPlacementMap?.create(el('placement-map'), {readCSV});
+function changeMatrixSource(isExample) {
+  usingExampleLayout = isExample;
+  placementMap?.reset();
+}
 function invalidate(message='Inputs changed. Select Rank locations to update.') {
   revision++;analysis=null;el('results').hidden=true;el('error').textContent='';el('status').textContent=message;
+  el('widths-results').hidden=true;el('widths-status').textContent='';
 }
 function inspectStep() {
   const {model,steps}=analysis, step=Number(el('step').value);
@@ -200,6 +221,8 @@ function inspectStep() {
   el('group-summary').textContent=sets.length+' groups; '+ambiguous+' contain multiple models. '+percent(pairFraction(part,model.ids.length))+' of model pairs have distinct response patterns.';
   el('group-rows').replaceChildren();
   sets.slice(0,30).forEach((g,i)=>addRow(el('group-rows'),[i+1,g.length,g.slice(0,12).join(', ')+(g.length>12?' …':'')]));
+  placementMap?.update(model.labels, steps, step, {example: usingExampleLayout});
+  window.renderSensorPlacementGain?.(el('gain-curve'), steps, model.labels, analysis.budget, step);
 }
 function compareManual() {
   const chosen=[...el('manual').querySelectorAll('input:checked')].map(input=>Number(input.value));
@@ -245,8 +268,34 @@ function run() {
     analysis={model,budget,scale,tests,bins,steps:rankSensors(bins,model.ids.length,budget)};render();
   } catch (e) {el('error').textContent=e.message;}
 }
+function compareUncertaintyWidths() {
+  const {model, scale, budget, steps} = analysis;
+  const n = model.ids.length;
+  const fixedSensors = steps.map(step => step.sensor);
+  const body = el('widths-rows');
+  body.replaceChildren();
+  let available = 0;
+  for (const factor of [0.5, 1, 2]) {
+    const width = scale * factor;
+    const label = Number(width.toPrecision(5)) + '×' + (factor === 1 ? ' (current)' : '');
+    try {
+      const bins = factor === 1 ? analysis.bins : mergeChannels(channels(model, width), n);
+      const reranked = factor === 1 ? steps : rankSensors(bins, n, budget);
+      const fixed = applyLayout(bins, n, fixedSensors);
+      const alternative = reranked[reranked.length - 1] || baseline(n);
+      const locations = reranked.map(step => model.labels[step.sensor]).join(', ') || 'None';
+      addRow(body, [label, percent(pairFraction(fixed, n)), locations, percent(pairFraction(alternative, n))]);
+      available++;
+    } catch (error) {
+      addRow(body, [label, error.message, '—', '—']);
+    }
+  }
+  el('widths-results').hidden = false;
+  el('widths-status').textContent = available + ' of 3 widths evaluated across all imported load cases.';
+}
+el('check-widths').onclick = compareUncertaintyWidths;
 const exampleText=()=>el('example').value==='single'?singleExample:multiExample;
-function restore() {el('file').value='';el('matrix').value=exampleText();el('budget').value=3;el('scale').value=1;run();}
+function restore() {changeMatrixSource(true);el('file').value='';el('matrix').value=exampleText();el('budget').value=3;el('scale').value=1;run();}
 el('restore').onclick=restore;el('run').onclick=run;el('step').onchange=inspectStep;el('manual').onchange=compareManual;
 el('template').onclick=()=>download('sensor-placement-'+el('example').value+'.csv',exampleText()+'\n');
 el('export').onclick=()=>{
@@ -269,9 +318,11 @@ el('file').onchange=async()=>{
     const model=alignDatasets(texts.map((t,i)=>parseDataset(t,files[i].name.replace(/\.csv$/i,'') || 'Load test')));
     const matrix=files.length===1?texts[0]:combinedCSV(model);
     if(matrix.length>limitBytes)throw Error('The combined CSV exceeds 1 MB. Shorten load-case names or use fewer rows.');
+    changeMatrixSource(false);
     el('matrix').value=matrix;el('budget').value=Math.min(Number(el('budget').value)||1,model.labels.length);run();
   } catch(e) {if(version===revision){el('status').textContent='Import failed. The previous matrix is available in the editor.';el('error').textContent=e.message;}}
 };
-for (const id of ['matrix','budget','scale']) el(id).oninput=()=>invalidate();
+el('matrix').oninput=()=>{changeMatrixSource(false);invalidate();};
+for (const id of ['budget','scale']) el(id).oninput=()=>invalidate();
 restore();
 </script></body></html>
