@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoring value of information · Sustainable Concrete Structures Laboratory</title>
+<style>
+:root{color-scheme:light;--ink:#132e34;--muted:#476068;--accent:#00635a;--line:#b8ccc7;--pale:#e8f3ef}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f5;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{max-width:68rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{border-top:.3rem solid var(--accent);padding-top:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.04em;margin:.8rem 0}
+h2{font-size:1.4rem;margin:.1rem 0 .6rem}h3{font-size:1.06rem;margin:1.2rem 0 .4rem}
+p{max-width:80ch;margin:.4rem 0 .8rem}
+a{color:var(--accent);text-underline-offset:.15em}
+section{background:white;border:1px solid var(--line);border-radius:.5rem;margin:1.2rem 0;padding:clamp(.85rem,3vw,1.5rem)}
+.inputs,.prices,.metrics{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+label,dt{display:block;font-weight:650}
+input,select,button{font:inherit;border:1px solid #718a83;border-radius:.3rem;padding:.45rem .55rem;background:white;color:var(--ink)}
+input{width:100%;max-width:9rem}select{max-width:100%}button{cursor:pointer;color:var(--accent)}
+:focus-visible{outline:3px solid #146aab;outline-offset:2px}
+.field{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:.35rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:left;margin:.4rem 0 .7rem}
+th,td{border-bottom:1px solid var(--line);padding:.55rem .55rem .55rem 0}
+thead th{font-size:.9rem;color:var(--muted)}.outcomes{min-width:43rem}
+.metrics{margin:1rem 0}.metrics div{padding:.75rem;background:var(--pale);border-radius:.35rem}
+dt{font-size:.9rem}dd{margin:.1rem 0 0;font-size:1.35rem;font-weight:700}
+.help{color:var(--muted);font-size:.92rem}
+#error{color:#982b22;font-weight:600}
+[hidden]{display:none!important}summary{cursor:pointer;font-weight:650}
+</style>
+</head>
+<body><main>
+<header>
+<a href="/tools/">← Research tools</a>
+<h1>Monitoring value of information</h1>
+<p>Would a load test change whether to strengthen a bridge? Compare the expected cost of acting now with the expected cost of testing first and choosing an action after the result.</p>
+</header>
+<form id="assumptions" novalidate>
+<section aria-labelledby="inputs-title">
+<h2 id="inputs-title">Bridge and test assumptions</h2>
+<p>The starting values describe a hypothetical bridge. A flagged result indicates evidence of insufficient reserve capacity. All inputs and calculations stay in this browser.</p>
+<div class="inputs">
+<div class="field"><label for="prior">Probability of insufficient reserve before testing (%)</label><input id="prior" type="number" min="0" max="100" step="any" value="25" required></div>
+<div class="field"><label for="signalBad">Probability of a flag if reserve is insufficient (%)</label><input id="signalBad" type="number" min="0" max="100" step="any" value="80" required></div>
+<div class="field"><label for="signalGood">Probability of a flag if reserve is sufficient (%)</label><input id="signalGood" type="number" min="0" max="100" step="any" value="10" required></div>
+</div></section>
+<section aria-labelledby="costs-title"><h2 id="costs-title">Consequences and monitoring cost</h2>
+<p>Enter the total cost of each action under each reserve condition, including any intervention and subsequent consequences. Use the same time horizon for all four estimates.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Action</th><th scope="col">Sufficient reserve</th><th scope="col">Insufficient reserve</th></tr></thead>
+<tbody>
+<tr><th scope="row">Retain as is</th><td><input aria-label="Cost to retain with sufficient reserve" id="retainGood" type="number" min="0" max="1000000000000000" step="any" value="0" required></td><td><input aria-label="Cost to retain with insufficient reserve" id="retainBad" type="number" min="0" max="1000000000000000" step="any" value="300000" required></td></tr>
+<tr><th scope="row">Strengthen</th><td><input aria-label="Cost to strengthen with sufficient reserve" id="strengthenGood" type="number" min="0" max="1000000000000000" step="any" value="90000" required></td><td><input aria-label="Cost to strengthen with insufficient reserve" id="strengthenBad" type="number" min="0" max="1000000000000000" step="any" value="90000" required></td></tr>
+</tbody></table></div>
+<div class="prices">
+<div class="field"><label for="testCost">Cost of monitoring</label><input id="testCost" type="number" min="0" max="1000000000000000" step="any" value="12000" required></div>
+<div class="field"><label for="currency">Currency for all costs</label><select id="currency"><option>EUR</option><option>CHF</option><option>USD</option><option>GBP</option></select></div>
+<div class="field"><button type="reset">Restore example</button></div>
+</div></section></form>
+<p id="error" role="alert"></p>
+<section id="result-panel" aria-labelledby="decision"><h2 id="decision">Decision value</h2>
+<p id="summary" role="status"></p>
+<dl class="metrics"><div><dt>Expected cost without monitoring</dt><dd id="base"></dd></div>
+<div><dt>Expected cost with monitoring, including the test</dt><dd id="total"></dd></div>
+<div><dt>Gross value of information / break-even test cost</dt><dd id="evsi"></dd></div>
+<div><dt>Net value after test cost</dt><dd id="net"></dd></div></dl>
+<h3>Decision for each result</h3>
+<p class="help">The first row shows the decision before testing. The other rows show how a flag or a clear result would update the probability of insufficient reserve. Action costs in the table exclude the test itself.</p>
+<div class="scroll"><table class="outcomes"><thead><tr><th scope="col">Information available</th><th scope="col">Chance of result</th><th scope="col">Insufficient reserve</th><th scope="col">Retain as is</th><th scope="col">Strengthen</th><th scope="col">Least-cost action</th></tr></thead><tbody id="decision-rows"></tbody></table></div>
+</section>
+<section><details><summary>Calculation and assumptions</summary>
+<p>The calculation assumes two possible reserve conditions, two available actions and a test with two possible outcomes. It minimizes expected monetary cost. Include only actions that meet the applicable engineering requirements.</p>
+<p>For each result, Bayes’ rule updates the probability of insufficient reserve. The calculator weights each action’s two conditional costs by the updated probabilities and chooses the smaller expected cost. It then weights those optimal costs by the probability of receiving each result.</p>
+<p>The gross expected value of sample information is the reduction in expected decision cost before paying for the test. Monitoring breaks even when its price equals that reduction. The net value deducts the test price.</p>
+<p>This companion calculator illustrates the decision stage of a load-testing assessment. The supplied likelihoods and costs represent the user’s assumptions about a particular test and bridge. The published framework also evaluates reserve capacity and alternative test arrangements. <a href="/papers/load-test-value/">Load-testing study and findings</a> · <a href="https://doi.org/10.3389/fbuil.2020.00065">Bertola et al. (2020)</a></p>
+</details></section>
+</main>
+<script>
+'use strict';
+function evaluateDecision(prior, flagBad, flagGood, actionCosts, testCost) {
+  function scenario(label, badMass, goodMass) {
+    const probability = badMass + goodMass;
+    if (probability === 0) return {label, probability};
+    const posterior = badMass / probability;
+    const expected = actionCosts.map(([goodCost, badCost]) => (goodCost * goodMass + badCost * badMass) / probability);
+    const minimum = Math.min(...expected);
+    const tolerance = 8 * Number.EPSILON * Math.max(1, ...expected);
+    const actions = ['Retain as is', 'Strengthen'].filter((_, index) => expected[index] <= minimum + tolerance);
+    return {label, probability, posterior, expected, minimum, action: actions.length === 2 ? 'Either action' : actions[0]};
+  }
+  const base = scenario('Before testing', prior, 1 - prior);
+  const results = [
+    scenario('Flagged', prior * flagBad, (1 - prior) * flagGood),
+    scenario('Clear', prior * (1 - flagBad), (1 - prior) * (1 - flagGood))
+  ];
+  const after = results.reduce((cost, result) => cost + result.probability * (result.minimum ?? 0), 0);
+  const reduction = base.minimum - after;
+  const gross = reduction <= 8 * Number.EPSILON * Math.max(1, base.minimum) ? 0 : reduction;
+  return {base, results, after, gross, total: after + testCost, net: gross - testCost};
+}
+const byId = id => document.getElementById(id);
+const form = byId('assumptions');
+function render() {
+  const invalid = [...form.querySelectorAll('input')].find(input => !input.validity.valid || !Number.isFinite(input.valueAsNumber));
+  byId('result-panel').hidden = Boolean(invalid);
+  byId('error').textContent = invalid ? (invalid.getAttribute('aria-label') || invalid.labels[0].textContent) + ' — ' + invalid.validationMessage : '';
+  if (invalid) return;
+  const value = id => byId(id).valueAsNumber;
+  const money = x => new Intl.NumberFormat('en', {style:'currency', currency:byId('currency').value, maximumFractionDigits:2, minimumFractionDigits:0}).format(x);
+  const percent = x => new Intl.NumberFormat('en', {style:'percent', maximumFractionDigits:2}).format(x);
+  const costs = [[value('retainGood'), value('retainBad')], [value('strengthenGood'), value('strengthenBad')]];
+  const model = evaluateDecision(value('prior') / 100, value('signalBad') / 100, value('signalGood') / 100, costs, value('testCost'));
+  byId('base').textContent = money(model.base.minimum);
+  byId('total').textContent = money(model.total);
+  byId('evsi').textContent = money(model.gross);
+  byId('net').textContent = money(model.net);
+  byId('summary').textContent = model.net > 0.005 ? 'Testing lowers expected total cost by ' + money(model.net) + '.' : model.net < -0.005 ? 'Testing increases expected total cost by ' + money(-model.net) + '.' : 'With or without testing, expected total costs are equal to the nearest cent.';
+  const table = byId('decision-rows');
+  table.replaceChildren();
+  for (const row of [model.base, ...model.results]) {
+    const tr = document.createElement('tr');
+    const cells = row.probability === 0
+      ? [row.label, '0%', '—', '—', '—', 'Impossible outcome']
+      : [row.label, row === model.base ? '—' : percent(row.probability), percent(row.posterior), ...row.expected.map(money), row.action];
+    cells.forEach((text, index) => {
+      const cell = document.createElement(index === 0 ? 'th' : 'td');
+      if (index === 0) cell.scope = 'row';
+      cell.textContent = text;
+      tr.append(cell);
+    });
+    table.append(tr);
+  }
+}
+form.addEventListener('input', render);
+form.addEventListener('change', render);
+form.addEventListener('submit', event => { event.preventDefault(); render(); });
+form.addEventListener('reset', () => requestAnimationFrame(render));
+render();
+</script>
+</body></html>

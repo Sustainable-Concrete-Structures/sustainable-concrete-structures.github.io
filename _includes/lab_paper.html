@@ -10,6 +10,9 @@
 {% if paper.projects contains project.slug or paper.background contains project.slug %}
 <a href="{{ '/projects/' | relative_url }}{{ project.slug }}/">{{ project.name }}{% if paper.background contains project.slug %} (related research){% endif %}</a> &nbsp;
 {% endif %}{% endfor %}
+{% assign placement_papers = 'multi-type-sensors,static-dynamic-testing,validate-sensor-placement' | split: ',' %}
+{% if placement_papers contains paper.slug %}<p><a href="{{ '/assets/tools/sensor-placement-preview.html' | relative_url }}">Explore sensor placement with your own model predictions</a></p>{% endif %}
+{% if paper.slug == 'load-test-value' %}<p><a href="{{ '/assets/tools/monitoring-value-of-information.html' | relative_url }}">Try the illustrative value-of-information calculator for bridge monitoring</a></p>{% endif %}
 {% if paper.slug == 'swiss-bridge-network' %}<p><a href="{{ '/assets/tools/uhpfrc-assessment.html' | relative_url }}">Open the UHPFRC bridge network assessment tool</a></p>{% endif %}
 {% if paper.mode == 'findings' %}<span id="applet"></span>{% endif %}
 {% include lab_study_findings.html %}

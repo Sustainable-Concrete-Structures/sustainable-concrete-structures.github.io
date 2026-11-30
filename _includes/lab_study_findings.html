@@ -18,7 +18,7 @@
   {% endif %}
   <h3>Application case study</h3>
   <p>{{ paper.study.case_study | escape }}</p>
-  {% include lab_case_links.html paper_slug=paper.slug %}
+  {% include lab_case_links.html paper_slug=paper.slug show_photos=true %}
   <h3>Main findings</h3>
   <p>{{ paper.study.findings | escape }}</p>
   {% for fig in evidence.figures %}

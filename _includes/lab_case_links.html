@@ -3,4 +3,11 @@
   <p class="paper-case-links"><strong>{% if linked_cases.size == 1 %}Case study{% else %}Case studies{% endif %}</strong> ·
     {% for item in linked_cases %}<a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
   </p>
+  {% if include.show_photos %}
+    {% for item in linked_cases %}
+      {% if item.show_photo_on_papers and item.case_image %}
+        {% include case_figure.html image=item.case_image full=item.case_full_image alt=item.case_alt credit=item.case_credit source=item.case_source license=item.case_license %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
 {% endif %}

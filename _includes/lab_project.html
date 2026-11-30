@@ -3,6 +3,9 @@
 <p><a href="{{ '/projects/' | relative_url }}">← All projects</a></p>
 {% if project.profile %}<h2>{{ project.profile.title | escape }}</h2>{% endif %}
 <p>{{ project.description | escape }}</p>
+{% if project.slug == 'measurement-system-design' %}
+<p><a href="{{ '/assets/tools/sensor-placement-preview.html' | relative_url }}">Open the sensor-placement applet</a> to rank candidate locations using your own model predictions.</p>
+{% endif %}
 {% if project.profile %}
 <dl>{% for fact in project.profile.facts %}
   <dt>{{ fact[0] | escape }}</dt><dd>{{ fact[1] | escape }}</dd>
@@ -13,6 +16,9 @@
 <h2>Research programme</h2>
 {% for section in project.profile.sections %}
   <h3>{{ section[0] | escape }}</h3><p>{{ section[1] | escape }}</p>
+  {% if project.slug == 'measurement-system-design' and section[0] == 'Information gain and value of information' %}
+    <p><a href="{{ '/assets/tools/monitoring-value-of-information.html' | relative_url }}">Explore the value of monitoring</a> with an illustrative pre-posterior decision calculation.</p>
+  {% endif %}
   {% for figure in project_figures %}
     {% if figure.section == section[0] %}
       {% include lab_project_figure.html figure=figure project=project %}
