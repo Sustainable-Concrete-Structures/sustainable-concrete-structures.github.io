@@ -28,6 +28,10 @@
       "profile": {
         "sections": [
           [
+            "From mix design to network savings",
+            "The laboratory studies how UHPFRC mix design and fibre orientation affect a strengthening layer. Tests on individual members inform the bridge assessment. At network scale, intervention quantities, maintenance needs and service-life estimates enter comparisons of greenhouse-gas emissions and cost."
+          ],
+          [
             "Which existing bridges can be strengthened?",
             "Two Swiss motorway overpasses supplied the cost and carbon inventories for a comparison of strengthening and replacement. Screening 3,903 federal road bridges gave an applicability ratio above 99.7%. In the modelled 80-year scenarios, the timing of replacement affected when the savings accrued, with totals reaching up to 7.7 million tonnes of CO₂e and CHF 18.5 billion."
           ],
@@ -51,6 +55,10 @@
       ],
       "profile": {
         "sections": [
+          [
+            "From donor structures to a floor",
+            "The floor brings together two reclaimed stocks. Reinforced-concrete roof slabs are cut into pieces for the floor deck, and recovered steel profiles support the pieces. The prototype makes it possible to trace each element from deconstruction to assembly and load testing."
+          ],
           [
             "Testing the reclaimed floor",
             "Four saw-cut slab elements span between reclaimed steel girders. The team loaded each slab with a fifth concrete element and measured a maximum midspan deflection of 1.63 mm. The prototype was assembled and dismantled twice. Visual inspection found no new damage to the recovered elements after either cycle."
@@ -239,7 +247,7 @@
         "sections": [
           [
             "Monitoring for intervention design",
-            "The team uses load tests and sensor measurements to refine structural models and identify which parts of a bridge need strengthening. Information gain and value-of-information analyses guide the choice of measurements for the next intervention."
+            "The team uses load tests and sensor measurements to refine structural models and identify which parts of a bridge need strengthening. Information gain and value-of-information analyses guide the choice of measurements for the next intervention. In the laboratory’s wider research, distributed fibre-optic measurements and physics-informed machine learning help refine finite-element models and investigate reserve capacity."
           ],
           [
             "Strengthening the underside of a member",

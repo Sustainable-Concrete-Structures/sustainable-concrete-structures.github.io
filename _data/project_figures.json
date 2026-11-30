@@ -45,6 +45,15 @@
       "alt": "Two plots show strain along the girders under two trucks, alongside curves for fixed and simply supported ends.",
       "credit": "Fabbricatore and Bertola (2025), Fig. 13",
       "source_url": "/papers/ferpecle-dfos/"
+    },
+    {
+      "section": "Monitoring for intervention design",
+      "asset": "/assets/research/data-informed-assessment.webp",
+      "width": 1430,
+      "height": 585,
+      "alt": "Three panels show a sensing cable, a stress distribution with a capacity threshold, and a finite-element bridge model.",
+      "caption": "In the laboratory’s approach to bridge examination, sensing records the response to a load. Data analysis connects those observations to a structural model for estimating reserve capacity.",
+      "credit": "Sustainable Concrete Structures Laboratory, University of Luxembourg, research overview"
     }
   ],
   "matters": [
@@ -196,9 +205,28 @@
       "credit": "Bertola et al. (2021), Fig. 9",
       "section": "How should UHPFRC be used in a new bridge?",
       "source_url": "/papers/bridge-design-impacts/"
+    },
+    {
+      "section": "From mix design to network savings",
+      "asset": "/assets/research/strengthening-across-scales.webp",
+      "width": 1430,
+      "height": 582,
+      "alt": "A four-column diagram follows UHPFRC from material casting and fibre orientation through element testing, a widened bridge cross-section and a Swiss bridge-network map.",
+      "caption": "The laboratory studies strengthening at four scales, from fibre distribution and load tests to the behaviour of Ferpècle Bridge and carbon estimates across a bridge network.",
+      "credit": "Sustainable Concrete Structures Laboratory, University of Luxembourg, research overview"
     }
   ],
   "flore": [
+    {
+      "section": "From donor structures to a floor",
+      "asset": "/assets/research/structural-reuse-floor.webp",
+      "width": 1428,
+      "height": 678,
+      "alt": "An exploded floor drawing is flanked by photographs of recovered steel sections and workers sawing and lifting concrete slab segments.",
+      "caption": "The exploded view shows where the saw-cut roof slabs and recovered steel girders go in the new floor. Photographs alongside it show the donor materials and their recovery.",
+      "credit": "Laboratory research overview, with recovery photographs from Küpfer et al. (2025)",
+      "source_url": "/papers/flore-prototype/"
+    },
     {
       "asset": "/assets/projects/flore/prototype-load-test.webp",
       "width": 1485,
