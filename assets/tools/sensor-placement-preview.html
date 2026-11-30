@@ -8,6 +8,12 @@
 :root{color-scheme:light;--ink:#193438;--teal:#09675e;--line:#c5d7d2;--soft:#eef5f2;--muted:#48605e}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:clamp(1rem,4vw,3rem)}header{border-top:5px solid var(--teal);padding:1.25rem 0}h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.045em;line-height:1.08;margin:.55rem 0}h2{font-size:1.42rem;margin:0 0 .55rem}h3{font-size:1.08rem;margin:1.2rem 0 .35rem}p{margin:.4rem 0 .8rem}section,details.card{background:white;border:1px solid var(--line);border-radius:.6rem;padding:clamp(1rem,3vw,1.55rem);margin-bottom:1rem}details{margin:.7rem 0}summary{cursor:pointer;font-weight:650}label{font-weight:620}button,select,input{font:inherit}button,select,input[type=number]{padding:.45rem .7rem;border:1px solid #74918a;border-radius:.3rem;background:white;color:var(--ink)}input[type=file]{max-width:100%;font-size:.9rem}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:var(--teal);color:white}.actions{display:flex;align-items:center;gap:.6rem .85rem;flex-wrap:wrap;margin:.75rem 0}.field{display:grid;gap:.2rem}textarea{display:block;width:100%;min-height:10rem;font:14px/1.5 ui-monospace,monospace;padding:.8rem;resize:vertical;border:1px solid #79918a;border-radius:.3rem}a{color:var(--teal)}.help,small{color:var(--muted);font-size:.9rem}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-size:.86rem}.scroll{overflow:auto;margin:.5rem 0 1rem}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin:.8rem 0}.metrics div{padding:.8rem;background:var(--soft);border-radius:.25rem}.metrics strong,.metrics small{display:block}.metrics strong{font-size:1.45rem}.checks{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;margin:.5rem 0}.checks label{font-weight:normal}progress{width:clamp(3rem,12vw,8rem);height:.7rem;accent-color:var(--teal);margin-left:.4rem}[role=alert]{color:#962c10;font-weight:600}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #197ea3;outline-offset:2px}[hidden]{display:none!important}code{overflow-wrap:anywhere}header p{max-width:76ch}#groups td:last-child{overflow-wrap:anywhere}
 #step{max-width:100%;min-width:0}
+#layout-decision{border:0;border-top:1px solid var(--line);border-radius:0;margin:1.25rem 0 0;padding:1.25rem 0 0;scroll-margin-top:1rem}
+.decision-layouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem}
+.decision-layouts fieldset{margin:0;padding:.6rem .85rem;border:1px solid var(--line);border-radius:.4rem;min-width:0}
+.decision-layouts legend{font-weight:650}.decision-layouts button{margin-top:.6rem;font-size:.9rem}.decision-layouts .checks{display:grid;gap:.3rem;margin:0;overflow-wrap:anywhere}
+#decision-insufficient{min-height:4.25rem;margin:.25rem 0;width:min(100%,28rem)}
+#layout-decision input[type=number]{width:9rem}
 </style>
 </head><body><main>
 <header><a href="/projects/measurement-system-design/">Measurement-system design research</a><h1>Sensor placement</h1><p>Use model predictions to choose sensor locations for a load test. Compare layouts, combine load cases and see which structural models a layout can distinguish.</p></header>
@@ -29,6 +35,7 @@
 <button id="run" class="primary">Rank locations</button><p id="error" role="alert"></p></section>
 <section aria-labelledby="result-title"><h2 id="result-title">Recommended layout</h2><p id="status" aria-live="polite"></p>
 <div id="results" hidden><div class="metrics"><div><strong id="installed"></strong><small>Installed sensors</small></div><div><strong id="group-count"></strong><small>Distinct response groups</small></div><div><strong id="pair-count"></strong><small>Model pairs distinguished</small></div></div>
+<p><a href="#layout-decision">Compare two layouts for a strengthening decision ↓</a></p>
 <div class="actions"><label for="step">Inspect a ranking step</label> <select id="step"></select></div>
 <div id="placement-map"></div>
 <div id="gain-curve"></div>
@@ -48,6 +55,33 @@
 <p id="widths-status" role="status"></p>
 <div id="widths-results" class="scroll" hidden><table><thead><tr><th>Width multiplier</th><th>Fixed layout · pairs distinguished</th><th>Newly selected locations</th><th>New layout · pairs distinguished</th></tr></thead><tbody id="widths-rows"></tbody></table></div>
 </details>
+<section id="layout-decision" aria-labelledby="decision-link-title">
+<h2 id="decision-link-title">Compare layouts for a strengthening decision</h2>
+<p>Select two layouts and estimate how often each would flag insufficient structural reserve. The value-of-information applet uses these estimates to compare the cost of monitoring with the expected benefit of a better decision.</p>
+<div class="decision-layouts">
+  <fieldset><legend>Layout A</legend><div id="decision-layout-a" class="checks"></div><button type="button" id="decision-step-a">Use inspected ranking step</button></fieldset>
+  <fieldset><legend>Layout B</legend><div id="decision-layout-b" class="checks"></div><button type="button" id="decision-step-b">Use inspected ranking step</button></fieldset>
+</div>
+<p class="help">A starts with the recommended layout. B starts one ranking step earlier. Both include existing sensors and use the same load cases.</p>
+<p class="help" id="decision-example">Synthetic example: M4, M7 and M8 are assumed to have insufficient reserve. One placement cost unit represents €1,000 in the starting example.</p>
+<label class="field" for="decision-insufficient">Models with insufficient reserve
+  <textarea id="decision-insufficient" rows="3" spellcheck="false" aria-describedby="decision-id-help"></textarea>
+</label>
+<p class="help" id="decision-id-help">Enter one model ID per row using your reserve assessment. All other models count as sufficient. Quote IDs containing commas as in the prediction CSV.</p>
+<div class="actions">
+  <label class="field" for="decision-threshold">Flag threshold (%)<input id="decision-threshold" type="number" min="0" max="100" step="any" value="50"></label>
+  <label class="field" for="decision-currency">Currency<select id="decision-currency"><option>EUR</option><option>CHF</option><option>USD</option><option>GBP</option></select></label>
+  <label class="field" for="decision-unit-price">Value of one placement cost unit<input id="decision-unit-price" type="number" min="0" step="any" value="1"></label>
+</div>
+<p class="help">A response group raises a flag when its share of insufficient-reserve models reaches the threshold. The flag probabilities are estimated and evaluated on the same equally weighted model ensemble. Field calibration requires independent observations.</p>
+<p id="decision-status" role="status"></p>
+<div class="scroll" id="decision-preview" hidden>
+<table><thead><tr><th>Layout</th><th>Sensors</th><th>Flag if insufficient</th><th>Flag if sufficient</th><th>New installation cost</th></tr></thead><tbody id="decision-layout-rows"></tbody></table>
+</div>
+<p class="help">The next step uses the same decision and action costs for both layouts. Add testing and interpretation costs there to calculate net value and each layout’s break-even monitoring cost.</p>
+<button class="primary" id="decision-open" type="button" disabled>Compare these layouts in the VoI applet</button>
+<a href="monitoring-value-of-information.html" id="decision-fallback" hidden>Open the VoI applet</a>
+</section>
 </div></section>
 <details class="card"><summary>How the ranking works</summary>
 <p>For each sensor and load case, predictions are divided into equal-width bins starting at that column’s minimum. Installing a sensor gives one response per test. Models sharing the same sequence of bins remain in the same group.</p>
@@ -58,6 +92,7 @@
 <script src="sensor-placement-map.js"></script>
 <script src="sensor-placement-gain.js"></script>
 <script src="sensor-placement-constraints.js"></script>
+<script src="sensor-placement-decision.js"></script>
 <script>
 'use strict';
 const singleExample = `model,Midspan strain (microstrain),Nearby strain (microstrain),Support rotation (mrad),Quarter-span deflection (mm)
@@ -242,7 +277,9 @@ let usingExampleLayout = false;
 const costText = cents => new Intl.NumberFormat('en', {maximumFractionDigits:2}).format(cents / 100);
 const fieldEditor = window.SensorPlacementConstraints.create(el('field-rows'), el('spend-limit'), () => invalidate());
 const placementMap = window.SensorPlacementMap?.create(el('placement-map'), {readCSV});
+const decisionComparison = window.SensorPlacementDecision.create({el, readCSV, applyLayout, addRow});
 function changeMatrixSource(isExample) {
+  decisionComparison.reset();
   usingExampleLayout = isExample;
   placementMap?.reset();
 }
@@ -314,6 +351,7 @@ function render() {
     const tag = input.checked ? ' (existing)' : input.disabled ? ' (unavailable)' : '';
     wrap.append(input,' '+label+tag);el('manual').append(wrap);});
   compareManual();
+  decisionComparison.setAnalysis(analysis, usingExampleLayout);
 }
 function run() {
   invalidate('');

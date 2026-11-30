@@ -38,6 +38,9 @@ dt{font-size:.9rem}dd{margin:.1rem 0 0;font-size:1.35rem;font-weight:700}
 .sensitivity .swatch-b{border-color:#834514;border-top-style:dashed}
 .sensitivity .explore{margin-top:.55rem}.sensitivity input[type=range]{width:min(17rem,100%);max-width:100%;padding:0;accent-color:#00635a}
 .sensitivity .thresholds{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}.sensitivity .readout{font-variant-numeric:tabular-nums;min-height:1.5em}
+.layout-table td {vertical-align:top}
+.layout-table ul {margin:0;padding-left:1.2rem;overflow-wrap:anywhere}
+#placement-error {color:#982b22}
 </style>
 </head>
 <body><main>
@@ -45,15 +48,25 @@ dt{font-size:.9rem}dd{margin:.1rem 0 0;font-size:1.35rem;font-weight:700}
 <a href="/tools/">← Research tools</a>
 <h1>Monitoring value of information</h1>
 <p>Would a load test change whether to strengthen a bridge? Compare the expected cost of acting now with the expected cost of testing first and choosing an action after the result.</p>
+<p><a href="sensor-placement-preview.html">Choose and compare two sensor layouts in the placement applet →</a></p>
 </header>
+<p id="placement-error" role="alert" hidden></p>
+<section id="imported-layouts" aria-labelledby="layouts-title" hidden>
+<h2 id="layouts-title">Sensor layouts from the placement applet</h2>
+<p id="classification-description"></p>
+<div class="scroll"><table class="layout-table">
+<thead><tr><th scope="col">Layout</th><th scope="col">Sensor locations</th><th scope="col">Installation cost</th></tr></thead>
+<tbody id="layout-rows"></tbody></table></div>
+<p class="help">The initial flag probabilities use the same model ensemble that defined the groups. You can edit both rates and the prior below, or enter rates calibrated against independent measurements.</p>
+</section>
 <form id="assumptions" novalidate>
 <section aria-labelledby="inputs-title">
 <h2 id="inputs-title">Bridge and test assumptions</h2>
-<p>The starting values describe a hypothetical bridge. A flagged result indicates evidence of insufficient reserve capacity. All inputs and calculations stay in this browser.</p>
+<p id="assumption-note">The starting values describe a hypothetical bridge. A flagged result indicates evidence of insufficient reserve capacity. All inputs and calculations stay in this browser.</p>
 <div class="inputs">
 <div class="field"><label for="prior">Probability of insufficient reserve before testing (%)</label><input id="prior" type="number" min="0" max="100" step="any" value="25" required></div>
-<div class="field"><label for="signalBad">Probability of a flag if reserve is insufficient (%)</label><input id="signalBad" type="number" min="0" max="100" step="any" value="80" required></div>
-<div class="field"><label for="signalGood">Probability of a flag if reserve is sufficient (%)</label><input id="signalGood" type="number" min="0" max="100" step="any" value="10" required></div>
+<div class="field"><label id="perf-bad-label" for="signalBad">Probability of a flag if reserve is insufficient (%)</label><input id="signalBad" type="number" min="0" max="100" step="any" value="80" required></div>
+<div class="field"><label id="perf-good-label" for="signalGood">Probability of a flag if reserve is sufficient (%)</label><input id="signalGood" type="number" min="0" max="100" step="any" value="10" required></div>
 </div></section>
 <section aria-labelledby="costs-title"><h2 id="costs-title">Consequences and monitoring cost</h2>
 <p>Enter the total cost of each action under each reserve condition, including any intervention and subsequent consequences. Use the same time horizon for all four estimates.</p>
@@ -62,25 +75,27 @@ dt{font-size:.9rem}dd{margin:.1rem 0 0;font-size:1.35rem;font-weight:700}
 <tr><th scope="row">Retain as is</th><td><input aria-label="Cost to retain with sufficient reserve" id="retainGood" type="number" min="0" max="1000000000000000" step="any" value="0" required></td><td><input aria-label="Cost to retain with insufficient reserve" id="retainBad" type="number" min="0" max="1000000000000000" step="any" value="300000" required></td></tr>
 <tr><th scope="row">Strengthen</th><td><input aria-label="Cost to strengthen with sufficient reserve" id="strengthenGood" type="number" min="0" max="1000000000000000" step="any" value="90000" required></td><td><input aria-label="Cost to strengthen with insufficient reserve" id="strengthenBad" type="number" min="0" max="1000000000000000" step="any" value="90000" required></td></tr>
 </tbody></table></div>
+<p class="help" id="installation-note" hidden>Installation costs are included automatically. Add the cost of running the load test, data processing and other monitoring expenses for each layout in the selected currency.</p>
 <div class="prices">
-<div class="field"><label for="testCost">Cost of monitoring</label><input id="testCost" type="number" min="0" max="1000000000000000" step="any" value="12000" required></div>
+<div class="field"><label id="price-a-label" for="testCost">Cost of monitoring</label><input id="testCost" type="number" min="0" max="1000000000000000" step="any" value="12000" required></div>
 <div class="field"><label for="currency">Currency for all costs</label><select id="currency"><option>EUR</option><option>CHF</option><option>USD</option><option>GBP</option></select></div>
 <div class="field"><button type="reset">Restore example</button></div>
 </div></section>
 <section aria-labelledby="plans-title"><h2 id="plans-title">Alternative monitoring plan</h2>
-<label><input type="checkbox" id="compare">Compare a second plan</label>
-<fieldset id="plan-b" hidden disabled><legend>Plan B</legend>
-<p>Plan A uses the test settings above. Choose between the two plans or act immediately. Both plans use the same reserve probabilities and action costs.</p>
+<label><input type="checkbox" id="compare"><span id="compare-label">Compare a second plan</span></label>
+<fieldset id="plan-b" hidden disabled><legend id="plan-b-legend">Plan B</legend>
+<p id="plan-b-help">Plan A uses the test settings above. Choose between the two plans or act immediately. Both plans use the same reserve probabilities and action costs.</p>
 <div class="inputs">
-<div class="field"><label for="signalBadB">Plan B flag probability if reserve is insufficient (%)</label><input id="signalBadB" type="number" min="0" max="100" step="any" value="95" required></div>
-<div class="field"><label for="signalGoodB">Plan B flag probability if reserve is sufficient (%)</label><input id="signalGoodB" type="number" min="0" max="100" step="any" value="5" required></div>
-<div class="field"><label for="testCostB">Plan B monitoring cost</label><input id="testCostB" type="number" min="0" max="1000000000000000" step="any" value="25000" required></div>
+<div class="field"><label id="perf-bad-b-label" for="signalBadB">Plan B flag probability if reserve is insufficient (%)</label><input id="signalBadB" type="number" min="0" max="100" step="any" value="95" required></div>
+<div class="field"><label id="perf-good-b-label" for="signalGoodB">Plan B flag probability if reserve is sufficient (%)</label><input id="signalGoodB" type="number" min="0" max="100" step="any" value="5" required></div>
+<div class="field"><label id="price-b-label" for="testCostB">Plan B monitoring cost</label><input id="testCostB" type="number" min="0" max="1000000000000000" step="any" value="25000" required></div>
 </div></fieldset>
 </section></form>
 <p id="error" role="alert"></p>
 <section id="result-panel" aria-labelledby="decision"><h2 id="decision">Decision value</h2>
 <p id="summary" role="status"></p>
-<div id="comparison" hidden><div class="scroll"><table><thead><tr><th scope="col">Alternative</th><th scope="col">Monitoring cost</th><th scope="col">Gross value</th><th scope="col">Net value</th><th scope="col">Expected total cost</th></tr></thead><tbody id="plan-rows"></tbody></table></div></div>
+<div id="comparison" hidden><div class="scroll"><table><thead><tr><th scope="col">Alternative</th><th scope="col">Monitoring cost</th><th scope="col">Gross value / break-even cost</th><th scope="col">Net value</th><th scope="col">Expected total cost</th></tr></thead><tbody id="plan-rows"></tbody></table></div>
+<button type="button" id="layout-export" hidden>Download layout comparison (CSV)</button></div>
 <dl id="single-metrics" class="metrics"><div><dt>Expected cost without monitoring</dt><dd id="base"></dd></div>
 <div><dt>Expected cost with monitoring, including the test</dt><dd id="total"></dd></div>
 <div><dt>Gross value of information / break-even test cost</dt><dd id="evsi"></dd></div>
@@ -133,6 +148,124 @@ function evaluateDecision(prior, flagBad, flagGood, actionCosts, testCost) {
 }
 const byId = id => document.getElementById(id);
 const form = byId('assumptions');
+let imported = null;
+let comparisonExport = null;
+const manualLabels = new Map();
+const layoutLabels = {
+  'assumption-note': 'Both layouts inform the same decision about retaining or strengthening the bridge. A flag indicates evidence of insufficient reserve. The action costs below start with the hypothetical bridge example.',
+  'perf-bad-label': 'Layout A flag probability if reserve is insufficient (%)',
+  'perf-good-label': 'Layout A flag probability if reserve is sufficient (%)',
+  'perf-bad-b-label': 'Layout B flag probability if reserve is insufficient (%)',
+  'perf-good-b-label': 'Layout B flag probability if reserve is sufficient (%)',
+  'price-a-label': 'Other monitoring costs for layout A',
+  'price-b-label': 'Other monitoring costs for layout B',
+  'compare-label': 'Compare both imported layouts',
+  'plan-b-legend': 'Layout B',
+  'plan-b-help': 'Both layouts use the same reserve probability, actions and consequences.'
+};
+
+function readPlacement() {
+  const fragment = new URLSearchParams(window.location.hash.slice(1));
+  if (!fragment.has('placement')) return null;
+  const token = fragment.get('placement');
+  if (!/^[a-zA-Z0-9_-]{1,128}$/.test(token)) throw Error('Invalid transfer link.');
+  const raw = window.sessionStorage.getItem('scs:voi:' + token);
+  if (!raw) throw Error('The layouts are unavailable in this tab.');
+  const record = JSON.parse(raw);
+  const probability = value => Number.isFinite(value) && value >= 0 && value <= 1;
+  const count = record?.modelCount;
+  if (!record || record.version !== 1 || !['EUR','CHF','USD','GBP'].includes(record.currency) ||
+      !Number.isInteger(count) || count < 2 || count > 5000 ||
+      !Number.isInteger(record.insufficientCount) || record.insufficientCount <= 0 || record.insufficientCount >= count ||
+      !probability(record.prior) || !probability(record.threshold) ||
+      !Array.isArray(record.layouts) || record.layouts.length !== 2 ||
+      !record.layouts.every(layout => layout && Array.isArray(layout.sensors) && layout.sensors.length <= 60 &&
+        layout.sensors.every(label => typeof label === 'string' && label.trim().length > 0) &&
+        Number.isFinite(layout.installationCost) && layout.installationCost >= 0 && layout.installationCost <= 1e15 &&
+        probability(layout.flagBad) && probability(layout.flagGood))) throw Error('Invalid layout data.');
+  return record;
+}
+
+function initializePlacement() {
+  let record;
+  try {record = readPlacement();} catch {
+    const error = byId('placement-error');
+    error.textContent = 'This layout comparison could not be opened. Return to sensor placement and send both layouts again in the same tab, or use the example below.';
+    error.hidden = false;
+    return;
+  }
+  if (!record) return;
+  imported = record;
+  for (const [id,text] of Object.entries(layoutLabels)) {
+    manualLabels.set(id, byId(id).textContent);
+    byId(id).textContent = text;
+  }
+  const percentage = value => Number((value * 100).toPrecision(15));
+  const money = new Intl.NumberFormat('en',{style:'currency',currency:record.currency,maximumFractionDigits:2});
+  byId('classification-description').textContent = record.insufficientCount + ' of ' + record.modelCount +
+    ' equally weighted models were classified as having insufficient reserve. A layout flags a group of indistinguishable predictions when at least ' +
+    percentage(record.threshold) + '% of the models in that group have insufficient reserve.';
+  byId('prior').value = String(percentage(record.prior));
+  for (const [index,layout] of record.layouts.entries()) {
+    const suffix = index ? 'B' : '';
+    byId('signalBad'+suffix).value = String(percentage(layout.flagBad));
+    byId('signalGood'+suffix).value = String(percentage(layout.flagGood));
+    byId('testCost'+suffix).value = '0';
+    const tr = document.createElement('tr');
+    const heading = document.createElement('th');
+    heading.scope = 'row';
+    heading.textContent = index ? 'Layout B' : 'Layout A';
+    const locations = document.createElement('td');
+    if (layout.sensors.length) {
+      const list = document.createElement('ul');
+      for (const sensor of layout.sensors) {
+        const item = document.createElement('li'); item.textContent = sensor; list.append(item);
+      }
+      locations.append(list);
+    } else locations.textContent = 'No sensors';
+    const installation = document.createElement('td');
+    installation.textContent = money.format(layout.installationCost);
+    tr.append(heading,locations,installation);
+    byId('layout-rows').append(tr);
+  }
+  byId('compare').checked = true;
+  byId('currency').value = record.currency;
+  byId('currency').disabled = true;
+  byId('imported-layouts').hidden = byId('installation-note').hidden = byId('layout-export').hidden = false;
+}
+
+function clearPlacement() {
+  if (imported || !byId('placement-error').hidden) {
+    // Drop the token from the URL when the example is restored, also on refresh.
+    const url = new URL(window.location.href);
+    url.hash = '';
+    window.history.replaceState(null,'',url);
+  }
+  imported = null;
+  for (const [id,label] of manualLabels) byId(id).textContent = label;
+  byId('placement-error').hidden = byId('imported-layouts').hidden = byId('installation-note').hidden = byId('layout-export').hidden = true;
+  byId('currency').disabled = false;
+  byId('layout-rows').replaceChildren();
+}
+
+function downloadLayoutComparison(data) {
+  if (!data) return;
+  const rows = [['alternative','currency','sensor_locations_json','installation_cost','other_monitoring_cost',
+    'total_monitoring_cost','prior_insufficient','flag_given_insufficient','flag_given_sufficient',
+    'retain_sufficient_cost','retain_insufficient_cost','strengthen_sufficient_cost','strengthen_insufficient_cost',
+    'gross_VoI_break_even_cost','net_VoI','expected_total_cost','decision_if_flagged','decision_if_clear']];
+  for (const [index,plan] of data.alternatives.entries()) {
+    const layout = imported.layouts[index-1];
+    rows.push([plan.name,data.currency,JSON.stringify(layout ? layout.sensors : []),layout?.installationCost || 0,
+      plan.price - (layout?.installationCost || 0),plan.price,data.prior,
+      ...(layout ? data.rates[index-1] : ['','']),...data.costs.flat(),plan.gross,plan.net,plan.total,
+      ...(plan.results ? plan.results.map(r=>r.action || 'Impossible outcome') : ['',''])]);
+  }
+  const csv = rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n';
+  const url = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a'); a.href=url; a.download='sensor-layout-decision.csv'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 function appendRow(table, cells) {
   const tr = document.createElement('tr');
   cells.forEach((text, index) => {
@@ -144,7 +277,10 @@ function appendRow(table, cells) {
   table.append(tr);
 }
 function render() {
+  comparisonExport = null;
   const compare = byId('compare').checked;
+  const nameA = imported ? 'Layout A' : compare ? 'Plan A' : 'Monitoring plan';
+  const nameB = imported ? 'Layout B' : 'Plan B';
   byId('plan-b').hidden = byId('plan-b').disabled = !compare;
   const invalid = [...form.querySelectorAll('input[type=number]:enabled')].find(input => !input.validity.valid || !Number.isFinite(input.valueAsNumber));
   byId('result-panel').hidden = Boolean(invalid);
@@ -154,9 +290,10 @@ function render() {
   const money = x => new Intl.NumberFormat('en', {style:'currency', currency:byId('currency').value, maximumFractionDigits:2, minimumFractionDigits:0}).format(x);
   const percent = x => new Intl.NumberFormat('en', {style:'percent', maximumFractionDigits:2}).format(x);
   const costs = [[value('retainGood'), value('retainBad')], [value('strengthenGood'), value('strengthenBad')]];
-  const calculate = suffix => evaluateDecision(value('prior') / 100, value('signalBad' + suffix) / 100, value('signalGood' + suffix) / 100, costs, value('testCost' + suffix));
+  const price = suffix => value('testCost' + suffix) + (imported?.layouts[suffix ? 1 : 0].installationCost ?? 0);
+  const calculate = suffix => evaluateDecision(value('prior') / 100, value('signalBad' + suffix) / 100, value('signalGood' + suffix) / 100, costs, price(suffix));
   const model = calculate('');
-  const sensitivityPlans = [{name: compare ? 'Plan A' : 'Monitoring plan', price: value('testCost'), gross:model.gross}];
+  const sensitivityPlans = [{name:nameA, price:price(''), gross:model.gross}];
   byId('single-metrics').hidden = compare;
   byId('comparison').hidden = !compare;
   byId('base').textContent = money(model.base.minimum);
@@ -167,12 +304,14 @@ function render() {
   let outcomes = [model.base, ...model.results];
   if (compare) {
     const second = calculate('B');
-    sensitivityPlans.push({name:'Plan B', price:value('testCostB'), gross:second.gross});
+    sensitivityPlans.push({name:nameB, price:price('B'), gross:second.gross});
     const alternatives = [
       {name:'Act now', price:0, gross:0, net:0, total:model.base.minimum},
-      {name:'Plan A', price:value('testCost'), ...model},
-      {name:'Plan B', price:value('testCostB'), ...second}
+      {name:nameA, price:price(''), ...model},
+      {name:nameB, price:price('B'), ...second}
     ];
+    if (imported) comparisonExport = {alternatives, costs, currency:imported.currency, prior:value('prior')/100,
+      rates:['','B'].map(s=>[value('signalBad'+s)/100,value('signalGood'+s)/100])};
     const planRows = byId('plan-rows');
     planRows.replaceChildren();
     for (const plan of alternatives) {
@@ -184,7 +323,7 @@ function render() {
       ? preferred[0] + ' has the lowest expected total cost at ' + lowest + '.'
       : preferred.join(' and ') + ' share the lowest expected total cost of ' + lowest + ' to the nearest cent.';
     const labelled = (plan, rows) => rows.map(row => ({...row, label:plan + ' · ' + row.label}));
-    outcomes = [model.base, ...labelled('Plan A', model.results), ...labelled('Plan B', second.results)];
+    outcomes = [model.base, ...labelled(nameA, model.results), ...labelled(nameB, second.results)];
   }
   byId('cost-sensitivity').hidden = !window.MonitoringCostSensitivity;
   window.MonitoringCostSensitivity?.update(sensitivityPlans, byId('currency').value);
@@ -200,7 +339,9 @@ function render() {
 form.addEventListener('input', render);
 form.addEventListener('change', render);
 form.addEventListener('submit', event => { event.preventDefault(); render(); });
-form.addEventListener('reset', () => requestAnimationFrame(render));
+form.addEventListener('reset', () => {clearPlacement(); requestAnimationFrame(render);});
+byId('layout-export').addEventListener('click',()=>downloadLayoutComparison(comparisonExport));
+initializePlacement();
 render();
 </script>
 </body></html>
