@@ -41,21 +41,129 @@
     {
       "name": "MATTERS",
       "slug": "matters",
-      "description": "A Horizon Europe consortium develops and tests materials and maintenance techniques for roads, railways and waterways. The University of Luxembourg is a project partner.",
+      "description": "The University of Luxembourg leads the service-life extension work in MATTERS. The team studies how bridge owners can assess, strengthen and reuse concrete infrastructure.",
       "url": "https://cordis.europa.eu/project/id/101319000",
-      "links": []
+      "links": [
+        {
+          "title": "MATTERS at AIT",
+          "url": "https://www.ait.ac.at/en/research-topics/structural-dynamics-and-assessment/projects/matters"
+        }
+      ],
+      "url_label": "European Commission project record",
+      "profile": {
+        "title": "Materials and Technologies for Enduring, Resilient, and Sustainable Transport Infrastructure",
+        "facts": [
+          [
+            "Duration",
+            "1 October 2026 to 30 September 2030 (48 months)"
+          ],
+          [
+            "Funding",
+            "Horizon Europe Innovation Action, grant 101319000. The EU contribution is €11.01 million overall, including €607,955 for the University of Luxembourg."
+          ],
+          [
+            "Consortium",
+            "AIT Austrian Institute of Technology coordinates 22 organisations. Four demonstrators cover Austria, France, Germany and Hungary."
+          ]
+        ],
+        "sections": [
+          [
+            "Bridge assessment and repair · WP2",
+            "Luxembourg leads the work on extending service life. The team combines distributed fibre-optic sensing with load tests to check bridge performance and uses data from Swiss bridges to evaluate earlier strengthening interventions. It leads the development of ultra-high-performance concrete (UHPC) repairs, including lower-impact systems reinforced with carbon textiles."
+          ],
+          [
+            "Concrete reuse · WP3",
+            "Luxembourg leads the reuse-by-design task. With Kraków University of Technology, the team tests reclaimed railway sleepers to check predictions of load-bearing capacity and remaining service life and identify which measurements justify their cost."
+          ],
+          [
+            "Life-cycle assessment · WP5",
+            "The team compares the emissions and costs of UHPC repairs and data-informed assessment with those of conventional interventions."
+          ],
+          [
+            "Bridge demonstrations · WP6",
+            "In Austria’s Brenner corridor, Luxembourg helps plan a textile-reinforced UHPC repair on the Lahnbach bridge and advises on fibre-optic assessment of the Gschnitztal bridge. In Hungary, the team contributes to full-scale tests of reclaimed prestressed bridge girders to assess their suitability for reuse."
+          ],
+          [
+            "Design guidance · WP7",
+            "Luxembourg leads two guidelines. One covers the design and verification of textile-reinforced UHPC strengthening. The other sets out how to assess reclaimed reinforced and prestressed concrete elements and decide whether to accept them for reuse."
+          ]
+        ],
+        "team": [
+          [
+            "Numa Joy Bertola",
+            "University of Luxembourg principal investigator and WP2 lead"
+          ],
+          [
+            "Joey Hucher and Elias Silva",
+            "Incoming University of Luxembourg team members"
+          ],
+          [
+            "Marian Ralbovsky",
+            "Project coordinator, AIT Austrian Institute of Technology"
+          ]
+        ]
+      }
     },
     {
       "name": "BRIDGEN",
       "slug": "bridgen",
-      "description": "BRIDGEN combines distributed fibre-optic monitoring, structural models and UHPFRC strengthening to extend the service lives of existing bridges. The University of Luxembourg leads the FNR–FRQ project.",
+      "description": "BRIDGEN links bridge load testing with the design of thin strengthening layers. The University of Luxembourg and Université Laval will use measurements before and after intervention to evaluate how the strengthened structure performs.",
       "url": "",
       "links": [
         {
           "title": "FNR CORE 2025 funding decision",
           "url": "https://www.fnr.lu/final-results-2025-core-call/"
         }
-      ]
+      ],
+      "profile": {
+        "title": "Extending bridge life with monitoring and a regenerative strengthening technology",
+        "facts": [
+          [
+            "Duration",
+            "36 months planned"
+          ],
+          [
+            "Funding",
+            "Luxembourg National Research Fund (FNR), CORE 2025. Maximum FNR contribution of €449,000. Project reference C25/MS/19570546."
+          ],
+          [
+            "Partners",
+            "University of Luxembourg and Université Laval, Québec, Canada."
+          ]
+        ],
+        "sections": [
+          [
+            "Monitoring for intervention design",
+            "The team uses load tests and sensor measurements to refine structural models and identify which parts of a bridge need strengthening. Information gain and value-of-information analyses guide the choice of measurements for the next intervention."
+          ],
+          [
+            "Strengthening the underside of a member",
+            "The partners are developing a thin layer of textile reinforcement embedded in an ultra-high-performance cementitious matrix (UHP-FRCM). It complements top-chord strengthening with UHPFRC. Laboratory tests will assess mechanical performance, cracking and durability."
+          ],
+          [
+            "Full-scale bridge studies",
+            "The proposal includes the Ferpècle Bridge in Switzerland and a Canadian bridge application. Comparing the response before and after intervention will help the team check whether the models predict the changes in structural behaviour."
+          ],
+          [
+            "Project targets",
+            "BRIDGEN aims to extend bridge service life by 40–60 years. It will evaluate whether the proposed interventions can reduce carbon impacts by about 80% and costs by about 75% relative to conventional bridge replacement."
+          ]
+        ],
+        "team": [
+          [
+            "Numa Bertola",
+            "Principal investigator, University of Luxembourg"
+          ],
+          [
+            "Raphael Saraiva",
+            "BRIDGEN project member"
+          ],
+          [
+            "Prof. Luca Sorelli",
+            "Research partner, Université Laval, working on advanced cementitious materials and textile-reinforced strengthening"
+          ]
+        ]
+      }
     },
     {
       "name": "RESCUE",

@@ -1,18 +1,42 @@
 {% assign project = page.record %}
 <p><a href="{{ '/projects/' | relative_url }}">← All projects</a></p>
+{% if project.profile %}<h2>{{ project.profile.title | escape }}</h2>{% endif %}
 <p>{{ project.description | escape }}</p>
-{% if project.url != empty %}<p><a href="{{ project.url }}">{% if project.slug == 'flore' %}Open the EPFL floor calculator{% else %}Project website{% endif %}</a></p>{% endif %}
+{% if project.profile %}
+<dl>{% for fact in project.profile.facts %}
+  <dt>{{ fact[0] | escape }}</dt><dd>{{ fact[1] | escape }}</dd>
+{% endfor %}</dl>
+<h2>Research programme</h2>
+{% for section in project.profile.sections %}
+  <h3>{{ section[0] | escape }}</h3><p>{{ section[1] | escape }}</p>
+{% endfor %}
+<h2>Project team</h2>
+<ul>{% for person in project.profile.team %}
+  <li><strong>{{ person[0] | escape }}</strong> · {{ person[1] | escape }}</li>
+{% endfor %}</ul>
+{% endif %}
+{% if project.url != empty %}<p><a href="{{ project.url }}">{% if project.slug == 'flore' %}Open the EPFL floor calculator{% else %}{{ project.url_label | default: "Project website" | escape }}{% endif %}</a></p>{% endif %}
 {% if project.slug == 'uhpfrc' %}<p><a href="{{ '/assets/tools/uhpfrc-assessment.html' | relative_url }}">Open the UHPFRC bridge network assessment tool</a></p>{% endif %}
 {% if project.slug == 'bridgen' %}<p><a href="{{ '/assets/projects/bridgen/' | relative_url }}">Explore BRIDGEN research, case studies and team</a></p>{% endif %}
 {% for link in project.links %}<p><a href="{{ link.url }}">{{ link.title | escape }}</a></p>{% endfor %}
 {% if project.slug == 'ferpecle' %}{% include lab_photo_ferpecle.html %}{% endif %}
 {% if project.slug == 'flore' %}{% include lab_photo_flore.html %}{% endif %}
-<h2>Project publications</h2>
-{% assign found = false %}
-{% for paper in site.data.lab_research.papers %}{% if paper.projects contains project.slug %}
-{% assign found = true %}{% include lab_paper_row.html %}{% endif %}{% endfor %}
-{% unless found %}<p>No journal paper has been linked to this project yet.</p>{% endunless %}
-{% assign heading = false %}
-{% for paper in site.data.lab_research.papers %}{% if paper.background contains project.slug %}
-{% unless heading %}<h2>Related research</h2>{% assign heading = true %}{% endunless %}
-{% include lab_paper_row.html %}{% endif %}{% endfor %}
+{% assign categories = 'projects,background' | split: ',' %}
+{% for category in categories %}
+  {% assign project_papers = site.data.lab_research.papers | where_exp: 'item', 'item[category] contains project.slug' %}
+  {% if project_papers.size > 0 %}
+    <h2>{% if category == 'projects' %}Project publications{% else %}Related research{% endif %}</h2>
+    {% if project.profile %}
+      {% assign years = project_papers | map: 'year' | uniq | sort | reverse %}
+      {% for year in years %}
+        <h3>{{ year }}</h3>
+        {% assign year_papers = project_papers | where: 'year', year %}
+        {% for paper in year_papers %}{% include lab_paper_row.html %}{% endfor %}
+      {% endfor %}
+    {% else %}
+      {% for paper in project_papers %}{% include lab_paper_row.html %}{% endfor %}
+    {% endif %}
+  {% elsif category == 'projects' and project.profile == nil %}
+    <h2>Project publications</h2><p>No journal paper has been linked to this project yet.</p>
+  {% endif %}
+{% endfor %}
