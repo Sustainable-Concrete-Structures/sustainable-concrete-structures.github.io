@@ -1,0 +1,16 @@
+{% assign project = page.record %}
+<p><a href="{{ '/projects/' | relative_url }}">← All projects</a></p>
+<p>{{ project.description | escape }}</p>
+{% if project.url != empty %}<p><a href="{{ project.url }}">{% if project.slug == 'flore' %}Open the EPFL floor calculator{% else %}Project website{% endif %}</a></p>{% endif %}
+{% for link in project.links %}<p><a href="{{ link.url }}">{{ link.title | escape }}</a></p>{% endfor %}
+{% if project.slug == 'ferpecle' %}{% include lab_photo_ferpecle.html %}{% endif %}
+{% if project.slug == 'flore' %}{% include lab_photo_flore.html %}{% endif %}
+<h2>Project publications</h2>
+{% assign found = false %}
+{% for paper in site.data.lab_research.papers %}{% if paper.projects contains project.slug %}
+{% assign found = true %}{% include lab_paper_row.html %}{% endif %}{% endfor %}
+{% unless found %}<p>No journal paper has been linked to this project yet.</p>{% endunless %}
+{% assign heading = false %}
+{% for paper in site.data.lab_research.papers %}{% if paper.background contains project.slug %}
+{% unless heading %}<h2>Related research</h2>{% assign heading = true %}{% endunless %}
+{% include lab_paper_row.html %}{% endif %}{% endfor %}
