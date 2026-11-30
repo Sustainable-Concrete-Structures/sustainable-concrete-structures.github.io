@@ -6,7 +6,7 @@ permalink: /case-studies/ferpecle/
 case_order: 1
 case_summary: "Using load tests to check how a 1958 prestressed bridge carries traffic after its deck was widened and its supports restrained."
 case_groups: ["Monitoring","UHPFRC strengthening"]
-case_papers: ["ferpecle-dfos","ferpecle-static-system"]
+case_papers: ["ferpecle-dfos","ferpecle-static-system","bridge-load-testing-review"]
 case_image: "/assets/cases/ferpecle.webp"
 case_alt: "A static truck load test on the widened Ferpècle Bridge."
 case_credit: "Fabbricatore and Bertola · Fig. 4b"

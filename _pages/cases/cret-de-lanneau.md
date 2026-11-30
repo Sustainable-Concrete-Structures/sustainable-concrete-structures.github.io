@@ -6,7 +6,7 @@ permalink: /case-studies/cret-de-lanneau/
 case_order: 10
 case_summary: "Comparing the value of four monitoring techniques on a 195 m composite viaduct."
 case_groups: ["Monitoring"]
-case_papers: ["monitoring-information-gain","monitoring-information-value","sensing-bridge-behaviour"]
+case_papers: ["monitoring-information-gain","monitoring-information-value","sensing-bridge-behaviour","sensing-asset-management"]
 case_image: "/assets/cases/cret-de-lanneau.webp"
 case_alt: "Two views of the Crêt de l’Anneau Viaduct during the monitoring study."
 case_credit: "Bertola, Henriques and Brühwiler · Fig. 1a–b"

@@ -8,23 +8,20 @@
   {% if evidence.methodology %}
   <h3 id="methodology">Methodology</h3>
   <p>{{ evidence.methodology | escape }}</p>
+  {% assign method_figures = evidence.figures | where: 'placement', 'methodology' %}
+  {% for fig in method_figures limit:1 %}{% include lab_evidence_figure.html fig=fig doi=paper.doi %}{% endfor %}
+  {% if method_figures.size > 1 %}
+    <details><summary>More methodology figures ({{ method_figures.size | minus: 1 }})</summary>
+      {% for fig in method_figures offset:1 %}{% include lab_evidence_figure.html fig=fig doi=paper.doi %}{% endfor %}
+    </details>
+  {% endif %}
   {% endif %}
   <h3>Application case study</h3>
   <p>{{ paper.study.case_study | escape }}</p>
+  {% include lab_case_links.html paper_slug=paper.slug %}
   <h3>Main findings</h3>
   <p>{{ paper.study.findings | escape }}</p>
-  {% for figure in evidence.figures %}
-    <figure style="margin:1.5rem 0 2rem">
-      {% if figure.asset %}
-      {% assign figure_url = figure.asset | relative_url %}
-      <a href="{{ figure_url | escape }}" aria-label="Enlarge {{ figure.label | escape }}">
-        <img src="{{ figure_url | escape }}" alt="{{ figure.alt | escape }}" width="{{ figure.width }}" height="{{ figure.height }}" loading="lazy" style="display:block;max-width:100%;width:auto;height:auto;max-height:44rem;margin:0 auto">
-      </a>
-      {% endif %}
-      <figcaption style="margin-top:.6rem"><strong>{{ figure.label | escape }}.</strong> {{ figure.caption | escape }}
-        {% if figure.credit %}{{ figure.credit | escape }}{% endif %}
-        {% if figure.source %}<a href="{{ figure.source | escape }}">View the original figure</a>{% else %}<a href="https://doi.org/{{ paper.doi | escape }}">Source article</a>{% endif %}
-      </figcaption>
-    </figure>
+  {% for fig in evidence.figures %}
+    {% unless fig.placement == 'methodology' %}{% include lab_evidence_figure.html fig=fig doi=paper.doi %}{% endunless %}
   {% endfor %}
 </section>

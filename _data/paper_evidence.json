@@ -7,6 +7,26 @@
         "caption": "At an impact velocity of 1.26 m/s, an initially unstable bubble broke into several smaller bubbles within 58 milliseconds. The sequence illustrates the explosive breakup mechanism identified in the experiments.",
         "alt": "Six high-speed images follow one unstable bubble as it breaks into smaller bubbles.",
         "source": "https://staff.civil.uq.edu.au/h.chanson/reprints/Bertola_et_al_jfe_2018.pdf#page=5"
+      },
+      {
+        "asset": "/assets/papers/air-bubble-entrainment-imaging-method.webp",
+        "label": "Experimental schematic",
+        "caption": "A high-speed camera recorded the plunging jet from the side. The researchers tracked individual bubbles through successive frames.",
+        "alt": "Diagram of the flight of a supported water jet into the pool and the camera field used to observe bubbles.",
+        "placement": "methodology",
+        "width": 1060,
+        "height": 440,
+        "credit": "Diagram prepared for this page from the experimental description."
+      },
+      {
+        "asset": "/assets/papers/air-bubble-entrainment-onset-data.webp",
+        "label": "Measurements from Table 1",
+        "caption": "At 2.1 L/s, onset occurred at 1.12 m/s as discharge increased and at 0.90 m/s as it decreased. At 2.3 L/s the two series coincided; the jet lengths for each trial are given in Table 1.",
+        "alt": "Measured velocities at the onset of entrainment for increasing and decreasing discharge, plotted from the six observations in Table 1.",
+        "placement": "findings",
+        "width": 1020,
+        "height": 445,
+        "credit": "Chart prepared for this page from values reported in the article."
       }
     ]
   },
@@ -20,6 +40,26 @@
         "alt": "Published sand experiments plotting unconfined compressive strength against calcium carbonate content.",
         "width": 905,
         "height": 579
+      },
+      {
+        "asset": "/assets/papers/bio-cementation-fig5.webp",
+        "label": "Figure 5",
+        "caption": "The self-healing concept follows bacteria from selection and encapsulation to their release in cracked concrete, where mineral precipitation can help seal the crack.",
+        "alt": "Three-stage diagram showing bacterial selection, encapsulation and crack sealing in concrete.",
+        "placement": "methodology",
+        "credit": "Based in the paper on the framework of Lee and Park (2018).",
+        "width": 1406,
+        "height": 612
+      },
+      {
+        "asset": "/assets/papers/bio-cementation-fig7.webp",
+        "label": "Figure 7",
+        "caption": "The diagram distinguishes when carbonation can take place in cement-based materials, from treatment before mixing to accelerated curing and weathering in service.",
+        "alt": "Three routes connect pre-carbonation, accelerated carbonation and carbonation weathering with mixing, curing and use.",
+        "placement": "methodology",
+        "credit": "The review attributes this diagram to Meng et al., reference 108.",
+        "width": 1078,
+        "height": 488
       }
     ]
   },
@@ -33,6 +73,24 @@
         "alt": "Stacked bars break down global warming potential and ecological scarcity points by life-cycle phase for the three bridge designs.",
         "width": 1238,
         "height": 589
+      },
+      {
+        "asset": "/assets/papers/bridge-design-impacts-fig1.webp",
+        "label": "Figure 1",
+        "caption": "The assessment moves from comparable bridge designs to construction impacts, end-of-life and maintenance scenarios, service duration and sensitivity analysis.",
+        "alt": "Five-step flowchart for comparing the environmental impacts of structural bridge designs.",
+        "placement": "methodology",
+        "width": 749,
+        "height": 1393
+      },
+      {
+        "asset": "/assets/papers/bridge-design-impacts-fig7.webp",
+        "label": "Figure 7",
+        "caption": "The life-cycle boundary includes bridge construction, maintenance and disposal, with transport and production of the required materials.",
+        "alt": "Process diagram tracing material production, transport, construction, maintenance and disposal within the assessment boundary.",
+        "placement": "methodology",
+        "width": 1565,
+        "height": 690
       }
     ]
   },
@@ -46,6 +104,25 @@
         "alt": "Truck placement, bridge elevation and cross-section, and distributed strain measurements from the Ferpècle load test.",
         "width": 654,
         "height": 917
+      },
+      {
+        "asset": "/assets/papers/bridge-load-testing-review-fig15.webp",
+        "label": "Figure 15",
+        "caption": "The Luleå University of Technology framework brings together inspection, testing and analysis to establish the capacity of an existing bridge and assess options for extending its service life.",
+        "alt": "Concept diagram centred on the true capacity of an existing structure and connecting complementary assessment and intervention activities.",
+        "placement": "methodology",
+        "width": 744,
+        "height": 851
+      },
+      {
+        "asset": "/assets/papers/bridge-load-testing-review-fig20.webp",
+        "label": "Figure 20",
+        "caption": "The review connects experimental testing and monitoring, modelling and simulation, and decision-making and risk when identifying priorities for load-test research.",
+        "alt": "Triangle linking the three research areas, with arrows showing how findings from each can inform the others.",
+        "placement": "findings",
+        "credit": "Reproduced in the paper from Lantsoght et al. (2024).",
+        "width": 744,
+        "height": 432
       }
     ]
   },
@@ -59,6 +136,24 @@
         "alt": "Two plots show reductions in global warming potential versus new floor span for four transport and girder-reuse scenarios.",
         "width": 1326,
         "height": 1233
+      },
+      {
+        "asset": "/assets/papers/cut-slab-floors-fig2.webp",
+        "label": "Figure 2",
+        "caption": "The authors develop floor concepts, test them across combinations of donor slabs and receiving spans, and compare their carbon footprints with a conventional floor.",
+        "alt": "Methodology flowchart from floor-system development through parametric design and environmental assessment.",
+        "placement": "methodology",
+        "width": 1026,
+        "height": 442
+      },
+      {
+        "asset": "/assets/papers/cut-slab-floors-fig3.webp",
+        "label": "Figure 3",
+        "caption": "The life-cycle model separates the recovery and preparation of existing components from new material production, and tracks transport through both routes.",
+        "alt": "Process diagram with the life-cycle system boundaries for reused components and conventional production.",
+        "placement": "methodology",
+        "width": 1324,
+        "height": 1041
       }
     ]
   },
@@ -72,6 +167,69 @@
         "alt": "Parallel-coordinate diagram showing surviving combinations of section type, support stiffness and material properties for static, dynamic and combined tests.",
         "width": 1197,
         "height": 417
+      },
+      {
+        "asset": "/assets/papers/data-informed-examination-fig1.webp",
+        "label": "Figure 1",
+        "caption": "The overall sequence shows where inspection, modelling and monitoring contribute evidence to the examination of an existing structure.",
+        "alt": "Overview of the stages of data-informed structural examination.",
+        "placement": "methodology",
+        "width": 1262,
+        "height": 258
+      },
+      {
+        "asset": "/assets/papers/data-informed-examination-fig2.webp",
+        "label": "Figure 2",
+        "caption": "The framework contrasts a conventional bridge examination with one that uses a population of models, targeted monitoring and structural identification before the safety assessment.",
+        "alt": "Parallel flowcharts comparing current examination practice with the proposed procedure for existing bridges.",
+        "placement": "methodology",
+        "width": 1046,
+        "height": 1664
+      },
+      {
+        "asset": "/assets/papers/data-informed-examination-fig3.webp",
+        "label": "Figure 3",
+        "caption": "The inspection procedure grades deterioration in each element and accounts for the consequence of element failure when assigning the bridge condition.",
+        "alt": "Flowchart linking element risk classes, deterioration and the bridge condition rating.",
+        "placement": "methodology",
+        "width": 1046,
+        "height": 1164
+      },
+      {
+        "asset": "/assets/papers/data-informed-examination-fig4.webp",
+        "label": "Figure 4",
+        "caption": "The modelling phase turns missing information into explicit hypotheses and varies the influential parameters to generate a population of bridge models.",
+        "alt": "Flowchart tracing structural information, hypotheses, finite-element modelling, parameter selection and model instantiation.",
+        "placement": "methodology",
+        "width": 705,
+        "height": 1405
+      },
+      {
+        "asset": "/assets/papers/data-informed-examination-fig5.webp",
+        "label": "Figure 5",
+        "caption": "The monitoring phase lists candidate techniques and sensor layouts, selects a monitoring configuration and collects the resulting field data.",
+        "alt": "Three-step flowchart for choosing monitoring techniques and collecting measurements.",
+        "placement": "methodology",
+        "width": 704,
+        "height": 890
+      },
+      {
+        "asset": "/assets/papers/data-informed-examination-fig6.webp",
+        "label": "Figure 6",
+        "caption": "The authors propagate the information expected from a proposed technique into the probability that the degree of compliance will reach the acceptance threshold.",
+        "alt": "Diagram tracing prior parameter distributions and monitoring uncertainty into a predicted distribution of structural compliance.",
+        "placement": "methodology",
+        "width": 1262,
+        "height": 699
+      },
+      {
+        "asset": "/assets/papers/data-informed-examination-fig7.webp",
+        "label": "Figure 7",
+        "caption": "The identification phase compares model predictions with measurements and their uncertainties. Surviving models are used to evaluate the hypotheses, update parameters and examine reserve capacity.",
+        "alt": "Decision flowchart for model falsification, model validation, model updating and reserve-capacity analysis.",
+        "placement": "methodology",
+        "width": 704,
+        "height": 1620
       }
     ]
   },
@@ -85,6 +243,25 @@
         "alt": "Four histograms of estimated dynamic modulus from 48 to 400 hours, with mean stiffness marked.",
         "width": 1419,
         "height": 888
+      },
+      {
+        "asset": "/assets/papers/early-age-uhpfrc-fig1.webp",
+        "label": "Figure 1",
+        "caption": "The team embedded ultrasonic transducers and thermocouples at known positions so that acoustic changes could be compared with temperature during curing.",
+        "alt": "Beam elevation, cross-section and photographs showing sensor locations and the formwork before casting.",
+        "placement": "methodology",
+        "width": 1141,
+        "height": 684
+      },
+      {
+        "asset": "/assets/papers/early-age-uhpfrc-fig3.webp",
+        "label": "Figure 3",
+        "caption": "The beam continued to emit acoustic events after its early temperature peak. Around 185 hours, the record changed from frequent bursts to a lower event rate.",
+        "alt": "Four time series compare temperature, received ultrasonic pulses and passive acoustic events in a disc and a beam.",
+        "placement": "findings",
+        "credit": "Adapted in the paper from Bertola et al., reference 31.",
+        "width": 1317,
+        "height": 1739
       }
     ]
   },
@@ -98,6 +275,24 @@
         "alt": "Maximum joint entropy plotted against the number of inclinometers, with the selected grouping identified at each point.",
         "width": 787,
         "height": 727
+      },
+      {
+        "asset": "/assets/papers/excavation-back-analysis-fig1.webp",
+        "label": "Figure 1",
+        "caption": "The example sorts predicted responses into bands using the uncertainty range, then calculates entropy from the proportion of model predictions in each band.",
+        "alt": "Three steps show model predictions, uncertainty-based interval boundaries and the resulting entropy calculation.",
+        "placement": "methodology",
+        "width": 1599,
+        "height": 958
+      },
+      {
+        "asset": "/assets/papers/excavation-back-analysis-fig3.webp",
+        "label": "Figure 3",
+        "caption": "The back-analysis framework selects measurements before comparing field deflections with candidate model predictions and retaining compatible models.",
+        "alt": "Flowchart connecting an initial model, field data and systematic measurement selection to parameter identification.",
+        "placement": "methodology",
+        "width": 851,
+        "height": 1089
       }
     ]
   },
@@ -111,6 +306,24 @@
         "alt": "Measured strain along each girder under load test LT5 overlaid on predicted profiles for two support conditions.",
         "width": 1287,
         "height": 342
+      },
+      {
+        "asset": "/assets/papers/ferpecle-dfos-fig1.webp",
+        "label": "Figure 1",
+        "caption": "The workflow checks the quality and consistency of the fibre-optic signals before using the strain profiles to assess load sharing, support restraint and deflections.",
+        "alt": "Flowchart from sensor layout and data selection through consistency checks, interpretation and performance assessment.",
+        "placement": "methodology",
+        "width": 1261,
+        "height": 1841
+      },
+      {
+        "asset": "/assets/papers/ferpecle-dfos-fig5.webp",
+        "label": "Figure 5",
+        "caption": "Fibre-optic cables follow the bridge girders, while displacement transducers give independent measurements for checking the deflection estimates.",
+        "alt": "Elevation, plan and installation photographs showing fibre-optic cables and displacement transducers.",
+        "placement": "methodology",
+        "width": 1370,
+        "height": 1251
       }
     ]
   },
@@ -124,6 +337,24 @@
         "alt": "Paired stacked bars comparing global warming potential and cost for a replacement bridge and the UHPFRC intervention.",
         "width": 1333,
         "height": 593
+      },
+      {
+        "asset": "/assets/papers/ferpecle-static-system-fig3.webp",
+        "label": "Figure 3",
+        "caption": "The design workflow starts by examining the existing bridge and defining its needs, then separates rehabilitation for durability from strengthening for load capacity.",
+        "alt": "Four-stage flowchart covering structural examination, intervention needs, rehabilitation and structural strengthening.",
+        "placement": "methodology",
+        "width": 781,
+        "height": 1412
+      },
+      {
+        "asset": "/assets/papers/ferpecle-static-system-fig6.webp",
+        "label": "Figure 6",
+        "caption": "The intervention joins the girder ends to the abutments with UHPFRC keying and adds longitudinal and transverse reinforcement where the deck is widened.",
+        "alt": "Elevation, deck cross-section and plan marking the keying, widening and reinforcement zones at Ferpècle.",
+        "placement": "methodology",
+        "width": 1550,
+        "height": 1742
       }
     ]
   },
@@ -137,6 +368,24 @@
         "alt": "Stacked bars comparing emissions from a new reinforced-concrete slab and the FLO:RE floor under different transport assumptions.",
         "width": 668,
         "height": 490
+      },
+      {
+        "asset": "/assets/papers/flore-prototype-fig3.webp",
+        "label": "Figure 3",
+        "caption": "The team developed the floor concept, identified and tested donor materials, designed and built the prototype, then assessed its performance and environmental impact.",
+        "alt": "Flowchart linking concept development and donor selection to construction, proof testing, disassembly and life-cycle assessment.",
+        "placement": "methodology",
+        "width": 1550,
+        "height": 451
+      },
+      {
+        "asset": "/assets/cases/flore.webp",
+        "label": "Figure 2",
+        "caption": "Four recovered concrete slabs span between reclaimed steel profiles in the assembled office-floor prototype.",
+        "alt": "Side view of the assembled FLO:RE floor, with a person walking across the reused slabs.",
+        "placement": "findings",
+        "width": 1236,
+        "height": 508
       }
     ]
   },
@@ -150,6 +399,24 @@
         "alt": "Benefit–cost thresholds for serviceability and ultimate limit states under low-cost, equal-weight and high-information monitoring scenarios.",
         "width": 1229,
         "height": 573
+      },
+      {
+        "asset": "/assets/papers/load-test-value-fig3.webp",
+        "label": "Figure 3",
+        "caption": "Successive levels of approximation determine whether a load test can be justified by the intervention costs it might avoid. Each level shows when the analysis can stop and when a more detailed estimate is needed.",
+        "alt": "Flowchart with four levels of approximation and branches for deciding whether to monitor.",
+        "placement": "methodology",
+        "width": 1299,
+        "height": 1800
+      },
+      {
+        "asset": "/assets/cases/exeter.webp",
+        "label": "Figure 8",
+        "caption": "The Exeter Bascule Bridge provided the load-test case for estimating the value of information about reserve capacity.",
+        "alt": "Side elevation of the moving span beside a photograph of trucks on the bridge at night.",
+        "placement": "methodology",
+        "width": 950,
+        "height": 257
       }
     ]
   },
@@ -163,6 +430,51 @@
         "alt": "Two curves show information entropy and model falsification performance against the number of measurements.",
         "width": 735,
         "height": 933
+      },
+      {
+        "asset": "/assets/papers/measurement-point-selection-fig1.webp",
+        "label": "Figure 1",
+        "caption": "Model predictions and sensor readings enter separate branches of the workflow. After filtering and point selection, the authors check whether the reduced set identifies the parameters as precisely as the full set.",
+        "alt": "Flowchart joining model predictions and filtered measurements for model updating and validation.",
+        "placement": "methodology",
+        "width": 1192,
+        "height": 1504
+      },
+      {
+        "asset": "/assets/papers/measurement-point-selection-fig2.webp",
+        "label": "Figure 2",
+        "caption": "Each combination of candidate parameter values produces a model instance and a corresponding prediction at each measurement point.",
+        "alt": "Diagram linking a sampled parameter grid to predicted responses at two points.",
+        "placement": "methodology",
+        "width": 1082,
+        "height": 521
+      },
+      {
+        "asset": "/assets/papers/measurement-point-selection-fig3.webp",
+        "label": "Figure 3",
+        "caption": "The first screen checks whether observations are compatible with model predictions and uncertainty. A second screen removes points with too little predicted information.",
+        "alt": "Two workflows show outlier detection and the information-based filtering of measurements.",
+        "placement": "methodology",
+        "width": 1278,
+        "height": 847
+      },
+      {
+        "asset": "/assets/papers/measurement-point-selection-fig4.webp",
+        "label": "Figure 4",
+        "caption": "The hierarchical algorithm selects points by their joint information content, accounting for information shared between readings.",
+        "alt": "Three-stage diagram showing eligible measurement points, the hierarchical algorithm and the selected subset.",
+        "placement": "methodology",
+        "width": 1278,
+        "height": 291
+      },
+      {
+        "asset": "/assets/papers/measurement-point-selection-fig5.webp",
+        "label": "Figure 5",
+        "caption": "The selected observations are used to discard incompatible model instances and narrow the ranges of plausible parameter values.",
+        "alt": "Diagram showing selected measurements, model falsification and the surviving candidate models.",
+        "placement": "methodology",
+        "width": 1082,
+        "height": 428
       }
     ]
   },
@@ -176,6 +488,15 @@
         "alt": "Three plots compare the degree of compliance for support flexure, transverse rebar fatigue and slab deflection across five monitoring scenarios.",
         "width": 1284,
         "height": 390
+      },
+      {
+        "asset": "/assets/papers/monitoring-information-gain-fig2.webp",
+        "label": "Figure 2",
+        "caption": "The finite-element model represents the composite deck and its girders; its responses provide the baseline for comparing monitoring techniques.",
+        "alt": "Overall finite-element model of the viaduct and a view of its cross-section.",
+        "placement": "methodology",
+        "width": 1465,
+        "height": 345
       }
     ]
   },
@@ -197,6 +518,42 @@
         "alt": "Paired bars show the degrees of compliance before and after monitoring, with a line marking the threshold of one.",
         "width": 1017,
         "height": 546
+      },
+      {
+        "asset": "/assets/papers/monitoring-information-value-fig2.webp",
+        "label": "Figure 2",
+        "caption": "For each monitoring option, the framework predicts changes in structural compliance and weighs the chance of avoiding an intervention against the monitoring cost.",
+        "alt": "Flowchart linking initial structural checks, monitoring alternatives, predictive compliance distributions and selection by expected value of information.",
+        "placement": "methodology",
+        "width": 1154,
+        "height": 1843
+      },
+      {
+        "asset": "/assets/papers/monitoring-information-value-fig3.webp",
+        "label": "Figure 3",
+        "caption": "For a directly measured parameter, the calculation combines the prior range and measurement uncertainty, then propagates the updated range into the structural check.",
+        "alt": "Flowchart for direct measurement linking parameter distributions and monitoring uncertainty to predicted structural compliance.",
+        "placement": "methodology",
+        "width": 1154,
+        "height": 641
+      },
+      {
+        "asset": "/assets/papers/monitoring-information-value-fig4.webp",
+        "label": "Figure 4",
+        "caption": "For an indirectly measured parameter, structural identification links the proposed measurements to the parameter range that enters the compliance check.",
+        "alt": "Flowchart showing how model instances and measurement uncertainty predict parameter identification and its effect on compliance.",
+        "placement": "methodology",
+        "width": 1154,
+        "height": 1078
+      },
+      {
+        "asset": "/assets/papers/monitoring-information-value-fig8.webp",
+        "label": "Figure 8",
+        "caption": "The decision tree lays out the alternative combinations of four monitoring techniques for the bridge before their expected values are compared.",
+        "alt": "Decision tree for choosing among combinations of the four monitoring techniques.",
+        "placement": "methodology",
+        "width": 1010,
+        "height": 920
       }
     ]
   },
@@ -210,6 +567,24 @@
         "alt": "Five plans of the Exeter Bascule Bridge show recommended strain-gauge and deflection-target locations for five preference settings.",
         "width": 797,
         "height": 1320
+      },
+      {
+        "asset": "/assets/papers/multi-criteria-load-testing-fig1.webp",
+        "label": "Figure 1",
+        "caption": "The decision framework first defines the monitoring alternatives, then selects a compatible multi-criteria method and uses the asset manager’s preferences to recommend a measurement system.",
+        "alt": "Three connected columns show task definition, selection of a decision-analysis method and monitoring-system recommendation.",
+        "placement": "methodology",
+        "width": 1300,
+        "height": 833
+      },
+      {
+        "asset": "/assets/papers/multi-criteria-load-testing-fig4.webp",
+        "label": "Figure 4",
+        "caption": "The Exeter Bascule Bridge provided the full-scale test case for comparing monitoring layouts under different installation and cost constraints.",
+        "alt": "Bridge elevation beside a photograph of the static load test at night.",
+        "placement": "methodology",
+        "width": 1300,
+        "height": 367
       }
     ]
   },
@@ -223,6 +598,24 @@
         "alt": "Two plots of joint entropy against the number of measurements for different combinations of load tests and sensor-placement algorithms.",
         "width": 1300,
         "height": 447
+      },
+      {
+        "asset": "/assets/papers/multi-type-sensors-fig3.webp",
+        "label": "Figure 3",
+        "caption": "At each step, the algorithm groups model predictions by the response a sensor could distinguish. It then evaluates the next location within those groups to account for information already gained.",
+        "alt": "Flowchart showing how histograms of model responses are partitioned as successive sensors are selected.",
+        "placement": "methodology",
+        "width": 798,
+        "height": 1480
+      },
+      {
+        "asset": "/assets/papers/multi-type-sensors-fig6.webp",
+        "label": "Figure 6",
+        "caption": "The plan, cross-section and elevation locate the strain gauges, deflection targets and inclinometers used to compare sensor layouts on the Singapore flyover.",
+        "alt": "Four views of the flyover show sensor positions on and beneath the deck.",
+        "placement": "methodology",
+        "width": 1300,
+        "height": 938
       }
     ]
   },
@@ -236,6 +629,24 @@
         "alt": "Joint entropy rises with each added beam sensor; a companion polar chart ranks the candidate locations.",
         "width": 1386,
         "height": 646
+      },
+      {
+        "asset": "/assets/papers/multiple-model-classes-fig1.webp",
+        "label": "Figure 1",
+        "caption": "The conventional procedure designs a sensor layout for each plausible model class and then combines the layouts.",
+        "alt": "Flowchart showing three model classes evaluated independently before their selected sensor locations are combined.",
+        "placement": "methodology",
+        "width": 1135,
+        "height": 1800
+      },
+      {
+        "asset": "/assets/papers/multiple-model-classes-fig3.webp",
+        "label": "Figure 3",
+        "caption": "The modified algorithm ranks each new sensor across all plausible classes and continues until every class reaches its information target.",
+        "alt": "Flowchart connecting predictions for three model classes to averaged information gain and a loop for adding sensors.",
+        "placement": "methodology",
+        "width": 1183,
+        "height": 1800
       }
     ]
   },
@@ -247,6 +658,26 @@
         "caption": "Nonzero air flux in the falling jet shows that some air entered the water before impact. The downstream measurements show how much more air the jet carried into the pool.",
         "alt": "Plots of dimensionless air flux along the jet and against the inflow Reynolds number.",
         "source": "https://staff.civil.uq.edu.au/h.chanson/reprints/Bertola_et_al_ijmf_2018.pdf#page=15"
+      },
+      {
+        "asset": "/assets/papers/plunging-water-jets-probe-method.webp",
+        "label": "Experimental schematic",
+        "caption": "At a fixed fall length of 0.10 m, the authors compared air and velocity profiles in the falling jet with profiles measured inside the pool.",
+        "alt": "Side view of the jet support, water surface and two example probe positions on either side of impact.",
+        "placement": "methodology",
+        "width": 1060,
+        "height": 455,
+        "credit": "Diagram prepared for this page from the experimental description."
+      },
+      {
+        "asset": "/assets/papers/plunging-water-jets-air-flux.webp",
+        "label": "Reported air-flux range",
+        "caption": "The air flux measured before impact was 23–47% of the flux in the pool. The authors included air within the rough free surface when integrating the jet profile.",
+        "alt": "A range chart places the reported ratio of pre-entrained air flux to plunge-pool air flux between 23 and 47 percent.",
+        "placement": "findings",
+        "width": 1000,
+        "height": 320,
+        "credit": "Chart prepared for this page from values reported in the article."
       }
     ]
   },
@@ -260,12 +691,41 @@
         "alt": "Truss layouts distinguish reused and new members; four plots compare each design with the all-new benchmark.",
         "width": 1470,
         "height": 1053
+      },
+      {
+        "asset": "/assets/papers/reused-component-decisions-fig1.webp",
+        "label": "Figure 1",
+        "caption": "The supply chains show where selective deconstruction, component testing and stock management enter a design that uses reclaimed members.",
+        "alt": "Parallel paths from obsolete structures through direct component reuse or production of new components to new construction.",
+        "placement": "methodology",
+        "width": 1600,
+        "height": 468
+      },
+      {
+        "asset": "/assets/papers/reused-component-decisions-fig2.webp",
+        "label": "Figure 2",
+        "caption": "The method generates feasible designs, scores each against independent performance criteria, compares them under different decision-maker preferences and recommends alternatives.",
+        "alt": "Flowchart of the four phases for comparing structural designs assembled from a stock of reclaimed components.",
+        "placement": "methodology",
+        "width": 848,
+        "height": 1046
       }
     ]
   },
   "sensing-asset-management": {
     "methodology": "The editors synthesized four contributions to the research collection. They compared how each study interpreted sensor data and connected its results to decisions about an individual structure or a portfolio of assets.",
-    "figures": []
+    "figures": [
+      {
+        "asset": "/assets/papers/sensing-asset-management-collection-synthesis.webp",
+        "label": "Editorial synthesis",
+        "caption": "The collection covers four assessment decisions, from selecting interpretation methods to detecting damage after an earthquake. Each row summarizes one contribution discussed by the editors.",
+        "alt": "Four-row comparison of data, interpretation and assessment aims in the studies by Pai, Bertola, Mukai and Luleci and their coauthors.",
+        "placement": "findings",
+        "width": 1150,
+        "height": 530,
+        "credit": "Summary prepared for this page from the editorial."
+      }
+    ]
   },
   "sensing-bridge-behaviour": {
     "methodology": "This perspective revisited a Swiss composite bridge monitored between 2016 and 2019. The authors compared 25 ultimate, fatigue and serviceability checks before and after incorporating load tests, material tests, weigh-in-motion data and three years of strain measurements.",
@@ -277,6 +737,15 @@
         "alt": "Grouped bars compare degrees of compliance before and after monitoring for 25 checks, with a line at the threshold of one.",
         "width": 981,
         "height": 570
+      },
+      {
+        "asset": "/assets/papers/sensing-bridge-behaviour-fig1.webp",
+        "label": "Figure 1",
+        "caption": "The perspective uses this Swiss steel–concrete composite bridge to compare what different measurements contribute to structural checks.",
+        "alt": "Field view of the steel–concrete composite bridge considered in the study.",
+        "placement": "methodology",
+        "width": 924,
+        "height": 498
       }
     ]
   },
@@ -290,6 +759,24 @@
         "alt": "Three panels compare candidate-model counts with and without strain gauge SG2 and show the measured change outside its expected band.",
         "width": 1300,
         "height": 712
+      },
+      {
+        "asset": "/assets/papers/sparse-measurement-outliers-fig1.webp",
+        "label": "Figure 1",
+        "caption": "The authors insert outlier detection into error-domain model falsification after comparing predicted and measured sensor responses, before identifying plausible parameters and making predictions.",
+        "alt": "Workflow from initial model populations and measurements through model validation, falsification and outlier checks.",
+        "placement": "methodology",
+        "width": 975,
+        "height": 1168
+      },
+      {
+        "asset": "/assets/papers/sparse-measurement-outliers-fig3.webp",
+        "label": "Figure 3",
+        "caption": "The diagnostic sequence tests each sensor, removes its reading in turn, then compares the observed effect on the surviving models with the change expected from simulations.",
+        "alt": "Three-step procedure with cumulative distributions for the full network and the network without one sensor.",
+        "placement": "methodology",
+        "width": 1300,
+        "height": 673
       }
     ]
   },
@@ -303,6 +790,24 @@
         "alt": "First-mode frequency error versus accelerometer count for the proposed weighting and equal weighting of modes.",
         "width": 858,
         "height": 748
+      },
+      {
+        "asset": "/assets/papers/static-dynamic-testing-fig1.webp",
+        "label": "Figure 1",
+        "caption": "For dynamic testing, the workflow ranks the information in different vibration modes and uses those rankings to choose accelerometer locations.",
+        "alt": "Flowchart from bridge model generation through mode selection, sensor placement and assessment of the resulting configuration.",
+        "placement": "methodology",
+        "width": 1074,
+        "height": 1480
+      },
+      {
+        "asset": "/assets/papers/static-dynamic-testing-fig5.webp",
+        "label": "Figure 5",
+        "caption": "The combined workflow evaluates static measurements and vibration modes together before choosing configurations for static sensors and accelerometers.",
+        "alt": "Flowchart showing separate static and dynamic inputs feeding a joint information-gain assessment and sensor selection.",
+        "placement": "methodology",
+        "width": 1300,
+        "height": 1383
       }
     ]
   },
@@ -316,6 +821,24 @@
         "alt": "Annual bridge replacements and cumulative carbon and cost savings by 2105 under alternative network management scenarios.",
         "width": 1327,
         "height": 1267
+      },
+      {
+        "asset": "/assets/papers/swiss-bridge-network-fig8.webp",
+        "label": "Figure 8",
+        "caption": "The framework combines bridge-level cost and carbon comparisons with a screening of the motorway inventory to estimate network-wide savings under alternative replacement schedules.",
+        "alt": "Flowchart linking bridge-level evidence and network applicability to projected emissions and cost savings.",
+        "placement": "methodology",
+        "width": 1337,
+        "height": 747
+      },
+      {
+        "asset": "/assets/papers/swiss-bridge-network-fig2.webp",
+        "label": "Figure 2",
+        "caption": "Bridge cross-sections and longitudinal profiles show where UHPFRC can be applied; the map places the documented interventions within the Swiss federal road network.",
+        "alt": "Structural diagrams mark UHPFRC layers in green, above a map of the federal roads and intervention sites.",
+        "placement": "methodology",
+        "width": 1334,
+        "height": 1292
       }
     ]
   },
@@ -339,6 +862,15 @@
         "credit": "Photographs by E. Kälin.",
         "width": 1168,
         "height": 950
+      },
+      {
+        "asset": "/assets/papers/swiss-uhpfrc-review-fig5.webp",
+        "label": "Figure 5",
+        "caption": "The inventory maps Swiss UHPFRC projects and tracks changes in the annual number of applications and volume placed.",
+        "alt": "Map of Switzerland with application sites, accompanied by charts of annual project counts and UHPFRC volumes.",
+        "placement": "findings",
+        "width": 1354,
+        "height": 1445
       }
     ]
   },
@@ -352,6 +884,15 @@
         "alt": "Force–displacement curve alongside five digital image correlation views of the joint at increasing displacement.",
         "width": 1356,
         "height": 381
+      },
+      {
+        "asset": "/assets/papers/uhpfrc-keying-joint-fig5.webp",
+        "label": "Figure 5",
+        "caption": "The full-scale test reproduced the transverse keying joint between two precast UHPFRC bridge elements. The drawing and photograph show how the team loaded the specimen and positioned the extensometers.",
+        "alt": "Diagram and photograph of the test rig, with the specimen dimensions and locations of extensometers.",
+        "placement": "methodology",
+        "width": 1348,
+        "height": 818
       }
     ]
   },
@@ -365,6 +906,24 @@
         "alt": "Scatter plot comparing entropy-based and falsification-based measures of additional information for sensors on three bridges.",
         "width": 508,
         "height": 504
+      },
+      {
+        "asset": "/assets/papers/validate-sensor-placement-fig1.webp",
+        "label": "Figure 1",
+        "caption": "For each candidate sensor or sensor combination, the authors compare information predicted before testing with the models that the field measurements actually eliminate.",
+        "alt": "Three-step validation flowchart comparing predicted and observed sensor performance, redundancy and configuration performance.",
+        "placement": "methodology",
+        "width": 1300,
+        "height": 238
+      },
+      {
+        "asset": "/assets/papers/validate-sensor-placement-fig2.webp",
+        "label": "Figure 2",
+        "caption": "Sensor layouts on the Singapore flyover, Exeter Bascule Bridge and Rockingham Bridge provide three field tests of the same validation procedure.",
+        "alt": "Three bridge geometry diagrams with the sensor positions used for validation.",
+        "placement": "methodology",
+        "width": 953,
+        "height": 1480
       }
     ]
   },
@@ -378,6 +937,24 @@
         "alt": "Grouped bars compare the conventional inspection ratings with risk-based ratings from the reports and the authors’ inspections.",
         "width": 1292,
         "height": 864
+      },
+      {
+        "asset": "/assets/papers/visual-inspection-risk-fig1.webp",
+        "label": "Figure 1",
+        "caption": "The flowchart combines each element’s degradation state and failure consequence, then uses its contribution to failure to rate the bridge as a whole.",
+        "alt": "Five steps from bridge inspection to risk classification, element degradation, consequences of failure and a bridge condition rating.",
+        "placement": "methodology",
+        "width": 833,
+        "height": 1789
+      },
+      {
+        "asset": "/assets/papers/visual-inspection-risk-fig4.webp",
+        "label": "Figure 4",
+        "caption": "For Bridge I, the field photograph and structural sketch help interpret the crack at the abutment in the context of the bridge’s load path.",
+        "alt": "Views of Bridge I and the abutment crack alongside diagrams of the structural system and forces at the support.",
+        "placement": "findings",
+        "width": 1488,
+        "height": 1253
       }
     ]
   },
@@ -391,6 +968,33 @@
         "alt": "Parallel-axis plot of surviving model parameters, the best residual fit and the directly measured range of flat length.",
         "width": 1300,
         "height": 681
+      },
+      {
+        "asset": "/assets/papers/wheel-flat-identification-fig5.webp",
+        "label": "Figure 5",
+        "caption": "The entropy-based procedure adds the force-history point that contributes the most information beyond the points already retained.",
+        "alt": "Flowchart for selecting informative samples from a rail-pad force time series.",
+        "placement": "methodology",
+        "width": 1300,
+        "height": 1110
+      },
+      {
+        "asset": "/assets/papers/wheel-flat-identification-fig6.webp",
+        "label": "Figure 6",
+        "caption": "The identification workflow compares selected measurements with simulated responses and retains the train–track models consistent with the assumed uncertainties.",
+        "alt": "Flowchart from parameter ranges and simulated measurements through point selection and model falsification to the surviving models.",
+        "placement": "methodology",
+        "width": 896,
+        "height": 1053
+      },
+      {
+        "asset": "/assets/papers/wheel-flat-identification-fig11.webp",
+        "label": "Figure 11",
+        "caption": "The test implementation isolates the force signals from a suspected wheel flat, then selects representative points from two rail-pad records for flat-size estimation.",
+        "alt": "Signal-processing diagram showing two rail-pad records, selected wheel passages and successive point-selection steps.",
+        "placement": "methodology",
+        "width": 1300,
+        "height": 993
       }
     ]
   }

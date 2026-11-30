@@ -1,0 +1,6 @@
+{% assign linked_cases = site.pages | where_exp: "item", "item.case_papers contains include.paper_slug" | sort: "case_order" %}
+{% if linked_cases.size > 0 %}
+  <p class="paper-case-links"><strong>{% if linked_cases.size == 1 %}Case study{% else %}Case studies{% endif %}</strong> ·
+    {% for item in linked_cases %}<a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
+  </p>
+{% endif %}
