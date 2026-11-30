@@ -5,14 +5,38 @@
       "slug": "ferpecle",
       "description": "Load tests and distributed fibre-optic measurements track how the prestressed concrete bridge at Ferpècle, Switzerland, carries load after its UHPFRC intervention.",
       "url": "https://sites.google.com/view/numabertola/monitoring",
-      "links": []
+      "links": [],
+      "profile": {
+        "sections": [
+          [
+            "How the widened bridge carries load",
+            "In 2023, engineers widened the deck of this 35 m prestressed bridge from 5.3 m to 7.9 m. UHPFRC connections restrain rotation where the old girders meet the abutments, redistributing bending moments towards the supports. The design study reported a 47% increase in flexural capacity."
+          ],
+          [
+            "Checking the supports under truck loads",
+            "Fibre-optic cables on both girders recorded longitudinal strain at 2.6 mm intervals during five static load configurations. With two trucks near midspan, the measured profiles followed the fixed-ended beam prediction more closely than the simply supported prediction. Displacement transducers provided an independent check on deflections estimated from the strains."
+          ]
+        ]
+      }
     },
     {
       "name": "UHPFRC",
       "slug": "uhpfrc",
       "description": "The laboratory studies how UHPFRC changes bridge behaviour, durability, embodied carbon and life-cycle cost.",
       "url": "",
-      "links": []
+      "links": [],
+      "profile": {
+        "sections": [
+          [
+            "Which existing bridges can be strengthened?",
+            "Two Swiss motorway overpasses supplied the cost and carbon inventories for a comparison of strengthening and replacement. Screening 3,903 federal road bridges gave an applicability ratio above 99.7%. In the modelled 80-year scenarios, the timing of replacement affected when the savings accrued, with totals reaching up to 7.7 million tonnes of CO₂e and CHF 18.5 billion."
+          ],
+          [
+            "How should UHPFRC be used in a new bridge?",
+            "At the Fruttli crossing, the study compared a reinforced-concrete bridge, a full-UHPFRC bridge and a timber bridge with a UHPFRC deck. The comparison included construction, maintenance and end of life. For the service life and maintenance assumptions studied, the timber–UHPFRC scheme had 34% lower global warming potential than the reinforced-concrete scheme and 6% lower than the full-UHPFRC scheme."
+          ]
+        ]
+      }
     },
     {
       "name": "FLO:RE",
@@ -24,7 +48,19 @@
           "title": "Calculator source on GitHub",
           "url": "https://github.com/EPFL-ENAC/sxl-recrete-prognosis"
         }
-      ]
+      ],
+      "profile": {
+        "sections": [
+          [
+            "Testing the reclaimed floor",
+            "Four saw-cut slab elements span between reclaimed steel girders. The team loaded each slab with a fifth concrete element and measured a maximum midspan deflection of 1.63 mm. The prototype was assembled and dismantled twice. Visual inspection found no new damage to the recovered elements after either cycle."
+          ],
+          [
+            "How far can recovered slabs travel?",
+            "Transport accounted for roughly two-thirds of the prototype’s upfront carbon footprint when donor materials travelled 140 km. The study estimated 4.8 kg CO₂e/m² for on-site reuse, 6.2 at 20 km and 14.9 at 140 km, against 75 kg CO₂e/m² for the new flat slab."
+          ]
+        ]
+      }
     },
     {
       "name": "BriCE",
@@ -68,11 +104,15 @@
           ],
           [
             "Measuring crack opening",
-            "A camera records changes in colour across each patch under controlled illumination. The team is developing image analysis and machine learning methods to track crack patterns over time. The project targets a crack-tracking precision of 0.1 mm, which it will check against distributed fibre-optic and displacement measurements."
+            "At EPFL, researchers loaded a reinforced-concrete beam at two points and photographed patches bonded across existing cracks. Fibre-optic measurements, extensometers and digital image correlation provide independent ways to check how the colour response relates to crack opening. The project’s target precision is 0.1 mm. Image analysis tracks the colour changes over time under controlled illumination."
           ],
           [
             "Beam tests and bridge exposure",
-            "In reinforced-concrete beam tests at EPFL, the patches changed colour as cracks formed and opened under load. At Ferpècle Bridge in Switzerland, the field trial follows the outdoor stability and durability of the bonded patches. The Technical University of Darmstadt also collaborates on crack detection using these coatings."
+            "In the EPFL beam tests, narrow coloured bands appeared as cracks opened in the concrete below the patches. The team is now refining how it translates those bands into crack-opening measurements. The Technical University of Darmstadt also collaborates on crack detection using the coatings."
+          ],
+          [
+            "Outdoor bridge trials",
+            "The team installed a patch at Ferpècle Bridge in Switzerland in August 2026 and another at Guillemins Viaduct in Belgium in November 2026. The field work examines whether patches stay bonded and retain a readable colour response outdoors. Service public de Wallonie collaborates on the Belgian trial."
           ]
         ],
         "team": [
@@ -85,12 +125,16 @@
             "Principal investigator, Department of Physics and Materials Science"
           ],
           [
-            "Perla El Boueiz",
+            "Marco Rampini",
             "Project team member, University of Luxembourg"
           ],
           [
             "Rijeesh Kizhakidathazhath",
             "Senior Research Associate, Experimental Soft Matter Physics group"
+          ],
+          [
+            "Perla El Boueiz",
+            "Former project team member, University of Luxembourg"
           ]
         ]
       }
@@ -138,11 +182,15 @@
           ],
           [
             "Bridge demonstrations · WP6",
-            "In Austria’s Brenner corridor, Luxembourg helps plan a textile-reinforced UHPC repair on the Lahnbach bridge and advises on fibre-optic assessment of the Gschnitztal bridge. In Hungary, the team contributes to full-scale tests of reclaimed prestressed bridge girders to assess their suitability for reuse."
+            "In Austria’s Brenner corridor, Luxembourg helps plan a textile-reinforced UHPC repair on the Lahnbach bridge and advises on fibre-optic assessment of the Gschnitztal bridge. In Hungary, the team contributes to full-scale tests of reclaimed prestressed bridge girders to assess their suitability for reuse. The wider programme includes lower-impact asphalt on a French motorway and low-carbon concrete on Germany’s Neckar waterway."
           ],
           [
             "Design guidance · WP7",
             "Luxembourg leads two guidelines. One covers the design and verification of textile-reinforced UHPC strengthening. The other sets out how to assess reclaimed reinforced and prestressed concrete elements and decide whether to accept them for reuse."
+          ],
+          [
+            "An earlier comparison at Ferpècle",
+            "A Swiss case illustrates the comparison that MATTERS will make for repair strategies. At Ferpècle, strengthening the bridge with UHPFRC was estimated to cut greenhouse-gas emissions by 55% and life-cycle costs by 42% compared with replacing it. These estimates come from the published Ferpècle study."
           ]
         ],
         "team": [
@@ -199,11 +247,15 @@
           ],
           [
             "Full-scale bridge studies",
-            "The proposal includes the Ferpècle Bridge in Switzerland and a Canadian bridge application. Comparing the response before and after intervention will help the team check whether the models predict the changes in structural behaviour."
+            "The proposed field cases are Ferpècle Bridge in Valais, Switzerland, and O’Neill Bridge in Québec, Canada. The team plans to compare measured responses before and after strengthening with the changes predicted by its structural models."
           ],
           [
             "Project targets",
             "BRIDGEN aims to extend bridge service life by 40–60 years. It will evaluate whether the proposed interventions can reduce carbon impacts by about 80% and costs by about 75% relative to conventional bridge replacement."
+          ],
+          [
+            "What monitoring can verify at Ferpècle",
+            "Earlier load tests at Ferpècle show how the team can check a design assumption in the field. After the girder ends were connected to the abutments with UHPFRC, two trucks loaded the bridge near midspan. The strains along both girders followed the predicted response for restrained ends more closely than the prediction for simple supports."
           ]
         ],
         "team": [
@@ -219,22 +271,92 @@
             "Prof. Luca Sorelli",
             "Research partner, Université Laval, working on advanced cementitious materials and textile-reinforced strengthening"
           ]
-        ]
+        ],
+        "section_links": {
+          "Monitoring for intervention design": [
+            [
+              "Explore how monitoring price changes the value of a test",
+              "/assets/tools/monitoring-value-of-information.html#cost-sensitivity"
+            ]
+          ]
+        }
       }
     },
     {
       "name": "RESCUE",
       "slug": "rescue",
-      "description": "RESCUE investigates the structural performance and durability of saw-cut concrete elements for a second service life.",
+      "description": "RESCUE investigates how to predict the remaining service life of concrete slabs and walls before they are cut from a donor building. It links the condition engineers can measure on site to the loads and exposure an element will face in its next building.",
       "url": "",
-      "links": []
+      "links": [],
+      "profile": {
+        "title": "Reusing Concrete Elements for Sustainable and Circular Built Environment",
+        "facts": [
+          [
+            "Funding",
+            "European Research Council Starting Grant 2026"
+          ],
+          [
+            "Duration",
+            "Five years"
+          ],
+          [
+            "Principal investigator",
+            "Prof. Numa Bertola, University of Luxembourg"
+          ]
+        ],
+        "sections": [
+          [
+            "What changes when concrete is cut?",
+            "Sawing a slab or wall interrupts reinforcement that once continued into adjacent members. The cut can shorten the length available to transfer force from steel to concrete and change the confinement at the edge. RESCUE will use mechanical tests to examine how these changes affect bond and shear resistance. Durability tests will examine how carbonation and reinforcement corrosion develop under second-life exposure."
+          ],
+          [
+            "Choosing measurements before deconstruction",
+            "Engineers must decide whether an element is worth recovering while it is still part of the donor building. RESCUE will use case-study measurements and information theory to compare sensing techniques and sensor locations, then define a protocol for identifying the properties that matter for reuse."
+          ],
+          [
+            "From measured condition to remaining life",
+            "The project will link local damage and degradation to the load a recovered element can carry. Physics-based models and machine-learning approximations will combine the test results and monitoring data in a probabilistic model so that service-life estimates account for uncertainty in the condition of each element."
+          ],
+          [
+            "Designing with recovered elements",
+            "RESCUE will use reliability analysis to develop safety limits and partial factors for second-life design. The intended guidance will also specify what testing an engineer needs to support a design decision."
+          ]
+        ]
+      }
     },
     {
       "name": "NEXUS",
       "slug": "nexus",
       "description": "Bio-based construction materials and carbon capture, utilisation and storage within Luxembourg’s Climate Nexus Framework.",
       "url": "https://www.uni.lu/en/jobs/doctoral-researcher-in-bio-based-construction-materials/",
-      "links": []
+      "links": [],
+      "profile": {
+        "sections": [
+          [
+            "Carbon uptake in reused concrete",
+            "How much CO₂ can a reclaimed concrete element take up, and what happens to its durability in a second use? The engineering team plans to measure carbon uptake in the laboratory and use the results to develop a durability model for reused concrete."
+          ],
+          [
+            "Bio-based repair of existing cracks",
+            "Engineers and physicists will investigate whether microbially induced calcium carbonate precipitation can seal existing cracks. A complementary materials strand in the Physics of Living Matter group connects microbiology, materials physics and structural engineering. Both strands sit within Luxembourg’s 2025–2030 Climate Nexus Framework."
+          ]
+        ],
+        "section_links": {
+          "Carbon uptake in reused concrete": [
+            [
+              "University of Luxembourg research brief on carbon uptake and reused concrete",
+              "https://lu.linkedin.com/jobs/view/doctoral-researcher-in-carbon-uptake-durability-and-regeneration-of-reused-concrete-at-university-of-luxembourg-4403356820"
+            ]
+          ],
+          "Bio-based repair of existing cracks": [
+            [
+              "Luxembourg Climate Nexus Framework Convention",
+              "https://mesr.gouvernement.lu/fr/actualites.gouvernement2024%2Ben%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2025%2B07-juillet%2B25-obertin-wilmes-convention.html"
+            ]
+          ]
+        }
+      },
+      "url_label": "University of Luxembourg bio-based construction materials research"
     },
     {
       "name": "Measurement-System Design and Value of Information",
@@ -266,8 +388,36 @@
           [
             "Information gain and value of information",
             "Information gain measures what a test can teach us about a structure. Value of information asks whether that knowledge could change a decision enough to justify the cost of collecting it. The Exeter Bascule Bridge study examined this question for reserve capacity. Later work compared load testing, weigh-in-motion, long-term strain monitoring and non-destructive testing for bridge assessment."
+          ],
+          [
+            "What is a monitoring campaign worth?",
+            "Suppose a bridge owner must decide whether to retain or strengthen a bridge. The applet compares the expected cost of deciding now with the expected cost of deciding after a flagged or clear test result. With test performance held fixed, each additional euro spent on monitoring reduces its net value by one euro. The zero crossing gives the highest monitoring price that breaks even for that plan."
           ]
-        ]
+        ],
+        "section_links": {
+          "Sensor placement and load-test design": [
+            [
+              "Rank sensor locations using your own model predictions",
+              "/assets/tools/sensor-placement-preview.html"
+            ],
+            [
+              "See the sensor layout and load tests in the Singapore flyover study",
+              "/papers/multi-type-sensors/#study-findings"
+            ]
+          ],
+          "Information gain and value of information": [
+            [
+              "Read the Exeter reserve-capacity study",
+              "/papers/load-test-value/#study-findings"
+            ]
+          ],
+          "What is a monitoring campaign worth?": [
+            [
+              "Explore the monitoring-cost sensitivity plot",
+              "/assets/tools/monitoring-value-of-information.html#cost-sensitivity"
+            ]
+          ]
+        }
       },
       "additional_publications": [
         {

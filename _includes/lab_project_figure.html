@@ -1,4 +1,9 @@
 <figure style="margin:1rem 0 1.8rem">
   <a href="{{ include.figure.asset | relative_url }}"><img src="{{ include.figure.asset | relative_url }}" alt="{{ include.figure.alt | escape }}" width="{{ include.figure.width }}" height="{{ include.figure.height }}" loading="lazy" style="display:block;max-width:100%;height:auto;margin:auto"></a>
-  <figcaption><small>{{ include.figure.caption | escape }} {% if include.figure.credit %}{{ include.figure.credit | escape }}.{% elsif include.figure.number %}{{ include.project.name | escape }} project description, Fig. {{ include.figure.number }}.{% endif %}</small></figcaption>
+  <figcaption><small>{{ include.figure.caption | escape }} {% if include.figure.source_url %}
+      {% assign source = include.figure.source_url %}
+      {% assign prefix = source | slice: 0 %}
+      {% if prefix == '/' %}{% assign source = source | relative_url %}{% endif %}
+      <a href="{{ source | escape }}">{{ include.figure.credit | default: "Figure source" | escape }}</a>.
+    {% elsif include.figure.credit %}{{ include.figure.credit | escape }}.{% elsif include.figure.number %}{{ include.project.name | escape }} project description, Fig. {{ include.figure.number }}.{% endif %}{% if include.figure.license_url %} <a href="{{ include.figure.license_url | escape }}">CC BY 4.0</a>.{% endif %}</small></figcaption>
 </figure>

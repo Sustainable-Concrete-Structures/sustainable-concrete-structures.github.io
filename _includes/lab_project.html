@@ -1,24 +1,29 @@
 {% assign project = page.record %}
 {% assign project_figures = site.data.project_figures[project.slug] %}
 <p><a href="{{ '/projects/' | relative_url }}">← All projects</a></p>
-{% if project.profile %}<h2>{{ project.profile.title | escape }}</h2>{% endif %}
+{% if project.profile.title %}<h2>{{ project.profile.title | escape }}</h2>{% endif %}
 <p>{{ project.description | escape }}</p>
-{% if project.slug == 'measurement-system-design' %}
-<p><a href="{{ '/assets/tools/sensor-placement-preview.html' | relative_url }}">Open the sensor-placement applet</a> to rank candidate locations using your own model predictions.</p>
-{% endif %}
+{% if project.slug == 'ferpecle' %}{% include lab_photo_ferpecle.html %}{% endif %}
+{% if project.slug == 'flore' %}{% include lab_photo_flore.html %}{% endif %}
 {% if project.profile %}
+{% if project.profile.facts %}
 <dl>{% for fact in project.profile.facts %}
   <dt>{{ fact[0] | escape }}</dt><dd>{{ fact[1] | escape }}</dd>
 {% endfor %}</dl>
+{% endif %}
 {% for figure in project_figures %}{% if figure.section == 'Overview' %}
   {% include lab_project_figure.html figure=figure project=project %}
 {% endif %}{% endfor %}
 <h2>Research programme</h2>
 {% for section in project.profile.sections %}
   <h3>{{ section[0] | escape }}</h3><p>{{ section[1] | escape }}</p>
-  {% if project.slug == 'measurement-system-design' and section[0] == 'Information gain and value of information' %}
-    <p><a href="{{ '/assets/tools/monitoring-value-of-information.html' | relative_url }}">Explore the value of monitoring</a> with an illustrative pre-posterior decision calculation.</p>
-  {% endif %}
+  {% assign section_title = section[0] %}
+  {% for link in project.profile.section_links[section_title] %}
+    {% assign destination = link[1] %}
+    {% assign prefix = destination | slice: 0 %}
+    {% if prefix == '/' %}{% assign destination = destination | relative_url %}{% endif %}
+    <p><a href="{{ destination | escape }}">{{ link[0] | escape }}</a></p>
+  {% endfor %}
   {% for figure in project_figures %}
     {% if figure.section == section[0] %}
       {% include lab_project_figure.html figure=figure project=project %}
@@ -37,8 +42,6 @@
 {% if project.slug == 'uhpfrc' %}<p><a href="{{ '/assets/tools/uhpfrc-assessment.html' | relative_url }}">Open the UHPFRC bridge network assessment tool</a></p>{% endif %}
 {% if project.slug == 'bridgen' %}<p><a href="{{ '/assets/projects/bridgen/' | relative_url }}">Explore BRIDGEN research, case studies and team</a></p>{% endif %}
 {% for link in project.links %}<p><a href="{{ link.url }}">{{ link.title | escape }}</a></p>{% endfor %}
-{% if project.slug == 'ferpecle' %}{% include lab_photo_ferpecle.html %}{% endif %}
-{% if project.slug == 'flore' %}{% include lab_photo_flore.html %}{% endif %}
 {% include lab_project_cases.html project=project %}
 {% assign categories = 'projects,background' | split: ',' %}
 {% for category in categories %}

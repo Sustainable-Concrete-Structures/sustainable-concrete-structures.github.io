@@ -35,6 +35,16 @@
       "alt": "Flowchart linking bridge examination, sensor selection, model updating and UHP-FRCM development to intervention design and validation.",
       "width": 1333,
       "height": 565
+    },
+    {
+      "section": "What monitoring can verify at Ferpècle",
+      "asset": "/assets/papers/ferpecle-dfos-fig13.webp",
+      "width": 1287,
+      "height": 342,
+      "caption": "An earlier Ferpècle load test compared the measured strain profiles with predictions for two support conditions. Differences along the length of each girder helped identify how its ends carried load.",
+      "alt": "Two plots show strain along the girders under two trucks, alongside curves for fixed and simply supported ends.",
+      "credit": "Fabbricatore and Bertola (2025), Fig. 13",
+      "source_url": "/papers/ferpecle-dfos/"
     }
   ],
   "matters": [
@@ -72,6 +82,16 @@
       "alt": "Diagram of a strengthened bridge deck, cost and carbon comparison charts, and a map of Switzerland.",
       "width": 1500,
       "height": 649
+    },
+    {
+      "section": "An earlier comparison at Ferpècle",
+      "asset": "/assets/papers/ferpecle-static-system-fig13.webp",
+      "width": 1333,
+      "height": 593,
+      "caption": "The Ferpècle study estimated the carbon footprint and life-cycle cost for strengthening and replacement, showing the contribution of each part of the intervention.",
+      "alt": "Paired stacked bars compare emissions and costs for replacement and strengthening at Ferpècle.",
+      "credit": "Bertola and Brühwiler (2025), Fig. 13",
+      "source_url": "/papers/ferpecle-static-system/"
     }
   ],
   "brice": [
@@ -83,6 +103,157 @@
       "width": 1024,
       "height": 576,
       "credit": "Source: BriCE project research highlight, 2025–26"
+    },
+    {
+      "section": "Coatings for concrete",
+      "asset": "/assets/projects/brice/coating-research-programme.webp",
+      "width": 1560,
+      "height": 452,
+      "caption": "The project connects four tasks. A coating suitable for outdoor exposure must produce a signal that a camera can read before researchers can use the images for structural assessment and bridge trials.",
+      "alt": "Four panels show a coated specimen, a camera recording its colour, a structural assessment model and a bridge.",
+      "credit": "BriCE project team, University of Luxembourg"
+    },
+    {
+      "section": "Measuring crack opening",
+      "asset": "/assets/projects/brice/beam-instrumentation.webp",
+      "width": 1560,
+      "height": 771,
+      "caption": "The EPFL beam experiment placed coating patches over existing cracks. The drawing locates the loading points, fibre and extensometers. The photographs show coloured bands where cracks opened across the patches.",
+      "alt": "Two-point beam loading diagram above photographs of coloured crack traces on circular coating patches.",
+      "credit": "BriCE project team, University of Luxembourg, Fig. 1"
+    },
+    {
+      "section": "Outdoor bridge trials",
+      "asset": "/assets/projects/brice/bridge-patches-2026.webp",
+      "width": 1560,
+      "height": 710,
+      "caption": "Outdoor installations at Ferpècle Bridge in Switzerland (August 2026) and Guillemins Viaduct in Belgium (November 2026). The Ferpècle photograph marks the 15 cm patch diameter.",
+      "alt": "Two field photographs show pink circular coatings bonded to concrete at Ferpècle Bridge and Guillemins Viaduct.",
+      "credit": "BriCE project team, University of Luxembourg, Fig. 2"
+    }
+  ],
+  "rescue": [
+    {
+      "number": 1,
+      "section": "Overview",
+      "asset": "/assets/projects/rescue/slab-recovery.webp",
+      "width": 842,
+      "height": 530,
+      "caption": "A crane lifts a concrete slab at a deconstruction site. Recovering the slab intact preserves its geometry and reinforcement for possible use in another building.",
+      "alt": "A worker guides a suspended concrete slab above two timber spacers beside a pile of crushed concrete.",
+      "credit": "Numa Bertola, RESCUE project presentation, University of Luxembourg"
+    },
+    {
+      "number": 2,
+      "section": "From measured condition to remaining life",
+      "asset": "/assets/projects/rescue/research-programme.webp",
+      "width": 1472,
+      "height": 796,
+      "caption": "Mechanical testing, durability experiments and sensing feed the performance model. The final work package uses its reliability estimates to develop design checks and testing requirements.",
+      "alt": "Five-work-package diagram linking bond and shear tests, carbonation and corrosion tests, and sensor selection to performance modelling and reliability-based design guidelines.",
+      "credit": "Numa Bertola, RESCUE project presentation, University of Luxembourg"
+    }
+  ],
+  "ferpecle": [
+    {
+      "asset": "/assets/papers/ferpecle-static-system-fig6.webp",
+      "width": 1550,
+      "height": 1742,
+      "alt": "Elevation, deck cross-section and plan marking the keying, widening and reinforcement zones at Ferpècle.",
+      "caption": "The detail at the abutments is as important as the new deck. It shows how the existing girder ends connect to the supports and where reinforcement continues into the widening.",
+      "credit": "Bertola and Brühwiler (2025), Fig. 6",
+      "section": "How the widened bridge carries load",
+      "source_url": "/papers/ferpecle-static-system/"
+    },
+    {
+      "asset": "/assets/papers/ferpecle-dfos-fig13.webp",
+      "width": 1287,
+      "height": 342,
+      "alt": "Measured strain along each girder under load test LT5 overlaid on predicted profiles for two support conditions.",
+      "caption": "The strain profiles on both girders show the effect of the new support connections during the two-truck test.",
+      "credit": "Fabbricatore and Bertola (2025), Fig. 13",
+      "section": "Checking the supports under truck loads",
+      "source_url": "/papers/ferpecle-dfos/"
+    }
+  ],
+  "uhpfrc": [
+    {
+      "asset": "/assets/papers/swiss-bridge-network-fig2.webp",
+      "width": 1334,
+      "height": 1292,
+      "alt": "Structural diagrams mark UHPFRC layers in green, above a map of the federal roads and intervention sites.",
+      "caption": "Cross-sections locate the UHPFRC on different bridge types. The map shows documented interventions in the Swiss federal road network.",
+      "credit": "Bertola, Küpfer and Brühwiler (2026), Fig. 2",
+      "section": "Which existing bridges can be strengthened?",
+      "source_url": "/papers/swiss-bridge-network/"
+    },
+    {
+      "asset": "/assets/papers/bridge-design-impacts-fig9.webp",
+      "width": 1238,
+      "height": 589,
+      "alt": "Stacked bars break down global warming potential and ecological scarcity points by life-cycle phase for the three bridge designs.",
+      "caption": "The contributions from construction, maintenance and end of life are shown separately for the three bridge designs.",
+      "credit": "Bertola et al. (2021), Fig. 9",
+      "section": "How should UHPFRC be used in a new bridge?",
+      "source_url": "/papers/bridge-design-impacts/"
+    }
+  ],
+  "flore": [
+    {
+      "asset": "/assets/projects/flore/prototype-load-test.webp",
+      "width": 1485,
+      "height": 495,
+      "alt": "Displacement sensors under the prototype, a plan of the four loaded slabs, and a chart comparing measured deflections.",
+      "caption": "The four load positions are marked LT1–LT4. The largest measured deflection was 1.63 mm. The authors note that the stiff loading slab may have concentrated some load towards the supports.",
+      "credit": "Küpfer et al. (2025), Fig. 9",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "section": "Testing the reclaimed floor",
+      "source_url": "/papers/flore-prototype/"
+    },
+    {
+      "asset": "/assets/papers/flore-prototype-fig10.webp",
+      "width": 668,
+      "height": 490,
+      "alt": "Stacked bars comparing emissions from a new reinforced-concrete slab and the FLO:RE floor under different transport assumptions.",
+      "caption": "The prototype uses reclaimed concrete and steel in every reuse scenario. The changing contribution of transport explains much of the difference between the bars.",
+      "credit": "Küpfer et al. (2025), Fig. 10",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "section": "How far can recovered slabs travel?",
+      "source_url": "/papers/flore-prototype/"
+    }
+  ],
+  "nexus": [
+    {
+      "asset": "/assets/papers/bio-cementation-fig5.webp",
+      "width": 1406,
+      "height": 612,
+      "alt": "Three-stage diagram showing bacterial selection, encapsulation and crack sealing in concrete.",
+      "caption": "The research review illustrates how mineral precipitation can seal a concrete crack. The diagram explains the mechanism being investigated in NEXUS.",
+      "credit": "Zendehdel Nobari et al. (2026), Fig. 5, after Lee and Park (2018)",
+      "section": "Bio-based repair of existing cracks",
+      "source_url": "/papers/bio-cementation/"
+    }
+  ],
+  "measurement-system-design": [
+    {
+      "section": "Sensor placement and load-test design",
+      "asset": "/assets/papers/multi-type-sensors-fig6.webp",
+      "width": 1300,
+      "height": 938,
+      "alt": "Plan, elevation and cross-section of the Singapore flyover with locations for measuring strain, deflection and rotation.",
+      "caption": "On the Singapore flyover, the choice of sensor type and position was studied across three truck positions. The same sensor could distinguish different model predictions as the load moved.",
+      "credit": "Bertola et al. (2017), Fig. 6",
+      "source_url": "/papers/multi-type-sensors/#study-findings"
+    },
+    {
+      "section": "What is a monitoring campaign worth?",
+      "asset": "/assets/projects/measurement-system-design/monitoring-cost-example.svg",
+      "width": 620,
+      "height": 413,
+      "alt": "Two descending lines cross zero at monitoring costs of €35,250 and €46,500. Filled circles mark the prices entered for the two plans.",
+      "caption": "In the hypothetical bridge example, Plan A breaks even at €35,250 and Plan B at €46,500. At their quoted prices of €12,000 and €25,000, Plan A yields the larger expected saving (€23,250 versus €21,500).",
+      "credit": "Laboratory VoI applet, two-plan example",
+      "source_url": "/assets/tools/monitoring-value-of-information.html#cost-sensitivity"
     }
   ]
 }

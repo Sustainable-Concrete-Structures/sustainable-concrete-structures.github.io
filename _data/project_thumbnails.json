@@ -1,0 +1,50 @@
+{
+  "ferpecle": {
+    "alt": "Two trucks on Ferpècle Bridge during a load test.",
+    "credit": "Numa Bertola, Ferpècle monitoring project",
+    "source": "https://sites.google.com/view/numabertola/monitoring"
+  },
+  "uhpfrc": {
+    "alt": "The precast UHPFRC span being lifted into place at the Aiguillon railway crossing.",
+    "credit": "Bertola et al. (2022), Fig. 2c",
+    "source": "https://doi.org/10.1617/s11527-022-01931-x",
+    "cc_by": true
+  },
+  "flore": {
+    "alt": "The assembled FLO:RE floor prototype with a person walking on the reclaimed slabs.",
+    "credit": "Küpfer et al. (2025), Fig. 2",
+    "source": "https://doi.org/10.1007/s44150-025-00138-2",
+    "cc_by": true
+  },
+  "brice": {
+    "alt": "Colour-changing patches bonded to a concrete test beam.",
+    "credit": "BriCE project research highlight, 2025–26",
+    "source": "/projects/brice/"
+  },
+  "matters": {
+    "alt": "A paving crew applying an overlay to an existing bridge deck.",
+    "credit": "© Eugen Brühwiler, MATTERS bridge-deck photograph",
+    "source": "/projects/matters/"
+  },
+  "bridgen": {
+    "alt": "O’Neill Bridge over a stream in Québec, a BRIDGEN field site.",
+    "credit": "BRIDGEN project, O’Neill Bridge field-site photograph",
+    "source": "/projects/bridgen/"
+  },
+  "rescue": {
+    "alt": "A worker guiding a recovered concrete slab.",
+    "credit": "Numa Bertola, ERC RESCUE presentation",
+    "source": "/projects/rescue/"
+  },
+  "nexus": {
+    "alt": "Research illustration of carbonate precipitating in a concrete crack.",
+    "credit": "Zendehdel Nobari et al. (2026), Fig. 5, based on Lee and Park",
+    "source": "https://doi.org/10.1016/j.cscm.2026.e06100",
+    "cc_by": true
+  },
+  "measurement-system-design": {
+    "alt": "The Singapore flyover under truck loading at night.",
+    "credit": "Numa Bertola, Singapore flyover load test",
+    "source": "/case-studies/singapore/"
+  }
+}
