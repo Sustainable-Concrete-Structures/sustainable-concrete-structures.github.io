@@ -1,0 +1,10 @@
+<h2 id="publications">Publications</h2>
+<ul>
+{% for slug in page.case_papers %}
+  {% assign paper = site.data.lab_research.papers | where: 'slug', slug | first %}
+  <li><a href="https://doi.org/{{ paper.doi | escape }}">{{ paper.title | escape }}</a> · {{ paper.venue | escape }} ({{ paper.year }}) · <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/#study-findings">Study findings</a></li>
+{% endfor %}
+{% for publication in page.case_external %}
+  <li><a href="{{ publication[1] | escape }}">{{ publication[0] | escape }}</a></li>
+{% endfor %}
+</ul>

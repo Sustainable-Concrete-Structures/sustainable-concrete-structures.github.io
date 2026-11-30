@@ -5,6 +5,8 @@ description: "Exeter, United Kingdom · 2017"
 permalink: /case-studies/exeter/
 case_order: 3
 case_summary: "Testing whether information about the hydraulic supports could change a reserve-capacity assessment."
+case_groups: ["Monitoring"]
+case_papers: ["load-test-value","multi-criteria-load-testing","sparse-measurement-outliers","validate-sensor-placement"]
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
@@ -18,9 +20,8 @@ Hydraulic jacks influence how this 17.3 m movable bridge carries traffic when cl
 
 **What the decision study showed.** A load test can improve estimates of stiffness while leaving uncertainty about ultimate resistance. The team compared the value of candidate sensor layouts against the decisions an owner could change after testing.
 
-## Further reading
+{% include case_publications.html %}
 
-- [Value of load-test information]({{ '/papers/load-test-value/' | relative_url }})
-- [Comparing sensor layouts]({{ '/papers/multi-criteria-load-testing/' | relative_url }})
-- [Screening sparse measurements]({{ '/papers/sparse-measurement-outliers/' | relative_url }})
+## Project resources
+
 - [Original monitoring record and figures](https://sites.google.com/view/numabertola/monitoring#:~:text=Exeter%20Bascule%20Bridge)

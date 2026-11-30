@@ -5,6 +5,9 @@ description: "Montreux, Switzerland · 2021"
 permalink: /case-studies/chaumeny/
 case_order: 4
 case_summary: "Joining precast UHPFRC elements into a 22.5 m pedestrian crossing with a 9 m cantilever staircase."
+case_groups: ["UHPFRC new design"]
+case_papers: []
+case_external: [["Design and construction of the “Chaumény” footbridge in posttensioned UHPFRC","https://doi.org/10.2749/prague.2022.0285"]]
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
@@ -18,7 +21,8 @@ A crossing over the railway required a slender structure that could be assembled
 
 **Engineering contribution.** Numa Bertola analysed the pier and checked the structural design and installation stages.
 
-## Further reading
+{% include case_publications.html %}
 
-- [Design and construction paper](https://doi.org/10.2749/prague.2022.0285)
+## Project resources
+
 - [Original project record and photographs](https://sites.google.com/view/numabertola/consultancy#:~:text=Chaumeny%20footbridge)

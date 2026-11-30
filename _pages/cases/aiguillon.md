@@ -5,6 +5,9 @@ description: "Switzerland · 2021"
 permalink: /case-studies/aiguillon/
 case_order: 5
 case_summary: "Testing the cast joint between two precast UHPFRC elements before installing a railway bridge during a short closure."
+case_groups: ["UHPFRC new design"]
+case_papers: ["uhpfrc-keying-joint"]
+case_external: [["Short span UHPFRC railway bridge in Switzerland – From design to implementation","https://doi.org/10.2749/prague.2022.0277"]]
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
@@ -18,8 +21,8 @@ Limited access and clearance above the road constrained the depth and installati
 
 **What the experiment checked.** The team tested the cast UHPFRC keying joint at full scale at EPFL to verify how it transferred load between the elements. Numa Bertola contributed to the joint design, laboratory experiment and installation checks.
 
-## Further reading
+{% include case_publications.html %}
 
-- [Full-scale joint experiment]({{ '/papers/uhpfrc-keying-joint/' | relative_url }})
-- [Bridge design and installation paper](https://doi.org/10.2749/prague.2022.0277)
+## Project resources
+
 - [Original project record and photographs](https://sites.google.com/view/numabertola/consultancy#:~:text=Aiguillon%20railway%20bridge)
