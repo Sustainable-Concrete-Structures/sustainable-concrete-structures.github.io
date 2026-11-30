@@ -1,25 +1,49 @@
 ---
 layout: page
-permalink: /publications/
 title: Publications
-description: Selected papers on bridge assessment, strengthening and concrete reuse.
+permalink: /publications/
 nav: true
 nav_order: 3
+description: Journal articles by Numa Bertola, including work from earlier appointments.
 ---
 
-<!-- _pages/publications.md -->
-
-<!-- Bibsearch Feature -->
-
-{% include bib_search.liquid %}
-
-<div class="publications">
-
-{% bibliography %}
-
+<p><a href="https://scholar.google.com/citations?user=tbWJkVsAAAAJ">Google Scholar</a> · <a href="{{ '/projects/' | relative_url }}">Browse by project</a></p>
+<label for="paper-search">Search by title, author, journal or year</label><br>
+<input id="paper-search" type="search" style="width:100%;padding:.5rem" placeholder="e.g. load testing">
+<p role="status" id="result-count"></p>
+<div id="journal-list">
+{% assign kinds = 'Journal paper,Editorial' | split: ',' %}
+{% for kind in kinds %}<section data-kind>
+<h2>{% if kind == 'Editorial' %}Editorial{% else %}Journal papers{% endif %}</h2>
+{% for paper in site.data.lab_research.papers %}{% if paper.kind == kind %}{% include lab_paper_row.html %}{% endif %}{% endfor %}
+</section>{% endfor %}
 </div>
+<script>
+(() => {
+  const input = document.getElementById('paper-search');
+  const sections = document.querySelectorAll('#journal-list [data-kind]');
+  function filter() {
+    const terms = input.value.toLocaleLowerCase().trim().split(/\s+/);
+    let count = 0;
+    for (const section of sections) {
+      let matches = 0;
+      for (const row of section.querySelectorAll('article')) {
+        const text = row.textContent.toLocaleLowerCase();
+        row.hidden = !terms.every(term => text.includes(term));
+        if (!row.hidden) matches++;
+      }
+      section.hidden = matches === 0;
+      count += matches;
+    }
+    document.getElementById('result-count').textContent = count + (count === 1 ? ' publication' : ' publications');
+  }
+  input.addEventListener('input', filter);
+  filter();
+})();
+</script>
 
 ## Recent journal articles by group members
+
 
 This list looks up the latest journal articles indexed under the ORCID IDs on the People page. It can include work from earlier appointments.
 

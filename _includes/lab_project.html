@@ -2,6 +2,8 @@
 <p><a href="{{ '/projects/' | relative_url }}">← All projects</a></p>
 <p>{{ project.description | escape }}</p>
 {% if project.url != empty %}<p><a href="{{ project.url }}">{% if project.slug == 'flore' %}Open the EPFL floor calculator{% else %}Project website{% endif %}</a></p>{% endif %}
+{% if project.slug == 'uhpfrc' %}<p><a href="{{ '/assets/tools/uhpfrc-assessment.html' | relative_url }}">Open the UHPFRC bridge network assessment tool</a></p>{% endif %}
+{% if project.slug == 'bridgen' %}<p><a href="{{ '/assets/projects/bridgen/' | relative_url }}">Explore BRIDGEN research, case studies and team</a></p>{% endif %}
 {% for link in project.links %}<p><a href="{{ link.url }}">{{ link.title | escape }}</a></p>{% endfor %}
 {% if project.slug == 'ferpecle' %}{% include lab_photo_ferpecle.html %}{% endif %}
 {% if project.slug == 'flore' %}{% include lab_photo_flore.html %}{% endif %}

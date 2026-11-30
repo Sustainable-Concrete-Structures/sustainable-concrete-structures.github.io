@@ -9,6 +9,7 @@
 {% if paper.projects contains project.slug or paper.background contains project.slug %}
 <a href="{{ '/projects/' | relative_url }}{{ project.slug }}/">{{ project.name }}{% if paper.background contains project.slug %} (related research){% endif %}</a> &nbsp;
 {% endif %}{% endfor %}
+{% if paper.slug == 'swiss-bridge-network' %}<p><a href="{{ '/assets/tools/uhpfrc-assessment.html' | relative_url }}">Open the UHPFRC bridge network assessment tool</a></p>{% endif %}
 <h2 id="applet" style="margin-top:1.5rem">{{ paper.applet | escape }}</h2>
 {% include lab_applet.html %}
 <p style="margin-top:1.5rem"><a href="applet.html" download="{{ paper.slug }}.html">Download applet source (HTML)</a> · <a href="{{ '/publications/' | relative_url }}">All journal papers</a></p>

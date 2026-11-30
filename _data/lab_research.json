@@ -49,8 +49,13 @@
       "name": "BRIDGEN",
       "slug": "bridgen",
       "description": "BRIDGEN combines distributed fibre-optic monitoring, structural models and UHPFRC strengthening to extend the service lives of existing bridges. The University of Luxembourg leads the FNR–FRQ project.",
-      "url": "https://www.fnr.lu/final-results-2025-core-call/",
-      "links": []
+      "url": "",
+      "links": [
+        {
+          "title": "FNR CORE 2025 funding decision",
+          "url": "https://www.fnr.lu/final-results-2025-core-call/"
+        }
+      ]
     },
     {
       "name": "RESCUE",
@@ -192,7 +197,8 @@
         "20 km": 6.2,
         "100 km": 12,
         "140 km": 14.9
-      }
+      },
+      "original_applet": "https://flore.epfl.ch/"
     },
     {
       "authors": "F Fabbricatore, N Bertola",
