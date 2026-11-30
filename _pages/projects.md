@@ -63,6 +63,7 @@ description: Funded projects and research themes in concrete assessment, strengt
         {% if thumbnail %}<img src="{{ '/assets/projects/thumbnails/' | relative_url }}{{ project.slug }}.webp" width="360" height="240" loading="lazy" decoding="async" alt="{{ thumbnail.alt | escape }}">{% endif %}
         <h3 id="{{ project.slug | escape }}-title">{{ project.research_title | default: project.name | escape }} <span aria-hidden="true">→</span></h3>
       </div>
+      {% if project.period %}{% include lab_project_period.html period=project.period compact=true %}{% endif %}
       <p>{{ project.description | escape }}</p>
     </a>
     {% if project.funding %}

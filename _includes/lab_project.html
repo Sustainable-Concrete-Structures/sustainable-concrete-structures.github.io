@@ -6,6 +6,7 @@
 <p><a href="{{ '/research/' | relative_url }}#research-themes">← Research themes</a></p>
 {% endif %}
 {% if project.profile.title %}<h2>{{ project.profile.title | escape }}</h2>{% endif %}
+{% if project.period %}{% include lab_project_period.html period=project.period %}{% endif %}
 <p>{{ project.description | escape }}</p>
 {% if project.funding %}
 <section aria-labelledby="funding">

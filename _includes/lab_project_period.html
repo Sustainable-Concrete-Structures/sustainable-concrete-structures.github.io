@@ -1,0 +1,7 @@
+{% assign period = include.period %}
+{% assign start_precision = period.start | size %}
+{% assign format = '%-d %B %Y' %}
+{% if include.compact %}{% assign format = '%b %Y' %}{% endif %}
+<p class="lab-project-period"><strong>{{ period.label | default: 'Project period' | escape }}</strong><br>
+  <time datetime="{{ period.start | escape }}">{% if start_precision == 4 %}{{ period.start }}{% else %}{{ period.start | date: format }}{% endif %}</time> – <time datetime="{{ period.end | escape }}">{% if start_precision == 4 %}{{ period.end }}{% else %}{{ period.end | date: format }}{% endif %}</time>{% unless include.compact %}{% if period.months %} ({{ period.months }} months){% endif %}{% endunless %}
+</p>

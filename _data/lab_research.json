@@ -56,6 +56,10 @@
         {
           "title": "Calculator source on GitHub",
           "url": "https://github.com/EPFL-ENAC/sxl-recrete-prognosis"
+        },
+        {
+          "title": "Prototype unveiling at the Smart Living Lab",
+          "url": "https://www.smartlivinglab.ch/en/vernissage-flore/"
         }
       ],
       "profile": {
@@ -71,6 +75,12 @@
           [
             "How far can recovered slabs travel?",
             "Transport accounted for roughly two-thirds of the prototype’s upfront carbon footprint when donor materials travelled 140 km. The study estimated 4.8 kg CO₂e/m² for on-site reuse, 6.2 at 20 km and 14.9 at 140 km, against 75 kg CO₂e/m² for the new flat slab."
+          ]
+        ],
+        "facts": [
+          [
+            "FLO:RE prototype unveiling",
+            "14 November 2023 in Fribourg, Switzerland"
           ]
         ]
       },
@@ -96,6 +106,12 @@
             "https://doi.org/10.1007/s44150-025-00138-2"
           ]
         ]
+      },
+      "period": {
+        "label": "RE:CRETE Prognosis funding period",
+        "start": "2022-07-01",
+        "end": "2024-06-30",
+        "months": 24
       }
     },
     {
@@ -120,10 +136,6 @@
       "profile": {
         "title": "Novel Concrete Bridge Spatially Distributed Monitoring Through Chromatic Liquid Crystal Elastomers",
         "facts": [
-          [
-            "Duration",
-            "1 July 2025 to 30 June 2029 (48 months, scheduled)"
-          ],
           [
             "Research groups",
             "Sustainable Concrete Structures and Experimental Soft Matter Physics, University of Luxembourg."
@@ -188,6 +200,11 @@
             "https://www.uni.lu/fstm-en/research-projects/novel-concrete-bridge-spatially-distributed-monitoring-through-chromatic-liquid-crystal-elastomers-brice/"
           ]
         ]
+      },
+      "period": {
+        "start": "2025-07-01",
+        "end": "2029-06-30",
+        "months": 48
       }
     },
     {
@@ -205,10 +222,6 @@
       "profile": {
         "title": "Materials and Technologies for Enduring, Resilient, and Sustainable Transport Infrastructure",
         "facts": [
-          [
-            "Duration",
-            "1 October 2026 to 30 September 2030 (48 months)"
-          ],
           [
             "Consortium",
             "AIT Austrian Institute of Technology coordinates 22 organisations. Four demonstrators cover Austria, France, Germany and Hungary."
@@ -281,6 +294,11 @@
             "https://cordis.europa.eu/project/id/101319000"
           ]
         ]
+      },
+      "period": {
+        "start": "2026-10-01",
+        "end": "2030-09-30",
+        "months": 48
       }
     },
     {
@@ -292,10 +310,6 @@
       "profile": {
         "title": "Extending bridge life with monitoring and a regenerative strengthening technology",
         "facts": [
-          [
-            "Duration",
-            "36 months planned"
-          ],
           [
             "Partners",
             "University of Luxembourg and Université Laval, Québec, Canada."
@@ -370,8 +384,17 @@
           [
             "Québec–Luxembourg joint award announcement",
             "https://frq.gouv.qc.ca/deux-projets-de-recherche-quebec-luxembourg-finances-pour-renforcer-la-collaboration-scientifique-autour-de-grands-defis-de-societe/"
+          ],
+          [
+            "Project dates at Université Laval",
+            "https://luca-sorelli.fsg.ulaval.ca/recherche"
           ]
         ]
+      },
+      "period": {
+        "start": "2026-04-01",
+        "end": "2029-03-31",
+        "months": 36
       }
     },
     {
@@ -383,10 +406,6 @@
       "profile": {
         "title": "Reusing Concrete Elements for Sustainable and Circular Built Environment",
         "facts": [
-          [
-            "Duration",
-            "1 March 2027 to 29 February 2032"
-          ],
           [
             "Principal investigator",
             "Prof. Numa Bertola, University of Luxembourg"
@@ -429,6 +448,11 @@
             "https://cordis.europa.eu/project/id/101299827"
           ]
         ]
+      },
+      "period": {
+        "start": "2027-03-01",
+        "end": "2032-02-29",
+        "months": 60
       }
     },
     {
@@ -483,6 +507,11 @@
             "https://gouvernement.lu/en/actualites/toutes_actualites/communiques/2025/07-juillet/25-obertin-wilmes-convention.html"
           ]
         ]
+      },
+      "period": {
+        "label": "Climate Nexus convention period",
+        "start": "2025",
+        "end": "2030"
       }
     },
     {
