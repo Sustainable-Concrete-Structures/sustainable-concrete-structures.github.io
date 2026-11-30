@@ -65,7 +65,7 @@ description: Department of Engineering · University of Luxembourg
   </article>
 </div>
 
-<h2>When to intervene</h2>
+<h2>Regenerative maintenance of civil infrastructure</h2>
 <figure class="lab-home-framework">
   <a href="{{ '/assets/research/regenerative-engineering-framework.webp' | relative_url }}"><img src="{{ '/assets/research/regenerative-engineering-framework.webp' | relative_url }}" width="914" height="400" alt="Structural performance over time. A green curve rises after strengthening and carries on to deconstruction and a second life. A dashed purple curve tracks successive maintenance interventions to demolition." loading="lazy"></a>
   <figcaption>Measurements help identify what governs performance as a structure ages. Strengthening can restore capacity before the safety limit is reached. At deconstruction, suitable elements can enter a second service life. The curves illustrate these possible paths. Figure from the laboratory’s research overview.</figcaption>
