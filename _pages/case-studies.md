@@ -18,6 +18,8 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
 {% for item in cases %}
   {% if item.case_groups contains group %}
   <article style="padding:1rem;border:1px solid #84939788;border-radius:.35rem">
+    {% assign thumbnail = item.case_image %}{% unless thumbnail contains '://' %}{% assign thumbnail = thumbnail | relative_url %}{% endunless %}
+    <a href="{{ item.url | relative_url }}" aria-label="{{ item.title | escape }}"><img src="{{ thumbnail | escape }}" alt="" loading="lazy" style="display:block;width:100%;height:10rem;object-fit:contain;background:#f7f7f7;margin-bottom:.75rem" /></a>
     <small>{{ item.description | escape }}</small>
     <h3 style="font-size:1.3rem;margin:.35rem 0"><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
     <p style="margin:0 0 .5rem">{{ item.case_summary | escape }}</p>

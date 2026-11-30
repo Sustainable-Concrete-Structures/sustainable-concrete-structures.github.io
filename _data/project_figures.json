@@ -1,0 +1,40 @@
+{
+  "bridgen": [
+    {
+      "number": 1,
+      "section": "Monitoring for intervention design",
+      "asset": "/assets/projects/bridgen/management-framework.webp",
+      "caption": "Monitoring, diagnostics, intervention design and validation form the four stages of the proposed bridge-management framework.",
+      "alt": "Four stages of bridge management, from inspection with sensors to validation of the intervention.",
+      "width": 1154,
+      "height": 270
+    },
+    {
+      "number": 2,
+      "section": "Full-scale bridge studies",
+      "asset": "/assets/projects/bridgen/field-bridges.webp",
+      "caption": "Ferpècle Bridge in Switzerland and O’Neill Bridge in Québec, the two field cases identified in the proposal.",
+      "alt": "Deck and underside photographs of Ferpècle and O’Neill bridges, with the intervention area, sensing cable and structural damage indicated.",
+      "width": 1335,
+      "height": 710
+    },
+    {
+      "number": 3,
+      "section": "Project targets",
+      "asset": "/assets/projects/bridgen/intervention-comparison.webp",
+      "caption": "The proposal compares UHP-FRCM strengthening with bridge replacement and illustrates the expected reduction in construction emissions.",
+      "alt": "Cross-sections of a strengthened and a replacement bridge above a chart of estimated construction emissions by material.",
+      "width": 1335,
+      "height": 868
+    },
+    {
+      "number": 4,
+      "section": "Strengthening the underside of a member",
+      "asset": "/assets/projects/bridgen/research-framework.webp",
+      "caption": "Bridge examination and monitoring inform the intervention design. Material testing feeds into the design, and measurements after strengthening are used to validate it.",
+      "alt": "Flowchart linking bridge examination, sensor selection, model updating and UHP-FRCM development to intervention design and validation.",
+      "width": 1333,
+      "height": 565
+    }
+  ]
+}

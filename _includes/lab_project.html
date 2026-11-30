@@ -1,4 +1,5 @@
 {% assign project = page.record %}
+{% assign project_figures = site.data.project_figures[project.slug] %}
 <p><a href="{{ '/projects/' | relative_url }}">← All projects</a></p>
 {% if project.profile %}<h2>{{ project.profile.title | escape }}</h2>{% endif %}
 <p>{{ project.description | escape }}</p>
@@ -9,6 +10,14 @@
 <h2>Research programme</h2>
 {% for section in project.profile.sections %}
   <h3>{{ section[0] | escape }}</h3><p>{{ section[1] | escape }}</p>
+  {% for figure in project_figures %}
+    {% if figure.section == section[0] %}
+      <figure style="margin:1rem 0 1.8rem">
+        <a href="{{ figure.asset | relative_url }}"><img src="{{ figure.asset | relative_url }}" alt="{{ figure.alt | escape }}" width="{{ figure.width }}" height="{{ figure.height }}" loading="lazy" style="display:block;width:100%;height:auto"></a>
+        <figcaption><small>{{ figure.caption | escape }} <span>{{ project.name | escape }} project description, Fig. {{ figure.number }}.</span></small></figcaption>
+      </figure>
+    {% endif %}
+  {% endfor %}
 {% endfor %}
 {% if project.profile.team %}
 <h2>Project team</h2>

@@ -1,11 +1,30 @@
+{% assign evidence = site.data.paper_evidence[paper.slug] %}
 <section id="study-findings" aria-labelledby="study-findings-title">
   <h2 id="study-findings-title">Study findings</h2>
   <h3>Research gap</h3>
   <p>{{ paper.study.gap | escape }}</p>
   <h3>Study contributions</h3>
   <p>{{ paper.study.contributions | escape }}</p>
+  {% if evidence.methodology %}
+  <h3 id="methodology">Methodology</h3>
+  <p>{{ evidence.methodology | escape }}</p>
+  {% endif %}
   <h3>Application case study</h3>
   <p>{{ paper.study.case_study | escape }}</p>
   <h3>Main findings</h3>
   <p>{{ paper.study.findings | escape }}</p>
+  {% for figure in evidence.figures %}
+    <figure style="margin:1.5rem 0 2rem">
+      {% if figure.asset %}
+      {% assign figure_url = figure.asset | relative_url %}
+      <a href="{{ figure_url | escape }}" aria-label="Enlarge {{ figure.label | escape }}">
+        <img src="{{ figure_url | escape }}" alt="{{ figure.alt | escape }}" width="{{ figure.width }}" height="{{ figure.height }}" loading="lazy" style="display:block;max-width:100%;width:auto;height:auto;max-height:44rem;margin:0 auto">
+      </a>
+      {% endif %}
+      <figcaption style="margin-top:.6rem"><strong>{{ figure.label | escape }}.</strong> {{ figure.caption | escape }}
+        {% if figure.credit %}{{ figure.credit | escape }}{% endif %}
+        {% if figure.source %}<a href="{{ figure.source | escape }}">View the original figure</a>{% else %}<a href="https://doi.org/{{ paper.doi | escape }}">Source article</a>{% endif %}
+      </figcaption>
+    </figure>
+  {% endfor %}
 </section>

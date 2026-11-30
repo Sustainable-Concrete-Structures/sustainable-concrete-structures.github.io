@@ -8,14 +8,15 @@ case_summary: "Joining precast UHPFRC elements into a 22.5 m pedestrian crossing
 case_groups: ["UHPFRC new design"]
 case_papers: []
 case_external: [["Design and construction of the “Chaumény” footbridge in posttensioned UHPFRC","https://doi.org/10.2749/prague.2022.0285"]]
+case_image: "/assets/cases/chaumeny.webp"
+case_alt: "The cantilevered staircase and UHPFRC parapets of the Chaumény Footbridge."
+case_credit: "Chaumény Footbridge conference project photograph"
+case_source: "https://doi.org/10.2749/prague.2022.0285"
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
-<figure>
-  <img src="{{ '/assets/cases/chaumeny.webp' | relative_url }}" alt="The cantilevered stair and parapets of the Chaumény Footbridge" style="width:100%;max-height:30rem;object-fit:contain" />
-  <figcaption>The cantilevered stair and parapets of the Chaumény Footbridge.</figcaption>
-</figure>
+{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
 A crossing over the railway required a slender structure that could be assembled on site. Post-tensioning joined precast UHPFRC elements into a continuous trough girder. A pier supports both the crossing and its cantilever staircase.
 

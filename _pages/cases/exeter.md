@@ -7,14 +7,16 @@ case_order: 3
 case_summary: "Testing whether information about the hydraulic supports could change a reserve-capacity assessment."
 case_groups: ["Monitoring"]
 case_papers: ["load-test-value","multi-criteria-load-testing","sparse-measurement-outliers","validate-sensor-placement"]
+case_image: "/assets/cases/exeter.webp"
+case_alt: "Bridge elevation and night-time truck load test on the Exeter Bascule Bridge."
+case_credit: "Bertola, Proverbio and Smith · Fig. 8"
+case_source: "https://doi.org/10.3389/fbuil.2020.00065"
+case_license: "CC BY 4.0"
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
-<figure>
-  <img src="{{ '/assets/cases/exeter.webp' | relative_url }}" alt="Bridge elevation and night-time load test, adapted from Bertola, Proverbio and Smith (2020), CC BY 4.0" style="width:100%;max-height:30rem;object-fit:contain" />
-  <figcaption>Bridge elevation and night-time load test, adapted from Bertola, Proverbio and Smith (2020), CC BY 4.0.</figcaption>
-</figure>
+{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
 Hydraulic jacks influence how this 17.3 m movable bridge carries traffic when closed. Researchers positioned a truck at five locations and measured strain in the steelwork and deflection at the girder. The responses helped identify the contribution of the jacks to the bridge’s stiffness.
 

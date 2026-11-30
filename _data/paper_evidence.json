@@ -1,0 +1,397 @@
+{
+  "air-bubble-entrainment": {
+    "methodology": "The authors filmed a vertical planar water jet at high speed near the onset of air entrainment. They tracked individual bubbles frame by frame to classify how they formed, broke apart and interacted at different impact velocities.",
+    "figures": [
+      {
+        "label": "Figure 6",
+        "caption": "At an impact velocity of 1.26 m/s, an initially unstable bubble broke into several smaller bubbles within 58 milliseconds. The sequence illustrates the explosive breakup mechanism identified in the experiments.",
+        "alt": "Six high-speed images follow one unstable bubble as it breaks into smaller bubbles.",
+        "source": "https://staff.civil.uq.edu.au/h.chanson/reprints/Bertola_et_al_jfe_2018.pdf#page=5"
+      }
+    ]
+  },
+  "bio-cementation": {
+    "methodology": "The review compiled experiments and field applications of microbially induced calcium carbonate precipitation in soils, rock and cement-based materials. It compared strength and permeability against carbonate content and examined how treatment conditions, mineral distribution and exposure affected performance.",
+    "figures": [
+      {
+        "asset": "/assets/papers/bio-cementation-fig2.webp",
+        "label": "Figure 2",
+        "caption": "Tests on treated sands generally show higher strength with increasing carbonate content, but the spread at comparable contents highlights the importance of where the mineral forms.",
+        "alt": "Published sand experiments plotting unconfined compressive strength against calcium carbonate content.",
+        "width": 905,
+        "height": 579
+      }
+    ]
+  },
+  "bridge-design-impacts": {
+    "methodology": "The authors evaluated reinforced-concrete, timber–UHPFRC and full-UHPFRC alternatives for the same Swiss crossing. They calculated global warming potential and ecological scarcity points for construction, scheduled maintenance and end-of-life processes, then varied the service duration.",
+    "figures": [
+      {
+        "asset": "/assets/papers/bridge-design-impacts-fig9.webp",
+        "label": "Figure 9",
+        "caption": "Across the assumed service life, the timber–UHPFRC design had 34% lower global warming potential than the reinforced-concrete design and 6% lower than the full-UHPFRC design.",
+        "alt": "Stacked bars break down global warming potential and ecological scarcity points by life-cycle phase for the three bridge designs.",
+        "width": 1238,
+        "height": 589
+      }
+    ]
+  },
+  "bridge-load-testing-review": {
+    "methodology": "The authors compared national bridge-assessment practices, load-testing codes and technical committee guidance with examples of diagnostic and proof tests. They used those comparisons to identify common research needs in sensing, model updating and decisions about when to stop a test.",
+    "figures": [
+      {
+        "asset": "/assets/papers/bridge-load-testing-review-fig19.webp",
+        "label": "Figure 19",
+        "caption": "At Ferpècle, strains recorded continuously along the girders during a truck test illustrate how distributed sensing can relate a whole-bridge load case to local responses.",
+        "alt": "Truck placement, bridge elevation and cross-section, and distributed strain measurements from the Ferpècle load test.",
+        "width": 654,
+        "height": 917
+      }
+    ]
+  },
+  "cut-slab-floors": {
+    "methodology": "The authors generated and structurally checked 20,280 combinations of donor slabs and receiving floors for two designs using cut concrete pieces. A life-cycle assessment compared their upfront greenhouse-gas emissions with those of a new reinforced-concrete flat slab, varying transport distances and the source of the steel girders.",
+    "figures": [
+      {
+        "asset": "/assets/papers/cut-slab-floors-fig12.webp",
+        "label": "Figure 12",
+        "caption": "Reusing the steel girders as well as the concrete pieces increased carbon savings, while transporting the recovered concrete 100 km reduced those savings.",
+        "alt": "Two plots show reductions in global warming potential versus new floor span for four transport and girder-reuse scenarios.",
+        "width": 1326,
+        "height": 1233
+      }
+    ]
+  },
+  "data-informed-examination": {
+    "methodology": "For the Girarde Bridge, the authors compared competing finite-element models against measured static deflections and natural frequencies, using error-domain model falsification to eliminate incompatible combinations. They then used the surviving models and historical design rules to infer reinforcement for the safety assessment.",
+    "figures": [
+      {
+        "asset": "/assets/papers/data-informed-examination-fig13.webp",
+        "label": "Figure 13",
+        "caption": "Only the combined static and dynamic tests narrowed the surviving models to a hollow section with no rotational restraint at the supports.",
+        "alt": "Parallel-coordinate diagram showing surviving combinations of section type, support stiffness and material properties for static, dynamic and combined tests.",
+        "width": 1197,
+        "height": 417
+      }
+    ]
+  },
+  "early-age-uhpfrc": {
+    "methodology": "Embedded transducers alternated between transmitting ultrasonic pulses and listening for acoustic emissions in a UHPFRC beam during its first 20 days. The authors inferred dynamic stiffness from wave travel times and compared changes in the passive signals with temperature and published shrinkage measurements.",
+    "figures": [
+      {
+        "asset": "/assets/papers/early-age-uhpfrc-fig13.webp",
+        "label": "Figure 13",
+        "caption": "Across sensor paths, the distribution of estimated dynamic modulus shifts towards higher stiffness between two days and about seventeen days, while spatial variability persists.",
+        "alt": "Four histograms of estimated dynamic modulus from 48 to 400 hours, with mean stiffness marked.",
+        "width": 1419,
+        "height": 888
+      }
+    ]
+  },
+  "excavation-back-analysis": {
+    "methodology": "Using finite-element predictions, the authors ranked eight inclinometers by the joint entropy of their wall-deflection readings across excavation stages. They checked the ranking against error-domain model falsification using measured deflections and 20,000 sampled combinations of four soil parameters.",
+    "figures": [
+      {
+        "asset": "/assets/papers/excavation-back-analysis-fig8.webp",
+        "label": "Figure 8",
+        "caption": "Adding inclinometer 10 to inclinometer 4 raised joint entropy from about 2.5 to 3.5, while the best subsequent additions yielded progressively less information.",
+        "alt": "Maximum joint entropy plotted against the number of inclinometers, with the selected grouping identified at each point.",
+        "width": 787,
+        "height": 727
+      }
+    ]
+  },
+  "ferpecle-dfos": {
+    "methodology": "During five static truck-load configurations at Ferpècle, distributed fibre-optic sensors recorded longitudinal strains on both girders. The team used the strain profiles to evaluate transverse load sharing and support restraint, then checked calculated deflections against displacement transducers.",
+    "figures": [
+      {
+        "asset": "/assets/papers/ferpecle-dfos-fig13.webp",
+        "label": "Figure 13",
+        "caption": "With two trucks near midspan, the measured strain profiles on both girders follow the fixed-ended beam prediction more closely than the simply supported prediction.",
+        "alt": "Measured strain along each girder under load test LT5 overlaid on predicted profiles for two support conditions.",
+        "width": 1287,
+        "height": 342
+      }
+    ]
+  },
+  "ferpecle-static-system": {
+    "methodology": "The designers used structural models to size the UHPFRC support connections and checked the change in restraint using load tests before and after strengthening. They also compared the intervention with bridge replacement through environmental and life-cycle cost assessments.",
+    "figures": [
+      {
+        "asset": "/assets/papers/ferpecle-static-system-fig13.webp",
+        "label": "Figure 13",
+        "caption": "At Ferpècle, strengthening instead of replacing the bridge reduced the estimated carbon footprint by 55% and life-cycle costs by 42%.",
+        "alt": "Paired stacked bars comparing global warming potential and cost for a replacement bridge and the UHPFRC intervention.",
+        "width": 1333,
+        "height": 593
+      }
+    ]
+  },
+  "flore-prototype": {
+    "methodology": "The team assembled a 30 m² floor from reclaimed steel profiles and four saw-cut concrete slabs, tested the reclaimed materials and measured slab deflections under service-level loads. A life-cycle assessment compared the floor with a new reinforced-concrete flat slab under several transport assumptions.",
+    "figures": [
+      {
+        "asset": "/assets/papers/flore-prototype-fig10.webp",
+        "label": "Figure 10",
+        "caption": "Across the transport scenarios, the reused floor has a smaller upfront carbon footprint than the reference flat slab, whose largest contribution comes from new materials.",
+        "alt": "Stacked bars comparing emissions from a new reinforced-concrete slab and the FLO:RE floor under different transport assumptions.",
+        "width": 668,
+        "height": 490
+      }
+    ]
+  },
+  "load-test-value": {
+    "methodology": "The authors modelled how different sensor layouts and static load tests could change reserve-capacity estimates for the Exeter Bascule Bridge at serviceability and ultimate limit states. Successive levels of approximation compared the expected savings from avoiding an intervention with the cost of each monitoring scenario.",
+    "figures": [
+      {
+        "asset": "/assets/papers/load-test-value-fig13.webp",
+        "label": "Figure 13",
+        "caption": "At Exeter, more measurements narrowed the range in which the monitoring decision was uncertain, but barely changed the benefit–cost threshold needed to justify testing for serviceability.",
+        "alt": "Benefit–cost thresholds for serviceability and ultimate limit states under low-cost, equal-weight and high-information monitoring scenarios.",
+        "width": 1229,
+        "height": 573
+      }
+    ]
+  },
+  "measurement-point-selection": {
+    "methodology": "After screening excavation-wall measurements for outliers, the authors used a hierarchical search based on joint entropy to select inclinometer readings for error-domain model falsification. They compared predicted information gain with the proportion of candidate models eliminated by the observed readings.",
+    "figures": [
+      {
+        "asset": "/assets/papers/measurement-point-selection-fig11.webp",
+        "label": "Figure 11",
+        "caption": "As the number of readings increased, even the most informative individual point lost both predicted entropy and observed ability to eliminate candidate models.",
+        "alt": "Two curves show information entropy and model falsification performance against the number of measurements.",
+        "width": 735,
+        "height": 933
+      }
+    ]
+  },
+  "monitoring-information-gain": {
+    "methodology": "The authors recalculated structural checks for the Crêt de l’Anneau Bridge using static load tests, three years of strain records, weigh-in-motion data and non-destructive material tests, individually and in combination. They ranked the techniques under several definitions of information gain, including correction of initially insufficient checks and changes in critical checks.",
+    "figures": [
+      {
+        "asset": "/assets/papers/monitoring-information-gain-fig9.webp",
+        "label": "Figure 9",
+        "caption": "A different technique improved each critical check: weigh-in-motion informed support flexure, long-term strain monitoring informed rebar fatigue, and load testing informed slab deflection.",
+        "alt": "Three plots compare the degree of compliance for support flexure, transverse rebar fatigue and slab deflection across five monitoring scenarios.",
+        "width": 1284,
+        "height": 390
+      }
+    ]
+  },
+  "monitoring-information-value": {
+    "methodology": "A pre-posterior analysis propagated possible monitoring outcomes into bridge safety checks, and a decision tree compared the expected costs of monitoring and intervention. Predictions for four techniques were then checked against the compliance values obtained after monitoring the bridge.",
+    "figures": [
+      {
+        "asset": "/assets/papers/monitoring-information-value-fig15.webp",
+        "label": "Figure 15",
+        "caption": "Across the bridge checks, the four techniques together were predicted to raise the mean degree of compliance by 19%, with different techniques contributing to different limit states.",
+        "alt": "Bar charts compare expected degrees of compliance and percentage improvements for monitoring choices across serviceability, fatigue and ultimate checks.",
+        "width": 1089,
+        "height": 468
+      },
+      {
+        "asset": "/assets/papers/monitoring-information-value-fig16.webp",
+        "label": "Figure 16",
+        "caption": "The measured outcomes raised the mean degree of compliance by 36% and brought both previously insufficient fatigue checks above one.",
+        "alt": "Paired bars show the degrees of compliance before and after monitoring, with a line marking the threshold of one.",
+        "width": 1017,
+        "height": 546
+      }
+    ]
+  },
+  "multi-criteria-load-testing": {
+    "methodology": "For the Exeter Bascule Bridge, the authors scored combinations of sensors and load tests on information gain, cost, installation, outlier detection and resilience to sensor failure. They ranked the alternatives using SMAA-PROMETHEE under different asset-manager preferences.",
+    "figures": [
+      {
+        "asset": "/assets/papers/multi-criteria-load-testing-fig9.webp",
+        "label": "Figure 9",
+        "caption": "Changing the asset manager’s priorities changed both the number and placement of sensors, with the two low-cost settings favouring three or four sensors and five load tests.",
+        "alt": "Five plans of the Exeter Bascule Bridge show recommended strain-gauge and deflection-target locations for five preference settings.",
+        "width": 797,
+        "height": 1320
+      }
+    ]
+  },
+  "multi-type-sensors": {
+    "methodology": "For a Singapore flyover, the authors simulated three truck-load positions and the responses of three types of sensors. A hierarchical search ranked sensor locations by the joint entropy of their predictions across load tests, accounting for information shared between tests.",
+    "figures": [
+      {
+        "asset": "/assets/papers/multi-type-sensors-fig15.webp",
+        "label": "Figure 15",
+        "caption": "For the Singapore flyover, selecting sensors across all three load tests gave the highest joint entropy at a given measurement count, with the advantage becoming clearer as measurements accumulated.",
+        "alt": "Two plots of joint entropy against the number of measurements for different combinations of load tests and sensor-placement algorithms.",
+        "width": 1300,
+        "height": 447
+      }
+    ]
+  },
+  "multiple-model-classes": {
+    "methodology": "A hierarchical algorithm ranked sensor locations by their mean joint entropy across plausible model classes. The authors compared the resulting layouts with the union of the layouts designed for each class separately, using a simulated beam and the Powder Mill Bridge.",
+    "figures": [
+      {
+        "asset": "/assets/papers/multiple-model-classes-fig10.webp",
+        "label": "Figure 10",
+        "caption": "Four sensor locations reached the beam’s 80% information-gain target across the plausible model classes, compared with five when the independently designed layouts were combined.",
+        "alt": "Joint entropy rises with each added beam sensor; a companion polar chart ranks the candidate locations.",
+        "width": 1386,
+        "height": 646
+      }
+    ]
+  },
+  "plunging-water-jets": {
+    "methodology": "The authors varied the impact velocity of a supported planar jet from 2.5 to 7.4 m/s at a fixed fall height. A phase-detection probe measured air content and interfacial velocity along the falling jet and below the pool surface to estimate air flux before and after impact.",
+    "figures": [
+      {
+        "label": "Figure 14",
+        "caption": "Nonzero air flux in the falling jet shows that some air entered the water before impact. The downstream measurements show how much more air the jet carried into the pool.",
+        "alt": "Plots of dimensionless air flux along the jet and against the inflow Reynolds number.",
+        "source": "https://staff.civil.uq.edu.au/h.chanson/reprints/Bertola_et_al_ijmf_2018.pdf#page=15"
+      }
+    ]
+  },
+  "reused-component-decisions": {
+    "methodology": "The authors generated 44 steel Pratt truss designs from an inventory of reusable members and assessed their environmental impact, cost, procurement risk and construction complexity. They ranked the designs with PROMETHEE under four sets of preferences and checked the rankings with ELECTRE.",
+    "figures": [
+      {
+        "asset": "/assets/papers/reused-component-decisions-fig11.webp",
+        "label": "Figure 11",
+        "caption": "The recommended trusses reused at least 65.9% of their members by mass and reduced environmental impacts, with different consequences for cost, procurement and assembly.",
+        "alt": "Truss layouts distinguish reused and new members; four plots compare each design with the all-new benchmark.",
+        "width": 1470,
+        "height": 1053
+      }
+    ]
+  },
+  "sensing-asset-management": {
+    "methodology": "The editors synthesized four contributions to the research collection. They compared how each study interpreted sensor data and connected its results to decisions about an individual structure or a portfolio of assets.",
+    "figures": []
+  },
+  "sensing-bridge-behaviour": {
+    "methodology": "This perspective revisited a Swiss composite bridge monitored between 2016 and 2019. The authors compared 25 ultimate, fatigue and serviceability checks before and after incorporating load tests, material tests, weigh-in-motion data and three years of strain measurements.",
+    "figures": [
+      {
+        "asset": "/assets/papers/sensing-bridge-behaviour-fig2.webp",
+        "label": "Figure 2",
+        "caption": "The checks affected by monitoring differed by limit state: traffic measurements informed ultimate resistance checks, while long-term strain records resolved the two fatigue checks initially below the compliance threshold.",
+        "alt": "Grouped bars compare degrees of compliance before and after monitoring for 25 checks, with a line at the threshold of one.",
+        "width": 981,
+        "height": 570
+      }
+    ]
+  },
+  "sparse-measurement-outliers": {
+    "methodology": "The authors simulated the number of bridge models expected to survive falsification with and without each sensor, then compared those distributions with the Exeter load-test results. They also introduced artificial outliers to test the detection procedure.",
+    "figures": [
+      {
+        "asset": "/assets/papers/sparse-measurement-outliers-fig11.webp",
+        "label": "Figure 11",
+        "caption": "Adding strain gauge SG2 reduced the surviving model set from 80 to 21, a larger change than its expected information contribution could explain.",
+        "alt": "Three panels compare candidate-model counts with and without strain gauge SG2 and show the measured change outside its expected band.",
+        "width": 1300,
+        "height": 712
+      }
+    ]
+  },
+  "static-dynamic-testing": {
+    "methodology": "The authors ranked static measurements and natural frequencies jointly by entropy, then weighted mode shapes in a Fisher-information calculation to place accelerometers. They checked the resulting layouts against measured natural frequencies from the Singapore flyover.",
+    "figures": [
+      {
+        "asset": "/assets/papers/static-dynamic-testing-fig20.webp",
+        "label": "Figure 20",
+        "caption": "Five accelerometers selected by the weighted method closely reproduced the first natural frequency obtained with the full array, compared with eight when all modes received equal weight.",
+        "alt": "First-mode frequency error versus accelerometer count for the proposed weighting and equal weighting of modes.",
+        "width": 858,
+        "height": 748
+      }
+    ]
+  },
+  "swiss-bridge-network": {
+    "methodology": "The authors screened 3,903 Swiss motorway bridges for UHPFRC intervention and used project-level environmental assessments and cost data to model the network. They compared strengthening with replacement over 80 years under alternative replacement schedules and tested the sensitivity to key assumptions.",
+    "figures": [
+      {
+        "asset": "/assets/papers/swiss-bridge-network-fig5.webp",
+        "label": "Figure 5",
+        "caption": "Replacement timing changes when savings accrue, with the modelled UHPFRC scenarios saving up to 7.7 Mt CO₂e and CHF 18.5 billion by 2105.",
+        "alt": "Annual bridge replacements and cumulative carbon and cost savings by 2105 under alternative network management scenarios.",
+        "width": 1327,
+        "height": 1267
+      }
+    ]
+  },
+  "swiss-uhpfrc-review": {
+    "methodology": "The review surveyed more than 280 Swiss UHPFRC applications and examined five bridge rehabilitation projects and five new structures in detail. It compared how each design used the material and considered construction time, structural efficiency, costs, aesthetics and environmental impacts.",
+    "figures": [
+      {
+        "asset": "/assets/papers/swiss-uhpfrc-review-fig3.webp",
+        "label": "Figure 3",
+        "caption": "The three deck details show how a bonded UHPFRC layer can protect concrete, add tensile resistance or restore a section with corroded reinforcement.",
+        "alt": "Three cross-sections show a protective overlay, a reinforced structural overlay and rehabilitation around damaged reinforcement.",
+        "credit": "Adapted in the paper from Denarié and Brühwiler (2006).",
+        "width": 1139,
+        "height": 288
+      },
+      {
+        "asset": "/assets/papers/swiss-uhpfrc-review-fig15.webp",
+        "label": "Figure 15",
+        "caption": "At the new Fruttli Bridge, timber girders carry a cast-in-place UHPFRC deck, illustrating a different structural use for the material.",
+        "alt": "Bridge photograph, deck casting and cross-section of the timber–UHPFRC bridge.",
+        "credit": "Photographs by E. Kälin.",
+        "width": 1168,
+        "height": 950
+      }
+    ]
+  },
+  "uhpfrc-keying-joint": {
+    "methodology": "A full-scale transverse beam reproduced the cast-in-place joint between the two precast Aiguillon Bridge elements. During static loading, digital image correlation tracked crack formation and opening against the measured force and displacement.",
+    "figures": [
+      {
+        "asset": "/assets/papers/uhpfrc-keying-joint-fig9.webp",
+        "label": "Figure 9",
+        "caption": "The crack along the joint interface began to develop at peak load and continued to open as the beam deformed after the peak.",
+        "alt": "Force–displacement curve alongside five digital image correlation views of the joint at increasing displacement.",
+        "width": 1356,
+        "height": 381
+      }
+    ]
+  },
+  "validate-sensor-placement": {
+    "methodology": "For bridges in Singapore, Exeter and Rockingham, the authors compared information gain predicted before testing with the fraction of structural models rejected by field measurements. They examined both individual sensors and the additional information each sensor brought to a network.",
+    "figures": [
+      {
+        "asset": "/assets/papers/validate-sensor-placement-fig6.webp",
+        "label": "Figure 6",
+        "caption": "Across the three bridges, the predicted contribution of an additional sensor closely tracked its observed contribution to model falsification (R² = 0.984).",
+        "alt": "Scatter plot comparing entropy-based and falsification-based measures of additional information for sensors on three bridges.",
+        "width": 508,
+        "height": 504
+      }
+    ]
+  },
+  "visual-inspection-risk": {
+    "methodology": "The authors combined the observed damage to each bridge element with the consequence of its failure for the whole structure. They applied the resulting ratings to inspection records for 60 bridges on one Swiss road and re-examined four damaged bridges in detail.",
+    "figures": [
+      {
+        "asset": "/assets/papers/visual-inspection-risk-fig8.webp",
+        "label": "Figure 8",
+        "caption": "The rating distribution changes when local damage is weighted by its structural consequences, and the targeted reinspection further changes which bridges receive the poorest ratings.",
+        "alt": "Grouped bars compare the conventional inspection ratings with risk-based ratings from the reports and the authors’ inspections.",
+        "width": 1292,
+        "height": 864
+      }
+    ]
+  },
+  "wheel-flat-identification": {
+    "methodology": "The authors extracted distinctive points from two rail-pad force histories, then used joint entropy to select 18 points for comparison with train–track simulations. Error-domain model falsification retained wheel-flat sizes consistent with the measured forces and the stated uncertainties.",
+    "figures": [
+      {
+        "asset": "/assets/papers/wheel-flat-identification-fig17.webp",
+        "label": "Figure 17",
+        "caption": "The surviving models placed the flat length between 41 and 54 mm, within the 30–60 mm range measured directly on the wheel.",
+        "alt": "Parallel-axis plot of surviving model parameters, the best residual fit and the directly measured range of flat length.",
+        "width": 1300,
+        "height": 681
+      }
+    ]
+  }
+}
