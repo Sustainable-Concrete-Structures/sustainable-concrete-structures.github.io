@@ -7,11 +7,11 @@ case_order: 2
 case_summary: "Choosing sensor types and locations for static truck loading and vibration testing on a 32 m prestressed concrete span."
 case_groups: ["Monitoring"]
 case_papers: ["multi-type-sensors","static-dynamic-testing","validate-sensor-placement"]
-case_image: "/assets/cases/singapore-flyover-load-test.jpg"
+case_image: "/assets/cases/singapore-flyover-load-test.png"
 case_full_image: "/assets/cases/singapore-flyover-night.jpg"
 show_photo_on_papers: true
 case_alt: "Two trucks on the Singapore flyover during the nighttime load test."
-case_credit: "Photograph cropped from Table I, Bertola et al. (2020)"
+case_credit: "Photograph supplied by Numa Bertola · Full view in Table I, Bertola et al. (2020)"
 case_source: "https://doi.org/10.1109/JSEN.2020.2969470"
 installation_image: "/assets/cases/singapore.webp"
 installation_alt: "Installing sensors beneath the girders of the Singapore flyover."

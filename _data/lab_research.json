@@ -29,14 +29,71 @@
     {
       "name": "BriCE",
       "slug": "brice",
-      "description": "BriCE tests colour-changing liquid-crystal elastomer coatings for monitoring cracks across concrete bridge surfaces. Numa Bertola and Jan Lagerwall lead the project at the University of Luxembourg.",
+      "description": "BriCE tests whether a colour-changing coating can track where cracks form and how far they open on concrete bridges. The team combines camera measurements of the coating with structural models to interpret the changes.",
       "url": "https://www.uni.lu/fstm-en/research-projects/novel-concrete-bridge-spatially-distributed-monitoring-through-chromatic-liquid-crystal-elastomers-brice/",
       "links": [
         {
           "title": "From Color Shift to Crack Monitoring: Mechanochromic Coatings as a New Sensing Technique (EWSHM 2026 conference paper)",
           "url": "https://doi.org/10.58286/33770"
+        },
+        {
+          "title": "Ferpècle Bridge field case",
+          "url": "/case-studies/ferpecle/"
+        },
+        {
+          "title": "University of Luxembourg research news",
+          "url": "https://www.uni.lu/en/news/innovative-coating-of-concrete-to-protect-bridges/"
         }
-      ]
+      ],
+      "profile": {
+        "title": "Novel Concrete Bridge Spatially Distributed Monitoring Through Chromatic Liquid Crystal Elastomers",
+        "facts": [
+          [
+            "Duration",
+            "1 July 2025 to 30 June 2029 (48 months, scheduled)"
+          ],
+          [
+            "Funding",
+            "University of Luxembourg Institute for Advanced Studies, 2024 Audacity Grant."
+          ],
+          [
+            "Research groups",
+            "Sustainable Concrete Structures and Experimental Soft Matter Physics, University of Luxembourg."
+          ]
+        ],
+        "sections": [
+          [
+            "Coatings for concrete",
+            "Cholesteric liquid crystal elastomers change colour when they deform. The team bonds prefabricated sheets to concrete and tests how adhesion, humidity and ultraviolet exposure affect their colour response. The coating itself needs no electrical power."
+          ],
+          [
+            "Measuring crack opening",
+            "A camera records changes in colour across each patch under controlled illumination. The team is developing image analysis and machine learning methods to track crack patterns over time. The project targets a crack-tracking precision of 0.1 mm, which it will check against distributed fibre-optic and displacement measurements."
+          ],
+          [
+            "Beam tests and bridge exposure",
+            "In reinforced-concrete beam tests at EPFL, the patches changed colour as cracks formed and opened under load. At Ferpècle Bridge in Switzerland, the field trial follows the outdoor stability and durability of the bonded patches. The Technical University of Darmstadt also collaborates on crack detection using these coatings."
+          ]
+        ],
+        "team": [
+          [
+            "Numa Joy Bertola",
+            "Coordinating principal investigator, Department of Engineering"
+          ],
+          [
+            "Jan Lagerwall",
+            "Principal investigator, Department of Physics and Materials Science"
+          ],
+          [
+            "Perla El Boueiz",
+            "Project team member, University of Luxembourg"
+          ],
+          [
+            "Rijeesh Kizhakidathazhath",
+            "Senior Research Associate, Experimental Soft Matter Physics group"
+          ]
+        ]
+      }
     },
     {
       "name": "MATTERS",

@@ -73,5 +73,16 @@
       "width": 1500,
       "height": 649
     }
+  ],
+  "brice": [
+    {
+      "section": "Beam tests and bridge exposure",
+      "asset": "/assets/projects/brice/epfl-beam-clce-patches.jpg",
+      "caption": "CLCE patches bonded to the EPFL reinforced-concrete test beam. Coloured lines appeared across the patches as cracks opened under load.",
+      "alt": "Five numbered patches on the side of a concrete beam, with narrow blue-green lines visible across several patches.",
+      "width": 1024,
+      "height": 576,
+      "credit": "Source: BriCE project research highlight, 2025–26"
+    }
   ]
 }

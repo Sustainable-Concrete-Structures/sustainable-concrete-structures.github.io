@@ -6,7 +6,10 @@
         "label": "Figure 6",
         "caption": "At an impact velocity of 1.26 m/s, an initially unstable bubble broke into several smaller bubbles within 58 milliseconds. The sequence illustrates the explosive breakup mechanism identified in the experiments.",
         "alt": "Six high-speed images follow one unstable bubble as it breaks into smaller bubbles.",
-        "source": "https://staff.civil.uq.edu.au/h.chanson/reprints/Bertola_et_al_jfe_2018.pdf#page=5"
+        "source": "https://staff.civil.uq.edu.au/h.chanson/reprints/Bertola_et_al_jfe_2018.pdf#page=5",
+        "asset": "/assets/papers/air-bubble-entrainment-fig6.webp",
+        "width": 967,
+        "height": 1511
       },
       {
         "asset": "/assets/papers/air-bubble-entrainment-imaging-method.webp",
@@ -657,7 +660,10 @@
         "label": "Figure 14",
         "caption": "Nonzero air flux in the falling jet shows that some air entered the water before impact. The downstream measurements show how much more air the jet carried into the pool.",
         "alt": "Plots of dimensionless air flux along the jet and against the inflow Reynolds number.",
-        "source": "https://staff.civil.uq.edu.au/h.chanson/reprints/Bertola_et_al_ijmf_2018.pdf#page=15"
+        "source": "https://staff.civil.uq.edu.au/h.chanson/reprints/Bertola_et_al_ijmf_2018.pdf#page=15",
+        "asset": "/assets/papers/plunging-water-jets-fig14.webp",
+        "width": 1443,
+        "height": 675
       },
       {
         "asset": "/assets/papers/plunging-water-jets-probe-method.webp",

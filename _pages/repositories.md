@@ -10,13 +10,13 @@ description: Interactive results and research code.
 
 ## Sensor placement for structural monitoring
 
-Choose sensor locations for a load test using predicted structural responses. Try the bridge example or import your own CSV to see which sensors distinguish additional models and where measurements are redundant.
+Import predictions from one or more load tests to rank sensor locations. Add coordinates to map the installation sequence, then compare how many structural models each sensor distinguishes as measurement uncertainty changes.
 
 [Open the sensor-placement applet]({{ '/assets/tools/sensor-placement-preview.html' | relative_url }}) · [Measurement-system design project]({{ '/projects/measurement-system-design/' | relative_url }}) · [Singapore Flyover case study]({{ '/case-studies/singapore/' | relative_url }})
 
 ## Value of bridge monitoring
 
-Could a load test change the preferred intervention? This illustrative pre-posterior decision calculator compares expected costs before and after a proposed test and accounts for the cost of monitoring.
+Could a load test change the preferred intervention? Compare acting now with one or two proposed monitoring plans. Enter each test’s cost and detection performance to see which plan has the lowest expected total cost.
 
 [Open the value-of-information calculator]({{ '/assets/tools/monitoring-value-of-information.html' | relative_url }}) · [Read the bridge load-testing study]({{ '/papers/load-test-value/' | relative_url }})
 
