@@ -26,12 +26,12 @@ description: Department of Engineering · University of Luxembourg
   <div>
     <h2 id="lab-approach">Regenerative infrastructure engineering</h2>
     <p>How much longer can a bridge carry traffic? Could its concrete serve in another structure? We use field measurements and structural models to uncover reserve capacity, design strengthening that extends service life, and assess elements for reuse when deconstruction becomes necessary.</p>
-    <p><a href="{{ '/projects/' | relative_url }}"><strong>Explore the research projects →</strong></a></p>
+    <p><a href="{{ '/research/' | relative_url }}"><strong>Explore funded projects and research themes →</strong></a></p>
   </div>
   <img src="{{ '/assets/research/concrete-viaduct.webp' | relative_url }}" width="900" height="624" alt="View from the bridge deck towards a series of inclined towers and cables against a mountain slope.">
 </section>
 
-<h2 id="research-projects">Research projects</h2>
+<h2 id="research-projects">Research themes</h2>
 <div class="lab-home-projects">
   <article>
     <img src="{{ '/assets/research/load-test-bridge.webp' | relative_url }}" width="620" height="348" loading="lazy" alt="Two orange trucks on the bridge deck during a load test, with survey equipment below the deck.">

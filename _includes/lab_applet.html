@@ -1,7 +1,5 @@
 {% assign paper = page.record %}
 {% case paper.mode %}
-{% when 'overpass' %}{% capture calculator %}{% include lab_overpass.md %}{% endcapture %}{{ calculator | markdownify }}
-{% when 'dfos' %}{% capture viewer %}{% include lab_dfos.md %}{% endcapture %}{{ viewer | markdownify }}
 {% when 'findings' %}
 <section aria-label="{{ paper.applet | escape }}">
   {% for item in paper.cases %}

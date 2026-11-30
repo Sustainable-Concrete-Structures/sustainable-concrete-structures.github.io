@@ -8,7 +8,21 @@
   @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'DM Sans',sans-serif;background:#f7f5f0;color:#1a1a16}
+  .assessment-app { min-height:100vh }
+  .embedded .assessment-app { min-height:0 }
+  .assessment-grid > * { min-width:0 }
+  .assessment-period { flex-wrap:wrap }
+  .assessment-app pre { max-width:100%; overflow-x:auto }
+  @media(max-width:880px) {
+    .assessment-custom { grid-template-columns:minmax(0,1fr) !important }
+  }
+  @media(max-width:640px) {
+    .assessment-content { padding:12px !important }
+    .assessment-grid { grid-template-columns:minmax(0,1fr) !important }
+    .assessment-app table { display:block; overflow-x:auto }
+  }
 </style>
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <script crossorigin src="https://unpkg.com/react@18.2.0/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/prop-types@15.8.1/prop-types.min.js"></script>
@@ -189,7 +203,7 @@ function App(){
   const ttS={fontSize:11,fontFamily:"'IBM Plex Mono'"};
 
   return(
-    <div style={{minHeight:"100vh",background:"linear-gradient(180deg,#f7f5f0,#eeebe3)"}}>
+    <div className="assessment-app" style={{background:"linear-gradient(180deg,#f7f5f0,#eeebe3)"}}>
       <div style={{background:"linear-gradient(135deg,#0f2e1a,#1a4d2e,#2a6e3f)",padding:"30px 24px 26px",color:"#fff"}}><div style={{maxWidth:1200,margin:"0 auto"}}>
         <div style={{fontSize:10,fontWeight:600,letterSpacing:"0.14em",textTransform:"uppercase",color:"rgba(255,255,255,0.45)",fontFamily:"'IBM Plex Mono',monospace",marginBottom:6}}>Bridge Network Assessment Tool</div>
         <h1 style={{fontSize:26,fontWeight:400,margin:0,fontFamily:"'DM Serif Display',Georgia,serif"}}>UHPFRC Intervention Analysis</h1>
@@ -200,8 +214,8 @@ function App(){
         {[["parameters","Parameters"],["results","Results"],["custom","Custom Scenario"],["python","Python Code"],["about","About"]].map(([k,v])=><TB key={k} active={tab===k} onClick={()=>setTab(k)}>{v}</TB>)}
       </div>
 
-      <div style={{maxWidth:1200,margin:"0 auto",padding:24}}>
-        <div style={{display:"flex",alignItems:"center",gap:16,marginBottom:20,padding:"12px 18px",background:"#fff",borderRadius:8,border:"1.5px solid #e0dbd0"}}>
+      <div className="assessment-content" style={{maxWidth:1200,margin:"0 auto",padding:24}}>
+        <div className="assessment-period" style={{display:"flex",alignItems:"center",gap:16,marginBottom:20,padding:"12px 18px",background:"#fff",borderRadius:8,border:"1.5px solid #e0dbd0"}}>
           <span style={{fontSize:13,fontWeight:600,color:"#1a4d2e"}}>Analysis period:</span>
           <span style={{fontSize:12,color:"#888",fontFamily:"'IBM Plex Mono',monospace"}}>2026 –</span>
           <input type="number" value={2026+nYears-1} min={2036} max={2105} onChange={e=>setNYears(Math.max(10,Math.min(80,parseInt(e.target.value)-2025)))} style={{width:80,padding:"5px 8px",border:"1.5px solid #c4bfb3",borderRadius:4,fontSize:13,fontFamily:"'IBM Plex Mono',monospace",textAlign:"center"}}/>
@@ -210,7 +224,7 @@ function App(){
         </div>
 
         
-        {tab==="parameters"&&(<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:22}}>
+        {tab==="parameters"&&(<div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:22}}>
           <div style={cs}><SH>Environmental Parameters</SH>
             <Tog label="Use Swiss defaults" checked={useDefGwp} onChange={v=>{setUseDefGwp(v);if(v){setGwpU(DEF.gwpUhpfrc);setGwpRM(DEF.gwpReplacementMean);setGwpRB(DEF.gwpReplacementBest);}}} tooltip="Default values from 17 Swiss case studies and international literature (Bertola et al. 2026)"/>
             <PI label="GWP of UHPFRC intervention" value={gwpU} onChange={setGwpU} unit="kgCO₂eq/m²" tooltip="Mean: 165. Range: 120–226. Future target: <100 with PE fibers." min={50} max={500} disabled={useDefGwp}/>
@@ -259,7 +273,7 @@ function App(){
 
         {tab==="results"&&(<div>
           {!isDefaultParams&&<div style={{padding:"10px 16px",marginBottom:16,borderRadius:6,background:"#fff8e6",border:"1.5px solid #f0d060",fontSize:12,color:"#8a6d00",lineHeight:1.5}}>⚠️ <strong>Custom parameters active</strong> — Results are recalculated using paper replacement schedules with your modified parameters. <span style={{cursor:"pointer",textDecoration:"underline"}} onClick={()=>{setGwpU(DEF.gwpUhpfrc);setGwpRM(DEF.gwpReplacementMean);setGwpRB(DEF.gwpReplacementBest);setCostU(DEF.costUhpfrc);setCostR(DEF.costReplacement);setDr(DEF.discountRate);setAppR(DEF.applicabilityRatio);setAvgA(DEF.avgDeckArea);setTotalBridges(DEF.totalBridges);setUseDefGwp(true);setUseDefCost(true);setUseDefNet(true);}}>Reset to paper defaults</span></div>}
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:16,marginBottom:26}}>
+          <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:16,marginBottom:26}}>
             {sums.map((s,i)=>(<div key={i} style={cs}><div style={{fontSize:13,fontWeight:700,color:s.cl,marginBottom:12,fontFamily:"'IBM Plex Mono',monospace"}}>{s.nm}</div><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
               <SC label="Replacements" value={s.rp.toLocaleString()} unit="bridges" accent color={s.cl}/>
               <SC label="CO₂ saved (mean)" value={s.cm.toFixed(2)} unit="Mt" accent color={s.cl}/>
@@ -269,11 +283,11 @@ function App(){
           </div>
           <div style={{...cs,marginBottom:22}}><h3 style={{fontSize:15,fontWeight:700,color:"#1a4d2e",margin:"0 0 14px",fontFamily:"'DM Serif Display',serif"}}>Bridge Replacements per Year (Fig. 5a)</h3>
             <ResponsiveContainer width="100%" height={220}><BarChart data={replCD} barGap={0} barCategoryGap={0}><CartesianGrid strokeDasharray="3 3" stroke="#e8e4da"/><XAxis dataKey="year" fontSize={10} tick={{fill:"#999"}}/><YAxis fontSize={10} tick={{fill:"#999"}}/><Tooltip contentStyle={ttS}/><Legend wrapperStyle={{fontSize:11}}/>{Object.entries(sCF).map(([k,c])=>replCD[0]?.[k]!==undefined&&<Bar key={k} dataKey={k} fill={c} opacity={0.75}/>)}</BarChart></ResponsiveContainer></div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(400px,1fr))",gap:22,marginBottom:22}}>
+          <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(400px,1fr))",gap:22,marginBottom:22}}>
             {[["Mean GWP (Fig. 5b)",cMD],["Best-practice GWP (Fig. 5b)",cBD]].map(([t,d],idx)=>(<div key={idx} style={cs}><h3 style={{fontSize:15,fontWeight:700,color:"#1a4d2e",margin:"0 0 14px",fontFamily:"'DM Serif Display',serif"}}>Cumulative Carbon Savings – {t}</h3>
               <ResponsiveContainer width="100%" height={280}><LineChart data={d}><CartesianGrid strokeDasharray="3 3" stroke="#e8e4da"/><XAxis dataKey="year" fontSize={10} tick={{fill:"#999"}}/><YAxis fontSize={10} tick={{fill:"#999"}} label={{value:"MtCO₂eq",angle:-90,position:"insideLeft",style:{fontSize:10,fill:"#999"}}}/><Tooltip contentStyle={ttS}/><Legend wrapperStyle={{fontSize:11}}/>{Object.entries(sC).map(([k,c])=>d[0]?.[k]!==undefined&&<Line key={k} type="monotone" dataKey={k} stroke={c} strokeWidth={2} dot={false}/>)}</LineChart></ResponsiveContainer></div>))}
           </div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(400px,1fr))",gap:22}}>
+          <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(400px,1fr))",gap:22}}>
             <div style={cs}><h3 style={{fontSize:14,fontWeight:700,color:"#1a4d2e",margin:"0 0 12px",fontFamily:"'DM Serif Display',serif"}}>Cost Savings – {dr}% discount (Fig. 5c)</h3>
               <ResponsiveContainer width="100%" height={280}><LineChart data={coMD}><CartesianGrid strokeDasharray="3 3" stroke="#e8e4da"/><XAxis dataKey="year" fontSize={10} tick={{fill:"#999"}}/><YAxis fontSize={10} tick={{fill:"#999"}} label={{value:"B"+currency,angle:-90,position:"insideLeft",style:{fontSize:10,fill:"#999"}}}/><Tooltip contentStyle={ttS}/><Legend wrapperStyle={{fontSize:10}}/>{Object.entries(sC).map(([k,c])=>coMD[0]?.[k]!==undefined&&<Line key={k} type="monotone" dataKey={k} stroke={c} strokeWidth={2} dot={false}/>)}</LineChart></ResponsiveContainer></div>
             <div style={cs}><h3 style={{fontSize:14,fontWeight:700,color:"#1a4d2e",margin:"0 0 12px",fontFamily:"'DM Serif Display',serif"}}>Cost Savings – 0% discount (undiscounted)</h3>
@@ -287,7 +301,7 @@ function App(){
               <Line type="monotone" dataKey="Demolition" stroke="#c62828" strokeWidth={2.5} dot={false}/>
               <Line type="monotone" dataKey="UHPFRC" stroke="#1a4d2e" strokeWidth={2.5} dot={false}/>
             </LineChart></ResponsiveContainer>
-            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginTop:14}}>
+            <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginTop:14}}>
               <div style={{padding:"12px 14px",borderRadius:6,background:"#fef5f5",border:"1px solid #f5caca"}}><div style={{fontSize:11,fontWeight:600,color:"#c62828",marginBottom:4}}>Demolition strategy</div><div style={{fontSize:20,fontWeight:700,color:"#c62828",fontFamily:"'IBM Plex Mono',monospace"}}>{bmgD[L]?.Demolition?.toLocaleString()}<span style={{fontSize:11,fontWeight:400,color:"#999",marginLeft:4}}>bridges backlog</span></div></div>
               <div style={{padding:"12px 14px",borderRadius:6,background:"#f2faf5",border:"1px solid #b8e6c8"}}><div style={{fontSize:11,fontWeight:600,color:"#1a4d2e",marginBottom:4}}>UHPFRC strategy</div><div style={{fontSize:20,fontWeight:700,color:"#1a4d2e",fontFamily:"'IBM Plex Mono',monospace"}}>{bmgD[L]?.UHPFRC?.toLocaleString()}<span style={{fontSize:11,fontWeight:400,color:"#999",marginLeft:4}}>bridges surplus</span></div></div>
             </div>
@@ -295,7 +309,7 @@ function App(){
         </div>)}
 
         
-                {tab==="custom"&&(<div style={{display:"grid",gridTemplateColumns:"340px 1fr",gap:22}}>
+                {tab==="custom"&&(<div className="assessment-grid assessment-custom" style={{display:"grid",gridTemplateColumns:"340px 1fr",gap:22}}>
           <div>
             <div style={cs}><SH>Custom Scenario Setup</SH>
               <Tog label="Enable custom scenario" checked={enableCustom} onChange={setEnableCustom}/>
@@ -331,7 +345,7 @@ function App(){
           <div>
             {enableCustom&&cRA?(<div>
               {/* Summary cards */}
-              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:12,marginBottom:18}}>
+              <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:12,marginBottom:18}}>
                 <SC label="Total replacements" value={cRA.reduce((a,b)=>a+b,0).toLocaleString()} unit="bridges"/>
                 <SC label="CO₂ savings (mean)" value={(cCarb?.mean[L]?.cumulative||0).toFixed(2)} unit="MtCO₂eq" accent/>
                 <SC label="CO₂ savings (best)" value={(cCarb?.best[L]?.cumulative||0).toFixed(2)} unit="MtCO₂eq"/>
@@ -346,7 +360,7 @@ function App(){
                 </BarChart></ResponsiveContainer></div>
 
               {/* Carbon savings */}
-              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:18,marginBottom:18}}>
+              <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:18,marginBottom:18}}>
                 {[["mean","Mean GWP"],["best","Best-practice GWP"]].map(([type,lbl])=>{
                   const data=type==="mean"?custCarbMD:custCarbBD;
                   return(<div key={type} style={cs}><h3 style={{fontSize:14,fontWeight:700,color:"#1a4d2e",margin:"0 0 12px",fontFamily:"'DM Serif Display',serif"}}>Carbon Savings – {lbl}</h3>
@@ -378,7 +392,7 @@ function App(){
                   {bmgD[0]?.["Custom UHPFRC"]!==undefined&&<Line type="monotone" dataKey="Custom UHPFRC" stroke="#7c3aed" strokeWidth={2.5} dot={false}/>}
                   {bmgD[0]?.["Custom Demolition"]!==undefined&&<Line type="monotone" dataKey="Custom Demolition" stroke="#e53935" strokeWidth={2.5} dot={false}/>}
                 </LineChart></ResponsiveContainer>
-                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginTop:16}}>
+                <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginTop:16}}>
                   <div style={{padding:"12px 14px",borderRadius:6,background:"#fef5f5",border:"1px solid #f5caca"}}><div style={{fontSize:11,fontWeight:600,color:"#c62828",marginBottom:4}}>Custom – Demolition strategy</div><div style={{fontSize:20,fontWeight:700,color:"#c62828",fontFamily:"'IBM Plex Mono',monospace"}}>{cBmg?cBmg[L]?.cumDem?.toLocaleString():"–"}<span style={{fontSize:11,fontWeight:400,color:"#999",marginLeft:4}}>bridges</span></div></div>
                   <div style={{padding:"12px 14px",borderRadius:6,background:"#f2faf5",border:"1px solid #b8e6c8"}}><div style={{fontSize:11,fontWeight:600,color:"#1a4d2e",marginBottom:4}}>Custom – UHPFRC strategy</div><div style={{fontSize:20,fontWeight:700,color:"#1a4d2e",fontFamily:"'IBM Plex Mono',monospace"}}>{cBmg?cBmg[L]?.cumUhp?.toLocaleString():"–"}<span style={{fontSize:11,fontWeight:400,color:"#999",marginLeft:4}}>bridges</span></div></div>
                 </div>
@@ -395,7 +409,7 @@ function App(){
               Download this Python script to calculate carbon and cost savings with your current parameters.
               Based on Supplementary Code 1 from Bertola et al. (2026).
             </p>
-            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:12,marginBottom:20}}>
+            <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:12,marginBottom:20}}>
               <div style={{padding:"10px 14px",borderRadius:6,background:"#f2faf5",border:"1px solid #b8e6c8"}}>
                 <div style={{fontSize:10,fontWeight:600,color:"#1a4d2e",textTransform:"uppercase",letterSpacing:"0.05em",marginBottom:2}}>GWP UHPFRC</div>
                 <div style={{fontSize:16,fontWeight:700,color:"#1a4d2e",fontFamily:"'IBM Plex Mono',monospace"}}>{gwpU} <span style={{fontSize:10,color:"#888"}}>kgCO₂eq/m²</span></div>
@@ -672,7 +686,7 @@ if __name__ == "__main__":
 
             <div style={{marginTop:24,borderTop:"1px solid #e0dbd0",paddingTop:18}}>
               <SH sub>What's included</SH>
-              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,fontSize:13,color:"#555",lineHeight:1.7}}>
+              <div className="assessment-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,fontSize:13,color:"#555",lineHeight:1.7}}>
                 <div>
                   <strong style={{color:"#1a4d2e"}}>Functions:</strong>
                   <ul style={{paddingLeft:18,marginTop:4}}>

@@ -15,7 +15,7 @@ tool_groups:
         url: /assets/tools/sensor-placement-preview.html
         description: Rank feasible sensor locations from predicted load-test responses. Account for existing sensors, inaccessible locations and installation costs, then map the layout and check its sensitivity to uncertainty.
         references:
-          - [Measurement-system design project, /projects/measurement-system-design/]
+          - [Measurement-system design research, /projects/measurement-system-design/]
           - [Singapore Flyover case, /case-studies/singapore/]
       - title: Compare the value of monitoring plans
         id: value-of-bridge-monitoring
@@ -24,11 +24,6 @@ tool_groups:
         references:
           - [Bridge load-testing study, /papers/load-test-value/]
           - [Monitoring cost sensitivity, "/assets/tools/monitoring-value-of-information.html#cost-sensitivity"]
-      - title: Plot measured fibre-optic strains
-        url: "#dfos-strain-profile-viewer"
-        description: Upload one or two CSV profiles of position and strain to compare the measurements along a member.
-        references:
-          - [Ferpècle Bridge case, /case-studies/ferpecle/]
   - title: Floor reuse
     id: floor-reuse
     tools:
@@ -49,15 +44,10 @@ tool_groups:
     tools:
       - title: Assess UHPFRC intervention across a bridge network
         id: uhpfrc-bridge-network-assessment
-        url: /assets/tools/uhpfrc-assessment.html
+        url: /tools/uhpfrc-assessment/
         description: Compare strengthening and replacement over time. Explore the Swiss network scenarios or enter a replacement schedule to estimate carbon and cost savings.
         references:
           - [Swiss network study, /papers/swiss-bridge-network/]
-      - title: Compare carbon for two overpass interventions
-        url: "#bridge-carbon-calculator"
-        description: Enter a deck area to scale the reported emissions from two Swiss projects, one strengthened with UHPFRC and one replaced.
-        references:
-          - [Swiss motorway overpasses, /case-studies/swiss-overpasses/]
 ---
 
 <style>
@@ -69,6 +59,9 @@ tool_groups:
 .lab-tools-grid p { margin:0 0 .8rem; }
 .lab-tools-grid footer { margin-top:auto; font-size:.88rem; }
 .lab-tools-grid a { overflow-wrap:anywhere; }
+.lab-tools-inline { margin-top:1rem; }
+.lab-tools-inline > summary { cursor:pointer; width:fit-content; font-weight:600; }
+.lab-tools-inline[open] > summary { margin-bottom:1rem; }
 </style>
 
 <nav class="lab-tools-topics" aria-label="Tool categories">
@@ -89,15 +82,13 @@ tool_groups:
     </article>
   {% endfor %}
   </div>
+  {% if group.id == 'bridge-strengthening' %}
+  <details id="uhpfrc-inline" class="lab-tools-inline" open>
+    <summary>UHPFRC network calculator</summary>
+    {% include uhpfrc_calculator.html %}
+  </details>
+  {% endif %}
 </section>
 {% endfor %}
 
-## Bridge carbon calculator
-
-{% capture tool %}{% include lab_overpass.md %}{% endcapture %}{{ tool | markdownify }}
-
-## DFOS strain profile viewer
-
-{% capture tool %}{% include lab_dfos.md %}{% endcapture %}{{ tool | markdownify }}
-
-[Browse all publications and study tools]({{ '/publications/' | relative_url }})
+[Browse all publications]({{ '/publications/' | relative_url }})

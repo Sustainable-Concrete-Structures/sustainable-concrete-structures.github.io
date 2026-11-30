@@ -16,8 +16,11 @@
             "Checking the supports under truck loads",
             "Fibre-optic cables on both girders recorded longitudinal strain at 2.6 mm intervals during five static load configurations. With two trucks near midspan, the measured profiles followed the fixed-ended beam prediction more closely than the simply supported prediction. Displacement transducers provided an independent check on deflections estimated from the strains."
           ]
-        ]
-      }
+        ],
+        "title": "Field study of a strengthened prestressed concrete bridge"
+      },
+      "research_type": "theme",
+      "research_title": "Bridge monitoring at Ferpècle"
     },
     {
       "name": "UHPFRC",
@@ -40,7 +43,9 @@
             "At the Fruttli crossing, the study compared a reinforced-concrete bridge, a full-UHPFRC bridge and a timber bridge with a UHPFRC deck. The comparison included construction, maintenance and end of life. For the service life and maintenance assumptions studied, the timber–UHPFRC scheme had 34% lower global warming potential than the reinforced-concrete scheme and 6% lower than the full-UHPFRC scheme."
           ]
         ]
-      }
+      },
+      "research_type": "theme",
+      "research_title": "UHPFRC strengthening and new design"
     },
     {
       "name": "FLO:RE",
@@ -66,6 +71,29 @@
           [
             "How far can recovered slabs travel?",
             "Transport accounted for roughly two-thirds of the prototype’s upfront carbon footprint when donor materials travelled 140 km. The study estimated 4.8 kg CO₂e/m² for on-site reuse, 6.2 at 20 km and 14.9 at 140 km, against 75 kg CO₂e/m² for the new flat slab."
+          ]
+        ]
+      },
+      "research_type": "funded",
+      "funding": {
+        "year": 2021,
+        "funder": "EPFL ENAC · Interdisciplinary Cluster Grant (RE:CRETE Prognosis)",
+        "amount": "€35,000",
+        "scope": "allocated for collaborator time on RE:CRETE Prognosis",
+        "details": [
+          [
+            "Additional support",
+            "The FLO:RE study also acknowledges Célia Küpfer’s Swiss National Science Foundation Doc.CH fellowship, P0ELP1_192059. The €35,000 allocation covers staff time on the wider EPFL project."
+          ]
+        ],
+        "sources": [
+          [
+            "EPFL grant and project team",
+            "https://www.epfl.ch/schools/enac/recrete-prognosis/"
+          ],
+          [
+            "Research funding acknowledged by the authors",
+            "https://doi.org/10.1007/s44150-025-00138-2"
           ]
         ]
       }
@@ -95,10 +123,6 @@
           [
             "Duration",
             "1 July 2025 to 30 June 2029 (48 months, scheduled)"
-          ],
-          [
-            "Funding",
-            "University of Luxembourg Institute for Advanced Studies, 2024 Audacity Grant."
           ],
           [
             "Research groups",
@@ -145,6 +169,25 @@
             "Former project team member, University of Luxembourg"
           ]
         ]
+      },
+      "research_type": "funded",
+      "funding": {
+        "year": 2024,
+        "funder": "University of Luxembourg · Institute for Advanced Studies Audacity Grant",
+        "amount": "≈ €460,000",
+        "scope": "reported project funding",
+        "details": [
+          [
+            "Application budget",
+            "€459,780 for the joint engineering and physics project."
+          ]
+        ],
+        "sources": [
+          [
+            "University of Luxembourg project profile",
+            "https://www.uni.lu/fstm-en/research-projects/novel-concrete-bridge-spatially-distributed-monitoring-through-chromatic-liquid-crystal-elastomers-brice/"
+          ]
+        ]
       }
     },
     {
@@ -165,10 +208,6 @@
           [
             "Duration",
             "1 October 2026 to 30 September 2030 (48 months)"
-          ],
-          [
-            "Funding",
-            "Horizon Europe Innovation Action, grant 101319000. The EU contribution is €11.01 million overall, including €607,955 for the University of Luxembourg."
           ],
           [
             "Consortium",
@@ -215,6 +254,33 @@
             "Project coordinator, AIT Austrian Institute of Technology"
           ]
         ]
+      },
+      "research_type": "funded",
+      "funding": {
+        "year": 2026,
+        "funder": "European Union · Horizon Europe Innovation Action",
+        "amount": "€607,955",
+        "scope": "EU contribution to the University of Luxembourg",
+        "details": [
+          [
+            "Consortium EU contribution",
+            "€11,008,304.63"
+          ],
+          [
+            "Total project cost",
+            "€11,987,394.58"
+          ],
+          [
+            "Grant agreement",
+            "101319000"
+          ]
+        ],
+        "sources": [
+          [
+            "European Commission grant and beneficiary records",
+            "https://cordis.europa.eu/project/id/101319000"
+          ]
+        ]
       }
     },
     {
@@ -222,22 +288,13 @@
       "slug": "bridgen",
       "description": "BRIDGEN links bridge load testing with the design of thin strengthening layers. The University of Luxembourg and Université Laval will use measurements before and after intervention to evaluate how the strengthened structure performs.",
       "url": "",
-      "links": [
-        {
-          "title": "FNR CORE 2025 funding decision",
-          "url": "https://www.fnr.lu/final-results-2025-core-call/"
-        }
-      ],
+      "links": [],
       "profile": {
         "title": "Extending bridge life with monitoring and a regenerative strengthening technology",
         "facts": [
           [
             "Duration",
             "36 months planned"
-          ],
-          [
-            "Funding",
-            "Luxembourg National Research Fund (FNR), CORE 2025. Maximum FNR contribution of €449,000. Project reference C25/MS/19570546."
           ],
           [
             "Partners",
@@ -288,6 +345,33 @@
             ]
           ]
         }
+      },
+      "research_type": "funded",
+      "funding": {
+        "year": 2025,
+        "funder": "Luxembourg National Research Fund · CORE International",
+        "amount": "€449,000",
+        "scope": "maximum FNR contribution to the University of Luxembourg",
+        "details": [
+          [
+            "Québec partner",
+            "The Fonds de recherche du Québec supports the Université Laval partnership separately."
+          ],
+          [
+            "FNR project reference",
+            "C25/MS/19570546"
+          ]
+        ],
+        "sources": [
+          [
+            "FNR award decision",
+            "https://www.fnr.lu/final-results-2025-core-call/"
+          ],
+          [
+            "Québec–Luxembourg joint award announcement",
+            "https://frq.gouv.qc.ca/deux-projets-de-recherche-quebec-luxembourg-finances-pour-renforcer-la-collaboration-scientifique-autour-de-grands-defis-de-societe/"
+          ]
+        ]
       }
     },
     {
@@ -300,12 +384,8 @@
         "title": "Reusing Concrete Elements for Sustainable and Circular Built Environment",
         "facts": [
           [
-            "Funding",
-            "European Research Council Starting Grant 2026"
-          ],
-          [
             "Duration",
-            "Five years"
+            "1 March 2027 to 29 February 2032"
           ],
           [
             "Principal investigator",
@@ -328,6 +408,25 @@
           [
             "Designing with recovered elements",
             "RESCUE will use reliability analysis to develop safety limits and partial factors for second-life design. The intended guidance will also specify what testing an engineer needs to support a design decision."
+          ]
+        ]
+      },
+      "research_type": "funded",
+      "funding": {
+        "year": 2026,
+        "funder": "European Research Council · Starting Grant",
+        "amount": "€1,700,000",
+        "scope": "awarded to the University of Luxembourg",
+        "details": [
+          [
+            "Grant agreement",
+            "101299827. The University of Luxembourg is the sole beneficiary."
+          ]
+        ],
+        "sources": [
+          [
+            "European Commission grant record",
+            "https://cordis.europa.eu/project/id/101299827"
           ]
         ]
       }
@@ -362,9 +461,29 @@
               "https://mesr.gouvernement.lu/fr/actualites.gouvernement2024%2Ben%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2025%2B07-juillet%2B25-obertin-wilmes-convention.html"
             ]
           ]
-        }
+        },
+        "title": "Enhanced Carbon Capture in Concrete"
       },
-      "url_label": "University of Luxembourg bio-based construction materials research"
+      "url_label": "University of Luxembourg bio-based construction materials research",
+      "research_type": "funded",
+      "funding": {
+        "year": 2025,
+        "funder": "Luxembourg Ministry of the Environment, Climate and Biodiversity · Climate Nexus Framework Convention",
+        "amount": "€1,766,000",
+        "scope": "for the Enhanced Carbon Capture in Concrete project",
+        "details": [
+          [
+            "Research allocation",
+            "The laboratory’s grant record lists a 33% share for Numa Bertola’s group."
+          ]
+        ],
+        "sources": [
+          [
+            "Luxembourg Climate Nexus Framework Convention",
+            "https://gouvernement.lu/en/actualites/toutes_actualites/communiques/2025/07-juillet/25-obertin-wilmes-convention.html"
+          ]
+        ]
+      }
     },
     {
       "name": "Measurement-System Design and Value of Information",
@@ -564,7 +683,9 @@
           "url": "https://doi.org/10.1201/9781003483755-14",
           "category": "background"
         }
-      ]
+      ],
+      "research_type": "theme",
+      "research_title": "Measurement-system design and value of information"
     }
   ],
   "papers": [
@@ -638,8 +759,8 @@
       "pdf": "https://orbilu.uni.lu/bitstream/10993/67881/1/s41467-026-69103-x.pdf",
       "original_code": "https://pmc.ncbi.nlm.nih.gov/articles/instance/12949061/bin/41467_2026_69103_MOESM4_ESM.pdf",
       "dataset": "https://pmc.ncbi.nlm.nih.gov/articles/instance/12949061/bin/41467_2026_69103_MOESM6_ESM.xlsx",
-      "applet": "Bridge carbon calculator",
-      "mode": "overpass",
+      "applet": "Study findings",
+      "mode": "findings",
       "study": {
         "gap": "Individual bridge projects had shown that UHPFRC strengthening could extend service life. Owners lacked an estimate of how often they could apply it across a network and what they might save.",
         "contributions": "The study screens bridges for technical applicability and compares strengthening with replacement over 80 years under alternative intervention schedules. It evaluates both greenhouse-gas emissions and expenditure.",
@@ -752,15 +873,14 @@
         "bridgen",
         "measurement-system-design"
       ],
-      "applet": "DFOS strain profile viewer",
-      "mode": "dfos",
+      "applet": "Study findings",
+      "mode": "findings",
       "study": {
         "gap": "Measurements at a few positions can leave several explanations for a girder’s response. In particular, support restraint, transverse load sharing and local changes in stiffness can all affect a strain reading.",
         "contributions": "The authors use continuous longitudinal strain profiles from static load tests to interpret local and global behaviour. Their method also uses the measured strains to estimate girder deflections.",
         "case_study": "The team tested the Ferpècle Bridge in Switzerland, a prestressed concrete bridge built in 1958 and strengthened in 2023. Fibre-optic measurements were spaced at 2.6 mm along the girders.",
         "findings": "The profiles revealed how the girders shared load and how the supports restrained their movement. Deflections inferred from the distributed strain agreed with the observed response, providing a further check on the interpretation."
-      },
-      "applet_source": "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/_includes/lab_dfos.md"
+      }
     },
     {
       "authors": "N Bertola, E Brühwiler",
