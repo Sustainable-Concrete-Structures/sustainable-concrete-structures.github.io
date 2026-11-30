@@ -20,6 +20,12 @@
 <div class="actions"><label class="field" for="budget">Maximum installed sensors<input id="budget" type="number" min="1" max="60" step="1" value="3"></label>
 <label class="field" for="scale">Uncertainty multiplier<input id="scale" type="number" min="0" step="any" value="1"></label></div>
 <p class="help">Use 1 for the entered widths. Try 2 to see how the ranking changes if all uncertainty intervals double.</p>
+<details id="field-panel"><summary>Installation constraints and costs</summary>
+<p>Mark sensors already in place and locations you cannot access. Existing sensors count towards the maximum installed sensors. Their installation cost is sunk, so only new locations use the spending limit.</p>
+<label class="field" for="spend-limit">Maximum additional spend (optional)<input id="spend-limit" type="text" inputmode="decimal" placeholder="No spending limit" style="max-width:15rem"></label>
+<p class="help">Use one currency throughout. Available sensors start at one cost unit each. Enter your own costs, including zero for a free addition. A spending limit switches the search to information gained per cost unit.</p>
+<button type="button" id="refresh-locations">Refresh locations from matrix</button>
+<div class="scroll"><table><thead><tr><th>Location</th><th>Availability</th><th>Additional cost</th></tr></thead><tbody id="field-rows"></tbody></table></div></details>
 <button id="run" class="primary">Rank locations</button><p id="error" role="alert"></p></section>
 <section aria-labelledby="result-title"><h2 id="result-title">Recommended layout</h2><p id="status" aria-live="polite"></p>
 <div id="results" hidden><div class="metrics"><div><strong id="installed"></strong><small>Installed sensors</small></div><div><strong id="group-count"></strong><small>Distinct response groups</small></div><div><strong id="pair-count"></strong><small>Model pairs distinguished</small></div></div>
@@ -27,14 +33,15 @@
 <div id="placement-map"></div>
 <div id="gain-curve"></div>
 <h3>Ranked sensor locations</h3>
-<div class="scroll"><table><thead><tr><th>Step</th><th>Location</th><th>Gain (bits)</th><th>Total (bits)</th><th>Groups</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="spend-summary"></p>
+<div class="scroll"><table><thead><tr><th>Step</th><th>Location</th><th>Gain (bits)</th><th>Total (bits)</th><th>Groups</th><th>Cumulative new cost</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="actions"><button id="export">Download ranking CSV</button></div>
 <div id="case-comparison"><h3>Value of combining tests</h3><p class="help">Each row shows the layout selected using only that test at the same sensor limit. The final column evaluates those locations using all imported tests.</p>
 <div class="scroll"><table><thead><tr><th>Test used for selection</th><th>Selected locations</th><th>Groups in that test</th><th>Groups across all tests</th></tr></thead><tbody id="case-rows"></tbody></table></div></div>
 <h3>Model groups at this step</h3>
 <p id="group-summary"></p><details><summary>Show grouped model IDs</summary><div class="scroll"><table id="groups"><thead><tr><th>Group</th><th>Size</th><th>Models</th></tr></thead><tbody id="group-rows"></tbody></table></div><p class="help">The table shows up to 30 groups and 12 IDs per group. The download includes every model.</p></details>
 <button id="export-groups">Download groups at this step</button>
-<details><summary>Compare a layout of your choice</summary><p>Select candidate locations to compare their combined information with the recommended layout of the same size. The comparison uses all imported tests.</p><div id="manual" class="checks"></div><p id="manual-result" aria-live="polite"></p></details>
+<details><summary>Compare a layout of your choice</summary><p>Select candidate locations to compare their combined information with the recommended layout of the same size. Existing locations are included automatically. The comparison uses all imported tests and the same field constraints.</p><div id="manual" class="checks"></div><p id="manual-result" aria-live="polite"></p></details>
 <details><summary>Check sensitivity to uncertainty</summary>
 <p>Keep the recommended locations fixed and compare their performance at half, current and double the entered uncertainty width. The last two columns show what changes when locations are selected again with the same sensor limit.</p>
 <button type="button" id="check-widths">Compare three uncertainty widths</button>
@@ -44,12 +51,13 @@
 </div></section>
 <details class="card"><summary>How the ranking works</summary>
 <p>For each sensor and load case, predictions are divided into equal-width bins starting at that column’s minimum. Installing a sensor gives one response per test. Models sharing the same sequence of bins remain in the same group.</p>
-<p>Starting with one group, the greedy search adds the sensor that maximises the joint Shannon entropy, H = −Σ p log₂ p, where p is each group’s fraction of the model population. The gain is the change in H. A gain of zero means the next sensor separates no further groups. Search stops at the sensor limit or when no further separation is possible. Ties follow input column order.</p>
-<p>The analysis assumes equally likely models, equal installation costs, and measurements available at every chosen location in every imported test. A group split depends on the bin boundaries. The fraction of separated model pairs measures discrimination within the uploaded ensemble. It gives no estimate of measurement accuracy or structural safety.</p>
+<p>Existing sensors establish the starting partition of the models. Joint Shannon entropy is H = −Σ p log₂ p, where p is each group’s fraction of the ensemble. With only a sensor-count limit, the search takes the available location giving the largest increase in H. With a spending limit, it takes the affordable location with the largest gain per unit of installation cost. Informative free locations take precedence, in order of gain. Ties follow input column order. This greedy search can miss a better combination of locations.</p>
+<p>The analysis assumes equally likely models and measurements available at every chosen location in every imported test. A group split depends on the bin boundaries. The fraction of separated model pairs measures discrimination within the uploaded ensemble. It gives no estimate of measurement accuracy or structural safety.</p>
 <p><a href="https://doi.org/10.3390/s17122904">Bertola et al., multi-type sensor placement for bridge load testing</a> · <a href="/papers/multi-type-sensors/#methodology">Figures and methodology</a> · <a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/assets/tools/sensor-placement-preview.html">Applet source</a></p></details>
 </main>
 <script src="sensor-placement-map.js"></script>
 <script src="sensor-placement-gain.js"></script>
+<script src="sensor-placement-constraints.js"></script>
 <script>
 'use strict';
 const singleExample = `model,Midspan strain (microstrain),Nearby strain (microstrain),Support rotation (mrad),Quarter-span deflection (mm)
@@ -182,17 +190,44 @@ function mergeChannels(tests, n) {
   return tests[0].map((_,s)=>tests.reduce((groups,test)=>refine(groups,test[s]).groups,new Int32Array(n)));
 }
 function baseline(n) {return {groups:new Int32Array(n),counts:[n],total:0};}
-function rankSensors(bins,n,budget) {
-  const choices = new Set(bins.keys()), steps = [];
+function rankSensors(bins, n, budget, constraints) {
+  const {status, cost, cap} = constraints || {
+    status:bins.map(() => 'optional'), cost:bins.map(() => 100), cap:null
+  };
+  const steps = [];
+  const choices = new Set();
   let current = baseline(n);
+  let spend = 0;
+
+  function take(sensor, partition) {
+    const existing = status[sensor] === 'existing';
+    const installationCost = existing ? 0 : cost[sensor];
+    spend += installationCost;
+    steps.push({...partition, sensor, existing, installationCost, spend, gain:partition.total-current.total});
+    current = partition;
+  }
+  for (let sensor = 0; sensor < bins.length; sensor++) {
+    if (status[sensor] === 'existing') take(sensor, refine(current.groups, bins[sensor]));
+    if (status[sensor] === 'optional') choices.add(sensor);
+  }
   while (steps.length < budget && choices.size && current.counts.length < n) {
-    let best, selected;
-    for (const s of choices) {
-      const trial = refine(current.groups,bins[s]);
-      if (!best || trial.total > best.total+1e-12) {best=trial;selected=s;}
+    let best;
+    for (const sensor of choices) {
+      if (cap !== null && cost[sensor] > cap-spend) continue;
+      const partition = refine(current.groups, bins[sensor]);
+      const gain = partition.total-current.total;
+      if (gain <= 1e-12) continue;
+      const free = cap !== null && cost[sensor] === 0;
+      const score = cap === null || free ? gain : gain/cost[sensor];
+      // Relative tolerance preserves input-order ties at both large and small costs.
+      if (!best || (free && !best.free) ||
+          (free === best.free && score > best.score + 1e-12 * Math.max(score,best.score))) {
+        best = {sensor, partition, free, score};
+      }
     }
-    if (best.total <= current.total+1e-12) break;
-    steps.push({...best,sensor:selected,gain:best.total-current.total});choices.delete(selected);current=best;
+    if (!best) break;
+    take(best.sensor, best.partition);
+    choices.delete(best.sensor);
   }
   return steps;
 }
@@ -204,6 +239,8 @@ function download(name,text) {const url=URL.createObjectURL(new Blob([text],{typ
 function spreadsheetLabel(value) {return /^[\s]*[=+@-]/.test(value) ? "'"+value : value;}
 let analysis, revision=0;
 let usingExampleLayout = false;
+const costText = cents => new Intl.NumberFormat('en', {maximumFractionDigits:2}).format(cents / 100);
+const fieldEditor = window.SensorPlacementConstraints.create(el('field-rows'), el('spend-limit'), () => invalidate());
 const placementMap = window.SensorPlacementMap?.create(el('placement-map'), {readCSV});
 function changeMatrixSource(isExample) {
   usingExampleLayout = isExample;
@@ -221,15 +258,20 @@ function inspectStep() {
   el('group-summary').textContent=sets.length+' groups; '+ambiguous+' contain multiple models. '+percent(pairFraction(part,model.ids.length))+' of model pairs have distinct response patterns.';
   el('group-rows').replaceChildren();
   sets.slice(0,30).forEach((g,i)=>addRow(el('group-rows'),[i+1,g.length,g.slice(0,12).join(', ')+(g.length>12?' …':'')]));
-  placementMap?.update(model.labels, steps, step, {example: usingExampleLayout});
+  placementMap?.update(model.labels, steps, step, {example: usingExampleLayout, status:analysis.constraints.status});
   window.renderSensorPlacementGain?.(el('gain-curve'), steps, model.labels, analysis.budget, step);
 }
 function compareManual() {
   const chosen=[...el('manual').querySelectorAll('input:checked')].map(input=>Number(input.value));
-  const {model,bins,steps}=analysis,n=model.ids.length;
-  if (!chosen.length) {el('manual-result').textContent='Select at least one location.';return;}
+  const {model,bins,steps,constraints}=analysis,n=model.ids.length;
+  if (!chosen.length) {el('manual-result').textContent='Select at least one available location.';return;}
   const part=applyLayout(bins,n,chosen),limit=Number(el('budget').value);
-  let msg=chosen.length+' sensors distinguish '+part.counts.length+' groups ('+part.total.toFixed(3)+' bits). ';
+  const spend = chosen.reduce((sum,i)=>sum+constraints.cost[i],0);
+  let msg=chosen.length+' sensors distinguish '+part.counts.length+' groups ('+part.total.toFixed(3)+' bits), with an additional cost of '+costText(spend)+'. ';
+  if (constraints.cap !== null && spend > constraints.cap) {
+    el('manual-result').textContent = msg+'This layout exceeds the additional spending limit.';
+    return;
+  }
   if (chosen.length<=limit) {
     const greedy=steps[Math.min(chosen.length,steps.length)-1] || baseline(n);
     msg+='With the same sensor allowance, the recommended layout distinguishes '+greedy.counts.length+' groups ('+greedy.total.toFixed(3)+' bits).';
@@ -237,26 +279,40 @@ function compareManual() {
   el('manual-result').textContent=msg;
 }
 function render() {
-  const {model,tests,bins,steps,budget}=analysis,n=model.ids.length;
+  const {model,tests,bins,steps,budget,constraints}=analysis,n=model.ids.length;
   const final=steps[steps.length-1] || baseline(n);
   el('results').hidden=false;
-  el('status').textContent=n+' models · '+model.labels.length+' candidate locations · '+model.cases.length+' load case'+(model.cases.length===1?'':'s')+'. '+(final.counts.length===n?'All models are distinguished.':steps.length<budget?'No remaining location separates another group.':'Sensor limit reached.');
+  const existingCount = constraints.status.filter(x=>x==='existing').length;
+  const spend = steps.length ? final.spend : 0;
+  const selected = new Set(steps.map(s=>s.sensor));
+  const remaining = model.labels.map((_,i)=>i).filter(i=>constraints.status[i]==='optional' && !selected.has(i));
+  let reason = 'No feasible remaining location separates another group.';
+  if (final.counts.length===n) reason='All models are distinguished.';
+  else if (steps.length===budget) reason='Sensor limit reached.';
+  else if (!remaining.length) reason='No additional locations are available.';
+  else if (constraints.cap !== null && remaining.every(i=>constraints.cost[i]>constraints.cap-spend)) reason='No additional location fits the spending limit.';
+  el('status').textContent=n+' models · '+model.labels.length+' candidate locations · '+model.cases.length+' load case'+(model.cases.length===1?'':'s')+'. '+reason;
+  const prior = existingCount ? steps[existingCount-1].total : 0;
+  el('spend-summary').textContent=existingCount+' existing sensors contribute '+prior.toFixed(3)+' bits before additions. '+(steps.length-existingCount)+' new sensors cost '+costText(spend)+(constraints.cap===null?' cost units.':' of '+costText(constraints.cap)+' available cost units.');
   el('installed').textContent=steps.length+' / '+budget;el('group-count').textContent=final.counts.length+' / '+n;el('pair-count').textContent=percent(pairFraction(final,n));
-  el('rows').replaceChildren();el('step').replaceChildren(new Option('0 · No sensors','0'));
+  el('rows').replaceChildren();
+  el('step').replaceChildren(new Option(existingCount ? existingCount+' · Existing layout' : '0 · No sensors',String(existingCount)));
   steps.forEach((step,i)=>{
-    const row=addRow(el('rows'),[i+1,model.labels[step.sensor],step.gain.toFixed(3),step.total.toFixed(3),step.counts.length]);
+    const row=addRow(el('rows'),[step.existing?'Existing':i+1,model.labels[step.sensor],step.gain.toFixed(3),step.total.toFixed(3),step.counts.length,costText(step.spend)]);
     const bar=document.createElement('progress');bar.max=Math.log2(n);bar.value=step.total;bar.setAttribute('aria-label','Cumulative entropy relative to the model ensemble maximum');row.cells[3].append(bar);
-    el('step').add(new Option((i+1)+' · '+model.labels[step.sensor],String(i+1)));
+    if (!step.existing) el('step').add(new Option((i+1)+' · '+model.labels[step.sensor],String(i+1)));
   });
   el('step').value=String(steps.length);inspectStep();
   el('case-comparison').hidden=tests.length<2;el('case-rows').replaceChildren();
   if (tests.length>1) tests.forEach((test,i)=>{
-    const separate=rankSensors(test,n,budget), layout=separate.map(s=>s.sensor);
+    const separate=rankSensors(test,n,budget,constraints), layout=separate.map(s=>s.sensor);
     const combined=applyLayout(bins,n,layout);
     addRow(el('case-rows'),[model.cases[i].name,layout.map(s=>model.labels[s]).join(', ') || 'None',separate[separate.length-1]?.counts.length || 1,combined.counts.length]);
   });
   el('manual').replaceChildren();
-  model.labels.forEach((label,i)=>{const wrap=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=i;wrap.append(input,' '+label);el('manual').append(wrap);});
+  model.labels.forEach((label,i)=>{const wrap=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=i;input.checked=constraints.status[i]==='existing';input.disabled=constraints.status[i]!=='optional';
+    const tag = input.checked ? ' (existing)' : input.disabled ? ' (unavailable)' : '';
+    wrap.append(input,' '+label+tag);el('manual').append(wrap);});
   compareManual();
 }
 function run() {
@@ -264,8 +320,9 @@ function run() {
   try {
     const model=alignDatasets([parseDataset(el('matrix').value)]), budget=Number(el('budget').value);
     if (!Number.isInteger(budget) || budget<1 || budget>model.labels.length) throw Error('Enter a sensor limit between 1 and '+model.labels.length+'.');
+    const constraints=fieldEditor.read(model.labels, budget);
     const scale=Number(el('scale').value),tests=channels(model,scale),bins=mergeChannels(tests,model.ids.length);
-    analysis={model,budget,scale,tests,bins,steps:rankSensors(bins,model.ids.length,budget)};render();
+    analysis={model,budget,scale,tests,bins,constraints,steps:rankSensors(bins,model.ids.length,budget,constraints)};render();
   } catch (e) {el('error').textContent=e.message;}
 }
 function compareUncertaintyWidths() {
@@ -280,7 +337,7 @@ function compareUncertaintyWidths() {
     const label = Number(width.toPrecision(5)) + '×' + (factor === 1 ? ' (current)' : '');
     try {
       const bins = factor === 1 ? analysis.bins : mergeChannels(channels(model, width), n);
-      const reranked = factor === 1 ? steps : rankSensors(bins, n, budget);
+      const reranked = factor === 1 ? steps : rankSensors(bins, n, budget, analysis.constraints);
       const fixed = applyLayout(bins, n, fixedSensors);
       const alternative = reranked[reranked.length - 1] || baseline(n);
       const locations = reranked.map(step => model.labels[step.sensor]).join(', ') || 'None';
@@ -295,14 +352,14 @@ function compareUncertaintyWidths() {
 }
 el('check-widths').onclick = compareUncertaintyWidths;
 const exampleText=()=>el('example').value==='single'?singleExample:multiExample;
-function restore() {changeMatrixSource(true);el('file').value='';el('matrix').value=exampleText();el('budget').value=3;el('scale').value=1;run();}
+function restore() {fieldEditor.clear();changeMatrixSource(true);el('file').value='';el('matrix').value=exampleText();el('budget').value=3;el('scale').value=1;run();}
 el('restore').onclick=restore;el('run').onclick=run;el('step').onchange=inspectStep;el('manual').onchange=compareManual;
 el('template').onclick=()=>download('sensor-placement-'+el('example').value+'.csv',exampleText()+'\n');
 el('export').onclick=()=>{
-  const {model,steps,scale,budget}=analysis;
-  const rows=[['step','sensor','added_bits','total_bits','groups','separated_pair_fraction','uncertainty_multiplier','sensor_budget','load_cases','models']];
-  steps.forEach((s,i)=>rows.push([i+1,spreadsheetLabel(model.labels[s.sensor]),s.gain,s.total,s.counts.length,pairFraction(s,model.ids.length),scale,budget,model.cases.length,model.ids.length]));
-  if(!steps.length)rows.push([0,'',0,0,1,0,scale,budget,model.cases.length,model.ids.length]);
+  const {model,steps,scale,budget,constraints}=analysis;
+  const rows=[['step','sensor','added_bits','total_bits','groups','separated_pair_fraction','uncertainty_multiplier','sensor_budget','load_cases','models','status','installation_cost','cumulative_new_cost','spending_limit']];
+  steps.forEach((s,i)=>rows.push([i+1,spreadsheetLabel(model.labels[s.sensor]),s.gain,s.total,s.counts.length,pairFraction(s,model.ids.length),scale,budget,model.cases.length,model.ids.length,s.existing?'existing':'new',s.installationCost/100,s.spend/100,constraints.cap===null?'':constraints.cap/100]));
+  if(!steps.length)rows.push([0,'',0,0,1,0,scale,budget,model.cases.length,model.ids.length,'baseline',0,0,constraints.cap===null?'':constraints.cap/100]);
   download('sensor-ranking.csv',encodeCSV(rows));
 };
 el('export-groups').onclick=()=>{
@@ -318,11 +375,17 @@ el('file').onchange=async()=>{
     const model=alignDatasets(texts.map((t,i)=>parseDataset(t,files[i].name.replace(/\.csv$/i,'') || 'Load test')));
     const matrix=files.length===1?texts[0]:combinedCSV(model);
     if(matrix.length>limitBytes)throw Error('The combined CSV exceeds 1 MB. Shorten load-case names or use fewer rows.');
-    changeMatrixSource(false);
+    fieldEditor.clear();changeMatrixSource(false);
     el('matrix').value=matrix;el('budget').value=Math.min(Number(el('budget').value)||1,model.labels.length);run();
   } catch(e) {if(version===revision){el('status').textContent='Import failed. The previous matrix is available in the editor.';el('error').textContent=e.message;}}
 };
-el('matrix').oninput=()=>{changeMatrixSource(false);invalidate();};
+el('matrix').oninput=()=>{fieldEditor.markStale();changeMatrixSource(false);invalidate();};
+el('refresh-locations').onclick=()=>{
+  try {
+    fieldEditor.sync(parseDataset(el('matrix').value).labels);
+    el('error').textContent='';
+  } catch (error) {el('error').textContent=error.message;}
+};
 for (const id of ['budget','scale']) el(id).oninput=()=>invalidate();
 restore();
 </script></body></html>

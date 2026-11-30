@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reuse floor carbon comparison · Sustainable Concrete Structures Laboratory</title>
+<style>
+:root{color-scheme:light;--ink:#193438;--muted:#46615e;--teal:#11675c;--line:#c7d6d2;--soft:#edf5f1;--material:#276b5e;--process:#537f9c;--transport:#b67528}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.48 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(1rem,3vw,2.3rem)}header{border-top:5px solid var(--teal);padding:1rem 0}h1{font-size:clamp(2rem,5vw,3.05rem);line-height:1.05;letter-spacing:-.045em;margin:.6rem 0}h2{font-size:1.45rem;margin:0 0 .4rem}h3{font-size:1.08rem;margin:1rem 0 .35rem}p{margin:.3rem 0 .8rem}a{color:var(--teal)}.card{background:white;border:1px solid var(--line);border-radius:.55rem;padding:clamp(1rem,3vw,1.4rem);margin:0 0 1rem}.help,small{color:var(--muted);font-size:.92rem}.field,label{font-weight:600}.field{display:grid;gap:.2rem}.inline,.toolbar,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1rem}.toolbar{margin:.75rem 0}.legend{font-size:.88rem}.legend span::before{content:"";display:inline-block;width:.8rem;height:.8rem;background:var(--swatch);margin-right:.35rem}input,select,button{font:inherit;color:var(--ink);max-width:100%;min-width:0}input,select{padding:.36rem .45rem;border:1px solid #7e9390;border-radius:.25rem;background:#fff}input[type=number]{font-variant-numeric:tabular-nums}button{cursor:pointer;padding:.38rem .65rem;border:1px solid #748b87;border-radius:.3rem;background:#fff;font-weight:610}button[aria-pressed=true],button.primary{background:var(--teal);border-color:var(--teal);color:white}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #187cab;outline-offset:2px}[hidden]{display:none!important}[role=alert]{color:#972d16;font-weight:600}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem;margin:.9rem 0}.metric{background:var(--soft);padding:.7rem .85rem;border-radius:.3rem}.metric strong,.metric span{display:block}.metric strong{font-size:1.65rem;font-variant-numeric:tabular-nums}.metric span{font-size:.88rem}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:.4rem 0 .8rem}td,th{text-align:left;padding:.45rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}thead{font-size:.88rem}.results-table td,.results-table th{text-align:right}.results-table th:first-child{text-align:left}.bar{height:.78rem;display:flex;background:#f0f2ee;margin:.25rem 0 .5rem;border-radius:.2rem;overflow:hidden}.bar span{display:block}.inventory-list{display:grid;gap:.4rem}.line{display:grid;grid-template-columns:minmax(9rem,2fr) minmax(5rem,.85fr) minmax(4rem,.6fr) minmax(8.5rem,1.2fr) minmax(5rem,.75fr) auto;align-items:end;gap:.45rem;border-bottom:1px solid var(--line);padding:.48rem 0 .6rem}.line label{display:grid;gap:.15rem;font-size:.82rem}.line input,.line select{width:100%}.freight-line{grid-template-columns:minmax(9rem,2fr) repeat(3,minmax(5.5rem,1fr)) minmax(5rem,.75fr) auto}.line output{align-self:center;font-size:.89rem}.line button{font-size:.85rem}.item{display:grid;gap:.18rem}.item label:nth-child(2){display:flex;align-items:center;gap:.3rem}.item label:nth-child(2) select{font-size:.8rem;padding:.15rem;width:auto;min-width:0}.range-panel{border-left:3px solid var(--transport);padding:.3rem .8rem;margin-top:1rem;background:#fcf8f1}.range-panel select{max-width:100%}.source-details{margin-top:.9rem}summary{cursor:pointer;font-weight:650}.readout{font-weight:680}.area{width:8rem}.scenario-buttons{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}.unit{font-weight:400}
+@media(max-width:780px){.line,.freight-line{grid-template-columns:repeat(2,minmax(0,1fr));padding:.7rem .6rem;background:#f7f9f7;border:1px solid #d4e0dc;border-radius:.35rem}.line>label:first-child,.line>.item{grid-column:1 / -1}.line button{justify-self:start}.results-table{font-size:.85rem}}@media(prefers-contrast:more){:root{--muted:#163d35;--line:#66807b}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/tools/">Tools &amp; data</a><h1>Reuse floor carbon comparison</h1>
+<p>Compare two ways to build the same load-bearing floor. Enter project quantities and haul distances to see the upfront carbon per square metre and the distance at which a reuse option breaks even.</p></header>
+<section class="card" aria-labelledby="comparison"><h2 id="comparison">Project comparison</h2>
+<p>Use options with equivalent structural performance and service life. The starting inventory is a worked example for a hypothetical 100 m² floor. Replace its quantities, routes and factors with your project data.</p>
+<div class="inline"><label for="area">Floor area shared by both options (m²)</label><input class="area" id="area" type="number" min="0" step="any" value="100" required></div>
+<p class="help">Inventory quantities are totals for this area. Changing the area changes the denominator only.</p>
+<p id="error" role="alert"></p>
+<div id="results"><div class="metrics"><div class="metric"><span>Reuse floor · kg CO₂e/m²</span><strong id="reuse-total"></strong></div><div class="metric"><span>Reference floor · kg CO₂e/m²</span><strong id="reference-total"></strong></div><div class="metric"><span id="difference-label">Saving · kg CO₂e/m²</span><strong id="saving"></strong><span id="saving-percent"></span></div></div>
+<div id="bars" aria-hidden="true"></div>
+<div class="legend" aria-hidden="true"><span style="--swatch:var(--material)">Material supply</span><span style="--swatch:var(--process)">Site and preparation</span><span style="--swatch:var(--transport)">Freight</span></div>
+<div class="scroll"><table class="results-table"><caption class="help">Upfront contributions in kg CO₂e/m²</caption><thead><tr><th>Option</th><th>Material supply</th><th>Site &amp; preparation</th><th>Freight</th><th>Total</th></tr></thead><tbody id="summary-rows"></tbody></table></div>
+<div class="range-panel"><h3>Break-even haul distance</h3><label for="leg-choice">Vary this reuse route</label> <select id="leg-choice"></select><p id="threshold" class="readout"></p><p class="help">Only the distance on the selected route varies. All other quantities, factors and routes stay at their entered values.</p></div>
+</div></section>
+<section class="card" aria-labelledby="inventory"><h2 id="inventory">Project inventory</h2>
+<div class="scenario-buttons" role="group" aria-label="Option to edit"><button id="edit-reuse" type="button" aria-pressed="true">Edit reuse floor</button><button id="edit-reference" type="button" aria-pressed="false">Edit reference floor</button></div>
+<h3 id="option-heading"></h3><p class="help">The first stage covers new material manufacture. Site and preparation can include donor demolition, sawing, lifting, processing and installation. Under cut-off allocation, reclaimed elements enter with zero manufacturing burden from their first life.</p>
+<div id="process-list" class="inventory-list"></div>
+<div class="toolbar"><label for="preset">Add activity</label><select id="preset"></select><button type="button" id="add-process">Add activity</button></div>
+<h3>Freight routes</h3><p class="help">Use the mass actually carried on each leg. Freight emissions equal tonnes × distance × factor. Record intermediate handling and further trips separately. Use a factor consistent with vehicle loading and empty running.</p>
+<div id="freight-list" class="inventory-list"></div><button id="add-freight" type="button">Add freight route</button>
+</section>
+<section class="card" aria-labelledby="paper"><h2 id="paper">Published FLO:RE benchmark</h2>
+<p>The Swiss prototype study reported <strong>4.8 kg CO₂e/m²</strong> with reuse on site, <strong>6.2</strong> at 20 km, about <strong>12</strong> at 100 km and <strong>14.9</strong> at 140 km. Figure 10 gives the conventional flat-slab reference as 75 kg CO₂e/m² (rounded). These are results for the 30 m² prototype with reclaimed slabs and steel girders. The editable example above uses a separate inventory.</p>
+<p><a href="https://doi.org/10.1007/s44150-025-00138-2">Prototype study, Fig. 10</a> · <a href="/case-studies/flore/">FLO:RE case study</a> · <a href="https://flore.epfl.ch/">EPFL structural floor calculator</a></p>
+<details class="source-details"><summary>Factors, boundary and calculation</summary>
+<p>The default unit factors for supply, site processes and truck freight are from the appendix to Küpfer et al. (2024). For example, the reported truck factor is 0.118 kg CO₂e/(t·km). Quantities and distances in the worked example are illustrative. In its reference option, 36 t of donor material travel to recycling: 33 t of concrete, 1 t of reinforcement and 2 t of girders. The girders carry freight emissions only in this example. Use geographically appropriate factors from your supplier or environmental product declaration and check the modules covered before adding freight separately. <a href="https://doi.org/10.1016/j.jclepro.2024.141566">Cut-slab floor study and factor appendix</a>.</p>
+<p>Each process contributes its quantity multiplied by its factor. The comparison sums only the listed activities, from donor end-of-life through construction of the new floor. Include the reference disposal route for the same donor materials when applicable. The new structure’s use, later end-of-life and benefits beyond its life cycle are outside this calculation. The tool does not check structural capacity.</p>
+<p>The difference is the reference total less the reuse total. Break-even distance for one route equals (reference emissions minus all reuse emissions except that route) divided by the route’s mass and freight factor.</p></details></section>
+<div class="toolbar"><button class="primary" id="export" type="button">Download comparison CSV</button><button id="reset" type="button">Restore worked example</button></div>
+</main>
+<script>
+'use strict';
+const units = ['kg','t','m²','m³','m','item'];
+const groups = {supply:'Material supply',site:'Site and preparation',freight:'Freight'};
+const options = {reuse:'Reuse floor',reference:'Reference floor'};
+const catalogue = [
+ ['Custom activity','site','item',0],['Concrete production','supply','kg',0.089],['Reinforcement production','supply','kg',1.125],
+ ['Steel plates, bolts or girders','supply','kg',0.731],['Mortar production','supply','kg',0.393],['Fire-protective coating','supply','m²',4.390],
+ ['Concrete sawing (cut face)','site','m²',0.729],['Lifting','site','kg',0.000062],['Shoring','site','m²',0.0004],['Concrete pumping','site','m³',1.000],
+ ['Steel sandblasting','site','m²',0.054],['Steel welding','site','m',0.163],['Concrete elimination','site','kg',0.013],['Reinforcement elimination','site','kg',0.009]
+];
+const truck = 0.118;
+let serial = 0;
+function activity(i, qty, name) {
+ const [title,group,unit,factor] = catalogue[i];
+ return {id:++serial,name:name||title,group,unit,qty,factor};
+}
+function route(name, tonnes, km) {
+ return {id:++serial,name,tonnes,km,factor:truck};
+}
+function example() {
+ return {
+  area:100,
+  reuse:{
+   processes:[activity(6,18),activity(7,72000,'Lifting at removal and installation'),activity(3,110,'New plates and bolts'),activity(5,45)],
+   routes:[route('Reclaimed concrete slabs',34,30),route('Reclaimed steel girders',2,65)]
+  },
+  reference:{
+   processes:[activity(1,48000),activity(2,1500),activity(9,20),activity(12,33000,'Donor concrete disposal'),activity(13,1000,'Donor reinforcement disposal')],
+   routes:[route('New concrete delivery',48,25),route('New reinforcement delivery',1.5,70),route('Donor concrete, reinforcement and girders to recycler',36,15)]
+  }
+ };
+}
+function numberOf(value, name, positive=false) {
+ const result = Number(value);
+ if (String(value).trim()==='' || !Number.isFinite(result) || result<0 || (positive && result===0)) throw Error('Enter a '+(positive?'positive':'non-negative')+' number for '+name+'.');
+ return result;
+}
+function optionTotals(option) {
+ const result={supply:0,site:0,freight:0,total:0};
+ for (const row of option.processes) {
+  if (!row.name.trim()) throw Error('Give each inventory activity a name.');
+  const line=numberOf(row.qty,row.name+' quantity')*numberOf(row.factor,row.name+' factor');
+  result[row.group]+=line;
+ }
+ for (const row of option.routes) {
+  if (!row.name.trim()) throw Error('Give each freight route a name.');
+  result.freight+=numberOf(row.tonnes,row.name+' mass')*numberOf(row.km,row.name+' distance')*numberOf(row.factor,row.name+' freight factor');
+ }
+ result.total=result.supply+result.site+result.freight;
+ if (!Number.isFinite(result.total)) throw Error('An input is too large to calculate.');
+ return result;
+}
+function compare(project) {
+ const area=numberOf(project.area,'floor area',true);
+ const totals={};
+ for(const [key,label] of Object.entries(options)) {
+  try {totals[key]=optionTotals(project[key]);} catch(e) {throw Error(label+' inventory. '+e.message);}
+ }
+ const {reuse,reference}=totals;
+ if (![reuse.total/area,reference.total/area].every(Number.isFinite)) throw Error('The area is too small for the entered quantities.');
+ return {area,reuse,reference,saving:reference.total-reuse.total};
+}
+function breakEven(project, reference, leg) {
+ // Removing the variable leg before summing avoids cancellation for very long current routes.
+ const fixed=optionTotals({...project.reuse,routes:project.reuse.routes.filter(r=>r.id!==leg.id)}).total;
+ const slope=numberOf(leg.tonnes,'route mass')*numberOf(leg.factor,'freight factor');
+ const headroom=reference.total-fixed;
+ const equal=Math.abs(headroom)<=8*Number.EPSILON*Math.max(1,reference.total,fixed);
+ if (slope===0) return {kind:equal?'alwaysEqual':headroom>0?'alwaysLower':'alwaysHigher'};
+ if (equal) return {kind:'distance',km:0};
+ if (headroom<0) return {kind:'higherAtZero'};
+ const km=headroom/slope;
+ return Number.isFinite(km)?{kind:'distance',km}:{kind:'outsideRange'};
+}
+const byId=id=>document.getElementById(id);
+let project=example(), editing='reuse', calculation=null, selectedLeg=null;
+const format=(v,d=2)=>new Intl.NumberFormat('en',{maximumFractionDigits:d}).format(v);
+function node(tag, txt) { const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e; }
+function field(row,key,caption,parent,opts={}) {
+ const label=node('label',caption), input=node('input');
+ input.type=opts.text?'text':'number';
+ if (!opts.text) {input.min='0';input.step='any';}
+ input.value=row[key];input.required=true;input.addEventListener('input',()=>{row[key]=input.value; update();});
+ label.append(input);parent.append(label);return input;
+}
+function selectField(caption, choices, value, parent, onChange) {
+ const label=node('label',caption), select=node('select');
+ for (const [val,text] of choices) {const opt=node('option',text);opt.value=val;select.append(opt);}
+ select.value=value;select.onchange=()=>onChange(select.value);label.append(select);parent.append(label);
+}
+function removeButton(row, rows, parent) {
+ const b=node('button','Remove');b.type='button';b.setAttribute('aria-label','Remove '+row.name);
+ b.onclick=()=>{rows.splice(rows.indexOf(row),1);drawInventory();update();};parent.append(b);
+}
+function appendLineOutput(parent,id) {const out=node('output');out.id='line-'+id;parent.append(out);}
+function drawInventory() {
+ const opt=project[editing], processes=byId('process-list'),routes=byId('freight-list');
+ byId('option-heading').textContent=options[editing]+' activities';
+ for (const id of Object.keys(options)) byId('edit-'+id).setAttribute('aria-pressed',String(editing===id));
+ processes.replaceChildren();routes.replaceChildren();
+ if (!opt.processes.length) processes.append(node('p','No activities entered.'));
+ if (!opt.routes.length) routes.append(node('p','No freight routes entered.'));
+ for (const row of opt.processes) {
+  const entry=node('div');entry.className='line';
+  const item=node('div');item.className='item';entry.append(item);
+  field(row,'name','Activity',item,{text:true});
+  selectField('Stage',Object.entries(groups).filter(([k])=>k!=='freight'),row.group,item,v=>{row.group=v;update();});
+  field(row,'qty','Quantity',entry);
+  selectField('Unit',units.map(u=>[u,u]),row.unit,entry,value=>{
+   if ([row.unit,value].every(u=>u==='t'||u==='kg')) {
+    const factor=value==='t'?0.001:1000;
+    if(String(row.qty).trim()!=='')row.qty=Number(row.qty)*factor;
+    if(String(row.factor).trim()!=='')row.factor=Number(row.factor)/factor;
+   } else {row.qty='';row.factor='';}
+   row.unit=value;drawInventory();update();
+  });
+  field(row,'factor','kg CO₂e/'+row.unit,entry);appendLineOutput(entry,row.id);removeButton(row,opt.processes,entry);
+  processes.append(entry);
+ }
+ for (const row of opt.routes) {
+  const entry=node('div');entry.className='line freight-line';
+  field(row,'name','Route',entry,{text:true});field(row,'tonnes','Mass (t)',entry);field(row,'km','Distance (km)',entry);field(row,'factor','kg CO₂e/(t·km)',entry);appendLineOutput(entry,row.id);removeButton(row,opt.routes,entry);routes.append(entry);
+ }
+}
+function renderBreakEven() {
+ const selector=byId('leg-choice');
+ const previous=selectedLeg;
+ selector.replaceChildren();
+ for(const l of project.reuse.routes){const opt=node('option',l.name||'Unnamed route');opt.value=l.id;selector.append(opt);}
+ selectedLeg=project.reuse.routes.some(l=>l.id===previous)?previous:project.reuse.routes[0]?.id;
+ selector.disabled=selectedLeg===undefined;
+ if(selector.disabled){byId('threshold').textContent='Add a freight route to the reuse floor to evaluate its break-even distance.';return;}
+ selector.value=String(selectedLeg);
+ const leg=project.reuse.routes.find(l=>l.id===selectedLeg);
+ const result=breakEven(project,calculation.reference,leg);
+ const notes={alwaysEqual:'The totals are equal at every distance because this route adds zero freight emissions.',alwaysLower:'The reuse option stays below the reference at every distance because this route adds zero freight emissions.',alwaysHigher:'The reuse option stays above the reference at every distance because this route adds zero freight emissions.',higherAtZero:'The reuse option already exceeds the reference with this route set to 0 km.',outsideRange:'The calculated threshold exceeds the numeric range.'};
+ byId('threshold').textContent=result.kind==='distance'?(result.km===0?'The totals are equal at 0 km. Any positive distance makes the reuse option higher.':'Equal at '+format(result.km,1)+' km on this route. Below that distance, the reuse option has lower emissions.') : notes[result.kind];
+}
+function update() {
+ const error=byId('error');error.textContent='';
+ byId('export').disabled=true;byId('results').hidden=true;calculation=null;
+ const op=project[editing];
+ for (const row of [...op.processes,...op.routes]) {
+  const out=byId('line-'+row.id);if(!out)continue;
+  const values=('qty'in row)?[row.qty,row.factor]:[row.tonnes,row.km,row.factor];
+  const value=values.reduce((a,v)=>a*Number(v),1);
+  out.textContent=values.every(v=>String(v).trim()!==''&&Number.isFinite(Number(v))&&Number(v)>=0)&&Number.isFinite(value)?format(value)+' kg CO₂e':'—';
+ }
+ try {calculation=compare(project);}catch(e){error.textContent=e.message;return;}
+ const {area,reuse,reference,saving}=calculation;
+ byId('reuse-total').textContent=format(reuse.total/area);byId('reference-total').textContent=format(reference.total/area);
+ byId('difference-label').textContent=(saving<0?'Additional emissions':'Saving')+' · kg CO₂e/m²';
+ byId('saving').textContent=format(Math.abs(saving/area));
+ byId('saving-percent').textContent=reference.total>0?format(100*Math.abs(saving)/reference.total,1)+'% '+(saving<0?'above':'below')+' reference':'Reference total is zero';
+ if(saving===0)byId('saving-percent').textContent='Equal totals';
+ const tbody=byId('summary-rows'),bars=byId('bars');tbody.replaceChildren();bars.replaceChildren();
+ const max=Math.max(reuse.total,reference.total);
+ for(const [name,opt] of [['Reuse floor',reuse],['Reference floor',reference]]) {
+  const tr=node('tr');const heading=node('th',name);heading.scope='row';tr.append(heading);tbody.append(tr);
+  for(const k of ['supply','site','freight','total'])tr.append(node('td',format(opt[k]/area)));
+  bars.append(node('small',name));const bar=node('div');bar.className='bar';
+  for(const k of ['supply','site','freight']){const sw=node('span');sw.style.width=(max?opt[k]/max*100:0)+'%';sw.style.background='var(--'+({supply:'material',site:'process',freight:'transport'}[k])+')';bar.append(sw);}
+  bars.append(bar);
+ }
+ renderBreakEven();byId('results').hidden=false;byId('export').disabled=false;
+}
+function csvCell(value) {
+ let text=String(value??'');
+ if(typeof value==='string' && /^[\s]*[=+@-]/.test(text))text="'"+text;
+ return '"'+text.replaceAll('"','""')+'"';
+}
+function exportCSV() {
+ if(!calculation)return;
+ const rows=[['record','option','stage','description','quantity','unit','factor_kgCO2e_per_unit','route_mass_t','distance_km','total_kgCO2e','kgCO2e_per_m2']];
+ rows.push(['project','','','Common floor area',calculation.area,'m²','','','','','']);
+ for(const key of ['reuse','reference']){
+  const opt=project[key];
+  for(const r of opt.processes){const total=Number(r.qty)*Number(r.factor);rows.push(['activity',key,r.group,r.name,Number(r.qty),r.unit,Number(r.factor),'','',total,total/calculation.area]);}
+  for(const r of opt.routes){const tkm=Number(r.tonnes)*Number(r.km),total=tkm*Number(r.factor);rows.push(['freight',key,'freight',r.name,tkm,'t·km',Number(r.factor),Number(r.tonnes),Number(r.km),total,total/calculation.area]);}
+  const total=calculation[key].total;rows.push(['total',key,'','Option total','','','','','',total,total/calculation.area]);
+ }
+ rows.push(['difference','','','Reference minus reuse','','','','','',calculation.saving,calculation.saving/calculation.area]);
+ const leg=project.reuse.routes.find(r=>r.id===selectedLeg);if(leg){const b=breakEven(project,calculation.reference,leg);rows.push(['break_even','reuse','freight',leg.name+' ('+b.kind+')',b.km??'','km','','','','','']);}
+ const content='\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n';
+ const url=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'})),a=node('a');a.href=url;a.download='reuse-floor-carbon-comparison.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+for(const [i,item] of catalogue.entries()){const o=node('option',item[0]);o.value=i;byId('preset').append(o);}
+for(const key of Object.keys(options))byId('edit-'+key).onclick=()=>{editing=key;drawInventory();update();};
+byId('add-process').onclick=()=>{project[editing].processes.push(activity(Number(byId('preset').value),0));drawInventory();update();};
+byId('add-freight').onclick=()=>{project[editing].routes.push(route('Additional freight',0,0));drawInventory();update();};
+byId('area').oninput=e=>{project.area=e.target.value;update();};
+byId('leg-choice').onchange=e=>{selectedLeg=Number(e.target.value);renderBreakEven();};
+byId('export').onclick=exportCSV;
+byId('reset').onclick=()=>{if(!window.confirm('Replace the current inventory with the worked example?'))return;project=example();editing='reuse';selectedLeg=null;byId('area').value=project.area;drawInventory();update();};
+drawInventory();update();
+</script>
+</body>
+</html>

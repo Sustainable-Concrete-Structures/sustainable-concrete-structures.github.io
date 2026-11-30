@@ -31,6 +31,13 @@ dt{font-size:.9rem}dd{margin:.1rem 0 0;font-size:1.35rem;font-weight:700}
 .help{color:var(--muted);font-size:.92rem}
 #error{color:#982b22;font-weight:600}
 [hidden]{display:none!important}summary{cursor:pointer;font-weight:650}
+.sensitivity{margin:1.4rem 0;border-block:1px solid var(--line);padding:.7rem 0 1rem}
+.sensitivity h3{margin-top:.3rem}.sensitivity svg{display:block;width:100%;font:12px system-ui,sans-serif}
+.sensitivity .keys,.sensitivity .explore{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem}
+.sensitivity .key{display:inline-flex;align-items:center;gap:.4rem}.sensitivity .swatch{width:1.65rem;height:0;border-top:3px solid #00635a}
+.sensitivity .swatch-b{border-color:#834514;border-top-style:dashed}
+.sensitivity .explore{margin-top:.55rem}.sensitivity input[type=range]{width:min(17rem,100%);max-width:100%;padding:0;accent-color:#00635a}
+.sensitivity .thresholds{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}.sensitivity .readout{font-variant-numeric:tabular-nums;min-height:1.5em}
 </style>
 </head>
 <body><main>
@@ -78,6 +85,17 @@ dt{font-size:.9rem}dd{margin:.1rem 0 0;font-size:1.35rem;font-weight:700}
 <div><dt>Expected cost with monitoring, including the test</dt><dd id="total"></dd></div>
 <div><dt>Gross value of information / break-even test cost</dt><dd id="evsi"></dd></div>
 <div><dt>Net value after test cost</dt><dd id="net"></dd></div></dl>
+<div id="cost-sensitivity" class="sensitivity" aria-labelledby="sensitivity-heading">
+<h3 id="sensitivity-heading">Sensitivity to monitoring cost</h3>
+<p>Net VoI equals the gross value of the information minus the monitoring cost. Holding test performance and action costs fixed, each extra unit spent on the test reduces its net value by one. The line crosses zero at the highest price that breaks even against acting now.</p>
+<div id="cost-legend" class="keys"></div>
+<svg id="cost-chart" role="img" aria-labelledby="cost-chart-title cost-chart-description"></svg>
+<div class="thresholds" id="cost-thresholds"></div>
+<div class="explore"><label for="cost-probe">Explore a monitoring cost</label><input id="cost-probe" type="range" min="0" max="1" step="any" value="0">
+<button type="button" id="cost-export">Download sensitivity CSV</button>
+<button type="button" id="cost-export-plot">Download plot (SVG)</button></div>
+<p id="cost-readout" class="readout" aria-live="polite"></p>
+</div>
 <h3>Decision for each result</h3>
 <p class="help">The first row shows the decision before testing. The other rows show how a flag or a clear result would update the probability of insufficient reserve. Action costs in the table exclude the test itself.</p>
 <div class="scroll"><table class="outcomes"><thead><tr><th scope="col">Information available</th><th scope="col">Chance of result</th><th scope="col">Insufficient reserve</th><th scope="col">Retain as is</th><th scope="col">Strengthen</th><th scope="col">Least-cost action</th></tr></thead><tbody id="decision-rows"></tbody></table></div>
@@ -89,6 +107,7 @@ dt{font-size:.9rem}dd{margin:.1rem 0 0;font-size:1.35rem;font-weight:700}
 <p>This companion calculator illustrates the decision stage of a load-testing assessment. The supplied likelihoods and costs represent the user’s assumptions about a particular test and bridge. The published framework also evaluates reserve capacity and alternative test arrangements. <a href="/papers/load-test-value/">Load-testing study and findings</a> · <a href="https://doi.org/10.3389/fbuil.2020.00065">Bertola et al. (2020)</a></p>
 </details></section>
 </main>
+<script src="monitoring-cost-sensitivity.js"></script>
 <script>
 'use strict';
 function evaluateDecision(prior, flagBad, flagGood, actionCosts, testCost) {
@@ -137,6 +156,7 @@ function render() {
   const costs = [[value('retainGood'), value('retainBad')], [value('strengthenGood'), value('strengthenBad')]];
   const calculate = suffix => evaluateDecision(value('prior') / 100, value('signalBad' + suffix) / 100, value('signalGood' + suffix) / 100, costs, value('testCost' + suffix));
   const model = calculate('');
+  const sensitivityPlans = [{name: compare ? 'Plan A' : 'Monitoring plan', price: value('testCost'), gross:model.gross}];
   byId('single-metrics').hidden = compare;
   byId('comparison').hidden = !compare;
   byId('base').textContent = money(model.base.minimum);
@@ -147,6 +167,7 @@ function render() {
   let outcomes = [model.base, ...model.results];
   if (compare) {
     const second = calculate('B');
+    sensitivityPlans.push({name:'Plan B', price:value('testCostB'), gross:second.gross});
     const alternatives = [
       {name:'Act now', price:0, gross:0, net:0, total:model.base.minimum},
       {name:'Plan A', price:value('testCost'), ...model},
@@ -165,6 +186,8 @@ function render() {
     const labelled = (plan, rows) => rows.map(row => ({...row, label:plan + ' · ' + row.label}));
     outcomes = [model.base, ...labelled('Plan A', model.results), ...labelled('Plan B', second.results)];
   }
+  byId('cost-sensitivity').hidden = !window.MonitoringCostSensitivity;
+  window.MonitoringCostSensitivity?.update(sensitivityPlans, byId('currency').value);
   const table = byId('decision-rows');
   table.replaceChildren();
   for (const row of outcomes) {
