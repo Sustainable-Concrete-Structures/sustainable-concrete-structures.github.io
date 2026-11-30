@@ -1,0 +1,5 @@
+<article style="padding:.85rem 0;border-bottom:1px solid #9da9a966">
+  <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/"><strong>{{ paper.title | escape }}</strong></a>
+  <div><small>{{ paper.authors | escape }} · <i>{{ paper.venue | escape }}</i> · {{ paper.year }}</small></div>
+  <small><a href="https://doi.org/{{ paper.doi }}">Journal</a>{% if paper.pdf %} · <a href="{{ paper.pdf | escape }}">Open PDF</a>{% endif %} · <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/#applet">{{ paper.applet | escape }}</a> · <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/applet.html" download="{{ paper.slug }}.html">Applet code</a>{% if paper.original_code %} · <a href="{{ paper.original_code }}">Authors’ code</a>{% endif %}</small>
+</article>
