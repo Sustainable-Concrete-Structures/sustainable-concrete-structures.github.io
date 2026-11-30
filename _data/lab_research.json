@@ -178,6 +178,178 @@
       "description": "Bio-based construction materials and carbon capture, utilisation and storage within Luxembourg’s Climate Nexus Framework.",
       "url": "https://www.uni.lu/en/jobs/doctoral-researcher-in-bio-based-construction-materials/",
       "links": []
+    },
+    {
+      "name": "Measurement-System Design and Value of Information",
+      "slug": "measurement-system-design",
+      "description": "Where should sensors be placed, which readings are worth keeping, and when could monitoring change a bridge owner’s decision?",
+      "url": "",
+      "links": [],
+      "profile": {
+        "title": "Designing measurements for structural monitoring",
+        "facts": [
+          [
+            "Research lead",
+            "Numa Bertola"
+          ],
+          [
+            "Origins",
+            "Doctoral research at EPFL and the Singapore-ETH Centre’s Future Cities Laboratory, followed by work on bridge assessment in Switzerland and Luxembourg."
+          ]
+        ],
+        "sections": [
+          [
+            "Sensor placement and load-test design",
+            "Two sensors can give almost the same answer even when both record a large response. The doctoral work used joint entropy to compare combinations of sensor types, positions and loading configurations. The aim was to distinguish plausible structural models while accounting for measurement uncertainty, access and cost."
+          ],
+          [
+            "Measurement-point selection",
+            "Once measurements exist, which observations should enter a model update? The excavation studies selected inclinometer readings across depths and construction stages. The railway study selected points from force time histories. In both settings, the question was how much a reading added to the observations already selected."
+          ],
+          [
+            "Information gain and value of information",
+            "Information gain measures what a test can teach us about a structure. Value of information asks whether that knowledge could change a decision enough to justify the cost of collecting it. The Exeter Bascule Bridge study examined this question for reserve capacity. Later work compared load testing, weigh-in-motion, long-term strain monitoring and non-destructive testing for bridge assessment."
+          ]
+        ]
+      },
+      "additional_publications": [
+        {
+          "year": 2026,
+          "title": "Information gain of distributed fiber optic sensors for concrete bridge monitoring",
+          "authors": "N. Bertola and F. Fabbricatore",
+          "venue": "Procedia Structural Integrity, SMAR 2026",
+          "url": "https://doi.org/10.1016/j.prostr.2026.08.002",
+          "category": "projects"
+        },
+        {
+          "year": 2024,
+          "title": "Determining the structural properties of concrete bridges through the combination of static and dynamic load testing",
+          "authors": "N. Bertola, Y. Reuland and E. Brühwiler",
+          "venue": "EWSHM 2024",
+          "url": "https://orbilu.uni.lu/handle/10993/61330",
+          "category": "background"
+        },
+        {
+          "year": 2023,
+          "title": "Predicting the usefulness of monitoring information for structural evaluations of bridges",
+          "authors": "N. J. Bertola and E. Brühwiler",
+          "venue": "IALCCE 2023",
+          "url": "https://doi.org/10.1201/9781003323020-210",
+          "category": "projects"
+        },
+        {
+          "year": 2023,
+          "title": "Selection of informative monitoring techniques for bridge-performance evaluations",
+          "authors": "N. J. Bertola and E. Brühwiler",
+          "venue": "ICASP14",
+          "url": "https://infoscience.epfl.ch/entities/publication/c9db79d6-8f80-46a0-a35a-7386f2845917",
+          "category": "projects"
+        },
+        {
+          "year": 2022,
+          "title": "Cost-benefit evaluation of a monitoring system for structural identification of existing bridges",
+          "authors": "N. J. Bertola, I. Bayane and E. Brühwiler",
+          "venue": "IABMAS 2022 · EPFL publication listing",
+          "url": "https://www.epfl.ch/schools/enac/gis/publication/#:~:text=Cost-benefit%20evaluation%20of%20a%20monitoring%20system",
+          "category": "projects"
+        },
+        {
+          "year": 2022,
+          "title": "Engineering of existing structures: The need and place for non-destructive evaluation",
+          "authors": "N. J. Bertola, G. Henriques, T. Schumacher and E. Brühwiler",
+          "venue": "NDT-CE 2022",
+          "url": "https://infoscience.epfl.ch/entities/publication/818f7f29-13aa-4a3c-9a6b-f2bc660b4e76",
+          "category": "background"
+        },
+        {
+          "year": 2021,
+          "title": "A comparison of optimal measurement-system design with engineering judgement for bridge load testing",
+          "authors": "N. J. Bertola and I. F. C. Smith",
+          "venue": "SHMII-10",
+          "url": "https://www.researchgate.net/publication/357713403_A_comparison_of_optimal_measurement-system_design_with_engineering_judgement_for_bridge_load_testing",
+          "category": "projects"
+        },
+        {
+          "year": 2020,
+          "title": "Measurement-system design for structural identification",
+          "authors": "N. J. Bertola",
+          "venue": "EPFL doctoral thesis 8040",
+          "url": "https://doi.org/10.5075/epfl-thesis-8040",
+          "category": "projects"
+        },
+        {
+          "year": 2020,
+          "title": "A novel strategy to design measurement systems for bridge load testing",
+          "authors": "N. J. Bertola and I. F. C. Smith",
+          "venue": "The Monitor, Summer 2020",
+          "url": "https://ishmii.org/wp-content/uploads/2026/08/Monitor-Summer-2020.pdf#page=11",
+          "category": "projects"
+        },
+        {
+          "year": 2019,
+          "title": "A comparison of greedy and global searches for measurement-system design in bridge load testing",
+          "authors": "N. J. Bertola and I. F. C. Smith",
+          "venue": "SMAR 2019",
+          "url": "https://doi.org/10.3929/ethz-b-000384919",
+          "category": "projects"
+        },
+        {
+          "year": 2019,
+          "title": "Measurement-system-design framework using multi-objective optimization for bridge load testing",
+          "authors": "N. J. Bertola, M. Cinelli, S. Casset, S. Corrente and I. F. C. Smith",
+          "venue": "WCRRAM 2019 · Author’s preprint collection",
+          "url": "https://sites.google.com/view/numabertola/publications#:~:text=Measurement-system-design%20framework%20using%20multi-objective%20optimization",
+          "category": "projects"
+        },
+        {
+          "year": 2019,
+          "title": "Identification of train wheel flat accounting for measurement and modeling uncertainties",
+          "authors": "W.-J. Cao, S. Zhang, N. J. Bertola, I. F. C. Smith and C. G. Koh",
+          "venue": "IWSHM 2019",
+          "url": "https://doi.org/10.12783/shm2019/32153",
+          "category": "background"
+        },
+        {
+          "year": 2018,
+          "title": "Adaptive approach for sensor placement combining a quantitative strategy with engineering practice",
+          "authors": "N. J. Bertola and I. F. C. Smith",
+          "venue": "EG-ICE 2018",
+          "url": "https://doi.org/10.1007/978-3-319-91638-5_11",
+          "category": "projects"
+        },
+        {
+          "year": 2017,
+          "title": "Comparing algorithms for measurement-system design for bridge load testing",
+          "authors": "N. Bertola, M. Papadopoulou, D. Vernay and I. F. C. Smith",
+          "venue": "SHMII-8 · Author’s preprint collection",
+          "url": "https://sites.google.com/view/numabertola/publications#:~:text=Comparing%20Algorithms%20for%20Measurement-System%20Design",
+          "category": "projects"
+        },
+        {
+          "year": 2025,
+          "title": "Concrete bridge monitoring through spatially distributed fibre optic sensing",
+          "authors": "N. Bertola and F. Fabbricatore",
+          "venue": "fib Symposium 2025",
+          "url": "https://orbilu.uni.lu/handle/10993/65400",
+          "category": "background"
+        },
+        {
+          "year": 2025,
+          "title": "Structural performance monitoring for concrete girder bridges with distributed fiber optic sensors",
+          "authors": "F. Fabbricatore and N. Bertola",
+          "venue": "SHMII-13",
+          "url": "https://orbilu.uni.lu/handle/10993/65736",
+          "category": "background"
+        },
+        {
+          "year": 2024,
+          "title": "Combining monitoring information and UHPFRC strengthening to extend bridge service duration",
+          "authors": "N. Bertola and E. Brühwiler",
+          "venue": "IABMAS 2024",
+          "url": "https://doi.org/10.1201/9781003483755-14",
+          "category": "background"
+        }
+      ]
     }
   ],
   "papers": [
@@ -192,7 +364,8 @@
       "projects": [],
       "background": [
         "matters",
-        "bridgen"
+        "bridgen",
+        "measurement-system-design"
       ],
       "applet": "Study findings",
       "mode": "findings",
@@ -216,7 +389,9 @@
       "slug": "bridge-load-testing-review",
       "kind": "Journal paper",
       "projects": [],
-      "background": [],
+      "background": [
+        "measurement-system-design"
+      ],
       "pdf": "https://repository.tudelft.nl/file/File_c83ecba8-6cda-48a0-8c6c-23b659588858?preview=1",
       "applet": "Study findings",
       "mode": "findings",
@@ -359,7 +534,8 @@
       ],
       "background": [
         "brice",
-        "bridgen"
+        "bridgen",
+        "measurement-system-design"
       ],
       "applet": "DFOS strain profile viewer",
       "mode": "dfos",
@@ -409,7 +585,9 @@
       "doi": "10.1080/15732479.2023.2280727",
       "slug": "monitoring-information-value",
       "kind": "Journal paper",
-      "projects": [],
+      "projects": [
+        "measurement-system-design"
+      ],
       "background": [
         "bridgen"
       ],
@@ -473,7 +651,9 @@
       "doi": "10.1007/s13349-023-00685-6",
       "slug": "monitoring-information-gain",
       "kind": "Journal paper",
-      "projects": [],
+      "projects": [
+        "measurement-system-design"
+      ],
       "background": [
         "brice",
         "bridgen"
@@ -501,7 +681,9 @@
       "slug": "sensing-asset-management",
       "kind": "Editorial",
       "projects": [],
-      "background": [],
+      "background": [
+        "measurement-system-design"
+      ],
       "pdf": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2023.1164719/pdf",
       "applet": "Study findings",
       "mode": "findings",
@@ -524,7 +706,9 @@
       "doi": "10.1007/s13349-023-00711-7",
       "slug": "measurement-point-selection",
       "kind": "Journal paper",
-      "projects": [],
+      "projects": [
+        "measurement-system-design"
+      ],
       "background": [],
       "pdf": "https://infoscience.epfl.ch/bitstreams/b24250e9-9e91-465d-bb63-dc48c86fa965/download",
       "applet": "Study findings",
@@ -571,7 +755,9 @@
       "doi": "10.3389/fbuil.2022.1045134",
       "slug": "sensing-bridge-behaviour",
       "kind": "Journal paper",
-      "projects": [],
+      "projects": [
+        "measurement-system-design"
+      ],
       "background": [
         "brice"
       ],
@@ -597,7 +783,9 @@
       "doi": "10.1177/1475921719887117",
       "slug": "wheel-flat-identification",
       "kind": "Journal paper",
-      "projects": [],
+      "projects": [
+        "measurement-system-design"
+      ],
       "background": [],
       "applet": "Study findings",
       "mode": "findings",
@@ -646,7 +834,9 @@
       "doi": "10.1007/s13349-020-00454-9",
       "slug": "multiple-model-classes",
       "kind": "Journal paper",
-      "projects": [],
+      "projects": [
+        "measurement-system-design"
+      ],
       "background": [],
       "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al_CSHM_OpenAccess-MultModelClass-2021.pdf",
       "applet": "Study findings",
@@ -751,7 +941,9 @@
       "doi": "10.1016/j.aei.2021.101296",
       "slug": "excavation-back-analysis",
       "kind": "Journal paper",
-      "projects": [],
+      "projects": [
+        "measurement-system-design"
+      ],
       "background": [],
       "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Wang-et-al-POSTPRINT-2021-Systematic-ADVEI.pdf",
       "applet": "Study findings",
@@ -775,7 +967,9 @@
       "doi": "10.3389/fbuil.2020.00065",
       "slug": "load-test-value",
       "kind": "Journal paper",
-      "projects": [],
+      "projects": [
+        "measurement-system-design"
+      ],
       "background": [],
       "pdf": "https://infoscience.epfl.ch/server/api/core/bitstreams/4d65c7e0-ab37-407f-b841-3fbefc333e3f/content",
       "applet": "Study findings",
@@ -799,7 +993,9 @@
       "doi": "10.1109/JSEN.2020.2969470",
       "slug": "validate-sensor-placement",
       "kind": "Journal paper",
-      "projects": [],
+      "projects": [
+        "measurement-system-design"
+      ],
       "background": [],
       "applet": "Study findings",
       "mode": "findings",
@@ -822,7 +1018,9 @@
       "doi": "10.1016/j.jsv.2019.114953",
       "slug": "static-dynamic-testing",
       "kind": "Journal paper",
-      "projects": [],
+      "projects": [
+        "measurement-system-design"
+      ],
       "background": [],
       "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al-POSTPRINT-JSV-stat-dyn.pdf",
       "applet": "Study findings",
@@ -846,7 +1044,9 @@
       "doi": "10.1016/j.aei.2019.01.004",
       "slug": "multi-criteria-load-testing",
       "kind": "Journal paper",
-      "projects": [],
+      "projects": [
+        "measurement-system-design"
+      ],
       "background": [],
       "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al-POSTPRINT-ADVEI2019.pdf",
       "applet": "Study findings",
@@ -919,7 +1119,9 @@
       "slug": "sparse-measurement-outliers",
       "kind": "Journal paper",
       "projects": [],
-      "background": [],
+      "background": [
+        "measurement-system-design"
+      ],
       "pdf": "https://www.mdpi.com/1424-8220/18/6/1702/pdf?version=1527166496",
       "applet": "Study findings",
       "mode": "findings",
@@ -942,7 +1144,9 @@
       "doi": "10.3390/s17122904",
       "slug": "multi-type-sensors",
       "kind": "Journal paper",
-      "projects": [],
+      "projects": [
+        "measurement-system-design"
+      ],
       "background": [],
       "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al-Postprint-2017-Sensors.pdf",
       "applet": "Study findings",

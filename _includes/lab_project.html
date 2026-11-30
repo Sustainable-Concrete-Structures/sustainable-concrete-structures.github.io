@@ -10,10 +10,12 @@
 {% for section in project.profile.sections %}
   <h3>{{ section[0] | escape }}</h3><p>{{ section[1] | escape }}</p>
 {% endfor %}
+{% if project.profile.team %}
 <h2>Project team</h2>
 <ul>{% for person in project.profile.team %}
   <li><strong>{{ person[0] | escape }}</strong> · {{ person[1] | escape }}</li>
 {% endfor %}</ul>
+{% endif %}
 {% endif %}
 {% if project.url != empty %}<p><a href="{{ project.url }}">{% if project.slug == 'flore' %}Open the EPFL floor calculator{% else %}{{ project.url_label | default: "Project website" | escape }}{% endif %}</a></p>{% endif %}
 {% if project.slug == 'uhpfrc' %}<p><a href="{{ '/assets/tools/uhpfrc-assessment.html' | relative_url }}">Open the UHPFRC bridge network assessment tool</a></p>{% endif %}
@@ -24,6 +26,10 @@
 {% assign categories = 'projects,background' | split: ',' %}
 {% for category in categories %}
   {% assign project_papers = site.data.lab_research.papers | where_exp: 'item', 'item[category] contains project.slug' %}
+  {% if project.additional_publications %}
+    {% assign external_papers = project.additional_publications | where: 'category', category %}
+    {% assign project_papers = project_papers | concat: external_papers %}
+  {% endif %}
   {% if project_papers.size > 0 %}
     <h2>{% if category == 'projects' %}Project publications{% else %}Related research{% endif %}</h2>
     {% if project.profile %}
@@ -31,7 +37,16 @@
       {% for year in years %}
         <h3>{{ year }}</h3>
         {% assign year_papers = project_papers | where: 'year', year %}
-        {% for paper in year_papers %}{% include lab_paper_row.html %}{% endfor %}
+        {% for paper in year_papers %}
+          {% if paper.slug %}
+            {% include lab_paper_row.html %}
+          {% else %}
+            <article style="padding:.85rem 0;border-bottom:1px solid #9da9a966">
+              <a href="{{ paper.url | escape }}"><strong>{{ paper.title | escape }}</strong></a>
+              <div><small>{{ paper.authors | escape }} · <i>{{ paper.venue | escape }}</i> · {{ paper.year }}</small></div>
+            </article>
+          {% endif %}
+        {% endfor %}
       {% endfor %}
     {% else %}
       {% for paper in project_papers %}{% include lab_paper_row.html %}{% endfor %}
