@@ -1,0 +1,664 @@
+{
+  "projects": [
+    {
+      "name": "Ferpècle",
+      "slug": "ferpecle",
+      "description": "Load tests and distributed fibre-optic measurements track how the prestressed concrete bridge at Ferpècle, Switzerland, carries load after its UHPFRC intervention.",
+      "url": "https://sites.google.com/view/numabertola/monitoring",
+      "links": []
+    },
+    {
+      "name": "UHPFRC",
+      "slug": "uhpfrc",
+      "description": "The laboratory studies how UHPFRC changes bridge behaviour, durability, embodied carbon and life-cycle cost.",
+      "url": "",
+      "links": []
+    },
+    {
+      "name": "FLO:RE",
+      "slug": "flore",
+      "description": "A 30 m² office-floor prototype combines saw-cut concrete slabs and reclaimed steel. The EPFL calculator explores floor layouts and embodied carbon for different donor structures.",
+      "url": "https://flore.epfl.ch/",
+      "links": [
+        {
+          "title": "Calculator source on GitHub",
+          "url": "https://github.com/EPFL-ENAC/sxl-recrete-prognosis"
+        }
+      ]
+    },
+    {
+      "name": "BriCE",
+      "slug": "brice",
+      "description": "BriCE tests colour-changing liquid-crystal elastomer coatings for monitoring cracks across concrete bridge surfaces. Numa Bertola and Jan Lagerwall lead the project at the University of Luxembourg.",
+      "url": "https://www.uni.lu/fstm-en/research-projects/novel-concrete-bridge-spatially-distributed-monitoring-through-chromatic-liquid-crystal-elastomers-brice/",
+      "links": [
+        {
+          "title": "From Color Shift to Crack Monitoring: Mechanochromic Coatings as a New Sensing Technique (EWSHM 2026 conference paper)",
+          "url": "https://doi.org/10.58286/33770"
+        }
+      ]
+    },
+    {
+      "name": "MATTERS",
+      "slug": "matters",
+      "description": "A Horizon Europe consortium develops and tests materials and maintenance techniques for roads, railways and waterways. The University of Luxembourg is a project partner.",
+      "url": "https://cordis.europa.eu/project/id/101319000",
+      "links": []
+    },
+    {
+      "name": "BRIDGEN",
+      "slug": "bridgen",
+      "description": "BRIDGEN combines distributed fibre-optic monitoring, structural models and UHPFRC strengthening to extend the service lives of existing bridges. The University of Luxembourg leads the FNR–FRQ project.",
+      "url": "https://www.fnr.lu/final-results-2025-core-call/",
+      "links": []
+    },
+    {
+      "name": "RESCUE",
+      "slug": "rescue",
+      "description": "RESCUE investigates the structural performance and durability of saw-cut concrete elements for a second service life.",
+      "url": "",
+      "links": []
+    },
+    {
+      "name": "NEXUS",
+      "slug": "nexus",
+      "description": "Bio-based construction materials and carbon capture, utilisation and storage within Luxembourg’s Climate Nexus Framework.",
+      "url": "https://www.uni.lu/en/jobs/doctoral-researcher-in-bio-based-construction-materials/",
+      "links": []
+    }
+  ],
+  "papers": [
+    {
+      "authors": "N Bertola, P Schiltz, E Brühwiler",
+      "title": "A global framework for data-informed bridge examination",
+      "venue": "Structure and Infrastructure Engineering 22 (3), 470-489",
+      "year": 2026,
+      "doi": "10.1080/15732479.2024.2337088",
+      "slug": "data-informed-examination",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [
+        "matters",
+        "bridgen"
+      ],
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "What can an examiner do when drawings are missing?": "The proposed framework combines evidence from inspection, non-destructive tests and structural monitoring to refine assumptions about a bridge’s materials and response.",
+        "What happened in the Swiss case?": "The reinforced-concrete bridge initially had little documented information. Incorporating observations into the assessment gave the engineers grounds to conclude that the bridge was safe."
+      }
+    },
+    {
+      "authors": "N Bertola, A Bhowmick, JR Casas, R Chacon, D Cousins, J Grimson, EOL Lantsoght, D Losanno, P Olaszek, G Sas, JW Schmidt, MA Valenzuela, A Žnidarič",
+      "title": "Bridge load testing for assessment: recent advances in application, collaboration, codes, and research",
+      "venue": "Structure and Infrastructure Engineering 22 (5-6), 862-887",
+      "year": 2026,
+      "doi": "10.1080/15732479.2025.2594077",
+      "slug": "bridge-load-testing-review",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "pdf": "https://repository.tudelft.nl/file/File_c83ecba8-6cda-48a0-8c6c-23b659588858?preview=1",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "What can practitioners compare?": "The review brings together recent bridge load-testing practice, research and codes from several countries. It provides a route into the differing ways engineers use tests for assessment.",
+        "Where is practice evolving?": "The review traces work on diagnostic and proof load testing through technical committees and recently published guidance. It connects these changes to shared research questions across countries."
+      }
+    },
+    {
+      "authors": "N Bertola, C Küpfer, E Brühwiler",
+      "title": "Environmental and economic benefits of UHPFRC intervention in bridge management for the Swiss network",
+      "venue": "Nature Communications 17 (1), 2076",
+      "year": 2026,
+      "doi": "10.1038/s41467-026-69103-x",
+      "slug": "swiss-bridge-network",
+      "kind": "Journal paper",
+      "projects": [
+        "uhpfrc"
+      ],
+      "background": [
+        "matters"
+      ],
+      "pdf": "https://orbilu.uni.lu/bitstream/10993/67881/1/s41467-026-69103-x.pdf",
+      "original_code": "https://pmc.ncbi.nlm.nih.gov/articles/instance/12949061/bin/41467_2026_69103_MOESM4_ESM.pdf",
+      "dataset": "https://pmc.ncbi.nlm.nih.gov/articles/instance/12949061/bin/41467_2026_69103_MOESM6_ESM.xlsx",
+      "applet": "Bridge carbon calculator",
+      "mode": "overpass"
+    },
+    {
+      "authors": "AZ Nobari, M Jabbarzadeh, N Bertola, A Sengupta, AA Lavasan",
+      "title": "Sustainable bio-based construction: A review of MICP technology and bio-cementation across scales and materials",
+      "venue": "Case Studies in Construction Materials, e06100",
+      "year": 2026,
+      "doi": "10.1016/j.cscm.2026.e06100",
+      "slug": "bio-cementation",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [
+        "nexus"
+      ],
+      "pdf": "https://www.sciencedirect.com/science/article/pii/S2214509526003517/pdfft?md5=b05cde98e412bebab536aa84e5fffaa3&pid=1-s2.0-S2214509526003517-main.pdf",
+      "dataset": "https://doi.org/10.17632/35r25n6vdb.1",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "Why is scaling up difficult?": "The review identifies uneven mineral deposition as a field-scale obstacle. Laboratory results on small specimens cannot automatically be transferred to a full treatment zone.",
+        "Which durability questions matter?": "The review describes how weathering can degrade mineral bonds. It highlights exposure conditions, including wetting and drying, as important when evaluating long-term performance."
+      }
+    },
+    {
+      "authors": "N Bertola, T Schumacher, E Niederleithinger, E Brühwiler",
+      "title": "Combining passive and active ultrasonic stress wave monitoring for the characterization of the early-age properties of a UHPFRC beam",
+      "venue": "Construction and Building Materials 466, 140319",
+      "year": 2025,
+      "doi": "10.1016/j.conbuildmat.2025.140319",
+      "slug": "early-age-uhpfrc",
+      "kind": "Journal paper",
+      "projects": [
+        "uhpfrc"
+      ],
+      "background": [],
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "How was the beam monitored during hardening?": "A 4.2 m UHPFRC T-beam contained 24 ultrasonic transducers and 15 thermocouples. The embedded sensors recorded the beam while it was still in the formwork.",
+        "What did combining the two methods reveal?": "Listening for acoustic emissions and transmitting ultrasonic waves let the researchers follow how the elastic modulus developed at different locations and times during early hardening."
+      }
+    },
+    {
+      "authors": "C Küpfer, M Bastien-Masse, N Bertola, C Fivet",
+      "title": "Design, construction and assessment of FLO:RE – the prototype of a low-carbon building floor made of reused concrete elements and steel profiles",
+      "venue": "Architecture, Structures and Construction 5 (1), 25",
+      "year": 2025,
+      "doi": "10.1007/s44150-025-00138-2",
+      "slug": "flore-prototype",
+      "kind": "Journal paper",
+      "projects": [
+        "flore"
+      ],
+      "background": [
+        "rescue"
+      ],
+      "pdf": "https://orbilu.uni.lu/bitstream/10993/64636/1/2025_CK_FlorePavillon.pdf",
+      "applet": "Transport distance and floor carbon",
+      "mode": "carbon",
+      "instruction": "Choose a published transport scenario for the prototype. Figure 10 gives the embodied carbon per square metre. The floor area scales the total.",
+      "label": "Floor area (m²)",
+      "default": 30,
+      "unit": "kg CO₂e",
+      "cases": {
+        "0 km": 4.8,
+        "20 km": 6.2,
+        "100 km": 12,
+        "140 km": 14.9
+      }
+    },
+    {
+      "authors": "F Fabbricatore, N Bertola",
+      "title": "Distributed fiber-optic sensor-based methodology for performance evaluation of prestressed concrete girder bridges",
+      "venue": "Structural Health Monitoring, 14759217251384701",
+      "year": 2025,
+      "doi": "10.1177/14759217251384701",
+      "slug": "ferpecle-dfos",
+      "kind": "Journal paper",
+      "projects": [
+        "ferpecle"
+      ],
+      "background": [
+        "brice",
+        "bridgen"
+      ],
+      "applet": "DFOS strain profile viewer",
+      "mode": "dfos"
+    },
+    {
+      "authors": "N Bertola, E Brühwiler",
+      "title": "Transforming the static system of prestressed concrete bridges using UHPFRC",
+      "venue": "Journal of Bridge Engineering 30 (7), 05025005",
+      "year": 2025,
+      "doi": "10.1061/JBENF2.BEENG-7234",
+      "slug": "ferpecle-static-system",
+      "kind": "Journal paper",
+      "projects": [
+        "ferpecle",
+        "uhpfrc"
+      ],
+      "background": [
+        "bridgen"
+      ],
+      "applet": "Ferpècle intervention results",
+      "mode": "findings",
+      "cases": {
+        "Deck width": "The deck was widened from 5.3 m to 7.9 m.",
+        "Flexural capacity": "The intervention increased flexural capacity by 47% compared with the original structure.",
+        "Life-cycle cost": "Life-cycle cost was 42% lower than for the replacement alternative examined in the study.",
+        "Environmental impact": "The study reported a 55% reduction relative to the replacement alternative."
+      }
+    },
+    {
+      "authors": "NJ Bertola, E Brühwiler",
+      "title": "Framework to evaluate the value of monitoring-technique information for structural performance monitoring",
+      "venue": "Structure and Infrastructure Engineering 20 (7-8), 1033-1052",
+      "year": 2024,
+      "doi": "10.1080/15732479.2023.2280727",
+      "slug": "monitoring-information-value",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [
+        "bridgen"
+      ],
+      "pdf": "https://infoscience.epfl.ch/record/306490/files/2023_NB_SIE_Framework%20to%20evaluate%20the%20value%20of%20monitoring-technique%20information%20for%20structural%20performance%20monitoring.pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "Which monitoring decision does the framework support?": "It helps compare the expected value of load tests, non-destructive tests and continuous monitoring when the owner needs to verify structural performance.",
+        "What changes when techniques are combined?": "The study evaluates the expected degree of compliance for combinations of techniques. This lets an examiner ask how much a further measurement could change the assessment."
+      }
+    },
+    {
+      "authors": "C Küpfer, N Bertola, C Fivet",
+      "title": "Reuse of cut concrete slabs in new buildings for circular ultra-low-carbon floor designs",
+      "venue": "Journal of Cleaner Production 448, 141566",
+      "year": 2024,
+      "doi": "10.1016/j.jclepro.2024.141566",
+      "slug": "cut-slab-floors",
+      "kind": "Journal paper",
+      "projects": [
+        "flore"
+      ],
+      "background": [
+        "rescue"
+      ],
+      "pdf": "https://orbilu.uni.lu/bitstream/10993/60697/1/2024_CK_JCP_Reuse-concrete-Slab.pdf",
+      "original_code": "https://github.com/EPFL-ENAC/sxl-recrete-prognosis",
+      "original_applet": "https://flore.epfl.ch/",
+      "applet": "Floor design comparison",
+      "mode": "carbon",
+      "instruction": "Select a floor system from Table 2. Multiply the reported intensity by a floor area to explore the embodied carbon for that case.",
+      "label": "Floor area (m²)",
+      "default": 30,
+      "unit": "kg CO₂e",
+      "cases": {
+        "3 m · conventional slab": 67,
+        "3 m · reused slabs": 11,
+        "6 m · conventional slab": 74,
+        "6 m · reused slabs and new steel": 22,
+        "6 m · reused slabs and reused steel": 9
+      }
+    },
+    {
+      "authors": "N Bertola, G Henriques, E Brühwiler",
+      "title": "Assessment of the information gain of several monitoring techniques for bridge structural examination",
+      "venue": "Journal of Civil Structural Health Monitoring 13 (4), 983-1001",
+      "year": 2023,
+      "doi": "10.1007/s13349-023-00685-6",
+      "slug": "monitoring-information-gain",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [
+        "brice",
+        "bridgen"
+      ],
+      "pdf": "https://link.springer.com/content/pdf/10.1007/s13349-023-00685-6.pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "What counts as information gain?": "The authors propose three measures that track how monitoring changes structural verifications across limit states. A smaller parameter uncertainty alone does not express that change.",
+        "What did the bridge case reveal?": "Four monitoring techniques were used between 2016 and 2019. Which data appeared most useful depended on how the examiner defined information gain."
+      }
+    },
+    {
+      "authors": "N Bertola, Y Reuland, E Brühwiler",
+      "title": "Editorial: Structural sensing for asset management",
+      "venue": "Frontiers in Built Environment 9, 1164719",
+      "year": 2023,
+      "doi": "10.3389/fbuil.2023.1164719",
+      "slug": "sensing-asset-management",
+      "kind": "Editorial",
+      "projects": [],
+      "background": [],
+      "pdf": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2023.1164719/pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "What is the collection about?": "This editorial introduces work on structural sensing for decisions about existing infrastructure, including how to estimate reserve capacity from observed behaviour.",
+        "Which management decisions can sensing inform?": "The collection links interpretation of field observations to choices about inspections, maintenance priorities, rehabilitation and longer service lives."
+      }
+    },
+    {
+      "authors": "N Bertola, ZZ Wang, W Cao, IFC Smith",
+      "title": "Methodology for selecting measurement points that optimize information gain for model updating",
+      "venue": "Journal of Civil Structural Health Monitoring 13 (6), 1351-1367",
+      "year": 2023,
+      "doi": "10.1007/s13349-023-00711-7",
+      "slug": "measurement-point-selection",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "pdf": "https://infoscience.epfl.ch/bitstreams/b24250e9-9e91-465d-bb63-dc48c86fa965/download",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "What exactly is selected?": "The method selects individual readings from sensor time series after a test. It can retain an informative instant from a sensor while discarding adjacent readings that add little.",
+        "What changed after selection?": "In the reported comparisons, refined data sets improved the outcome at the same probability of identification and reduced the computation required for model updating."
+      }
+    },
+    {
+      "authors": "N Bertola, E Brühwiler",
+      "title": "Risk-based methodology to assess bridge condition based on visual inspection",
+      "venue": "Structure and Infrastructure Engineering 19 (4), 575-588",
+      "year": 2023,
+      "doi": "10.1080/15732479.2021.1959621",
+      "slug": "visual-inspection-risk",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "How does the rating use inspection observations?": "The method combines the observed deterioration of an element with what its failure would mean for the whole bridge. Equally deteriorated components can therefore have different priorities.",
+        "Where was it applied?": "The authors used recent visual inspections from 60 bridges along a strategic road to examine how the risk-based ratings compared with existing condition assessments."
+      }
+    },
+    {
+      "authors": "N Bertola, Y Reuland, E Brühwiler",
+      "title": "Sensing the structural behavior: A perspective on the usefulness of monitoring information for bridge examination",
+      "venue": "Frontiers in Built Environment 8, 1045134",
+      "year": 2023,
+      "doi": "10.3389/fbuil.2022.1045134",
+      "slug": "sensing-bridge-behaviour",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [
+        "brice"
+      ],
+      "pdf": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2022.1045134/pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "When is monitoring relevant to a safety check?": "The perspective uses a Swiss bridge to show how load tests, continuous measurements and non-destructive inspections can refine assumptions used in structural examination.",
+        "What question should precede a campaign?": "Engineers should consider whether the expected evidence can change the assessment enough to justify collecting it. The paper discusses this question using a full-scale example."
+      }
+    },
+    {
+      "authors": "WJ Cao, S Zhang, NJ Bertola, IFC Smith, CG Koh",
+      "title": "Time series data interpretation for ‘wheel-flat’ identification including uncertainties",
+      "venue": "Structural Health Monitoring 22 (1), 3-18",
+      "year": 2023,
+      "doi": "10.1177/1475921719887117",
+      "slug": "wheel-flat-identification",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "How were the time series reduced?": "The study first extracted points that preserve the recognisable shape of a signal. It then used joint entropy to select points carrying complementary information across sensors.",
+        "How was the wheel flat identified?": "For a field test in Singapore, the authors compared dynamic measurements with a population of model predictions. Allowing for measurement and model uncertainty narrowed the plausible wheel-flat sizes."
+      }
+    },
+    {
+      "authors": "NJ Bertola, NT Trinh, E Garcia, E Brühwiler",
+      "title": "Experimental investigation of a keying joint cast in UHPFRC between precast UHPFRC bridge elements",
+      "venue": "Materials and Structures 55 (3), 86",
+      "year": 2022,
+      "doi": "10.1617/s11527-022-01931-x",
+      "slug": "uhpfrc-keying-joint",
+      "kind": "Journal paper",
+      "projects": [
+        "uhpfrc"
+      ],
+      "background": [],
+      "pdf": "https://link.springer.com/content/pdf/10.1617/s11527-022-01931-x.pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "How did the joint behave under load?": "The tested transverse beam remained elastic under service loads and showed ductile behaviour after peak load. The measured maximum resistance agreed with the analytical prediction.",
+        "What did the cameras measure?": "Digital image correlation tracked cracking at the interface between the cast-in-place keying joint and the two precast UHPFRC elements."
+      }
+    },
+    {
+      "authors": "NJ Bertola, SGS Pai, IFC Smith",
+      "title": "A methodology to design measurement systems when multiple model classes are plausible",
+      "venue": "Journal of Civil Structural Health Monitoring, 1-22",
+      "year": 2021,
+      "doi": "10.1007/s13349-020-00454-9",
+      "slug": "multiple-model-classes",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al_CSHM_OpenAccess-MultModelClass-2021.pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "What if competing model classes are plausible?": "The modified hierarchical algorithm scores sensor locations across the candidate model classes before monitoring. Its ranking therefore accounts for competing explanations of structural behaviour.",
+        "Why can the ranking change?": "Different model classes can favour different locations. The joint ranking seeks informative measurements while that modelling choice is still open."
+      }
+    },
+    {
+      "authors": "N Bertola, P Schiltz, E Denarié, E Brühwiler",
+      "title": "A review of the use of UHPFRC in bridge rehabilitation and new construction in Switzerland",
+      "venue": "Frontiers in Built Environment, 155",
+      "year": 2021,
+      "doi": "10.3389/fbuil.2021.769686",
+      "slug": "swiss-uhpfrc-review",
+      "kind": "Journal paper",
+      "projects": [
+        "uhpfrc"
+      ],
+      "background": [],
+      "pdf": "https://public-pages-files-2025.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2021.769686/pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "Which bridge interventions were reviewed?": "Five Swiss projects used UHPFRC to strengthen an existing bridge. Five further projects used it in a new bridge design.",
+        "How were the alternatives assessed?": "Alongside structural performance, the authors examined durability, construction time, cost and environmental impact. These criteria let designers compare whole interventions."
+      }
+    },
+    {
+      "authors": "N Bertola, C Küpfer, E Kälin, E Brühwiler",
+      "title": "Assessment of the Environmental Impacts of Bridge Designs Involving UHPFRC",
+      "venue": "Sustainability 13 (22), 12399",
+      "year": 2021,
+      "doi": "10.3390/su132212399",
+      "slug": "bridge-design-impacts",
+      "kind": "Journal paper",
+      "projects": [
+        "uhpfrc"
+      ],
+      "background": [
+        "matters"
+      ],
+      "pdf": "https://www.mdpi.com/2071-1050/13/22/12399/pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "Which bridge designs were compared?": "One case compares a conventional reinforced-concrete bridge with a timber–UHPFRC composite and an all-UHPFRC alternative. The owner built the composite design.",
+        "Why compare complete structures?": "UHPFRC has higher emissions per cubic metre than ordinary concrete. Member sizes, quantities and durability change with the design, so comparing equal material volumes misses important differences."
+      }
+    },
+    {
+      "authors": "CM Küpfer, N Bertola, J Brütting, C Fivet",
+      "title": "Decision Framework to Balance Environmental, Technical, Logistical, and Economic Criteria When Designing Structures With Reused Components",
+      "venue": "Frontiers in Sustainability 2, 689877",
+      "year": 2021,
+      "doi": "10.3389/frsus.2021.689877",
+      "slug": "reused-component-decisions",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [
+        "flore",
+        "rescue"
+      ],
+      "pdf": "https://www.frontiersin.org/journals/sustainability/articles/10.3389/frsus.2021.689877/pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "Which reuse alternatives ranked well?": "For the steel Pratt truss, each preference scenario favoured a design with more than 65% reuse. The selected designs reduced assessed environmental impacts by 35–45% relative to the all-new truss.",
+        "Why did the preferred design change?": "The alternatives traded off procurement risk, construction complexity, cost and environmental impact. Changing the priority assigned to those criteria changed which alternative ranked first."
+      }
+    },
+    {
+      "authors": "ZZ Wang, NJ Bertola, SH Goh, IFC Smith",
+      "title": "Systematic selection of field response measurements for excavation back analysis",
+      "venue": "Advanced Engineering Informatics 48, 101296",
+      "year": 2021,
+      "doi": "10.1016/j.aei.2021.101296",
+      "slug": "excavation-back-analysis",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Wang-et-al-POSTPRINT-2021-Systematic-ADVEI.pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "Can readings be prioritised before excavation?": "The hierarchical algorithm uses predicted responses to identify informative inclinometer measurements before any field observations are available.",
+        "What did the Singapore case show?": "The case study supported choosing wall-deflection readings by their joint information about soil parameters. The selected readings avoided some of the redundancy in the full data set."
+      }
+    },
+    {
+      "authors": "NJ Bertola, M Proverbio, IFC Smith",
+      "title": "Framework to Approximate the Value of Information of Bridge Load Testing for Reserve Capacity Assessment",
+      "venue": "Frontiers in Built Environment 6, 65",
+      "year": 2020,
+      "doi": "10.3389/fbuil.2020.00065",
+      "slug": "load-test-value",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "pdf": "https://infoscience.epfl.ch/server/api/core/bitstreams/4d65c7e0-ab37-407f-b841-3fbefc333e3f/content",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "What gives a load test economic value?": "The framework relates the cost of testing to the possibility that the result changes the owner’s action after assessing reserve capacity.",
+        "How can an owner screen test options?": "Successive levels of approximation let the owner compare options before committing to a detailed analysis. The authors illustrate the comparison with alternative measurement systems for the Exeter Bascule Bridge."
+      }
+    },
+    {
+      "authors": "NJ Bertola, A Costa, IFC Smith",
+      "title": "Strategy to validate sensor-placement methodologies in the context of sparse measurement in complex urban systems",
+      "venue": "IEEE Sensors Journal 20 (10), 5501-5509",
+      "year": 2020,
+      "doi": "10.1109/JSEN.2020.2969470",
+      "slug": "validate-sensor-placement",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "Which placement strategies were examined?": "The study evaluates a hierarchical sensor-selection method and a strategy based on signal-to-noise ratio. Sparse measurements make the choice especially important.",
+        "How was placement validated?": "The authors compared expected performance with observations from three full-scale bridges, using statistical tests to evaluate the placement strategies after field measurements became available."
+      }
+    },
+    {
+      "authors": "N Bertola, IFC Smith",
+      "title": "A methodology for measurement-system design combining information from static and dynamic excitations for bridge load testing",
+      "venue": "Journal of Sound and Vibration 463, 114953",
+      "year": 2019,
+      "doi": "10.1016/j.jsv.2019.114953",
+      "slug": "static-dynamic-testing",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al-POSTPRINT-JSV-stat-dyn.pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "Why combine static and dynamic tests?": "Both tests inform the same bridge model. Designing the sensor networks independently can duplicate information, even when the two tests measure different physical responses.",
+        "How were vibration measurements selected?": "The authors prioritised locations using the expected information in natural frequencies, then considered the information already available from static testing. They assessed the design on a full-scale bridge."
+      }
+    },
+    {
+      "authors": "N Bertola, M Cinelli, S Casset, S Corrente, IFC Smith",
+      "title": "A multi-criteria decision framework to support measurement-system design for bridge load testing",
+      "venue": "Advanced Engineering Informatics 39, 186-202",
+      "year": 2019,
+      "doi": "10.1016/j.aei.2019.01.004",
+      "slug": "multi-criteria-load-testing",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al-POSTPRINT-ADVEI2019.pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "What changes the preferred sensor layout?": "The framework weighs monitoring cost and information gain alongside the ability to detect outliers and the consequences of a sensor failure. Owners can give these criteria different priorities.",
+        "Which bridge tested these choices?": "The authors compared preference scenarios for the Exeter Bascule Bridge. Competing criteria left several viable layouts, with the choice depending on the asset manager’s priorities."
+      }
+    },
+    {
+      "authors": "N Bertola, H Wang, H Chanson",
+      "title": "A physical study of air–water flow in planar plunging water jet with large inflow distance",
+      "venue": "International Journal of Multiphase Flow 100, 155-171",
+      "year": 2018,
+      "doi": "10.1016/j.ijmultiphaseflow.2017.12.015",
+      "slug": "plunging-water-jets",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "pdf": "https://staff.civil.uq.edu.au/h.chanson/reprints/Bertola_et_al_ijmf_2018.pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "Where did the air come from?": "The falling jet already carried a substantial air fraction before it reached the pool. This pre-aeration contributed appreciably to the measured air entrainment.",
+        "What impact speeds were tested?": "The experiments kept the fall length fixed and varied the impact velocity from 2.5 to 7.4 m/s. A probe measured the air–water flow in both the incoming jet and the pool."
+      }
+    },
+    {
+      "authors": "N Bertola, H Wang, H Chanson",
+      "title": "Air bubble entrainment, breakup, and interplay in vertical plunging jets",
+      "venue": "Journal of Fluids Engineering 140 (9), 091301",
+      "year": 2018,
+      "doi": "10.1115/1.4039715",
+      "slug": "air-bubble-entrainment",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "pdf": "https://staff.civil.uq.edu.au/h.chanson/reprints/Bertola_et_al_jfe_2018.pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "When did the jet begin entraining bubbles?": "In the tested two-dimensional jet, entrainment began at an impact velocity between 0.9 and 1.1 m/s. High-speed images showed bubbles detaching from elongated air cavities at the impact point.",
+        "What happened when bubbles met?": "Recordings showed bubbles rebounding, briefly touching and separating, merging, and sometimes breaking up as another bubble approached."
+      }
+    },
+    {
+      "authors": "M Proverbio, NJ Bertola, IFC Smith",
+      "title": "Outlier-detection methodology for structural identification using sparse static measurements",
+      "venue": "Sensors (Basel, Switzerland) 18 (6), 1702",
+      "year": 2018,
+      "doi": "10.3390/s18061702",
+      "slug": "sparse-measurement-outliers",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "pdf": "https://www.mdpi.com/1424-8220/18/6/1702/pdf?version=1527166496",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "Why can a single outlier matter?": "With only a few static measurements, an erroneous reading can eliminate otherwise plausible structural models and distort predictions beyond the measured load case.",
+        "How is an unexpected reading investigated?": "The authors compare observed identification behaviour with the expected performance of the planned sensor network to detect readings that merit scrutiny."
+      }
+    },
+    {
+      "authors": "N Bertola, M Papadopoulou, D Vernay, IFC Smith",
+      "title": "Optimal multi-type sensor placement for structural identification by static-load testing",
+      "venue": "Sensors 17 (12), 2904",
+      "year": 2017,
+      "doi": "10.3390/s17122904",
+      "slug": "multi-type-sensors",
+      "kind": "Journal paper",
+      "projects": [],
+      "background": [],
+      "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al-Postprint-2017-Sensors.pdf",
+      "applet": "Study findings",
+      "mode": "findings",
+      "cases": {
+        "What determines the next sensor choice?": "The method compares the information that candidate sensor types and positions add to the measurements already selected for a static load test.",
+        "How does uncertainty enter the choice?": "Candidate models predict sensor responses. Measurement error and modelling uncertainty determine whether a measured response can meaningfully distinguish those models."
+      }
+    }
+  ]
+}
