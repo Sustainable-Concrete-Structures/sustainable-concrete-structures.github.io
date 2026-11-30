@@ -2,5 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ page.title | escape }}</title>
 <style>body{font:1rem/1.5 system-ui,sans-serif;max-width:54rem;margin:3rem auto;padding:0 1rem}input,select,button{font:inherit}summary{cursor:pointer}</style></head><body>
 <h1>{{ page.title | escape }}</h1><p>{{ page.record.title | escape }} · <a href="https://doi.org/{{ page.record.doi }}">Journal article</a></p>
-{% include lab_applet.html %}
+{% assign paper = page.record %}
+{% if paper.mode == 'findings' %}{% include lab_study_findings.html %}{% else %}{% include lab_applet.html %}{% endif %}
 </body></html>

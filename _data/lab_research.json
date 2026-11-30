@@ -91,6 +91,12 @@
       "cases": {
         "What can an examiner do when drawings are missing?": "The proposed framework combines evidence from inspection, non-destructive tests and structural monitoring to refine assumptions about a bridge’s materials and response.",
         "What happened in the Swiss case?": "The reinforced-concrete bridge initially had little documented information. Incorporating observations into the assessment gave the engineers grounds to conclude that the bridge was safe."
+      },
+      "study": {
+        "gap": "When a bridge’s drawings and material records are missing, assumptions about its construction can govern the calculated safety margin. Engineers need a way to decide which missing information matters.",
+        "contributions": "The authors organise visual observations, non-destructive tests and measurements of structural response into a staged examination. At each stage the engineer revises the structural model and repeats the safety checks.",
+        "case_study": "A reinforced-concrete bridge in Switzerland had little documentation available at the start of the examination. The team used field evidence to establish the properties needed for its assessment.",
+        "findings": "The revised checks supported continued use of the bridge. The case shows how an examiner can reach a safety decision despite gaps in the original records."
       }
     },
     {
@@ -109,6 +115,12 @@
       "cases": {
         "What can practitioners compare?": "The review brings together recent bridge load-testing practice, research and codes from several countries. It provides a route into the differing ways engineers use tests for assessment.",
         "Where is practice evolving?": "The review traces work on diagnostic and proof load testing through technical committees and recently published guidance. It connects these changes to shared research questions across countries."
+      },
+      "study": {
+        "gap": "Countries have developed different ways to plan bridge load tests and use their results in assessment. This makes it difficult to transfer experience between owners and jurisdictions.",
+        "contributions": "The review brings together diagnostic and proof testing practice, recent guidance and the work of international technical committees. It connects developments in the field with questions still open in research.",
+        "case_study": "The evidence comes from national assessment practices, published applications and codes across several countries. The unit of comparison is the testing practice rather than an individual bridge.",
+        "findings": "The review identifies a recurring challenge in relating a measured response of the whole bridge to the condition of an individual member. It highlights combining load tests with local inspection, monitoring and probabilistic models as a priority for assessment."
       }
     },
     {
@@ -129,7 +141,14 @@
       "original_code": "https://pmc.ncbi.nlm.nih.gov/articles/instance/12949061/bin/41467_2026_69103_MOESM4_ESM.pdf",
       "dataset": "https://pmc.ncbi.nlm.nih.gov/articles/instance/12949061/bin/41467_2026_69103_MOESM6_ESM.xlsx",
       "applet": "Bridge carbon calculator",
-      "mode": "overpass"
+      "mode": "overpass",
+      "study": {
+        "gap": "Individual bridge projects had shown that UHPFRC strengthening could extend service life. Owners lacked an estimate of how often they could apply it across a network and what they might save.",
+        "contributions": "The study screens bridges for technical applicability and compares strengthening with replacement over 80 years under alternative intervention schedules. It evaluates both greenhouse-gas emissions and expenditure.",
+        "case_study": "The analysis covers 3,903 bridges in the Swiss federal road network. Two completed highway overpasses provide a project-level comparison of replacement and strengthening.",
+        "findings": "The screening found UHPFRC intervention technically applicable to more than 99.7% of the bridges. Across the modelled scenarios, estimated savings reached up to 7.7 million tonnes of CO₂-equivalent and CHF 18.5 billion over 80 years."
+      },
+      "applet_source": "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/assets/tools/uhpfrc-assessment.html"
     },
     {
       "authors": "AZ Nobari, M Jabbarzadeh, N Bertola, A Sengupta, AA Lavasan",
@@ -150,6 +169,12 @@
       "cases": {
         "Why is scaling up difficult?": "The review identifies uneven mineral deposition as a field-scale obstacle. Laboratory results on small specimens cannot automatically be transferred to a full treatment zone.",
         "Which durability questions matter?": "The review describes how weathering can degrade mineral bonds. It highlights exposure conditions, including wetting and drying, as important when evaluating long-term performance."
+      },
+      "study": {
+        "gap": "Evidence on how mineral precipitation changes construction materials is spread across soil mechanics, rock treatment and concrete research. Performance observed in a small specimen is difficult to extrapolate to a field treatment.",
+        "contributions": "The review compares reported bio-cementation results across material types and scales. It examines how the distribution of calcium carbonate affects the engineering properties of the treated material.",
+        "case_study": "Published applications include treatment of soils and rock and the use of bio-cementation in grout and concrete. The paper synthesises these investigations across applications.",
+        "findings": "Uneven mineral deposition limits the transfer of laboratory performance to larger treated volumes. The review also identifies weathering of mineral bonds as a durability issue when judging long-term performance."
       }
     },
     {
@@ -169,6 +194,12 @@
       "cases": {
         "How was the beam monitored during hardening?": "A 4.2 m UHPFRC T-beam contained 24 ultrasonic transducers and 15 thermocouples. The embedded sensors recorded the beam while it was still in the formwork.",
         "What did combining the two methods reveal?": "Listening for acoustic emissions and transmitting ultrasonic waves let the researchers follow how the elastic modulus developed at different locations and times during early hardening."
+      },
+      "study": {
+        "gap": "Tests on separate specimens give limited information about how stiffness and hydration vary inside a full-size UHPFRC member while it is in the formwork.",
+        "contributions": "The team used embedded transducers both to listen for acoustic emissions and to transmit ultrasonic pulses. They interpreted the passive signals alongside temperature and used wave velocities to estimate the developing elastic modulus.",
+        "case_study": "A 4.2 m UHPFRC T-beam was instrumented with 24 ultrasonic transducers and 15 thermocouples before casting. Measurements followed the early hardening of the beam in its formwork.",
+        "findings": "The passive measurements tracked changes associated with hydration. The active measurements resolved the development of stiffness at different positions and times within the same member."
       }
     },
     {
@@ -198,7 +229,14 @@
         "100 km": 12,
         "140 km": 14.9
       },
-      "original_applet": "https://flore.epfl.ch/"
+      "original_applet": "https://flore.epfl.ch/",
+      "study": {
+        "gap": "Little full-scale evidence showed whether pieces cut from cast-in-place slabs could carry bending loads in a new floor and still deliver substantial carbon savings after transport and assembly.",
+        "contributions": "The team designed a floor around available donor components, tested the reclaimed materials, assembled and load-tested the floor, then dismantled it. A life-cycle assessment quantified upfront embodied carbon.",
+        "case_study": "The 30 m² FLO:RE office-floor prototype combined saw-cut reinforced-concrete elements and reclaimed steel profiles from local demolition projects.",
+        "findings": "Material and load tests supported the structural design. Depending on the transport scenario, upfront emissions were about 5–15 kg CO₂e/m², a reduction of 80–94% relative to conventional new reinforced-concrete flat slabs."
+      },
+      "applet_source": "https://github.com/EPFL-ENAC/sxl-recrete-prognosis"
     },
     {
       "authors": "F Fabbricatore, N Bertola",
@@ -216,7 +254,14 @@
         "bridgen"
       ],
       "applet": "DFOS strain profile viewer",
-      "mode": "dfos"
+      "mode": "dfos",
+      "study": {
+        "gap": "Measurements at a few positions can leave several explanations for a girder’s response. In particular, support restraint, transverse load sharing and local changes in stiffness can all affect a strain reading.",
+        "contributions": "The authors use continuous longitudinal strain profiles from static load tests to interpret local and global behaviour. Their method also uses the measured strains to estimate girder deflections.",
+        "case_study": "The team tested the Ferpècle Bridge in Switzerland, a prestressed concrete bridge built in 1958 and strengthened in 2023. Fibre-optic measurements were spaced at 2.6 mm along the girders.",
+        "findings": "The profiles revealed how the girders shared load and how the supports restrained their movement. Deflections inferred from the distributed strain agreed with the observed response, providing a further check on the interpretation."
+      },
+      "applet_source": "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/_includes/lab_dfos.md"
     },
     {
       "authors": "N Bertola, E Brühwiler",
@@ -240,6 +285,12 @@
         "Flexural capacity": "The intervention increased flexural capacity by 47% compared with the original structure.",
         "Life-cycle cost": "Life-cycle cost was 42% lower than for the replacement alternative examined in the study.",
         "Environmental impact": "The study reported a 55% reduction relative to the replacement alternative."
+      },
+      "study": {
+        "gap": "Simply supported prestressed spans have little scope to redistribute additional bending moments. Widening a deck can therefore make the existing girders appear inadequate.",
+        "contributions": "The authors develop a UHPFRC connection that restrains rotation at the abutments and changes the span’s static system. They examine what this redistribution achieves and compare the intervention with replacement.",
+        "case_study": "The Ferpècle Bridge in Valais, Switzerland, is a 35 m prestressed span. The project widened its deck from 5.3 m to 7.9 m while retaining the original girders.",
+        "findings": "The study reports a 47% increase in flexural capacity. For the alternatives examined, the intervention reduced life-cycle cost by 42% and environmental impact by 55% relative to replacement."
       }
     },
     {
@@ -260,6 +311,12 @@
       "cases": {
         "Which monitoring decision does the framework support?": "It helps compare the expected value of load tests, non-destructive tests and continuous monitoring when the owner needs to verify structural performance.",
         "What changes when techniques are combined?": "The study evaluates the expected degree of compliance for combinations of techniques. This lets an examiner ask how much a further measurement could change the assessment."
+      },
+      "study": {
+        "gap": "Before commissioning monitoring, an owner needs to know whether a technique is likely to change the governing safety check. A reduction in parameter uncertainty alone gives little guidance on that decision.",
+        "contributions": "The framework predicts how individual monitoring techniques and combinations of them affect the degree of compliance for each structural verification. It compares their expected information before the measurements are available.",
+        "case_study": "In a bridge application, the authors compare alternative monitoring programmes across 25 structural verifications, including checks that initially fall short of the required degree of compliance.",
+        "findings": "A programme selected for the greatest average improvement can differ from the one selected to resolve deficient checks. Defining which verification matters changes the value assigned to a monitoring technique."
       }
     },
     {
@@ -291,7 +348,14 @@
         "6 m · conventional slab": 74,
         "6 m · reused slabs and new steel": 22,
         "6 m · reused slabs and reused steel": 9
-      }
+      },
+      "study": {
+        "gap": "Designers need to know which recovered slabs can span a new floor and whether the carbon benefit survives variations in donor geometry, transport and supporting steel.",
+        "contributions": "The study develops two floor configurations using saw-cut concrete, couples structural sizing with life-cycle assessment and varies the donor and receiving structures in a parametric study.",
+        "case_study": "The authors evaluate 20,000 simulated floor scenarios. Worked designs include a 3 m span and a 6 m floor in which the recovered slabs are supported by steel profiles.",
+        "findings": "In the reported 6 m example, upfront emissions were 74 kg CO₂e/m² for a conventional slab, 22 with reused slabs and new steel, and 9 with reused slabs and reused steel. Steel procurement therefore materially changed the result for the same span."
+      },
+      "applet_source": "https://github.com/EPFL-ENAC/sxl-recrete-prognosis"
     },
     {
       "authors": "N Bertola, G Henriques, E Brühwiler",
@@ -312,6 +376,12 @@
       "cases": {
         "What counts as information gain?": "The authors propose three measures that track how monitoring changes structural verifications across limit states. A smaller parameter uncertainty alone does not express that change.",
         "What did the bridge case reveal?": "Four monitoring techniques were used between 2016 and 2019. Which data appeared most useful depended on how the examiner defined information gain."
+      },
+      "study": {
+        "gap": "The most informative monitoring technique depends on what the examiner wants to learn. A narrower range of parameter values does not in itself quantify how much a safety assessment has improved.",
+        "contributions": "The authors compare three definitions of information gain based on changes in structural verifications. They apply each definition to individual techniques and combinations of techniques.",
+        "case_study": "A Swiss bridge underwent static load testing, long-term strain monitoring, weigh-in-motion measurements and non-destructive testing between 2016 and 2019.",
+        "findings": "Each technique contributed information, and their ranking changed with the chosen metric. Using the measurements together revealed reserve capacity that was difficult to establish from one technique alone."
       }
     },
     {
@@ -330,6 +400,12 @@
       "cases": {
         "What is the collection about?": "This editorial introduces work on structural sensing for decisions about existing infrastructure, including how to estimate reserve capacity from observed behaviour.",
         "Which management decisions can sensing inform?": "The collection links interpretation of field observations to choices about inspections, maintenance priorities, rehabilitation and longer service lives."
+      },
+      "study": {
+        "gap": "Infrastructure owners have access to increasingly varied sensing systems. The difficult step is translating observations with uncertain accuracy into decisions about inspections, repairs or continued use.",
+        "contributions": "This editorial draws together the contributions to a research collection on structural sensing. It compares approaches to interpreting measurements, evaluating their usefulness and diagnosing damage.",
+        "case_study": "Examples from the collected papers include 19 full-scale cases used to compare interpretation methods, a Swiss bridge monitored with four techniques, and a laboratory steel frame used for vibration-based damage diagnosis.",
+        "findings": "The collection shows why the magnitude of model bias matters when selecting an interpretation method. Its bridge cases also illustrate how combining measurements can establish reserve capacity that a conventional assessment misses."
       }
     },
     {
@@ -348,6 +424,12 @@
       "cases": {
         "What exactly is selected?": "The method selects individual readings from sensor time series after a test. It can retain an informative instant from a sensor while discarding adjacent readings that add little.",
         "What changed after selection?": "In the reported comparisons, refined data sets improved the outcome at the same probability of identification and reduced the computation required for model updating."
+      },
+      "study": {
+        "gap": "Long monitoring records contain many readings that convey essentially the same information. Including every reading can increase computation and affect identification when model and measurement errors are uncertain.",
+        "contributions": "The authors select individual measurement points for a specific model-updating task. The process screens outliers, ranks the information added by further readings and checks the selected data set.",
+        "case_study": "At the Bukit Panjang Hawker Centre excavation in Singapore, inclinometers measured retaining-wall deflections at 15 heights over four excavation phases. The study compared the full records with smaller selections.",
+        "findings": "At the same probability of correct identification, the refined sets provided greater information gain than the original set and reduced computation time. Keeping fewer, complementary observations improved the inference."
       }
     },
     {
@@ -365,6 +447,12 @@
       "cases": {
         "How does the rating use inspection observations?": "The method combines the observed deterioration of an element with what its failure would mean for the whole bridge. Equally deteriorated components can therefore have different priorities.",
         "Where was it applied?": "The authors used recent visual inspections from 60 bridges along a strategic road to examine how the risk-based ratings compared with existing condition assessments."
+      },
+      "study": {
+        "gap": "A condition rating based on visible deterioration can give disproportionate weight to damage in an element whose failure has little effect on overall bridge safety.",
+        "contributions": "The authors combine the observed condition of each element with the structural consequences of its failure. This allows two defects of similar severity to receive different priorities.",
+        "case_study": "The study re-evaluates visual inspections of 60 bridges on a strategic Swiss road and examines four damaged bridges in greater detail.",
+        "findings": "For the four detailed cases, inspection reports often overstated the structural implications of the observed damage. Accounting for failure consequences could help owners avoid interventions prompted by an overly pessimistic condition rating."
       }
     },
     {
@@ -385,6 +473,12 @@
       "cases": {
         "When is monitoring relevant to a safety check?": "The perspective uses a Swiss bridge to show how load tests, continuous measurements and non-destructive inspections can refine assumptions used in structural examination.",
         "What question should precede a campaign?": "Engineers should consider whether the expected evidence can change the assessment enough to justify collecting it. The paper discusses this question using a full-scale example."
+      },
+      "study": {
+        "gap": "Bridge owners need evidence that measuring a structure will improve a pending assessment. The expected benefit depends on which uncertainty governs the safety decision.",
+        "contributions": "This perspective connects the choice of monitoring technique to the structural verification it can change. It distinguishes the decision to assess present capacity from the task of detecting changes in condition over time.",
+        "case_study": "A Swiss steel–concrete composite bridge illustrates the approach using load testing, continuous monitoring, weigh-in-motion data and non-destructive tests.",
+        "findings": "The four techniques informed different parts of the assessment. Combining them improved the safety evaluation sufficiently to change the intervention decision in the case examined."
       }
     },
     {
@@ -402,6 +496,12 @@
       "cases": {
         "How were the time series reduced?": "The study first extracted points that preserve the recognisable shape of a signal. It then used joint entropy to select points carrying complementary information across sensors.",
         "How was the wheel flat identified?": "For a field test in Singapore, the authors compared dynamic measurements with a population of model predictions. Allowing for measurement and model uncertainty narrowed the plausible wheel-flat sizes."
+      },
+      "study": {
+        "gap": "Vibration signatures can reveal a flat spot on a train wheel, but estimating its size is difficult when both the measurements and the wheel–rail model are uncertain.",
+        "contributions": "The method extracts representative points from multichannel time histories and uses joint entropy to select complementary observations. Model falsification then identifies the range of wheel-flat sizes compatible with the measurements.",
+        "case_study": "The authors applied the procedure to railway measurements from a field test in Singapore and checked the estimated range against observations of the wheel flat.",
+        "findings": "The measured flat size lay within the identified range. Ignoring measurement and modelling uncertainty could underestimate its size, with consequences for the severity assigned to the defect."
       }
     },
     {
@@ -422,6 +522,12 @@
       "cases": {
         "How did the joint behave under load?": "The tested transverse beam remained elastic under service loads and showed ductile behaviour after peak load. The measured maximum resistance agreed with the analytical prediction.",
         "What did the cameras measure?": "Digital image correlation tracked cracking at the interface between the cast-in-place keying joint and the two precast UHPFRC elements."
+      },
+      "study": {
+        "gap": "For a railway deck assembled from precast UHPFRC elements, the cast-in-place joint must transmit transverse forces. Its behaviour at service load and after peak resistance needed experimental verification.",
+        "contributions": "A full-scale test measured force and displacement to failure. Digital image correlation tracked the formation of cracks at the interfaces, and an analytical model supplied a prediction of peak resistance.",
+        "case_study": "A transverse beam specimen reproduced the longitudinal connection between the two precast halves of the 6.6 m Aiguillon railway bridge in Switzerland.",
+        "findings": "The tested assembly remained elastic under service loads and showed a ductile response after peak load. Its measured peak resistance agreed with the analytical prediction."
       }
     },
     {
@@ -440,6 +546,12 @@
       "cases": {
         "What if competing model classes are plausible?": "The modified hierarchical algorithm scores sensor locations across the candidate model classes before monitoring. Its ranking therefore accounts for competing explanations of structural behaviour.",
         "Why can the ranking change?": "Different model classes can favour different locations. The joint ranking seeks informative measurements while that modelling choice is still open."
+      },
+      "study": {
+        "gap": "Before measurements are available, several structural model classes may be plausible. A layout optimised for one class can miss the locations that distinguish parameters in another.",
+        "contributions": "The authors modify a hierarchical sensor-placement algorithm to score layouts across the plausible model classes. This makes the choice of sensors less dependent on an early modelling decision.",
+        "case_study": "An illustrative beam and the Powder Mill Bridge in Massachusetts were used to compare the modified strategy with selecting layouts separately for each model class.",
+        "findings": "On the illustrative beam, four sensors achieved information gains comparable to a conventional five-sensor layout. The full-scale bridge also favoured accounting for competing model classes during placement."
       }
     },
     {
@@ -460,6 +572,12 @@
       "cases": {
         "Which bridge interventions were reviewed?": "Five Swiss projects used UHPFRC to strengthen an existing bridge. Five further projects used it in a new bridge design.",
         "How were the alternatives assessed?": "Alongside structural performance, the authors examined durability, construction time, cost and environmental impact. These criteria let designers compare whole interventions."
+      },
+      "study": {
+        "gap": "Designers considering UHPFRC lacked a consolidated account of how it had been used in Swiss bridges and which structural or construction problems it had solved.",
+        "contributions": "The review compares five rehabilitation projects with five new bridge designs. It examines where UHPFRC carries load, where it protects existing concrete and how the choice affects construction.",
+        "case_study": "The portfolio includes highway viaduct rehabilitation and new foot, road and railway bridges. The Fruttli bridge illustrates the combination of a UHPFRC deck with timber.",
+        "findings": "On existing bridges, bonded UHPFRC layers could both strengthen and waterproof the deck. New construction used the material differently, exploiting its tensile capacity to make slender members and lightweight composite systems."
       }
     },
     {
@@ -482,6 +600,12 @@
       "cases": {
         "Which bridge designs were compared?": "One case compares a conventional reinforced-concrete bridge with a timber–UHPFRC composite and an all-UHPFRC alternative. The owner built the composite design.",
         "Why compare complete structures?": "UHPFRC has higher emissions per cubic metre than ordinary concrete. Member sizes, quantities and durability change with the design, so comparing equal material volumes misses important differences."
+      },
+      "study": {
+        "gap": "A comparison per cubic metre of material cannot determine the environmental impact of an entire bridge. Quantities, structural form and maintenance requirements differ between alternatives.",
+        "contributions": "The authors compare bridge designs over three successive boundaries covering construction, scheduled maintenance and end of life. This shows when an impact occurs and which alternative causes it.",
+        "case_study": "For a short-span bridge in Switzerland, they assess a conventional reinforced-concrete design, a timber–UHPFRC composite and an all-UHPFRC design. The owner built the timber composite.",
+        "findings": "The timber–UHPFRC alternative reduced environmental impacts for the studied bridge. The result depended on how the materials were used in the structure and on the assumed maintenance over its life."
       }
     },
     {
@@ -503,6 +627,12 @@
       "cases": {
         "Which reuse alternatives ranked well?": "For the steel Pratt truss, each preference scenario favoured a design with more than 65% reuse. The selected designs reduced assessed environmental impacts by 35–45% relative to the all-new truss.",
         "Why did the preferred design change?": "The alternatives traded off procurement risk, construction complexity, cost and environmental impact. Changing the priority assigned to those criteria changed which alternative ranked first."
+      },
+      "study": {
+        "gap": "A high reuse rate can reduce environmental impact while increasing procurement risk or construction complexity. A single carbon figure gives a designer little help in resolving those trade-offs.",
+        "contributions": "The framework evaluates structural alternatives on procurement, construction, environmental impact and cost. A multi-criteria ranking incorporates the decision-maker’s priorities.",
+        "case_study": "The authors applied the method to a steel Pratt truss and compared feasible designs containing different proportions of recovered and new members.",
+        "findings": "Each preference scenario favoured a design with over 65% reuse, although the selected design varied. Those alternatives reduced the assessed environmental impacts by 35–45% relative to an equivalent all-new truss."
       }
     },
     {
@@ -521,6 +651,12 @@
       "cases": {
         "Can readings be prioritised before excavation?": "The hierarchical algorithm uses predicted responses to identify informative inclinometer measurements before any field observations are available.",
         "What did the Singapore case show?": "The case study supported choosing wall-deflection readings by their joint information about soil parameters. The selected readings avoided some of the redundancy in the full data set."
+      },
+      "study": {
+        "gap": "Engineers often select only part of an excavation monitoring record for back analysis. Two apparently reasonable selections can constrain the soil parameters to quite different degrees.",
+        "contributions": "A hierarchical procedure ranks candidate field measurements by the information they add about soil properties. Predicted responses allow engineers to make the selection before the field readings arrive.",
+        "case_study": "The study uses inclinometer profiles from an excavation in Singapore to examine which retaining-wall deflections distinguish plausible values of soil parameters.",
+        "findings": "The information contributed by an inclinometer depended on which other readings had already been selected. The ranked selection reduced redundancy and gave a more systematic basis for back analysis than choosing locations by judgement alone."
       }
     },
     {
@@ -539,6 +675,12 @@
       "cases": {
         "What gives a load test economic value?": "The framework relates the cost of testing to the possibility that the result changes the owner’s action after assessing reserve capacity.",
         "How can an owner screen test options?": "Successive levels of approximation let the owner compare options before committing to a detailed analysis. The authors illustrate the comparison with alternative measurement systems for the Exeter Bascule Bridge."
+      },
+      "study": {
+        "gap": "A load test can improve knowledge of stiffness without changing an owner’s decision to retain or strengthen a bridge. Sensor information gain alone is therefore an incomplete basis for commissioning a test.",
+        "contributions": "The framework estimates how test results could change reserve-capacity assessments and decisions, then weighs that benefit against testing cost. Successive levels of approximation allow early screening of test options.",
+        "case_study": "Alternative monitoring configurations were assessed for the Exeter Bascule Bridge. The analysis distinguishes serviceability checks from checks on ultimate resistance.",
+        "findings": "Static tests principally informed stiffness and support conditions. Where material strength or nonlinear response governed resistance, this limited the additional information available about ultimate capacity."
       }
     },
     {
@@ -556,6 +698,12 @@
       "cases": {
         "Which placement strategies were examined?": "The study evaluates a hierarchical sensor-selection method and a strategy based on signal-to-noise ratio. Sparse measurements make the choice especially important.",
         "How was placement validated?": "The authors compared expected performance with observations from three full-scale bridges, using statistical tests to evaluate the placement strategies after field measurements became available."
+      },
+      "study": {
+        "gap": "Most sensor-placement algorithms are evaluated against model predictions. Sparse field data make it difficult to test whether the predicted ranking of locations holds on the real structure.",
+        "contributions": "The authors introduce statistical tests that compare expected and observed performance at two levels, the individual sensor and the complete configuration. They apply the procedure to competing placement strategies.",
+        "case_study": "Three full-scale bridge case studies supply field observations for evaluating hierarchical sensor selection and placement based on signal-to-noise ratio.",
+        "findings": "The cases show how an engineer can check a method’s pre-test predictions against the models actually ruled out by field measurements. The two levels of validation allow the performance of an individual location and of a whole layout to be assessed separately."
       }
     },
     {
@@ -574,6 +722,12 @@
       "cases": {
         "Why combine static and dynamic tests?": "Both tests inform the same bridge model. Designing the sensor networks independently can duplicate information, even when the two tests measure different physical responses.",
         "How were vibration measurements selected?": "The authors prioritised locations using the expected information in natural frequencies, then considered the information already available from static testing. They assessed the design on a full-scale bridge."
+      },
+      "study": {
+        "gap": "Static and vibration tests can constrain some of the same model parameters. Planning the two campaigns independently makes it difficult to identify what a second test would add.",
+        "contributions": "The authors rank static measurements and modal information in a common framework. The design accounts for the information already carried by each test when choosing sensors for the other.",
+        "case_study": "A prestressed precast concrete bridge in Singapore provided static load-test observations and vibration measurements for comparing separate and combined measurement systems.",
+        "findings": "Static and dynamic measurements contributed complementary information. Accounting for both changed the ranking of measurements, although the recommended number of accelerometers for this bridge remained similar to that for dynamic testing alone."
       }
     },
     {
@@ -592,6 +746,12 @@
       "cases": {
         "What changes the preferred sensor layout?": "The framework weighs monitoring cost and information gain alongside the ability to detect outliers and the consequences of a sensor failure. Owners can give these criteria different priorities.",
         "Which bridge tested these choices?": "The authors compared preference scenarios for the Exeter Bascule Bridge. Competing criteria left several viable layouts, with the choice depending on the asset manager’s priorities."
+      },
+      "study": {
+        "gap": "A layout that maximises information gain may be expensive, vulnerable to sensor failure or poor at detecting a bad reading. These criteria can favour different layouts.",
+        "contributions": "The authors rank candidate layouts using monitoring cost, information gain, outlier detection and robustness to sensor failure. The ranking accounts for uncertainty in the owner’s preferences.",
+        "case_study": "The Exeter Bascule Bridge provides the load-testing case. Alternative measurement systems are evaluated under different priorities for cost and performance.",
+        "findings": "The analysis identified a set of competitive layouts. Changing the weight assigned to monitoring cost or information gain could make a different layout preferable, giving the owner explicit grounds for choosing among them."
       }
     },
     {
@@ -610,6 +770,12 @@
       "cases": {
         "Where did the air come from?": "The falling jet already carried a substantial air fraction before it reached the pool. This pre-aeration contributed appreciably to the measured air entrainment.",
         "What impact speeds were tested?": "The experiments kept the fall length fixed and varied the impact velocity from 2.5 to 7.4 m/s. A probe measured the air–water flow in both the incoming jet and the pool."
+      },
+      "study": {
+        "gap": "For a planar jet with a long fall, air can enter the water before impact. Estimating entrainment solely at the pool surface can miss part of the air discharge.",
+        "contributions": "The authors measured the air–water mixture in the falling jet and in the receiving pool. They related local void fraction, bubble counts and velocities to mixing and total entrainment.",
+        "case_study": "A laboratory rig produced a vertical, supported planar jet of fixed fall length. A phase-detection probe sampled the flow at impact velocities from 2.5 to 7.4 m/s.",
+        "findings": "The falling jet already contained substantial air on reaching the pool. This pre-aeration made an appreciable contribution to the total entrainment, and profiles below impact showed how the air spread through the mixing region."
       }
     },
     {
@@ -628,6 +794,12 @@
       "cases": {
         "When did the jet begin entraining bubbles?": "In the tested two-dimensional jet, entrainment began at an impact velocity between 0.9 and 1.1 m/s. High-speed images showed bubbles detaching from elongated air cavities at the impact point.",
         "What happened when bubbles met?": "Recordings showed bubbles rebounding, briefly touching and separating, merging, and sometimes breaking up as another bubble approached."
+      },
+      "study": {
+        "gap": "Bulk measurements of entrained air cannot show how individual bubbles form, detach or interact near the onset of entrainment in a plunging jet.",
+        "contributions": "The authors used high-speed imaging to follow individual air cavities and bubbles. The observations distinguish several routes by which air enters or returns to the submerged flow.",
+        "case_study": "A vertical planar water jet impinged on a laboratory pool. The experiments varied the impact velocity through the range where sustained air entrainment began.",
+        "findings": "Entrainment began between 0.9 and 1.1 m/s in this setup. Most bubbles detached from elongated cavities at the impact point, and the recordings captured rebound, coalescence and breakup after entrainment."
       }
     },
     {
@@ -646,6 +818,12 @@
       "cases": {
         "Why can a single outlier matter?": "With only a few static measurements, an erroneous reading can eliminate otherwise plausible structural models and distort predictions beyond the measured load case.",
         "How is an unexpected reading investigated?": "The authors compare observed identification behaviour with the expected performance of the planned sensor network to detect readings that merit scrutiny."
+      },
+      "study": {
+        "gap": "In a sparse load test, one erroneous measurement can eliminate plausible structural models. An unusually informative but valid sensor can also eliminate many models, making these two situations difficult to distinguish.",
+        "contributions": "The method compares observed model rejection with the behaviour expected for the sensor network. A separate metric distinguishes a highly discriminating sensor from a suspect reading.",
+        "case_study": "Static measurements from a full-scale bridge in Exeter, UK, were used to compare the method with existing outlier-detection algorithms within an error-domain model-falsification analysis.",
+        "findings": "The procedure detected readings capable of compromising structural identification. Accounting for a sensor’s expected information helped distinguish their effect from the legitimate rejection of models by a well-placed sensor."
       }
     },
     {
@@ -664,6 +842,12 @@
       "cases": {
         "What determines the next sensor choice?": "The method compares the information that candidate sensor types and positions add to the measurements already selected for a static load test.",
         "How does uncertainty enter the choice?": "Candidate models predict sensor responses. Measurement error and modelling uncertainty determine whether a measured response can meaningfully distinguish those models."
+      },
+      "study": {
+        "gap": "Choosing a sensor layout for one load position can give a misleading estimate of the information gained in a multi-test campaign. Different sensor types may also record overlapping information.",
+        "contributions": "The hierarchical placement method selects sensor types and positions together across static load cases. Each choice is scored by how much further it separates the remaining model predictions.",
+        "case_study": "Three static load tests on a full-scale bridge in Singapore were examined using candidate strain, rotation and deflection measurements.",
+        "findings": "Designing the sensor and load configurations jointly increased information gain in the case study. Ignoring the interaction between load positions could lead to an incorrect decision about whether another test was worthwhile."
       }
     }
   ]

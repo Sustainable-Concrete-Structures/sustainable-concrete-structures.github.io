@@ -1,15 +1,20 @@
 {% assign paper = page.record %}
 <p>{{ paper.authors | escape }}<br><i>{{ paper.venue | escape }}</i> · {{ paper.year }}</p>
-<p><a href="https://doi.org/{{ paper.doi }}">Journal article</a>
+<p><a href="https://doi.org/{{ paper.doi }}">{% if paper.kind == "Editorial" %}Editorial{% else %}Journal article{% endif %}</a>
 {% if paper.pdf %} · <a href="{{ paper.pdf | escape }}">Open PDF</a>{% endif %}
 {% if paper.original_applet %} · <a href="{{ paper.original_applet }}">EPFL floor calculator</a>{% endif %}
-{% if paper.original_code %} · <a href="{{ paper.original_code }}">Authors’ code</a>{% endif %}
+{% if paper.applet_source %} · <a href="{{ paper.applet_source | escape }}">Applet source</a>{% endif %}
+{% if paper.original_code and paper.original_code != paper.applet_source %} · <a href="{{ paper.original_code | escape }}">Supplementary material</a>{% endif %}
 {% if paper.dataset %} · <a href="{{ paper.dataset }}">Study data</a>{% endif %}</p>
 {% for project in site.data.lab_research.projects %}
 {% if paper.projects contains project.slug or paper.background contains project.slug %}
 <a href="{{ '/projects/' | relative_url }}{{ project.slug }}/">{{ project.name }}{% if paper.background contains project.slug %} (related research){% endif %}</a> &nbsp;
 {% endif %}{% endfor %}
 {% if paper.slug == 'swiss-bridge-network' %}<p><a href="{{ '/assets/tools/uhpfrc-assessment.html' | relative_url }}">Open the UHPFRC bridge network assessment tool</a></p>{% endif %}
-<h2 id="applet" style="margin-top:1.5rem">{{ paper.applet | escape }}</h2>
+{% if paper.mode == 'findings' %}<span id="applet"></span>{% endif %}
+{% include lab_study_findings.html %}
+{% unless paper.mode == 'findings' %}
+<h2 id="applet">{{ paper.applet | escape }}</h2>
 {% include lab_applet.html %}
-<p style="margin-top:1.5rem"><a href="applet.html" download="{{ paper.slug }}.html">Download applet source (HTML)</a> · <a href="{{ '/publications/' | relative_url }}">All journal papers</a></p>
+{% endunless %}
+<p><a href="{{ '/publications/' | relative_url }}">All journal papers</a></p>
