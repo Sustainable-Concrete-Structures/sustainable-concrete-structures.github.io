@@ -1,0 +1,16 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Floor design comparison</title> <style>body{font:1rem/1.5 system-ui,sans-serif;max-width:54rem;margin:3rem auto;padding:0 1rem}input,select,button{font:inherit}summary{cursor:pointer}</style> </head> <body> <h1>Floor design comparison</h1> <p>Reuse of cut concrete slabs in new buildings for circular ultra-low-carbon floor designs · <a href="https://doi.org/10.1016/j.jclepro.2024.141566" rel="external nofollow noopener" target="_blank">Journal article</a></p> <p>Select a floor system from Table 2. Multiply the reported intensity by a floor area to explore the embodied carbon for that case.</p> <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem"> <label>Published scenario<br><select id="floor-case"><option value="67">3 m · conventional slab</option> <option value="11">3 m · reused slabs</option> <option value="74">6 m · conventional slab</option> <option value="22">6 m · reused slabs and new steel</option> <option value="9">6 m · reused slabs and reused steel</option></select></label> <label>Floor area (m²)<br><input style="width:8rem" required type="number" id="floor-area" min="0.01" step="any" value="30"></label> </div> <p><output id="floor-result" aria-live="polite"></output></p> <script>
+(() => {
+  const scenario = document.getElementById('floor-case');
+  const area = document.getElementById('floor-area');
+  const number = new Intl.NumberFormat('en-GB', {maximumFractionDigits:2});
+  function update() {
+    const intensity = Number(scenario.value);
+    document.getElementById('floor-result').textContent = area.validity.valid && Number.isFinite(area.valueAsNumber * intensity)
+      ? number.format(intensity) + ' kg CO₂e/m² × ' + number.format(area.valueAsNumber) + ' m² = ' + number.format(area.valueAsNumber * intensity) + ' kg CO₂e'
+      : 'Enter a positive floor area of at least 0.01 m².';
+  }
+  scenario.addEventListener('change', update);
+  area.addEventListener('input', update);
+  update();
+})();
+</script> </body> </html>
