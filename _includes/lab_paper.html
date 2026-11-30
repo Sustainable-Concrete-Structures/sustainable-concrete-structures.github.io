@@ -1,0 +1,14 @@
+{% assign paper = page.record %}
+<p>{{ paper.authors | escape }}<br><i>{{ paper.venue | escape }}</i> · {{ paper.year }}</p>
+<p><a href="https://doi.org/{{ paper.doi }}">Journal article</a>
+{% if paper.pdf %} · <a href="{{ paper.pdf | escape }}">Open PDF</a>{% endif %}
+{% if paper.original_applet %} · <a href="{{ paper.original_applet }}">EPFL floor calculator</a>{% endif %}
+{% if paper.original_code %} · <a href="{{ paper.original_code }}">Authors’ code</a>{% endif %}
+{% if paper.dataset %} · <a href="{{ paper.dataset }}">Study data</a>{% endif %}</p>
+{% for project in site.data.lab_research.projects %}
+{% if paper.projects contains project.slug or paper.background contains project.slug %}
+<a href="{{ '/projects/' | relative_url }}{{ project.slug }}/">{{ project.name }}{% if paper.background contains project.slug %} (related research){% endif %}</a> &nbsp;
+{% endif %}{% endfor %}
+<h2 id="applet" style="margin-top:1.5rem">{{ paper.applet | escape }}</h2>
+{% include lab_applet.html %}
+<p style="margin-top:1.5rem"><a href="applet.html" download="{{ paper.slug }}.html">Download applet source (HTML)</a> · <a href="{{ '/publications/' | relative_url }}">All journal papers</a></p>
