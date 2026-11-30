@@ -36,5 +36,42 @@
       "width": 1333,
       "height": 565
     }
+  ],
+  "matters": [
+    {
+      "section": "Overview",
+      "asset": "/assets/projects/matters/project-overview.webp",
+      "caption": "The MATTERS programme connects design, construction, maintenance and decommissioning with demonstration, standardization and public procurement.",
+      "alt": "Circular diagram linking four stages of the infrastructure life cycle to project activities.",
+      "width": 751,
+      "height": 695,
+      "number": 1
+    },
+    {
+      "section": "Bridge assessment and repair · WP2",
+      "asset": "/assets/projects/matters/bridge-deck-overlay.webp",
+      "caption": "Applying a UHPC overlay to an existing concrete bridge deck.",
+      "alt": "Workers operate paving equipment beside the reinforcement mesh on a bridge deck.",
+      "width": 1500,
+      "height": 850,
+      "credit": "© Eugen Brühwiler"
+    },
+    {
+      "section": "Concrete reuse · WP3",
+      "asset": "/assets/projects/matters/reclaimed-sleepers.webp",
+      "caption": "MATTERS uses tests on reclaimed concrete railway sleepers to assess their suitability for structural reuse.",
+      "alt": "Stacks of reclaimed concrete railway sleepers next to the tracks.",
+      "width": 1500,
+      "height": 843,
+      "credit": "© Wit Derkowski"
+    },
+    {
+      "section": "Life-cycle assessment · WP5",
+      "asset": "/assets/projects/matters/swiss-strengthening.webp",
+      "caption": "Earlier Swiss bridge research compares UHPFRC strengthening with replacement in terms of cost and embodied carbon, from a single deck to the national network.",
+      "alt": "Diagram of a strengthened bridge deck, cost and carbon comparison charts, and a map of Switzerland.",
+      "width": 1500,
+      "height": 649
+    }
   ]
 }
