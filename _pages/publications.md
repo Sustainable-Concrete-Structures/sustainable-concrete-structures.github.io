@@ -12,16 +12,20 @@ description: Journal articles by Numa Bertola, including work from earlier appoi
 <input id="paper-search" type="search" style="width:100%;padding:.5rem" placeholder="e.g. load testing">
 <p role="status" id="result-count"></p>
 <div id="journal-list">
-{% assign kinds = 'Journal paper,Editorial' | split: ',' %}
-{% for kind in kinds %}<section data-kind>
-<h2>{% if kind == 'Editorial' %}Editorial{% else %}Journal papers{% endif %}</h2>
-{% for paper in site.data.lab_research.papers %}{% if paper.kind == kind %}{% include lab_paper_row.html %}{% endif %}{% endfor %}
-</section>{% endfor %}
+{% assign papers = site.data.lab_research.papers %}
+{% assign years = papers | map: 'year' | uniq | sort | reverse %}
+{% for year in years %}
+<section data-year="{{ year }}" aria-labelledby="year-{{ year }}">
+  <h2 id="year-{{ year }}">{{ year }}</h2>
+  {% assign year_papers = papers | where: 'year', year %}
+  {% for paper in year_papers %}{% include lab_paper_row.html %}{% endfor %}
+</section>
+{% endfor %}
 </div>
 <script>
 (() => {
   const input = document.getElementById('paper-search');
-  const sections = document.querySelectorAll('#journal-list [data-kind]');
+  const sections = document.querySelectorAll('#journal-list [data-year]');
   function filter() {
     const terms = input.value.toLocaleLowerCase().trim().split(/\s+/);
     let count = 0;
@@ -54,7 +58,7 @@ This list looks up the latest journal articles indexed under the ORCID IDs on th
 {% endif %}{% endfor %}
 <button id="refresh-works" type="button">Load recent publications</button>
 <p role="status" id="works-status"></p>
-<ol id="recent-works"></ol>
+<div id="recent-works"></div>
 </div>
 
 <script>
@@ -84,13 +88,23 @@ This list looks up the latest journal articles indexed under the ORCID IDs on th
       function dateKey(work) { return (work.published?.['date-parts']?.[0] || []).map(n => String(n).padStart(2, '0')).join('-'); }
       const works = Array.from(unique.values()).sort((a,b) => dateKey(b).localeCompare(dateKey(a))).slice(0,10);
       list.replaceChildren();
+      let currentYear;
+      let yearList;
       for (const work of works) {
+        const year = dateKey(work).slice(0, 4) || 'Year unavailable';
+        if (year !== currentYear) {
+          const heading = document.createElement('h3');
+          heading.textContent = year;
+          yearList = document.createElement('ol');
+          list.append(heading, yearList);
+          currentYear = year;
+        }
         const item = document.createElement('li');
         const link = document.createElement('a');
         link.href = 'https://doi.org/' + work.DOI;
         link.textContent = work.title[0].replace(/<[^>]+>/g, '');
         item.append(link, ' · ' + (work['container-title']?.[0] || 'Journal article') + ' (' + dateKey(work).slice(0,4) + ')');
-        list.appendChild(item);
+        yearList.appendChild(item);
       }
       status.textContent = works.length + ' recent articles found.' + (available.length < members.length ? ' Some records are unavailable. The ORCID links above provide another way to view them.' : '');
     } catch { status.textContent = 'Publication lookup is unavailable. Open a member’s ORCID profile above.'; }
