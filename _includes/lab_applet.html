@@ -1,0 +1,37 @@
+{% assign paper = page.record %}
+{% case paper.mode %}
+{% when 'overpass' %}{% capture calculator %}{% include lab_overpass.md %}{% endcapture %}{{ calculator | markdownify }}
+{% when 'dfos' %}{% capture viewer %}{% include lab_dfos.md %}{% endcapture %}{{ viewer | markdownify }}
+{% when 'findings' %}
+<section aria-label="{{ paper.applet | escape }}">
+  {% for item in paper.cases %}
+  <details style="padding:.8rem 0;border-bottom:1px solid #849397">
+    <summary style="cursor:pointer;font-weight:600">{{ item[0] | escape }}</summary>
+    <p style="margin:.6rem 0">{{ item[1] | escape }}</p>
+  </details>
+  {% endfor %}
+</section>
+{% when 'carbon' %}
+<p>{{ paper.instruction | escape }}</p>
+<div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem">
+  <label>Published scenario<br><select id="floor-case">{% for item in paper.cases %}<option value="{{ item[1] }}">{{ item[0] | escape }}</option>{% endfor %}</select></label>
+  <label>{{ paper.label }}<br><input style="width:8rem" required type="number" id="floor-area" min="0.01" step="any" value="{{ paper.default }}"></label>
+</div>
+<p><output id="floor-result" aria-live="polite"></output></p>
+<script>
+(() => {
+  const scenario = document.getElementById('floor-case');
+  const area = document.getElementById('floor-area');
+  const number = new Intl.NumberFormat('en-GB', {maximumFractionDigits:2});
+  function update() {
+    const intensity = Number(scenario.value);
+    document.getElementById('floor-result').textContent = area.validity.valid && Number.isFinite(area.valueAsNumber * intensity)
+      ? number.format(intensity) + ' kg CO₂e/m² × ' + number.format(area.valueAsNumber) + ' m² = ' + number.format(area.valueAsNumber * intensity) + ' kg CO₂e'
+      : 'Enter a positive floor area of at least 0.01 m².';
+  }
+  scenario.addEventListener('change', update);
+  area.addEventListener('input', update);
+  update();
+})();
+</script>
+{% endcase %}
