@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensor placement · Sustainable Concrete Structures</title>
+<style>
+:root{color-scheme:light;--ink:#193438;--teal:#09675e;--line:#c5d7d2;--soft:#eef5f2;--muted:#48605e}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:clamp(1rem,4vw,3rem)}header{border-top:5px solid var(--teal);padding:1.25rem 0}h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.045em;line-height:1.08;margin:.55rem 0}h2{font-size:1.42rem;margin:0 0 .55rem}h3{font-size:1.08rem;margin:1.2rem 0 .35rem}p{margin:.4rem 0 .8rem}section,details.card{background:white;border:1px solid var(--line);border-radius:.6rem;padding:clamp(1rem,3vw,1.55rem);margin-bottom:1rem}details{margin:.7rem 0}summary{cursor:pointer;font-weight:650}label{font-weight:620}button,select,input{font:inherit}button,select,input[type=number]{padding:.45rem .7rem;border:1px solid #74918a;border-radius:.3rem;background:white;color:var(--ink)}input[type=file]{max-width:100%;font-size:.9rem}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:var(--teal);color:white}.actions{display:flex;align-items:center;gap:.6rem .85rem;flex-wrap:wrap;margin:.75rem 0}.field{display:grid;gap:.2rem}textarea{display:block;width:100%;min-height:10rem;font:14px/1.5 ui-monospace,monospace;padding:.8rem;resize:vertical;border:1px solid #79918a;border-radius:.3rem}a{color:var(--teal)}.help,small{color:var(--muted);font-size:.9rem}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-size:.86rem}.scroll{overflow:auto;margin:.5rem 0 1rem}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin:.8rem 0}.metrics div{padding:.8rem;background:var(--soft);border-radius:.25rem}.metrics strong,.metrics small{display:block}.metrics strong{font-size:1.45rem}.checks{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;margin:.5rem 0}.checks label{font-weight:normal}progress{width:clamp(3rem,12vw,8rem);height:.7rem;accent-color:var(--teal);margin-left:.4rem}[role=alert]{color:#962c10;font-weight:600}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #197ea3;outline-offset:2px}[hidden]{display:none!important}code{overflow-wrap:anywhere}header p{max-width:76ch}#groups td:last-child{overflow-wrap:anywhere}
+</style>
+</head><body><main>
+<header><a href="/projects/measurement-system-design/">Measurement-system design research</a><h1>Sensor placement</h1><p>Use model predictions to choose sensor locations for a load test. Compare layouts, combine load cases and see which structural models a layout can distinguish.</p></header>
+<section aria-labelledby="input-title"><h2 id="input-title">Model predictions</h2>
+<div class="actions"><label for="example">Example</label><select id="example"><option value="multi">Two truck positions · synthetic</option><option value="single">One load test · synthetic</option></select><button id="restore">Load example</button><button id="template">Download example CSV</button></div>
+<div class="actions"><label for="file">Import CSV</label><input type="file" id="file" accept=".csv,text/csv" multiple></div>
+<p class="help">Calculations stay in your browser. Import one matrix per load case, a combined CSV, or edit the predictions below.</p>
+<details><summary>CSV format and uncertainty</summary><p>For one test, use a header such as <code>model,Midspan strain,Support rotation</code>. In the next row, <code>bin_width,5,0.1</code> sets the full uncertainty interval in each sensor’s units. Follow with one row per equally likely model, e.g. <code>M1,50,0.20</code>. Include measurement and model uncertainty in these widths.</p><p>For several tests in one CSV, add a leading <code>load_case</code> column, repeat the case name on each row and give each case its own <code>bin_width</code> row. Use the same sensor labels and model IDs in every test. Separate files can use different column and row orders. Units must match each column’s width. Download either example to start.</p></details>
+<label for="matrix">Prediction matrix</label><textarea id="matrix" spellcheck="false"></textarea>
+<div class="actions"><label class="field" for="budget">Maximum installed sensors<input id="budget" type="number" min="1" max="60" step="1" value="3"></label>
+<label class="field" for="scale">Uncertainty multiplier<input id="scale" type="number" min="0" step="any" value="1"></label></div>
+<p class="help">Use 1 for the entered widths. Try 2 to see how the ranking changes if all uncertainty intervals double.</p>
+<button id="run" class="primary">Rank locations</button><p id="error" role="alert"></p></section>
+<section aria-labelledby="result-title"><h2 id="result-title">Recommended layout</h2><p id="status" aria-live="polite"></p>
+<div id="results" hidden><div class="metrics"><div><strong id="installed"></strong><small>Installed sensors</small></div><div><strong id="group-count"></strong><small>Distinct response groups</small></div><div><strong id="pair-count"></strong><small>Model pairs distinguished</small></div></div>
+<div class="scroll"><table><thead><tr><th>Step</th><th>Location</th><th>Gain (bits)</th><th>Total (bits)</th><th>Groups</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="actions"><button id="export">Download ranking CSV</button></div>
+<div id="case-comparison"><h3>Value of combining tests</h3><p class="help">Each row shows the layout selected using only that test at the same sensor limit. The final column evaluates those locations using all imported tests.</p>
+<div class="scroll"><table><thead><tr><th>Test used for selection</th><th>Selected locations</th><th>Groups in that test</th><th>Groups across all tests</th></tr></thead><tbody id="case-rows"></tbody></table></div></div>
+<h3>Inspect the model groups</h3><label for="step">Ranking step</label> <select id="step"></select>
+<p id="group-summary"></p><details><summary>Show grouped model IDs</summary><div class="scroll"><table id="groups"><thead><tr><th>Group</th><th>Size</th><th>Models</th></tr></thead><tbody id="group-rows"></tbody></table></div><p class="help">The table shows up to 30 groups and 12 IDs per group. The download includes every model.</p></details>
+<button id="export-groups">Download groups at this step</button>
+<details><summary>Compare a layout of your choice</summary><p>Select candidate locations to compare their combined information with the recommended layout of the same size. The comparison uses all imported tests.</p><div id="manual" class="checks"></div><p id="manual-result" aria-live="polite"></p></details>
+</div></section>
+<details class="card"><summary>How the ranking works</summary>
+<p>For each sensor and load case, predictions are divided into equal-width bins starting at that column’s minimum. Installing a sensor gives one response per test. Models sharing the same sequence of bins remain in the same group.</p>
+<p>Starting with one group, the greedy search adds the sensor that maximises the joint Shannon entropy, H = −Σ p log₂ p, where p is each group’s fraction of the model population. The gain is the change in H. A gain of zero means the next sensor separates no further groups. Search stops at the sensor limit or when no further separation is possible. Ties follow input column order.</p>
+<p>The analysis assumes equally likely models, equal installation costs, and measurements available at every chosen location in every imported test. A group split depends on the bin boundaries. The fraction of separated model pairs measures discrimination within the uploaded ensemble. It gives no estimate of measurement accuracy or structural safety.</p>
+<p><a href="https://doi.org/10.3390/s17122904">Bertola et al., multi-type sensor placement for bridge load testing</a> · <a href="/papers/multi-type-sensors/#methodology">Figures and methodology</a> · <a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/assets/tools/sensor-placement-preview.html">Applet source</a></p></details>
+</main><script>
+'use strict';
+const singleExample = `model,Midspan strain (microstrain),Nearby strain (microstrain),Support rotation (mrad),Quarter-span deflection (mm)
+bin_width,5,5,0.1,0.5
+M1,50,51,0.20,2.0
+M2,50,51,0.20,2.7
+M3,50,51,0.41,2.0
+M4,50,51,0.41,2.7
+M5,65,66,0.20,2.0
+M6,65,66,0.20,2.7
+M7,65,66,0.41,2.0
+M8,65,66,0.41,2.7`;
+const quarterExample = `bin_width,5,5,0.1,0.5
+M1,25,26,0.10,1.0
+M2,25,26,0.10,1.8
+M3,45,26,0.10,1.0
+M4,45,26,0.10,1.8
+M5,25,46,0.10,1.0
+M6,25,46,0.10,1.8
+M7,45,46,0.10,1.0
+M8,45,46,0.10,1.8`;
+const singleLines = singleExample.split('\n');
+const multiExample = ['load_case,' + singleLines[0], ...singleLines.slice(1).map(v => 'Truck at midspan,' + v), ...quarterExample.split('\n').map(v => 'Truck at quarter span,' + v)].join('\n');
+const limitBytes = 1000000;
+function readCSV(text) {
+  if (text.length > limitBytes) throw Error('Use files totalling at most 1 MB.');
+  const rows = [], input = text.replace(/^\uFEFF/, '');
+  let row = [], cell = '', quoted = false, closed = false;
+  function endCell() { row.push(cell.trim()); cell = ''; closed = false; }
+  function endRow() { endCell(); if (row.some(v => v.length)) rows.push(row); row = []; }
+  for (let i=0; i<input.length; i++) {
+    const c = input[i];
+    if (quoted) {
+      if (c !== '"') cell += c;
+      else if (input[i+1] === '"') { cell += '"'; i++; }
+      else { quoted = false; closed = true; }
+    } else if (c === ',') endCell();
+    else if (c === '\n' || c === '\r') { if (c === '\r' && input[i+1] === '\n') i++; endRow(); }
+    else if (c === '"' && !cell && !closed) quoted = true;
+    else if (c === '"' || (closed && c.trim())) throw Error('Check CSV quoting near row ' + (rows.length + 1) + '.');
+    else cell += c;
+  }
+  if (quoted) throw Error('A quoted CSV field is missing its closing quote.');
+  endRow(); return rows;
+}
+function encodeCSV(rows) {
+  return rows.map(row => row.map(value => {
+    const text = String(value);
+    return /[,"\n\r]/.test(text) ? '"' + text.replaceAll('"','""') + '"' : text;
+  }).join(',')).join('\r\n');
+}
+function numeric(cell) {
+  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(cell) ? Number(cell) : NaN;
+}
+function parseDataset(text, defaultName='Load test') {
+  const [header,...rows] = readCSV(text);
+  if (!header || rows.length < 3) throw Error('Include a header, bin_width and at least two model rows.');
+  const combined = header[0].toLowerCase() === 'load_case';
+  const offset = combined ? 2 : 1, labels = header.slice(offset);
+  if (combined && header[1]?.toLowerCase() !== 'model') throw Error('Start a combined header with load_case,model.');
+  if (!labels.length || labels.length > 60 || labels.some(v => !v) || new Set(labels).size !== labels.length) throw Error('Use 1–60 unique, non-empty sensor labels.');
+  const byCase = new Map();
+  for (const [i,row] of rows.entries()) {
+    if (row.length !== header.length) throw Error('Check the number of columns in row ' + (i+2) + '.');
+    const name = combined ? row[0] : defaultName, id = row[offset-1];
+    if (!name || !id) throw Error('Provide a load case and model ID in row ' + (i+2) + '.');
+    if (!byCase.has(name)) byCase.set(name,{name,rows:new Map(),widths:null});
+    const test = byCase.get(name), values = row.slice(offset).map(numeric);
+    if (values.some(v => !Number.isFinite(v))) throw Error('Expected a finite decimal number in row ' + (i+2) + '.');
+    if (id.toLowerCase() === 'bin_width') {
+      if (test.widths || values.some(v => v <= 0)) throw Error('Supply one positive bin_width row for ' + name + '.');
+      test.widths = values;
+    } else {
+      if (test.rows.has(id)) throw Error('Repeated model ID ' + id + ' in ' + name + '.');
+      test.rows.set(id,values);
+    }
+  }
+  const cases = [...byCase.values()];
+  for (const c of cases) if (!c.widths || c.rows.size<2 || c.rows.size>5000) throw Error('Each test needs one bin_width row and 2–5,000 models. Check ' + c.name + '.');
+  return {labels,cases};
+}
+function alignDatasets(datasets) {
+  const labels = datasets[0].labels, ids = [...datasets[0].cases[0].rows.keys()];
+  const cases = [], names = new Set();
+  for (const set of datasets) {
+    const order = labels.map(label => set.labels.indexOf(label));
+    if (set.labels.length !== labels.length || order.includes(-1)) throw Error('Use the same sensor labels for every imported file.');
+    for (const c of set.cases) {
+      if (names.has(c.name)) throw Error('Give each load case a unique name: ' + c.name);
+      if (c.rows.size !== ids.length || ids.some(id => !c.rows.has(id))) throw Error('Model IDs in ' + c.name + ' must match the first test.');
+      names.add(c.name);
+      cases.push({name:c.name,widths:order.map(i=>c.widths[i]),values:ids.map(id=>order.map(i=>c.rows.get(id)[i]))});
+    }
+  }
+  return {labels,ids,cases};
+}
+function combinedCSV(model) {
+  const rows = [['load_case','model',...model.labels]];
+  for (const c of model.cases) {
+    rows.push([c.name,'bin_width',...c.widths]);
+    model.ids.forEach((id,i)=>rows.push([c.name,id,...c.values[i]]));
+  }
+  return encodeCSV(rows);
+}
+function refine(groups, observations) {
+  const buckets = new Map(), counts = [], next = new Int32Array(groups.length);
+  groups.forEach((group,i)=>{
+    const key = group + '/' + observations[i];
+    if (!buckets.has(key)) {buckets.set(key,counts.length); counts.push(0);}
+    const index = buckets.get(key);
+    counts[index]++; next[i] = index;
+  });
+  const total = counts.reduce((entropy,n)=>{const p=n/groups.length;return entropy-p*Math.log2(p);},0);
+  return {groups:next,counts,total};
+}
+function channels(model, scale) {
+  if (!Number.isFinite(scale) || scale<=0) throw Error('Enter an uncertainty multiplier greater than zero.');
+  return model.cases.map(c => model.labels.map((label,s)=>{
+    const min = c.values.reduce((v,row)=>Math.min(v,row[s]),Infinity), width = c.widths[s]*scale;
+    if (!Number.isFinite(width) || width===0) throw Error('Unusable uncertainty width for ' + label + '.');
+    return c.values.map(row=>{
+      const pos = (row[s]-min)/width, nearest = Math.round(pos);
+      const bin = Math.floor(Math.abs(pos-nearest) <= 4*Number.EPSILON*Math.max(1,Math.abs(pos)) ? nearest : pos);
+      if (!Number.isSafeInteger(bin)) throw Error('Increase the uncertainty width for ' + label + '.');
+      return bin;
+    });
+  }));
+}
+function mergeChannels(tests, n) {
+  return tests[0].map((_,s)=>tests.reduce((groups,test)=>refine(groups,test[s]).groups,new Int32Array(n)));
+}
+function baseline(n) {return {groups:new Int32Array(n),counts:[n],total:0};}
+function rankSensors(bins,n,budget) {
+  const choices = new Set(bins.keys()), steps = [];
+  let current = baseline(n);
+  while (steps.length < budget && choices.size && current.counts.length < n) {
+    let best, selected;
+    for (const s of choices) {
+      const trial = refine(current.groups,bins[s]);
+      if (!best || trial.total > best.total+1e-12) {best=trial;selected=s;}
+    }
+    if (best.total <= current.total+1e-12) break;
+    steps.push({...best,sensor:selected,gain:best.total-current.total});choices.delete(selected);current=best;
+  }
+  return steps;
+}
+function applyLayout(bins,n,indices) {return indices.reduce((p,s)=>refine(p.groups,bins[s]),baseline(n));}
+function pairFraction(partition,n) {return 1-partition.counts.reduce((sum,k)=>sum+k*(k-1),0)/(n*(n-1));}
+const el=id=>document.getElementById(id), percent=x=>(100*x).toFixed(1)+'%';
+function addRow(table,values) {const tr=table.insertRow();for (const v of values) tr.insertCell().textContent=v;return tr;}
+function download(name,text) {const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function spreadsheetLabel(value) {return /^[\s]*[=+@-]/.test(value) ? "'"+value : value;}
+let analysis, revision=0;
+function invalidate(message='Inputs changed. Select Rank locations to update.') {
+  revision++;analysis=null;el('results').hidden=true;el('error').textContent='';el('status').textContent=message;
+}
+function inspectStep() {
+  const {model,steps}=analysis, step=Number(el('step').value);
+  const part=step ? steps[step-1] : baseline(model.ids.length);
+  const sets=part.counts.map(()=>[]); model.ids.forEach((id,i)=>sets[part.groups[i]].push(id));
+  const ambiguous=sets.filter(g=>g.length>1).length;
+  el('group-summary').textContent=sets.length+' groups; '+ambiguous+' contain multiple models. '+percent(pairFraction(part,model.ids.length))+' of model pairs have distinct response patterns.';
+  el('group-rows').replaceChildren();
+  sets.slice(0,30).forEach((g,i)=>addRow(el('group-rows'),[i+1,g.length,g.slice(0,12).join(', ')+(g.length>12?' …':'')]));
+}
+function compareManual() {
+  const chosen=[...el('manual').querySelectorAll('input:checked')].map(input=>Number(input.value));
+  const {model,bins,steps}=analysis,n=model.ids.length;
+  if (!chosen.length) {el('manual-result').textContent='Select at least one location.';return;}
+  const part=applyLayout(bins,n,chosen),limit=Number(el('budget').value);
+  let msg=chosen.length+' sensors distinguish '+part.counts.length+' groups ('+part.total.toFixed(3)+' bits). ';
+  if (chosen.length<=limit) {
+    const greedy=steps[Math.min(chosen.length,steps.length)-1] || baseline(n);
+    msg+='With the same sensor allowance, the recommended layout distinguishes '+greedy.counts.length+' groups ('+greedy.total.toFixed(3)+' bits).';
+  } else msg+='This layout exceeds the configured sensor limit.';
+  el('manual-result').textContent=msg;
+}
+function render() {
+  const {model,tests,bins,steps,budget}=analysis,n=model.ids.length;
+  const final=steps[steps.length-1] || baseline(n);
+  el('results').hidden=false;
+  el('status').textContent=n+' models · '+model.labels.length+' candidate locations · '+model.cases.length+' load case'+(model.cases.length===1?'':'s')+'. '+(final.counts.length===n?'All models are distinguished.':steps.length<budget?'No remaining location separates another group.':'Sensor limit reached.');
+  el('installed').textContent=steps.length+' / '+budget;el('group-count').textContent=final.counts.length+' / '+n;el('pair-count').textContent=percent(pairFraction(final,n));
+  el('rows').replaceChildren();el('step').replaceChildren(new Option('0 · No sensors','0'));
+  steps.forEach((step,i)=>{
+    const row=addRow(el('rows'),[i+1,model.labels[step.sensor],step.gain.toFixed(3),step.total.toFixed(3),step.counts.length]);
+    const bar=document.createElement('progress');bar.max=Math.log2(n);bar.value=step.total;bar.setAttribute('aria-label','Cumulative entropy relative to the model ensemble maximum');row.cells[3].append(bar);
+    el('step').add(new Option((i+1)+' · '+model.labels[step.sensor],String(i+1)));
+  });
+  el('step').value=String(steps.length);inspectStep();
+  el('case-comparison').hidden=tests.length<2;el('case-rows').replaceChildren();
+  if (tests.length>1) tests.forEach((test,i)=>{
+    const separate=rankSensors(test,n,budget), layout=separate.map(s=>s.sensor);
+    const combined=applyLayout(bins,n,layout);
+    addRow(el('case-rows'),[model.cases[i].name,layout.map(s=>model.labels[s]).join(', ') || 'None',separate[separate.length-1]?.counts.length || 1,combined.counts.length]);
+  });
+  el('manual').replaceChildren();
+  model.labels.forEach((label,i)=>{const wrap=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=i;wrap.append(input,' '+label);el('manual').append(wrap);});
+  compareManual();
+}
+function run() {
+  invalidate('');
+  try {
+    const model=alignDatasets([parseDataset(el('matrix').value)]), budget=Number(el('budget').value);
+    if (!Number.isInteger(budget) || budget<1 || budget>model.labels.length) throw Error('Enter a sensor limit between 1 and '+model.labels.length+'.');
+    const scale=Number(el('scale').value),tests=channels(model,scale),bins=mergeChannels(tests,model.ids.length);
+    analysis={model,budget,scale,tests,bins,steps:rankSensors(bins,model.ids.length,budget)};render();
+  } catch (e) {el('error').textContent=e.message;}
+}
+const exampleText=()=>el('example').value==='single'?singleExample:multiExample;
+function restore() {el('file').value='';el('matrix').value=exampleText();el('budget').value=3;el('scale').value=1;run();}
+el('restore').onclick=restore;el('run').onclick=run;el('step').onchange=inspectStep;el('manual').onchange=compareManual;
+el('template').onclick=()=>download('sensor-placement-'+el('example').value+'.csv',exampleText()+'\n');
+el('export').onclick=()=>{
+  const {model,steps,scale,budget}=analysis;
+  const rows=[['step','sensor','added_bits','total_bits','groups','separated_pair_fraction','uncertainty_multiplier','sensor_budget','load_cases','models']];
+  steps.forEach((s,i)=>rows.push([i+1,spreadsheetLabel(model.labels[s.sensor]),s.gain,s.total,s.counts.length,pairFraction(s,model.ids.length),scale,budget,model.cases.length,model.ids.length]));
+  if(!steps.length)rows.push([0,'',0,0,1,0,scale,budget,model.cases.length,model.ids.length]);
+  download('sensor-ranking.csv',encodeCSV(rows));
+};
+el('export-groups').onclick=()=>{
+  const {model,steps}=analysis,step=Number(el('step').value),part=step?steps[step-1]:baseline(model.ids.length);
+  download('sensor-model-groups-step-'+step+'.csv',encodeCSV([['model','group','group_size','step'],...model.ids.map((id,i)=>[spreadsheetLabel(id),part.groups[i]+1,part.counts[part.groups[i]],step])]));
+};
+el('file').onchange=async()=>{
+  const files=Array.from(el('file').files);if(!files.length)return;
+  invalidate('Reading predictions…');const version=revision;
+  try {
+    if(files.reduce((sum,file)=>sum+file.size,0)>limitBytes)throw Error('Use files totalling at most 1 MB.');
+    const texts=await Promise.all(files.map(f=>f.text()));if(version!==revision)return;
+    const model=alignDatasets(texts.map((t,i)=>parseDataset(t,files[i].name.replace(/\.csv$/i,'') || 'Load test')));
+    const matrix=files.length===1?texts[0]:combinedCSV(model);
+    if(matrix.length>limitBytes)throw Error('The combined CSV exceeds 1 MB. Shorten load-case names or use fewer rows.');
+    el('matrix').value=matrix;el('budget').value=Math.min(Number(el('budget').value)||1,model.labels.length);run();
+  } catch(e) {if(version===revision){el('status').textContent='Import failed. The previous matrix is available in the editor.';el('error').textContent=e.message;}}
+};
+for (const id of ['matrix','budget','scale']) el(id).oninput=()=>invalidate();
+restore();
+</script></body></html>
