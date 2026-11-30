@@ -29,10 +29,17 @@ description: Funded projects and research themes in concrete assessment, strengt
     flex: none;
     border-radius: .2rem;
   }
-  .lab-project-heading h3 { margin: 0; font-size: 1.18rem; line-height: 1.25; }
+  .lab-project-heading :is(h3,h4) { margin: 0; font-size: 1.18rem; line-height: 1.25; }
   .lab-project-link:hover { text-decoration: none; }
-  .lab-project-link:is(:hover, :focus-visible) h3 { text-decoration: underline; }
+  .lab-project-link:is(:hover, :focus-visible) :is(h3,h4) { text-decoration: underline; }
   .lab-project-link p { margin: .8rem 0 0; color: var(--global-text-color); }
+  .lab-status-group { margin: 1.5rem 0 2rem; }
+  .lab-status-group h3 { font-size: 1.35rem; }
+  .lab-card-period { font-size: .94rem; }
+  .lab-period-basis { display: block; }
+  .lab-card-period .lab-start, .lab-card-period .lab-end { display: inline-block; }
+  [data-status="upcoming"] .lab-start, [data-status="ongoing"] .lab-end,
+  [data-status="completed"] .lab-end { font-weight: 650; }
   .lab-project-tool { margin: .75rem 0 0; }
   .lab-research-group { scroll-margin-top:5rem; margin:2rem 0; }
   .lab-project-funding { margin:.85rem 0 0; padding-top:.65rem; border-top:1px solid var(--global-divider-color,#acb8ba); font-size:.93rem; }
@@ -40,42 +47,52 @@ description: Funded projects and research themes in concrete assessment, strengt
 </style>
 
 <nav aria-label="Research categories"><a href="#funded-projects">Funded projects</a> · <a href="#research-themes">Research themes</a></nav>
-{% assign research_groups = 'funded,theme' | split: ',' %}
-{% for group in research_groups %}
-  {% assign items = site.data.lab_research.projects | where: 'research_type', group %}
-  {% if group == 'funded' %}
-    {% assign section_id = 'funded-projects' %}
-    {% assign section_title = 'Funded projects' %}
-    {% assign items = items | sort: 'name' %}
-  {% else %}
-    {% assign section_id = 'research-themes' %}
-    {% assign section_title = 'Research themes' %}
-  {% endif %}
-<section class="lab-research-group" aria-labelledby="{{ section_id }}">
-<h2 id="{{ section_id }}">{{ section_title }}</h2>
-{% if group == 'theme' %}<p>These themes bring together publications, field studies and tools across individual grants.</p>{% endif %}
-<ul class="lab-project-grid">
-{% for project in items %}
-  {% assign thumbnail = site.data.project_thumbnails[project.slug] %}
-  <li id="{{ project.slug | escape }}">
-    <a class="lab-project-link" href="{{ '/projects/' | relative_url }}{{ project.slug }}/" aria-labelledby="{{ project.slug | escape }}-title">
-      <div class="lab-project-heading">
-        {% if thumbnail %}<img src="{{ '/assets/projects/thumbnails/' | relative_url }}{{ project.slug }}.webp" width="360" height="240" loading="lazy" decoding="async" alt="{{ thumbnail.alt | escape }}">{% endif %}
-        <h3 id="{{ project.slug | escape }}-title">{{ project.research_title | default: project.name | escape }} <span aria-hidden="true">→</span></h3>
-      </div>
-      {% if project.period %}{% include lab_project_period.html period=project.period compact=true %}{% endif %}
-      <p>{{ project.description | escape }}</p>
-    </a>
-    {% if project.funding %}
-    <p class="lab-project-funding">{{ project.funding.funder | escape }}<br><strong>{{ project.funding.amount | escape }}</strong> {{ project.funding.scope | escape }}</p>
-    {% endif %}
-    {% if project.slug == 'flore' %}<p class="lab-project-tool"><a href="https://flore.epfl.ch/">Open the FLO:RE calculator at EPFL</a></p>{% endif %}
-    {% if project.slug == 'uhpfrc' %}<p class="lab-project-tool"><a href="{{ '/tools/uhpfrc-assessment/' | relative_url }}">Open the UHPFRC network assessment tool</a></p>{% endif %}
-  </li>
+{% assign today = site.time | date: '%Y-%m-%d' %}
+{% assign funded = site.data.lab_research.projects | where: 'research_type', 'funded' | sort: 'name' %}
+<section class="lab-research-group" aria-labelledby="funded-projects" data-project-statuses>
+<h2 id="funded-projects">Funded projects</h2>
+<p>Status follows each project’s published dates or, where indicated, its funding period.</p>
+<noscript><p>Status as of {{ site.time | date: '%-d %B %Y' }}.</p></noscript>
+{% assign groups = 'ongoing,upcoming,completed,undated' | split: ',' %}
+{% for group in groups %}
+  {% capture cards %}
+    {% for project in funded %}
+      {% assign start_day = project.period.start %}
+      {% assign end_day = project.period.end %}
+      {% assign start_precision = start_day | size %}
+      {% assign end_precision = end_day | size %}
+      {% if start_precision == 4 %}{% assign start_day = start_day | append: '-01-01' %}{% endif %}
+      {% if end_precision == 4 %}{% assign end_day = end_day | append: '-12-31' %}{% endif %}
+      {% if start_day == nil or end_day == nil %}
+        {% assign status = 'undated' %}
+      {% elsif today < start_day %}
+        {% assign status = 'upcoming' %}
+      {% elsif today > end_day %}
+        {% assign status = 'completed' %}
+      {% else %}
+        {% assign status = 'ongoing' %}
+      {% endif %}
+      {% if status == group %}{% include lab_research_card.html project=project status=status order=forloop.index start=start_day end=end_day %}{% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign cards = cards | strip %}
+  <section class="lab-status-group" data-status-group="{{ group }}" aria-labelledby="{{ group }}-projects"{% if group == 'undated' and cards == empty %} hidden{% endif %}>
+    <h3 id="{{ group }}-projects">{% if group == 'undated' %}Dates to be confirmed{% else %}{{ group | capitalize }}{% endif %}</h3>
+    <ul class="lab-project-grid">{{ cards }}</ul>
+    {% unless group == 'undated' %}<p data-status-empty{% unless cards == empty %} hidden{% endunless %}>No {{ group }} projects.</p>{% endunless %}
+  </section>
 {% endfor %}
+</section>
+
+<section class="lab-research-group" aria-labelledby="research-themes">
+<h2 id="research-themes">Research themes</h2>
+<p>These themes bring together publications, field studies and tools across individual grants.</p>
+<ul class="lab-project-grid">
+{% assign themes = site.data.lab_research.projects | where: 'research_type', 'theme' %}
+{% for project in themes %}{% include lab_research_card.html project=project %}{% endfor %}
 </ul>
 </section>
-{% endfor %}
+<script src="{{ '/assets/js/research-project-status.js' | relative_url }}" defer></script>
 
 <details class="lab-project-credits">
   <summary>Image credits</summary>

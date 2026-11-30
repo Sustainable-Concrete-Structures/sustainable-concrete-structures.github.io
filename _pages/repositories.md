@@ -13,15 +13,16 @@ tool_groups:
       - title: Rank candidate sensor locations
         id: sensor-placement-for-structural-monitoring
         url: /assets/tools/sensor-placement-preview.html
-        description: Rank feasible sensor locations from predicted load-test responses. Account for existing sensors, inaccessible locations and installation costs, then map the layout and check its sensitivity to uncertainty.
+        description: Rank feasible sensor locations from predicted load-test responses. Account for existing sensors, access and installation costs. Send two layouts to the value-of-information applet to compare their effect on a strengthening decision.
         references:
           - [Measurement-system design research, /projects/measurement-system-design/]
           - [Singapore Flyover case, /case-studies/singapore/]
       - title: Compare the value of monitoring plans
         id: value-of-bridge-monitoring
         url: /assets/tools/monitoring-value-of-information.html
-        description: Compare acting now with one or two proposed monitoring plans. Plot net value against monitoring cost to find each plan’s break-even price.
+        description: Compare retaining or strengthening a bridge with and without monitoring. Use two layouts from the sensor-placement applet or enter test assumptions directly. The cost plot shows each plan’s break-even price.
         references:
+          - [Start with two sensor layouts, "/assets/tools/sensor-placement-preview.html#layout-decision"]
           - [Bridge load-testing study, /papers/load-test-value/]
           - [Monitoring cost sensitivity, "/assets/tools/monitoring-value-of-information.html#cost-sensitivity"]
   - title: Floor reuse

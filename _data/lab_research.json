@@ -547,7 +547,7 @@
           ],
           [
             "What is a monitoring campaign worth?",
-            "Suppose a bridge owner must decide whether to retain or strengthen a bridge. The applet compares the expected cost of deciding now with the expected cost of deciding after a flagged or clear test result. With test performance held fixed, each additional euro spent on monitoring reduces its net value by one euro. The zero crossing gives the highest monitoring price that breaks even for that plan."
+            "Would a load test change the decision to retain or strengthen a bridge? Compare two layouts using the same models and action costs. Label models with insufficient reserve and set the proportion needed to flag a group of similar predicted responses. The decision applet estimates each layout’s value from its flag and clear outcomes. The break-even price is the maximum total monitoring cost justified by that decision."
           ]
         ],
         "section_links": {
@@ -568,6 +568,10 @@
             ]
           ],
           "What is a monitoring campaign worth?": [
+            [
+              "Compare two sensor layouts for a retain-or-strengthen decision",
+              "/assets/tools/sensor-placement-preview.html#layout-decision"
+            ],
             [
               "Explore the monitoring-cost sensitivity plot",
               "/assets/tools/monitoring-value-of-information.html#cost-sensitivity"
