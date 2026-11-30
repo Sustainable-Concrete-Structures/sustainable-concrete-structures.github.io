@@ -30,7 +30,7 @@
     container.replaceChildren();
     container.append(node('h3', 'Information gained per sensor'));
     if (!steps.length) {
-      container.append(node('p', 'Every candidate gives the same binned response across the models. The layout gains 0 bits.'));
+      container.append(node('p', 'The feasible layout distinguishes one model group and gains 0 bits.'));
       return;
     }
 
@@ -43,15 +43,17 @@
     const x = count => left + (right - left) * count / available;
     const y = value => bottom - (bottom - top) * value / ceiling;
 
-    const summary = node('p', current
-      ? 'Step ' + stepNumber + ' · ' + labels[current.sensor] + ' adds ' + amount(current.gain) +
-        ', bringing the layout to ' + amount(current.total) + '.'
-      : 'Before the first sensor, the layout distinguishes one group and contains 0 bits of information.');
+    let description = 'Before the first sensor, the layout distinguishes one group and contains 0 bits of information.';
+    if (current?.existing) description = 'The existing layout provides ' + amount(current.total) + ' across ' + stepNumber + ' installed sensors.';
+    else if (current) description = 'Step ' + stepNumber + ' · ' + labels[current.sensor] + ' adds ' + amount(current.gain) +
+      ', bringing the layout to ' + amount(current.total) + '.';
+    const summary = node('p', description);
     container.append(summary);
 
     const figure = node('figure');
     figure.style.cssText = 'margin:0 0 1rem;max-width:34rem';
-    const caption = node('figcaption', 'Cumulative information (line) and gain from each added sensor (bars), in bits.');
+    const caption = node('figcaption', 'Cumulative information (line) and gain per sensor (bars), in bits.' +
+      (steps.some(s => s.existing) ? ' Existing sensors are shown first in input order.' : ''));
     figure.append(caption);
     const svg = svgNode(figure, 'svg', {
       viewBox: '0 0 400 162', role: 'img',
@@ -69,7 +71,7 @@
     for (const [index, step] of steps.entries()) {
       const bar = svgNode(svg, 'rect', {
         x: x(index + 1) - barWidth / 2, y: y(step.gain),
-        width: barWidth, height: Math.max(0, bottom - y(step.gain)), fill: '#76899b'
+        width: barWidth, height: Math.max(0, bottom - y(step.gain)), fill: step.existing ? '#425779' : '#76899b'
       });
       svgNode(bar, 'title', {}, labels[step.sensor] + ' adds ' + amount(step.gain) + '.');
     }

@@ -1,0 +1,17 @@
+{% assign case_groups = site.data.project_cases[include.project.slug] %}
+{% if case_groups %}
+<section aria-labelledby="project-case-studies">
+  <h2 id="project-case-studies">Case studies</h2>
+  {% for group in case_groups %}
+    <h3>{{ group.heading | escape }}</h3>
+    {% if group.note %}<p>{{ group.note | escape }}</p>{% endif %}
+    <ul>
+      {% for slug in group.cases %}
+        {% assign case_url = '/case-studies/' | append: slug | append: '/' %}
+        {% assign case_page = site.pages | where: 'permalink', case_url | first %}
+        {% if case_page %}<li><a href="{{ case_page.url | relative_url }}">{{ case_page.title | escape }}</a> · {{ case_page.case_summary | escape }}</li>{% endif %}
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</section>
+{% endif %}

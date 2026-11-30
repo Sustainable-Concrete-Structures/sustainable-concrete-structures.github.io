@@ -88,14 +88,18 @@ window.SensorPlacementMap = (() => {
     container.replaceChildren(map);
 
     let labels = [], steps = [], step = 0, positions = null, sample = false, key = '', revision = 0;
-    let picked = '', datasetIsExample = false;
+    let picked = '', datasetIsExample = false, statusBySensor = [];
     const rank = (index) => steps.slice(0, step).findIndex(s => s.sensor === index);
 
     function inspect() {
       picked = locations.value;
       if (!positions || !positions.has(picked)) return;
-      const xy = positions.get(picked), i = rank(labels.indexOf(picked));
-      const status = i < 0 ? 'Candidate at this step' : 'Selected at step ' + (i + 1) + ' · gain ' + steps[i].gain.toFixed(3) + ' bits';
+      const index = labels.indexOf(picked);
+      const xy = positions.get(picked), i = rank(index);
+      let status = 'Candidate at this step';
+      if (statusBySensor[index] === 'unavailable') status = 'Unavailable for installation';
+      else if (statusBySensor[index] === 'existing') status = 'Already installed · included in the starting layout';
+      else if (i >= 0) status = 'Selected at step ' + (i + 1) + ' · gain ' + steps[i].gain.toFixed(3) + ' bits';
       detail.textContent = picked + ' · x = ' + xy[0] + ', y = ' + xy[1] + ' · ' + status + '.';
     }
 
@@ -104,7 +108,9 @@ window.SensorPlacementMap = (() => {
       inspector.hidden = detail.hidden = !positions;
       explanation.textContent = positions
         ? (sample ? 'Synthetic span. Coordinates are fractions of the span length. ' : 'Locations use your coordinate system. ') +
-          'At step ' + step + ', filled numbered markers show the installation order. Open circles are candidates.'
+          'At step ' + step + ', numbers show selected sensors. Open circles are candidates.' +
+          (statusBySensor.includes('existing') ? ' E marks an existing sensor.' : '') +
+          (statusBySensor.includes('unavailable') ? ' Crosses mark unavailable locations.' : '')
         : 'Add coordinates to see the selected locations on your structure.';
       if (!positions) return;
       drawing.replaceChildren();
@@ -120,13 +126,20 @@ window.SensorPlacementMap = (() => {
       drawing.append(graphic('path',{d:'M20 180v30h30 M17 185l3-5 3 5 M45 207l5 3-5 3',fill:'none',stroke:'#526966'}));
       drawing.append(graphic('text',{x:17,y:172,'font-size':13,fill:'#344945'},'y'),graphic('text',{x:56,y:214,'font-size':13,fill:'#344945'},'x'));
       const ordered = labels.map((label,index)=>({label,index,chosen:rank(index)})).sort((a,b)=>a.chosen-b.chosen);
-      for (const {label,chosen} of ordered) {
+      for (const {label,index,chosen} of ordered) {
         const [cx,cy] = project(positions.get(label));
         const group = graphic('g', {});
         group.style.cursor = 'pointer';
         group.append(graphic('title',{},label));
-        group.append(graphic('circle',{cx,cy,r:chosen < 0 ? 8 : 11,fill:chosen < 0 ? '#fff' : '#006a64',stroke:'#214c49','stroke-width':2}));
-        if (chosen >= 0) group.append(graphic('text',{x:cx,y:cy+4,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#fff'},String(chosen+1)));
+        const availability = statusBySensor[index];
+        if (availability === 'unavailable') {
+          group.append(graphic('path',{d:`M${cx-6},${cy-6}l12,12 M${cx-6},${cy+6}l12,-12`,fill:'none',stroke:'#775651','stroke-width':3}));
+        } else {
+          const marked = chosen >= 0;
+          const fill = availability === 'existing' ? '#425779' : marked ? '#006a64' : '#fff';
+          group.append(graphic('circle',{cx,cy,r:marked ? 11 : 8,fill,stroke:'#214c49','stroke-width':2}));
+          if (marked) group.append(graphic('text',{x:cx,y:cy+4,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#fff'},availability === 'existing' ? 'E' : String(chosen+1)));
+        }
         group.addEventListener('click',()=>{locations.value=label;inspect();});
         drawing.append(group);
       }
@@ -162,7 +175,8 @@ window.SensorPlacementMap = (() => {
     });
 
     return {
-      update(newLabels, newSteps, newStep, {example=false} = {}) {
+      update(newLabels, newSteps, newStep, {example=false, status=[]} = {}) {
+        statusBySensor = status;
         const signature = JSON.stringify(newLabels);
         labels = newLabels;
         steps = newSteps;

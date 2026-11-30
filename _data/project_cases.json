@@ -1,0 +1,76 @@
+{
+  "ferpecle": [
+    {
+      "heading": "Field monitoring",
+      "cases": ["ferpecle"]
+    }
+  ],
+  "flore": [
+    {
+      "heading": "Floor designs and full-scale prototype",
+      "cases": ["cut-slab-floors", "flore"]
+    }
+  ],
+  "measurement-system-design": [
+    {
+      "heading": "Sensor placement and validation",
+      "cases": ["singapore", "powder-mill", "rockingham"]
+    },
+    {
+      "heading": "Measurement-point selection",
+      "cases": ["bukit-panjang", "rail-pad"]
+    },
+    {
+      "heading": "Information gain and monitoring decisions",
+      "cases": ["exeter", "cret-de-lanneau"]
+    }
+  ],
+  "uhpfrc": [
+    {
+      "heading": "Strengthening existing structures",
+      "cases": ["ferpecle", "swiss-overpasses"]
+    },
+    {
+      "heading": "New bridges and material behaviour",
+      "cases": ["aiguillon", "fruttli", "uhpfrc-curing"]
+    },
+    {
+      "heading": "Earlier engineering work",
+      "note": "These two cases describe Numa Bertola’s contributions to the design and verification of completed structures.",
+      "cases": ["chaumeny", "galexis"]
+    }
+  ],
+  "brice": [
+    {
+      "heading": "Coating exposure site",
+      "note": "BriCE follows the durability of bonded patches at Ferpècle. The case record describes the bridge and its earlier load tests.",
+      "cases": ["ferpecle"]
+    }
+  ],
+  "bridgen": [
+    {
+      "heading": "Field site identified in the proposal",
+      "note": "Ferpècle is one of the bridges selected for BRIDGEN. The linked case records measurements from the earlier strengthening campaign.",
+      "cases": ["ferpecle"]
+    },
+    {
+      "heading": "Earlier bridge examinations",
+      "note": "These published assessments provide background on interpreting measurements and using them to guide an intervention.",
+      "cases": ["girarde", "cret-de-lanneau"]
+    }
+  ],
+  "matters": [
+    {
+      "heading": "Earlier assessment and life-cycle studies",
+      "note": "These Swiss applications provide background for MATTERS work on assessing repairs and comparing their environmental impacts. The MATTERS demonstrators are described in the research programme above.",
+      "cases": ["girarde", "swiss-overpasses", "fruttli"]
+    }
+  ],
+  "rescue": [
+    {
+      "heading": "Research preceding RESCUE",
+      "note": "Earlier floor studies examine the reuse of saw-cut concrete. The steel truss study illustrates the trade-offs involved in selecting members from a reclaimed stock.",
+      "cases": ["cut-slab-floors", "flore", "reused-truss"]
+    }
+  ]
+}

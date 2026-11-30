@@ -3,6 +3,7 @@
 <p><a href="https://doi.org/{{ paper.doi }}">{% if paper.kind == "Editorial" %}Editorial{% else %}Journal article{% endif %}</a>
 {% if paper.pdf %} · <a href="{{ paper.pdf | escape }}">Open PDF</a>{% endif %}
 {% if paper.original_applet %} · <a href="{{ paper.original_applet }}">EPFL floor calculator</a>{% endif %}
+{% if paper.slug == 'cut-slab-floors' or paper.slug == 'flore-prototype' %} · <a href="{{ '/assets/tools/reuse-floor-carbon.html' | relative_url }}">Calculate floor carbon from project quantities</a>{% endif %}
 {% if paper.applet_source %} · <a href="{{ paper.applet_source | escape }}">Applet source</a>{% endif %}
 {% if paper.original_code and paper.original_code != paper.applet_source %} · <a href="{{ paper.original_code | escape }}">Supplementary material</a>{% endif %}
 {% if paper.dataset %} · <a href="{{ paper.dataset }}">Study data</a>{% endif %}</p>

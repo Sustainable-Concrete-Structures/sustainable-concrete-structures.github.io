@@ -1,0 +1,21 @@
+{% assign case_slug = page.permalink | split: '/' | last %}
+{% capture case_project_items %}
+  {% for study_project in site.data.lab_research.projects %}
+    {% assign project_url = '/projects/' | append: study_project.slug | append: '/' %}
+    {% unless page.content contains project_url %}
+      {% assign project_groups = site.data.project_cases[study_project.slug] %}
+      {% for group in project_groups %}
+        {% if group.cases contains case_slug %}
+          <li><a href="{{ project_url | relative_url }}#project-case-studies">{{ study_project.name | escape }}</a> · {{ group.heading | escape }}</li>
+        {% endif %}
+      {% endfor %}
+    {% endunless %}
+  {% endfor %}
+{% endcapture %}
+{% assign case_project_items = case_project_items | strip %}
+{% unless case_project_items == empty %}
+<section aria-labelledby="case-research-projects">
+  <h2 id="case-research-projects">Related research projects</h2>
+  <ul>{{ case_project_items }}</ul>
+</section>
+{% endunless %}
