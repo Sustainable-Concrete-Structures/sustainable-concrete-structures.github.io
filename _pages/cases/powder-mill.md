@@ -22,11 +22,23 @@ case_license: "CC BY 4.0"
 
 A truck load test on this steel–concrete bridge provided 20 candidate strain-gauge readings. The study compared two plausible finite-element model classes, one of which treated the steel elastic modulus as an additional parameter. It ranked gauges jointly across the two classes and checked the resulting layout against the field data.
 
+### Sensing system
+
+Twenty strain gauges on the bottom flanges of four of the six steel girders recorded strains at 200 Hz as a 33 t truck crossed the bridge at 3 km/h. The analysis used one strain value per gauge at the truck position producing the largest response. Two suspect channels were omitted from the field comparison.
+
+### Type of monitoring
+
+The study used a truck passage to derive a representative static load case. It assessed sensor placements retrospectively, comparing predicted information gain with the number of models actually rejected by the measured strains.
+
+### Model and interpretation
+
+A three-dimensional shell finite-element model represented the concrete deck and steel girders. Springs represented the shear connection and support restraint. Two plausible model classes differed in whether the steel elastic modulus was estimated. Joint entropy ranked locations across both classes, and the measured strains were used to check the selected layouts.
+
 ## Key findings
 
 - The joint ranking met the study’s 80% information-gain target with eight sensors, compared with ten for the conventional strategy. The selected gauges included some near the truck and others spread along the bridge.
 - With field data, the eight-sensor layout rejected 96% and 84% of model instances in the two classes. The ten-sensor layout rejected 96% and 83%.
 
-{% include case_figure.html image="https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-020-00454-9/MediaObjects/13349_2020_454_Fig16_HTML.png" alt="The eight selected strain-gauge locations across the six girders of Powder Mill Bridge." source="https://link.springer.com/article/10.1007/s13349-020-00454-9/figures/16" credit="Bertola, Pai and Smith (2021), Fig. 16" license="CC BY 4.0" %}
+{% include case_figure.html image="/assets/papers/multiple-model-classes-fig16.png" alt="The eight selected strain-gauge locations across the six girders of Powder Mill Bridge." source="https://link.springer.com/article/10.1007/s13349-020-00454-9/figures/16" credit="Bertola, Pai and Smith (2021), Fig. 16" license="CC BY 4.0" %}
 
 {% include case_publications.html %}

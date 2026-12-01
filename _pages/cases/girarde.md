@@ -22,6 +22,18 @@ case_finding_figures: [["data-informed-examination","/assets/papers/data-informe
 
 Missing documentation left uncertainty about the geometry, reinforcement and supports of the 16.5 m bridge. The team surveyed the bridge and investigated the materials, then compared static and dynamic measurements with candidate finite-element models.
 
+### Sensing system
+
+The static test measured vertical deflection against a fixed reference at quarter-span, midspan and three-quarter-span. Ambient vibration records supplied a natural frequency of 7.44 Hz. A subsequent ground-penetrating radar survey independently checked the cross-section and looked for signs of prestressing.
+
+### Type of monitoring
+
+The 2020 campaign combined staged static truck loading and ambient-vibration testing. The truck loads increased from 200 to 300 and then 600 kN, with unloading after each level. The combination of static deflection and dynamic response helped distinguish competing structural hypotheses.
+
+### Model and interpretation
+
+The team built two three-dimensional DIANA shell models, one with a solid cross-section and one with voids. The 360 candidate models varied the concrete modulus, asphalt stiffness and support rotational restraint. Error-domain model falsification retained 12 models based on the load-test and vibration data. The separate radar survey also found a hollow section.
+
 ## Key findings
 
 - Using the static and dynamic tests together narrowed the plausible models to a hollow section with no rotational restraint at the supports. Each test alone left ambiguity about the structural configuration.

@@ -33,6 +33,18 @@ case_finding_figures: [["multi-type-sensors","/assets/papers/multi-type-sensors-
 
 The team instrumented the 32 m prestressed concrete span with strain gauges, inclinometers and targets for deflection measurements. Three truck positions excited different parts of the structure. Accelerometer data provided a complementary view of the bridge’s dynamic response.
 
+### Sensing system
+
+Eight girder strain gauges, two parapet inclinometers and four targets measured strains, rotations and deflections. A laser tracker observed the deflection targets from below the bridge. Ten parapet accelerometers recorded vibrations during the dynamic tests.
+
+### Type of monitoring
+
+Three static load configurations used symmetric and one-sided truck placements to excite different responses. Dynamic testing included eight free-vibration tests following truck passages at different speeds, plus 15 minutes of ambient vibration. The two datasets informed the measurement-system design together.
+
+### Model and interpretation
+
+Parametric finite-element models represented the deck, four prestressed girders and bearings. The static study varied the concrete stiffnesses of the deck, girders and barriers, and the bearings’ rotational and vertical stiffnesses. The combined static–dynamic study varied equivalent concrete stiffness and density and the two bearing stiffnesses. It used information from static responses and natural frequencies to guide accelerometer placement.
+
 {% include case_figure.html image=page.installation_image alt=page.installation_alt credit=page.installation_credit source=page.installation_source %}
 
 {% include case_figure.html image=page.case_second_image alt=page.case_second_alt credit=page.case_second_credit source=page.case_second_source license=page.case_second_license %}

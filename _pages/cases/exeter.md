@@ -23,6 +23,18 @@ case_finding_figures: [["load-test-value","/assets/papers/load-test-value-fig13.
 
 Hydraulic jacks affect the stiffness of the 17.3 m bascule bridge when it is closed. A truck was positioned at five locations, and the team measured strain in the steelwork and vertical deflection. The analysis linked candidate sensor layouts to the serviceability and resistance decisions that the measurements might change.
 
+### Sensing system
+
+The field setup comprised 11 strain gauges on the steelwork and a precision camera viewing a target on the bridge to measure vertical deflection. The study compared candidate subsets of these measurement channels for each loading arrangement.
+
+### Type of monitoring
+
+Five static truck-loading configurations tested the bridge in its closed position. Moving the truck changed the strain and deflection patterns used to assess how the hydraulic jacks participated in carrying traffic loads.
+
+### Model and interpretation
+
+A parametric finite-element model varied the equivalent stiffness of the aluminium deck, the rotational stiffness of the north-bank hinges and the axial stiffness of the hydraulic jacks. The jack stiffness controlled the amount of additional restraint at their connection points. Predicted responses were compared across the possible sensor layouts to assess which measurements could change serviceability or resistance decisions.
+
 ## Key findings
 
 - The load tests provided information on the contribution of the jacks to stiffness. Strength and nonlinear response remained important sources of uncertainty in ultimate resistance.

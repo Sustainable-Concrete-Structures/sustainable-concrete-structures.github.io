@@ -22,6 +22,18 @@ case_finding_figures: [["visual-inspection-risk","/assets/papers/visual-inspecti
 
 The assessment covered 60 bridges along a 40 km Swiss Alpine road. The team reviewed inspection records, then re-examined four damaged bridges in detail. It rated the observed condition of each element alongside the structural consequences if that element failed.
 
+### Sensing system
+
+The team compiled element-level condition records and photographs from inspections covering 60 bridges. During follow-up visits, visual observations and measurements of individual defects, such as crack openings, were interpreted alongside each element’s structural function.
+
+### Type of monitoring
+
+This was a portfolio review of periodic visual inspections, followed by targeted reinspection of four bridges with reported damage. The observations were dated condition assessments.
+
+### Model and interpretation
+
+A qualitative risk matrix combined five degradation states with three classes of failure consequence. The highest element score set the overall bridge rating. Engineers used the load path and likely failure mechanisms to judge whether a defect affected durability, serviceability or structural safety.
+
 ## Key findings
 
 - For the four detailed cases, visible defects often had less effect on structural safety than the inspection ratings suggested.

@@ -22,6 +22,18 @@ case_finding_figures: [["validate-sensor-placement","/assets/papers/validate-sen
 
 The Rockingham Bridge load-test data, collected in 2014, were used to validate a sensor-placement method against actual readings. The workflow compared the predicted information gained by adding a measurement with the share of candidate structural models that the measured response ruled out.
 
+### Sensing system
+
+Five strain-gauge readings from the midspan section of the bridge were used. The gauges sampled the response of the prestressed-girder and cast-in-place deck system under a known static load.
+
+### Type of monitoring
+
+The field data came from a 2014 static load test. The study reanalysed the same measurements in different sensor groupings to see how much each additional gauge improved the identification.
+
+### Model and interpretation
+
+The parametric bridge model treated the concrete Young’s moduli of the precast beams and the deck as separate unknowns. The study generated 300 candidate models from plausible ranges. It compared the information expected from each sensor grouping with the fraction of models rejected when its measured strains were introduced.
+
 ## Key findings
 
 - This comparison allowed the researchers to check both the value of an individual sensor and the benefit of adding it to a layout.

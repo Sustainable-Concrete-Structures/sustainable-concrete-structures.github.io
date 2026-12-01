@@ -23,6 +23,18 @@ case_finding_figures: [["ferpecle-dfos","/assets/papers/ferpecle-dfos-fig13.webp
 
 In 2023, a UHPFRC intervention widened the deck from 5.3 to 7.9 m and restrained the ends of the original prestressed girders. The team then used distributed fibre-optic sensing on both girders during truck load tests in 2023, 2024 and 2025. Independent displacement transducers provided a check on the deflections inferred from the strain profiles.
 
+### Sensing system
+
+Two fibre-optic cables, about 32 m long, were bonded to the outer webs of the prestressed girders. The interrogators recorded longitudinal strain at 2.6 mm spacing and 5 Hz. Six LVDTs provided independent vertical displacements, and thermocouples and mechanically isolated optical fibres helped separate temperature effects from vehicle-induced strain.
+
+### Type of monitoring
+
+The campaigns in 2023, 2024 and 2025 used repeat static truck tests, with varied transverse and longitudinal positions. Repeating LT1 allowed comparison across years after normalising strain by truck mass. The 2025 campaign also investigated thermal response and collected dynamic measurements.
+
+### Model and interpretation
+
+The DFOS strain profiles informed the load share between girders and were compared with simply supported and fixed-ended beam predictions. With the inferred load share and restraint, the team integrated Euler–Bernoulli curvature to predict spanwise deflection and checked the result against the LVDTs. Local strain peaks were assessed separately against crack traces mapped from drone imagery.
+
 ## Key findings
 
 - The measured strain profiles in the two-truck test were closer to the fixed-ended beam prediction. This provided a field check on whether the strengthening had achieved the intended end restraint.

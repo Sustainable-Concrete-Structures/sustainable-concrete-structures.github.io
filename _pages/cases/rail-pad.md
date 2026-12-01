@@ -22,6 +22,18 @@ case_finding_figures: [["wheel-flat-identification","/assets/papers/wheel-flat-i
 
 Ten instrumented rail pads on five consecutive sleepers recorded forces as a train passed. The researchers selected 18 informative points from two force histories and compared those readings with train–track model predictions for different flat sizes, accounting for modelling and measurement uncertainty.
 
+### Sensing system
+
+Ten instrumented rail pads installed on five consecutive sleepers recorded vertical wheel–rail force histories. An upstream laser sensor recorded the instant each wheel passed a reference point, which helped align the force signals.
+
+### Type of monitoring
+
+A controlled train pass at 50 km/h produced time histories on the instrumented test track. The analysis isolated the wheel-flat impact and selected 18 informative points from two rail-pad records.
+
+### Model and interpretation
+
+A coupled train–track dynamics model represented the rail with a Timoshenko–Rayleigh beam, its supports with springs and dashpots, and the vehicle with a four-degree-of-freedom mass–spring–damper system. A nonlinear Hertz spring represented wheel–rail contact. Error-domain model falsification retained flat lengths whose simulated forces were compatible with the measured histories and the stated uncertainties.
+
 ## Key findings
 
 - The surviving models placed the flat length at 41–54 mm, within the 30–60 mm interval estimated by direct inspection.

@@ -22,6 +22,18 @@ case_finding_figures: [["excavation-back-analysis","/assets/papers/excavation-ba
 
 Inclinometers recorded how retaining walls deflected during four stages of a 10 m excavation. Candidate finite-element models represented different combinations of soil properties. The researchers ranked readings across depths and excavation stages by how much new information they contributed once other measurements had been selected.
 
+### Sensing system
+
+Wall inclinometers measured lateral deflection profiles at multiple depths. The 2021 back-analysis study compared eight inclinometer locations. A subsequent analysis evaluated the individual readings from each profile across four excavation stages.
+
+### Type of monitoring
+
+This was stage-by-stage geotechnical monitoring during construction. Readings were collected as excavation advanced and the two levels of strutting were installed. Conditions at each stage informed predictions of wall movement at subsequent stages.
+
+### Model and interpretation
+
+Two- and three-dimensional PLAXIS models simulated the excavation sequence, groundwater flow and consolidation. The soils were represented by the Hardening Soil model with small-strain stiffness, and the rock by Hoek–Brown. The 2D model generated candidate deflection profiles, while the 3D model accounted for corner effects. Error-domain model falsification retained soil parameter combinations that matched the selected readings within stated uncertainties.
+
 ## Key findings
 
 - The value of an inclinometer depended on the other readings already selected. Adding readings with similar predicted responses brought diminishing returns.

@@ -23,6 +23,18 @@ case_finding_figures: [["monitoring-information-gain","/assets/papers/monitoring
 
 The team reassessed 25 resistance, fatigue and serviceability checks for the 195 m composite viaduct. It incorporated static load tests, three years of strain records, weigh-in-motion data and non-destructive material tests, first individually and then in combination.
 
+### Sensing system
+
+Five strain gauges and five LVDTs measured strain and vertical displacement on the deck and steelwork during the truck test. For long-term monitoring, strain gauges on reinforcement and thermocouples recorded the response to traffic and temperature. A weigh-in-motion station upstream measured axle loads, and rebound-hammer and sound-velocity measurements characterised the concrete.
+
+### Type of monitoring
+
+The programme combined a quasi-static test in 2016, using a 40 t truck at about 10 km/h, with continuous strain and temperature monitoring from 2016 to 2019, traffic observation and non-destructive testing. Each dataset informed different checks.
+
+### Model and interpretation
+
+A full-bridge SCIA finite-element model used 2D and 1D elements, with a finer mesh in the instrumented span. Truck-test data and error-domain model falsification constrained the equivalent stiffness of cracked and less-cracked deck concrete and the rotational stiffness of the Gerber joints. Long-term strains informed fatigue demand, while measured axle loads informed the ultimate-limit-state traffic model.
+
 ## Key findings
 
 - The measurements answered different questions. Weigh-in-motion informed flexural checks at the supports, long-term strains informed reinforcement fatigue, and load tests helped assess slab deflection.

@@ -22,6 +22,18 @@ case_finding_figures: [["early-age-uhpfrc","/assets/papers/early-age-uhpfrc-fig1
 
 Ultrasonic transducers and thermocouples were placed in a 4.2 m UHPFRC T-beam before casting. During the first 20 days, the transducers alternated between sending ultrasonic pulses and listening for acoustic emissions. The team used pulse travel times to estimate dynamic stiffness along different sensor paths.
 
+### Sensing system
+
+The 4.2 m beam contained 24 embedded ultrasonic transducers and 15 thermocouples. Each transducer could send a pulse to the others or listen for acoustic emissions from the hardening material. Thermocouples tracked the temperature history at multiple locations.
+
+### Type of monitoring
+
+Laboratory monitoring covered the first 20 days after mixing. During active measurements, the network sent ultrasonic pulses and recorded their travel times. During passive periods, the same network recorded spontaneous acoustic events, which helped identify changes in material activity during curing.
+
+### Model and interpretation
+
+The analysis calculated P-wave velocity from travel time and the known distance between transducers. A linear-elastic wave relation converted velocity to a dynamic modulus using material density and an assumed Poisson’s ratio. The passive records were analysed using event statistics and compared with the temperature history.
+
 ## Key findings
 
 - Acoustic activity continued after the early temperature peak. Around 185 hours, frequent bursts gave way to a lower event rate.
