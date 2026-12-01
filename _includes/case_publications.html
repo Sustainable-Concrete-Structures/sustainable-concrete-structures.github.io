@@ -1,9 +1,11 @@
 {% for reference in page.case_finding_figures %}
-  {% assign source_paper = site.data.lab_research.papers | where: 'slug', reference[0] | first %}
-  {% assign evidence = site.data.paper_evidence[reference[0]] %}
-  {% assign fig = evidence.figures | where: 'asset', reference[1] | first %}
-  {% if source_paper and fig %}
-    {% include lab_evidence_figure.html fig=fig doi=source_paper.doi %}
+  {% assign figure_paper_slug = reference[0] %}
+  {% assign figure_asset = reference[1] %}
+  {% assign figure_paper = site.data.lab_research.papers | where: 'slug', figure_paper_slug | first %}
+  {% assign figure_evidence = site.data.paper_evidence[figure_paper_slug] %}
+  {% assign result_figure = figure_evidence.figures | where: 'asset', figure_asset | first %}
+  {% if figure_paper and result_figure %}
+    {% include lab_evidence_figure.html fig=result_figure doi=figure_paper.doi %}
   {% endif %}
 {% endfor %}
 
