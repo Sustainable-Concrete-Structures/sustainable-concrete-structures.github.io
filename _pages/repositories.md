@@ -5,7 +5,7 @@ permalink: /tools/
 redirect_from: /repositories/
 nav: true
 nav_order: 2
-description: Plan bridge measurements, compare strengthening scenarios and estimate the embodied carbon of floor reuse.
+description: Plan bridge measurements, compare strengthening scenarios and estimate the embodied carbon of UHPFRC mixes and reclaimed floors.
 tool_groups:
   - title: Data-informed examination of existing structures
     id: monitoring
@@ -34,6 +34,12 @@ tool_groups:
         description: Compare strengthening and replacement over time. Explore the Swiss network scenarios or enter a replacement schedule to estimate carbon and cost savings.
         references:
           - [Swiss network study, /papers/swiss-bridge-network/]
+      - title: Calculate the environmental impact of a UHPFRC mix
+        id: uhpfrc-mix-impact
+        url: /assets/tools/uhpfrc-mix/
+        description: Edit material quantities and impact factors, or add constituents, to compare the global warming potential per cubic metre with a fixed reference mix.
+        references:
+          - [Source code on GitHub, "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/assets/tools/uhpfrc-mix"]
   - title: Concrete reuse
     id: floor-reuse
     tools:

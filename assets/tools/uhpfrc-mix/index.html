@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Compare the embodied carbon of a UHPFRC mix against a fixed reference per cubic metre." />
+    <title>UHPFRC mix environmental impact · Sustainable Concrete Structures Laboratory</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="calculator.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <nav aria-label="Tool links">
+          <a href="/tools/#uhpfrc-mix-impact">Tools &amp; Data</a>
+          <a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/assets/tools/uhpfrc-mix">Source code on GitHub</a>
+        </nav>
+        <h1>UHPFRC mix environmental impact</h1>
+        <p>Compare the embodied carbon of your mix against a fixed reference for 1 m³ of UHPFRC.</p>
+      </header>
+
+      <noscript><p class="panel">Enable JavaScript to calculate the mix impact.</p></noscript>
+      <div id="calculator" hidden>
+        <section class="panel" aria-labelledby="comparison-title">
+          <h2 id="comparison-title">Global warming potential</h2>
+          <dl class="metrics" aria-live="polite" aria-atomic="true">
+            <div class="metric">
+              <dt>Your mix</dt>
+              <dd><strong id="current-total"></strong> <span>kg CO₂e/m³</span></dd>
+            </div>
+            <div class="metric">
+              <dt>Reference mix</dt>
+              <dd><strong id="reference-total"></strong> <span>kg CO₂e/m³</span></dd>
+            </div>
+            <div class="metric">
+              <dt>Change vs. reference</dt>
+              <dd><strong id="difference-percent"></strong> <span id="difference-absolute"></span></dd>
+            </div>
+          </dl>
+          <div class="comparison-bars" id="comparison-bars" aria-hidden="true" hidden>
+            <div class="bar-label">Your mix</div>
+            <div class="bar-track"><span class="bar-fill current" id="current-bar"></span></div>
+            <div class="bar-label">Reference</div>
+            <div class="bar-track"><span class="bar-fill reference" id="reference-bar"></span></div>
+            <div class="bar-axis" id="bar-axis"><span id="axis-min"></span><span id="axis-zero">0</span><span id="axis-max"></span></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="inventory-title">
+          <h2 id="inventory-title">Mix inputs</h2>
+          <p>Enter quantities per cubic metre of finished mix and a production impact factor per kilogram of material.</p>
+          <p id="input-error" role="alert" hidden></p>
+          <table class="inventory">
+            <thead>
+              <tr>
+                <th scope="col">Material</th>
+                <th scope="col">Quantity <span>kg/m³</span></th>
+                <th scope="col">Impact factor <span>kg CO₂e/kg</span></th>
+                <th scope="col">Contribution <span>kg CO₂e/m³</span></th>
+                <th scope="col"><span class="visually-hidden">Row actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="inventory-rows"></tbody>
+          </table>
+          <div class="actions">
+            <button type="button" class="primary" id="add-material">Add material</button>
+            <button type="button" id="reset">Reset to reference</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="breakdown-title">
+          <h2 id="breakdown-title">Impact by material</h2>
+          <p>Contributions in kg CO₂e/m³ and shares of the positive total.</p>
+          <div class="pies">
+            <figure class="pie-card" id="current-pie">
+              <figcaption>Your mix</figcaption>
+              <div class="pie" aria-hidden="true"></div>
+              <p class="pie-note" hidden></p>
+              <ul class="pie-legend" aria-label="Your mix material contributions"></ul>
+            </figure>
+            <figure class="pie-card" id="reference-pie">
+              <figcaption>Reference mix</figcaption>
+              <div class="pie" aria-hidden="true"></div>
+              <p class="pie-note" hidden></p>
+              <ul class="pie-legend" aria-label="Reference mix material contributions"></ul>
+            </figure>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="method-title">
+          <h2 id="method-title">Calculation and reference mix</h2>
+          <p>The calculator multiplies each quantity by its impact factor and sums the contributions. The scope covers the production of the listed constituents. Mixing, delivery to site, construction, use and end of life are excluded.</p>
+          <p>The illustrative reference combines the conventional steel-fibre recipe in <a href="https://doi.org/10.3929/ethz-a-010687664">Zingg et al. (2016), Table 3</a> with generic embodied carbon factors from <a href="https://doi.org/10.3390/jcs10060308">Journal of Composites Science (2026), Table 2</a>. Use supplier-specific factors with consistent system boundaries for a project assessment.</p>
+          <details>
+            <summary>View fixed reference inputs</summary>
+            <div class="reference-scroll">
+              <table class="reference-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Material</th>
+                    <th scope="col">kg/m³</th>
+                    <th scope="col">kg CO₂e/kg</th>
+                    <th scope="col">kg CO₂e/m³</th>
+                  </tr>
+                </thead>
+                <tbody id="reference-rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      </div>
+    </main>
+
+    <template id="material-row">
+      <tr>
+        <td class="name-cell"><input type="text" data-field="name" maxlength="100" placeholder="Material name" /></td>
+        <td class="quantity-cell"><input type="number" data-field="quantity" step="any" min="0" required /></td>
+        <td class="factor-cell"><input type="number" data-field="factor" step="any" required /></td>
+        <td class="contribution-cell"><span data-contribution></span></td>
+        <td class="remove-cell"><button type="button" data-remove>Remove</button></td>
+      </tr>
+    </template>
+  </body>
+</html>
