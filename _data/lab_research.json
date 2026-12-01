@@ -3,26 +3,38 @@
     {
       "name": "Ferpècle Bridge",
       "slug": "ferpecle",
-      "description": "The Ferpècle Bridge in Switzerland is a full-scale test site for new bridge monitoring technologies. Repeated truck load tests and distributed fibre-optic sensing (DFOS) reveal how the strengthened bridge carries loads and where cracks open during loading.",
+      "description": "Repeated load tests at the Ferpècle Bridge show how distributed fibre-optic sensing (DFOS) can track the bridge’s response over three years, predict deflections along the span and locate cracks that open under load.",
       "url": "https://sites.google.com/view/numabertola/monitoring",
       "links": [],
       "profile": {
         "sections": [
           [
-            "How the widened bridge carries load",
-            "In 2023, engineers widened the deck of this 35 m prestressed bridge from 5.3 m to 7.9 m. UHPFRC connections restrain rotation where the old girders meet the abutments, redistributing bending moments towards the supports. The design study reported a 47% increase in flexural capacity."
-          ],
-          [
             "DFOS installation and data collection",
             "Two fibre-optic cables, each about 32 m long, run along the outside webs of the prestressed girders. The cables were bonded into shallow grooves about 0.5 m above the girder soffits and protected by aluminium covers. Luna ODiSI interrogators recorded longitudinal strain at 2.6 mm intervals and 5 Hz, giving roughly 12,000 measurement points per girder. Mechanically isolated fibres provide a temperature reference. Six displacement transducers (LVDTs) and thermocouples recorded vertical movement and temperature during the July 2025 campaign."
           ],
           [
-            "Load-test campaigns",
-            "The team installed the fibres during the 2023 widening and carried out controlled truck load tests in 2023, 2024 and 2025. Different truck positions let the team compare the response of the two girders and check how the bridge carries load near midspan and the quarter points. The July 2025 campaign included nine static tests for the temperature study, with truck positions at midspan, quarter-span and three-quarter-span. It also collected vibration measurements from accelerometers and distributed acoustic sensing (DAS), along with terrestrial laser scans of the bridge."
+            "Three years of monitoring (2023–2025)",
+            "The fibres were installed during the 2023 widening, and the first load tests established a baseline for the strengthened bridge. In 2024, the team repeated the tests, including a two-truck configuration near midspan. The July 2025 campaign included nine static tests with a single truck and collected simultaneous temperature measurements to assess thermal effects. For a comparison across all three years, the team repeated load case LT1 with the truck over girder CH2 near midspan and normalised the measured strain by truck mass. The three profiles have a similar shape across the span, and several local peaks recur near the same positions."
           ],
           [
             "Checking the supports under truck loads",
-            "The strain profiles show how the two girders share traffic loads and how the restrained supports redistribute bending. With two trucks near midspan, the measured profiles followed the fixed-ended beam prediction more closely than the simply supported prediction. The team checked deflections estimated from the strain profiles against the LVDTs. Local strain peaks also indicate where cracks open under load. A crack map from drone photogrammetry helped corroborate their locations where the concrete surface was visible."
+            "The strain profiles were used to estimate how the truck load divided between the two girders. Under the two-truck load case LT5, the measured strains near the abutments and midspan agreed more closely with a fixed-ended beam than a simply supported beam. This provided a field check on whether the UHPFRC connections developed the intended end restraint."
+          ],
+          [
+            "Predicting deflection from DFOS",
+            "The DFOS measurements identify the load share of each girder and the end restraints. Using those inputs and the measured truck axle loads, the team calculated bending moments along the span. Integrating the Euler–Bernoulli curvature, M/(EI), twice gave the deflection profile. Varying the effective stiffness and load share produced a range of predicted deflections, which the team compared with discrete displacement readings from the LVDTs. The three-year analysis reported an average best-fit discrepancy of 0.16 mm. The Structural Health Monitoring paper reported a mean absolute difference of 0.10 mm for the load tests analysed in that paper."
+          ],
+          [
+            "Detecting cracks from strain peaks",
+            "The team smoothed the strain profile to estimate the global bending response, then isolated sharp local peaks relative to that baseline. In the 2024 two-truck test LT5 on girder CH2, the illustrated procedure flagged 16 local strain peaks as candidate crack locations. Integrating the strain excess over a local peak estimates the additional displacement along the fibre under load. The example presented for Ferpècle gave about 0.01 mm of local displacement. This is the change along the fibre during the test, so the value depends on how the crack crosses the sensing line."
+          ],
+          [
+            "Corroborating crack locations with drone imagery",
+            "A drone photogrammetry survey provided an independent map of cracks on the visible concrete. The team compared crack traces above and below the aluminium cover with the positions of DFOS strain peaks. The cover obscures the concrete directly on the sensing line, so the comparison uses the projected intersection of visible crack traces with the fibre position."
+          ],
+          [
+            "How the widened bridge carries load",
+            "In 2023, engineers widened the deck of this 35 m prestressed bridge from 5.3 m to 7.9 m. UHPFRC connections restrain rotation where the old girders meet the abutments, redistributing bending moments towards the supports. The design study reported a 47% increase in flexural capacity."
           ],
           [
             "Testing colour-changing coatings on the bridge",
@@ -45,12 +57,6 @@
               "/papers/ferpecle-dfos/"
             ]
           ],
-          "Load-test campaigns": [
-            [
-              "Temperature study with TU Graz (EWSHM 2026)",
-              "https://orbilu.uni.lu/bitstream/10993/68829/1/EWSHM_2026_1356.pdf"
-            ]
-          ],
           "Testing colour-changing coatings on the bridge": [
             [
               "BriCE crack-sensing coatings",
@@ -61,6 +67,28 @@
             [
               "Field campaign and partner acknowledgements",
               "https://www.linkedin.com/posts/numa-bertola_uhpfrc-fiberoptic-concretebridge-activity-7256593150167728128-Ztfk"
+            ]
+          ],
+          "Three years of monitoring (2023–2025)": [
+            [
+              "Three-year DFOS study",
+              "https://doi.org/10.1016/j.prostr.2026.08.002"
+            ],
+            [
+              "Temperature study with TU Graz (EWSHM 2026)",
+              "https://orbilu.uni.lu/bitstream/10993/68829/1/EWSHM_2026_1356.pdf"
+            ]
+          ],
+          "Predicting deflection from DFOS": [
+            [
+              "Deflection method and LVDT comparison",
+              "/papers/ferpecle-dfos/"
+            ]
+          ],
+          "Detecting cracks from strain peaks": [
+            [
+              "Study on strain information and crack detection",
+              "https://doi.org/10.1016/j.prostr.2026.08.002"
             ]
           ]
         }

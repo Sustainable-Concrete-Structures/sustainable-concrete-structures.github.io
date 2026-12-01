@@ -193,6 +193,42 @@
       "credit": "Fabbricatore and Bertola (2025), Fig. 13",
       "section": "Checking the supports under truck loads",
       "source_url": "/papers/ferpecle-dfos/"
+    },
+    {
+      "asset": "/assets/projects/ferpecle/three-year-strain.png",
+      "width": 2984,
+      "height": 1554,
+      "alt": "Overlaid 2023, 2024 and 2025 truck-mass-normalised strain profiles for the same LT1 load case on girder CH2.",
+      "caption": "LT1 repeated on girder CH2. The normalised strain traces follow a similar spanwise shape across the three campaigns, with several recurring local peaks.",
+      "credit": "Bertola and Fabbricatore, Dresden presentation (2026)",
+      "section": "Three years of monitoring (2023–2025)"
+    },
+    {
+      "asset": "/assets/projects/ferpecle/deflection-prediction.png",
+      "width": 1071,
+      "height": 559,
+      "alt": "Predicted deflection along the right girder, with upper and lower envelopes, a best-fit curve and three LVDT observations.",
+      "caption": "Representative right-girder comparison. The dashed curve shows the best-fit deflection inferred from DFOS, black curves show the prediction envelopes, and crosses mark the independent LVDT readings.",
+      "credit": "Bertola and Fabbricatore, Dresden presentation (2026)",
+      "section": "Predicting deflection from DFOS"
+    },
+    {
+      "asset": "/assets/projects/ferpecle/crack-detection.png",
+      "width": 684,
+      "height": 655,
+      "alt": "DFOS strain profile from the 2024 LT5 test on girder CH2, with a smooth baseline and 16 numbered local peaks.",
+      "caption": "Load test LT5 on girder CH2 in 2024. The dashed baseline captures global bending. The 16 marked peaks flag local strain concentrations for crack assessment.",
+      "credit": "Bertola and Fabbricatore, Dresden presentation (2026)",
+      "section": "Detecting cracks from strain peaks"
+    },
+    {
+      "asset": "/assets/projects/ferpecle/crack-corroboration.jpg",
+      "width": 1650,
+      "height": 536,
+      "alt": "Photogrammetric view of the concrete girder web with cracks traced in red above and below the aluminium DFOS cover.",
+      "caption": "Visible cracks traced on the girder survey. Their alignment with the sensing line helps corroborate DFOS peak locations where the cover hides the concrete.",
+      "credit": "Bertola and Fabbricatore, Dresden presentation (2026) · survey with SwissInspect",
+      "section": "Corroborating crack locations with drone imagery"
     }
   ],
   "uhpfrc": [
