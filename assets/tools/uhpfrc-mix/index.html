@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Compare the embodied carbon of a UHPFRC mix against a fixed reference per cubic metre." />
     <title>UHPFRC mix environmental impact · Sustainable Concrete Structures Laboratory</title>
-    <link rel="stylesheet" href="styles.css" />
-    <script defer src="calculator.js"></script>
+    <link rel="stylesheet" href="styles.css?v=2" />
+    <script defer src="calculator.js?v=2"></script>
   </head>
   <body>
     <main>
@@ -27,10 +27,12 @@
             <div class="metric">
               <dt>Your mix</dt>
               <dd><strong id="current-total"></strong> <span>kg CO₂e/m³</span></dd>
+              <dd><span id="current-mass-value"></span></dd>
             </div>
             <div class="metric">
               <dt>Reference mix</dt>
               <dd><strong id="reference-total"></strong> <span>kg CO₂e/m³</span></dd>
+              <dd><span id="reference-mass-value"></span></dd>
             </div>
             <div class="metric">
               <dt>Change vs. reference</dt>
@@ -70,7 +72,15 @@
 
         <section class="panel" aria-labelledby="breakdown-title">
           <h2 id="breakdown-title">Impact by material</h2>
-          <p>Contributions in kg CO₂e/m³ and shares of the positive total.</p>
+          <div class="material-bars" id="material-bars" hidden>
+            <p class="comparison-key">
+              <span class="current">Your mix</span>
+              <span class="reference">Reference mix</span>
+              <span class="chart-unit">kg CO₂e/m³</span>
+            </p>
+            <ul id="material-bar-rows" aria-label="Carbon contributions of both mixes by material"></ul>
+          </div>
+          <h3>Share of positive impact</h3>
           <div class="pies">
             <figure class="pie-card" id="current-pie">
               <figcaption>Your mix</figcaption>
@@ -87,9 +97,27 @@
           </div>
         </section>
 
+        <section class="panel" aria-labelledby="mass-title">
+          <h2 id="mass-title">Mass composition of 1 m³</h2>
+          <div class="pies">
+            <figure class="pie-card" id="current-mass-pie">
+              <figcaption>Your mix <span class="pie-total"></span></figcaption>
+              <div class="pie" aria-hidden="true"></div>
+              <p class="pie-note" hidden></p>
+              <ul class="pie-legend" aria-label="Your mix mass shares by material"></ul>
+            </figure>
+            <figure class="pie-card" id="reference-mass-pie">
+              <figcaption>Reference mix <span class="pie-total"></span></figcaption>
+              <div class="pie" aria-hidden="true"></div>
+              <p class="pie-note" hidden></p>
+              <ul class="pie-legend" aria-label="Reference mix mass shares by material"></ul>
+            </figure>
+          </div>
+        </section>
+
         <section class="panel" aria-labelledby="method-title">
           <h2 id="method-title">Calculation and reference mix</h2>
-          <p>The calculator multiplies each quantity by its impact factor and sums the contributions. The scope covers the production of the listed constituents. Mixing, delivery to site, construction, use and end of life are excluded.</p>
+          <p>The calculator multiplies each quantity by its impact factor and sums the contributions. The impact per kilogram divides that total by the sum of the material quantities. The scope covers the production of the listed constituents. Mixing, delivery to site, construction, use and end of life are excluded.</p>
           <p>The illustrative reference combines the conventional steel-fibre recipe in <a href="https://doi.org/10.3929/ethz-a-010687664">Zingg et al. (2016), Table 3</a> with generic embodied carbon factors from <a href="https://doi.org/10.3390/jcs10060308">Journal of Composites Science (2026), Table 2</a>. Use supplier-specific factors with consistent system boundaries for a project assessment.</p>
           <details>
             <summary>View fixed reference inputs</summary>
@@ -119,6 +147,15 @@
         <td class="contribution-cell"><span data-contribution></span></td>
         <td class="remove-cell"><button type="button" data-remove>Remove</button></td>
       </tr>
+    </template>
+    <template id="material-bar-row">
+      <li class="material-bar-row">
+        <strong class="bar-material"></strong>
+        <div class="bar-track" aria-hidden="true"><span class="bar-fill current"></span></div>
+        <div class="bar-value"><span class="visually-hidden">Your mix </span><span class="current-value"></span></div>
+        <div class="bar-track" aria-hidden="true"><span class="bar-fill reference"></span></div>
+        <div class="bar-value"><span class="visually-hidden">Reference mix </span><span class="reference-value"></span></div>
+      </li>
     </template>
   </body>
 </html>
