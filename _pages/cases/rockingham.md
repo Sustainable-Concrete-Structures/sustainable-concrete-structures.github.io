@@ -26,6 +26,10 @@ The Rockingham Bridge load-test data, collected in 2014, were used to validate a
 
 Five strain-gauge readings from the midspan section of the bridge were used. The gauges sampled the response of the prestressed-girder and cast-in-place deck system under a known static load.
 
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/rockingham-sensors.jpg" alt="Half-joint instrumentation and field detail, followed by a plan and cross-section locating sensors and trucks for the bridge-span test." source="https://doi.org/10.5075/epfl-thesis-8040" credit="Bertola’s EPFL doctoral thesis · Figs. 6.48–6.49" %}
+</div>
+
 ### Type of monitoring
 
 The field data came from a 2014 static load test. The study reanalysed the same measurements in different sensor groupings to see how much each additional gauge improved the identification.
@@ -33,6 +37,10 @@ The field data came from a 2014 static load test. The study reanalysed the same 
 ### Model and interpretation
 
 The parametric bridge model treated the concrete Young’s moduli of the precast beams and the deck as separate unknowns. The study generated 300 candidate models from plausible ranges. It compared the information expected from each sensor grouping with the fraction of models rejected when its measured strains were introduced.
+
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/rockingham-trucks-fem.jpg" alt="Trucks positioned for the static load test and the ANSYS model with sensor locations. The later validation analysis used a subset of the installed gauges." source="https://sbenrc.com.au/wp-content/uploads/2021/11/A-comparison-of-greedy-and-global-serches-for-measurement-system-design-in-bridge-load-testing.pdf#page=6" credit="Bertola et al. · Fig. 2" license="CC BY 4.0" %}
+</div>
 
 ## Key findings
 

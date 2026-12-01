@@ -30,9 +30,17 @@ The static test measured vertical deflection against a fixed reference at quarte
 
 The 2020 campaign combined staged static truck loading and ambient-vibration testing. The truck loads increased from 200 to 300 and then 600 kN, with unloading after each level. The combination of static deflection and dynamic response helped distinguish competing structural hypotheses.
 
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/girarde-trucks.jpg" alt="The static load test used one truck for the 200 kN configuration and two for the 600 kN configuration." source="https://doi.org/10.1080/15732479.2024.2337088" credit="Bertola and Brühwiler · Fig. 11" %}
+</div>
+
 ### Model and interpretation
 
 The team built two three-dimensional DIANA shell models, one with a solid cross-section and one with voids. The 360 candidate models varied the concrete modulus, asphalt stiffness and support rotational restraint. Error-domain model falsification retained 12 models based on the load-test and vibration data. The separate radar survey also found a hollow section.
+
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/girarde-fem.jpg" alt="Hollow-section numerical model, finite-element mesh, predicted first vibration mode and static deflection under the test load." source="https://doi.org/10.1080/15732479.2024.2337088" credit="Bertola and Brühwiler · Fig. 10" %}
+</div>
 
 ## Key findings
 

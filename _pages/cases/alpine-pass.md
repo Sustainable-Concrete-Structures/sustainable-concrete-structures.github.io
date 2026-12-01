@@ -34,6 +34,10 @@ This was a portfolio review of periodic visual inspections, followed by targeted
 
 A qualitative risk matrix combined five degradation states with three classes of failure consequence. The highest element score set the overall bridge rating. Engineers used the load path and likely failure mechanisms to judge whether a defect affected durability, serviceability or structural safety.
 
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/papers/visual-inspection-risk-fig4.webp" alt="Bridge I inspection findings and structural sketches used to relate observed damage to the load path." source="https://doi.org/10.1080/15732479.2021.1959621" credit="Bertola and Brühwiler · Fig. 4" %}
+</div>
+
 ## Key findings
 
 - For the four detailed cases, visible defects often had less effect on structural safety than the inspection ratings suggested.

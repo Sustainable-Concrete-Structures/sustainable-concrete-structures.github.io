@@ -34,6 +34,10 @@ This was stage-by-stage geotechnical monitoring during construction. Readings we
 
 Two- and three-dimensional PLAXIS models simulated the excavation sequence, groundwater flow and consolidation. The soils were represented by the Hardening Soil model with small-strain stiffness, and the rock by Hoek–Brown. The 2D model generated candidate deflection profiles, while the 3D model accounted for corner effects. Error-domain model falsification retained soil parameter combinations that matched the selected readings within stated uncertainties.
 
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/bukit-fem.jpg" alt="The two plane-strain finite-element sections and the three-dimensional excavation model, annotated with the wall inclinometer locations." source="https://link.springer.com/article/10.1007/s13349-023-00711-7/figures/7" credit="Bertola et al. · Fig. 7" license="CC BY 4.0" %}
+</div>
+
 ## Key findings
 
 - The value of an inclinometer depended on the other readings already selected. Adding readings with similar predicted responses brought diminishing returns.

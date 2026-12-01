@@ -26,6 +26,10 @@ Ten instrumented rail pads on five consecutive sleepers recorded forces as a tra
 
 Ten instrumented rail pads installed on five consecutive sleepers recorded vertical wheel–rail force histories. An upstream laser sensor recorded the instant each wheel passed a reference point, which helped align the force signals.
 
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/rail-layout.jpg" alt="Five consecutive sleepers instrumented with force-sensing rail pads, with the longitudinal spacing shown." source="https://doi.org/10.1177/1475921719887117" credit="Cao et al. · Fig. 7" %}
+</div>
+
 ### Type of monitoring
 
 A controlled train pass at 50 km/h produced time histories on the instrumented test track. The analysis isolated the wheel-flat impact and selected 18 informative points from two rail-pad records.
@@ -33,6 +37,10 @@ A controlled train pass at 50 km/h produced time histories on the instrumented t
 ### Model and interpretation
 
 A coupled train–track dynamics model represented the rail with a Timoshenko–Rayleigh beam, its supports with springs and dashpots, and the vehicle with a four-degree-of-freedom mass–spring–damper system. A nonlinear Hertz spring represented wheel–rail contact. Error-domain model falsification retained flat lengths whose simulated forces were compatible with the measured histories and the stated uncertainties.
+
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/rail-model.jpg" alt="Coupled train–track dynamics model showing the vehicle masses, wheel–rail contact and rail supports." source="https://doi.org/10.1177/1475921719887117" credit="Cao et al. · Fig. 9" %}
+</div>
 
 ## Key findings
 

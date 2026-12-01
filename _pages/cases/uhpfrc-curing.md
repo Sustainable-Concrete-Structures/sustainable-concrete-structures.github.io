@@ -26,6 +26,10 @@ Ultrasonic transducers and thermocouples were placed in a 4.2 m UHPFRC T-beam be
 
 The 4.2 m beam contained 24 embedded ultrasonic transducers and 15 thermocouples. Each transducer could send a pulse to the others or listen for acoustic emissions from the hardening material. Thermocouples tracked the temperature history at multiple locations.
 
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/papers/early-age-uhpfrc-fig1.webp" alt="The T-beam geometry and the embedded ultrasonic and temperature sensor layout." source="https://doi.org/10.1016/j.conbuildmat.2025.140319" credit="Bertola et al. · Fig. 1" %}
+</div>
+
 ### Type of monitoring
 
 Laboratory monitoring covered the first 20 days after mixing. During active measurements, the network sent ultrasonic pulses and recorded their travel times. During passive periods, the same network recorded spontaneous acoustic events, which helped identify changes in material activity during curing.

@@ -7,25 +7,42 @@ case_order: 28
 case_summary: "Using a UHPFRC deck to carry traffic loads and protect four timber girders."
 case_groups: ["UHPFRC new design"]
 case_papers: ["bridge-design-impacts","swiss-uhpfrc-review"]
+case_external: [["Environmental and Life-Cycle Cost Evaluation of a Composite Timber-UHPFRC Bridge","https://doi.org/10.21838/uhpc.16641"]]
 case_image: "/assets/cases/fruttli.webp"
 case_alt: "Side view of the Fruttli Bridge on the Rigi, showing the timber girders beneath the UHPFRC deck."
 case_credit: "Bertola et al. · Fig. 5a"
 case_source: "https://doi.org/10.3390/su132212399"
 case_license: "CC BY 4.0"
-case_finding_figures: [["bridge-design-impacts","/assets/papers/bridge-design-impacts-fig9.webp"]]
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
-## Assessment
+## Structural design
 
-The replacement crossing is a timber–UHPFRC composite bridge. Steel connectors transfer shear between the glulam girders and the thin UHPFRC deck so that they work together. The life-cycle study compared this built design with reinforced-concrete and full-UHPFRC designs for the same crossing.
+Fruttli Bridge replaces a road crossing on the Rigi with a roughly 10 m single-span composite deck. Four glued-laminated timber girders carry an 85–140 mm UHPFRC slab. Steel connectors transfer longitudinal shear so the slab and girders act together. The slab protects the timber from weather exposure, and its grooved top surface carries traffic directly.
+
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/fruttli-design.jpg" alt="Longitudinal elevation and cross-section of Fruttli Bridge showing the four timber girders, the UHPFRC slab, and the steel shear connectors." source="https://doi.org/10.3390/su132212399" credit="Bertola et al. (2021) · Fig. 4" license="CC BY 4.0" %}
+</div>
 
 ## Key findings
 
-- The timber–UHPFRC design had an estimated global warming potential 34% below the reinforced-concrete option and 6% below the full-UHPFRC option over the assumed service life.
-- The result depends on the way the materials are used and the maintenance assumptions. In the studied design, the slab forms the deck and protects the timber below.
+### Life-cycle assessment
+
+The 2021 [life-cycle assessment](https://doi.org/10.3390/su132212399) compared three designs for the same crossing over an assumed 80 years. It included construction, scheduled maintenance and end of life. The timber–UHPFRC design had an estimated global warming potential **34% lower than the reinforced-concrete alternative and 6% lower than the full-UHPFRC alternative**. In the study, scheduled maintenance accounted for about 30% of the reinforced-concrete design’s global warming potential.
+
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/papers/bridge-design-impacts-fig9.webp" alt="Life-cycle environmental impacts of the three Fruttli Bridge designs, broken down by construction, maintenance and end of life." source="https://doi.org/10.3390/su132212399" credit="Bertola et al. (2021) · Fig. 9" license="CC BY 4.0" %}
+</div>
+
+### Life-cycle cost
+
+The 2023 [life-cycle cost study](https://doi.org/10.21838/uhpc.16641) estimated **CHF 83,762** for the timber–UHPFRC design and **CHF 119,958** for the reinforced-concrete alternative. That is a **30% reduction** relative to reinforced concrete. The calculation discounted maintenance and end-of-life costs at 2% per year and assumed equal routine inspection and failure costs. The concrete option required a temporary crossing during construction and periodic deck, waterproofing and surfacing work.
+
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/fruttli-lcc.jpg" alt="Modelled life-cycle costs by stage and a breakdown of superstructure construction costs for the reinforced-concrete and timber–UHPFRC alternatives." source="https://doi.org/10.21838/uhpc.16641" credit="Bertola, Kälin and Brühwiler (2023) · Fig. 5" %}
+</div>
 
 {% include case_publications.html %}

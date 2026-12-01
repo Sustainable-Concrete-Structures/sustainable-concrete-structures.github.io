@@ -27,9 +27,17 @@ Hydraulic jacks affect the stiffness of the 17.3 m bascule bridge when it is clo
 
 The field setup comprised 11 strain gauges on the steelwork and a precision camera viewing a target on the bridge to measure vertical deflection. The study compared candidate subsets of these measurement channels for each loading arrangement.
 
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/exeter-sensors.jpg" alt="Plan and section of the Exeter Bascule Bridge showing installed deflection targets and strain gauges." source="https://doi.org/10.5075/epfl-thesis-8040" credit="Bertola’s EPFL doctoral thesis · Fig. 6.32" %}
+</div>
+
 ### Type of monitoring
 
 Five static truck-loading configurations tested the bridge in its closed position. Moving the truck changed the strain and deflection patterns used to assess how the hydraulic jacks participated in carrying traffic loads.
+
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/exeter-trucks.jpg" alt="Five static load-test configurations with the truck at different positions along and across the span." source="https://doi.org/10.5075/epfl-thesis-8040" credit="Bertola’s EPFL doctoral thesis · Fig. 6.33" %}
+</div>
 
 ### Model and interpretation
 

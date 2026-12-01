@@ -27,6 +27,10 @@ The team reassessed 25 resistance, fatigue and serviceability checks for the 195
 
 Five strain gauges and five LVDTs measured strain and vertical displacement on the deck and steelwork during the truck test. For long-term monitoring, strain gauges on reinforcement and thermocouples recorded the response to traffic and temperature. A weigh-in-motion station upstream measured axle loads, and rebound-hammer and sound-velocity measurements characterised the concrete.
 
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/cret-sensors.jpg" alt="Viaduct elevation and the instrumented cross-section. The drawing locates the displacement transducers and strain gauges on the test span." source="https://doi.org/10.1007/s13349-023-00685-6" credit="Bertola and Brühwiler · Fig. 1c–d" license="CC BY 4.0" %}
+</div>
+
 ### Type of monitoring
 
 The programme combined a quasi-static test in 2016, using a 40 t truck at about 10 km/h, with continuous strain and temperature monitoring from 2016 to 2019, traffic observation and non-destructive testing. Each dataset informed different checks.
@@ -34,6 +38,10 @@ The programme combined a quasi-static test in 2016, using a 40 t truck at about 
 ### Model and interpretation
 
 A full-bridge SCIA finite-element model used 2D and 1D elements, with a finer mesh in the instrumented span. Truck-test data and error-domain model falsification constrained the equivalent stiffness of cracked and less-cracked deck concrete and the rotational stiffness of the Gerber joints. Long-term strains informed fatigue demand, while measured axle loads informed the ultimate-limit-state traffic model.
+
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/papers/monitoring-information-gain-fig2.webp" alt="Finite-element model of the viaduct and the refined mesh in the instrumented span." source="https://doi.org/10.1007/s13349-023-00685-6" credit="Bertola and Brühwiler · Fig. 2" license="CC BY 4.0" %}
+</div>
 
 ## Key findings
 

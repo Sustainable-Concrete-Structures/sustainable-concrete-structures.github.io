@@ -26,6 +26,10 @@ A truck load test on this steel–concrete bridge provided 20 candidate strain-g
 
 Twenty strain gauges on the bottom flanges of four of the six steel girders recorded strains at 200 Hz as a 33 t truck crossed the bridge at 3 km/h. The analysis used one strain value per gauge at the truck position producing the largest response. Two suspect channels were omitted from the field comparison.
 
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/powder-sensors.jpg" alt="Bridge elevation, cross-section and plan locating the truck relative to the installed strain gauges on six girders." source="https://link.springer.com/article/10.1007/s13349-020-00454-9/figures/12" credit="Bertola, Pai and Smith · Fig. 12" license="CC BY 4.0" %}
+</div>
+
 ### Type of monitoring
 
 The study used a truck passage to derive a representative static load case. It assessed sensor placements retrospectively, comparing predicted information gain with the number of models actually rejected by the measured strains.

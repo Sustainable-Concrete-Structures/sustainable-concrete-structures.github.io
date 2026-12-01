@@ -37,17 +37,26 @@ The team instrumented the 32 m prestressed concrete span with strain gauges, inc
 
 Eight girder strain gauges, two parapet inclinometers and four targets measured strains, rotations and deflections. A laser tracker observed the deflection targets from below the bridge. Ten parapet accelerometers recorded vibrations during the dynamic tests.
 
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image=page.case_second_image alt=page.case_second_alt credit=page.case_second_credit source=page.case_second_source license=page.case_second_license %}
+{% include case_figure.html image=page.installation_image alt=page.installation_alt credit=page.installation_credit source=page.installation_source %}
+</div>
+
 ### Type of monitoring
 
 Three static load configurations used symmetric and one-sided truck placements to excite different responses. Dynamic testing included eight free-vibration tests following truck passages at different speeds, plus 15 minutes of ambient vibration. The two datasets informed the measurement-system design together.
+
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/singapore-trucks.jpg" alt="Three static load-test layouts placing the trucks on different sides and longitudinal positions of the flyover span." source="https://doi.org/10.3390/s17122904" credit="Bertola et al. · Fig. 7" license="CC BY 4.0" %}
+</div>
 
 ### Model and interpretation
 
 Parametric finite-element models represented the deck, four prestressed girders and bearings. The static study varied the concrete stiffnesses of the deck, girders and barriers, and the bearings’ rotational and vertical stiffnesses. The combined static–dynamic study varied equivalent concrete stiffness and density and the two bearing stiffnesses. It used information from static responses and natural frequencies to guide accelerometer placement.
 
-{% include case_figure.html image=page.installation_image alt=page.installation_alt credit=page.installation_credit source=page.installation_source %}
-
-{% include case_figure.html image=page.case_second_image alt=page.case_second_alt credit=page.case_second_credit source=page.case_second_source license=page.case_second_license %}
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/singapore-fem.jpg" alt="The first eight mode shapes predicted by the finite-element study, with their corresponding mean natural frequencies." source="https://doi.org/10.1016/j.jsv.2019.114953" credit="Bertola and Smith · Fig. 7" %}
+</div>
 
 ## Key findings
 
