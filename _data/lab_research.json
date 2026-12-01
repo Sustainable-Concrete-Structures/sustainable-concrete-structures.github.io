@@ -3,7 +3,7 @@
     {
       "name": "Ferpècle",
       "slug": "ferpecle",
-      "description": "Load tests and distributed fibre-optic measurements track how the prestressed concrete bridge at Ferpècle, Switzerland, carries load after its UHPFRC intervention.",
+      "description": "Ferpècle Bridge in Switzerland is a field site for testing new sensing technologies on an existing prestressed concrete bridge. The project combines distributed fibre-optic sensing, colour-changing coatings and load tests to monitor structural response and crack development.",
       "url": "https://sites.google.com/view/numabertola/monitoring",
       "links": [],
       "profile": {
@@ -15,12 +15,27 @@
           [
             "Checking the supports under truck loads",
             "Fibre-optic cables on both girders recorded longitudinal strain at 2.6 mm intervals during five static load configurations. With two trucks near midspan, the measured profiles followed the fixed-ended beam prediction more closely than the simply supported prediction. Displacement transducers provided an independent check on deflections estimated from the strains."
+          ],
+          [
+            "Testing colour-changing coatings on the bridge",
+            "In collaboration with BriCE, the team installed patches of cholesteric liquid-crystal elastomers on the bridge to assess how their colour response and durability hold up under outdoor exposure. The coatings are being developed to detect and track concrete cracks."
           ]
         ],
-        "title": "Field study of a strengthened prestressed concrete bridge"
+        "title": "New sensing technologies for bridge monitoring",
+        "section_links": {
+          "Testing colour-changing coatings on the bridge": [
+            [
+              "BriCE crack-sensing coatings",
+              "/projects/brice/"
+            ]
+          ]
+        }
       },
-      "research_type": "theme",
-      "research_title": "Bridge monitoring at Ferpècle"
+      "research_type": "unfunded",
+      "research_title": "Ferpècle – New sensing technologies for bridge monitoring",
+      "period": {
+        "start": "2024"
+      }
     },
     {
       "name": "UHPFRC",

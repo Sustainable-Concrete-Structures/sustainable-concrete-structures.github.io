@@ -3,26 +3,30 @@
 {% if include.status %}{% assign card_heading = 'h4' %}{% endif %}
 {% assign thumbnail = site.data.project_thumbnails[project.slug] %}
 <li id="{{ project.slug | escape }}"{% if include.status %} data-status="{{ include.status }}" data-order="{{ include.order }}" data-start="{{ include.start }}" data-end="{{ include.end }}"{% endif %}>
-  <a class="lab-project-link" href="{{ '/projects/' | relative_url }}{{ project.slug }}/" aria-labelledby="{{ project.slug | escape }}-title"{% if project.period.start and project.period.end %} aria-describedby="{{ project.slug | escape }}-period"{% endif %}>
+  <a class="lab-project-link" href="{{ '/projects/' | relative_url }}{{ project.slug }}/" aria-labelledby="{{ project.slug | escape }}-title"{% if project.period.start %} aria-describedby="{{ project.slug | escape }}-period"{% endif %}>
     <div class="lab-project-heading">
       {% if thumbnail %}<img src="{{ '/assets/projects/thumbnails/' | relative_url }}{{ project.slug }}.webp" width="360" height="240" loading="lazy" decoding="async" alt="{{ thumbnail.alt | escape }}">{% endif %}
       <{{ card_heading }} id="{{ project.slug | escape }}-title">{{ project.research_title | default: project.name | escape }} <span aria-hidden="true">→</span></{{ card_heading }}>
     </div>
-    {% if project.period.start and project.period.end %}
+    {% if project.period.start %}
       {% assign period = project.period %}
       {% assign start_precision = period.start | size %}
       {% assign end_precision = period.end | size %}
       <p class="lab-card-period" id="{{ project.slug | escape }}-period">
         {% if period.label %}<span class="lab-period-basis">{{ period.label | escape }}</span>{% endif %}
-        <span class="lab-start"><span data-start-label>{% if include.status == 'upcoming' %}Starts{% else %}Started{% endif %}</span> <time datetime="{{ period.start | escape }}">{% if start_precision == 4 %}{{ period.start }}{% else %}{{ period.start | date: '%b %Y' }}{% endif %}</time></span>
-        <span aria-hidden="true"> · </span>
-        <span class="lab-end"><span data-end-label>{% if include.status == 'completed' %}Ended{% else %}Ends{% endif %}</span> <time datetime="{{ period.end | escape }}">{% if end_precision == 4 %}{{ period.end }}{% else %}{{ period.end | date: '%b %Y' }}{% endif %}</time></span>
+        <span class="lab-start"><span data-start-label>{% if include.status == 'upcoming' %}Starts{% elsif period.end %}Started{% else %}Since{% endif %}</span> <time datetime="{{ period.start | escape }}">{% if start_precision == 4 %}{{ period.start }}{% else %}{{ period.start | date: '%b %Y' }}{% endif %}</time></span>
+        {% if period.end %}
+          <span aria-hidden="true"> · </span>
+          <span class="lab-end"><span data-end-label>{% if include.status == 'completed' %}Ended{% else %}Ends{% endif %}</span> <time datetime="{{ period.end | escape }}">{% if end_precision == 4 %}{{ period.end }}{% else %}{{ period.end | date: '%b %Y' }}{% endif %}</time></span>
+        {% endif %}
       </p>
     {% endif %}
     <p>{{ project.description | escape }}</p>
   </a>
   {% if project.funding %}
   <p class="lab-project-funding">{{ project.funding.funder | escape }}<br><strong>{{ project.funding.amount | escape }}</strong> {{ project.funding.scope | escape }}</p>
+  {% elsif project.research_type == 'unfunded' %}
+  <p class="lab-project-funding">No dedicated budget</p>
   {% endif %}
   {% if project.slug == 'flore' %}<p class="lab-project-tool"><a href="https://flore.epfl.ch/">Open the FLO:RE calculator at EPFL</a></p>{% endif %}
   {% if project.slug == 'uhpfrc' %}<p class="lab-project-tool"><a href="{{ '/tools/uhpfrc-assessment/' | relative_url }}">Open the UHPFRC network assessment tool</a></p>{% endif %}

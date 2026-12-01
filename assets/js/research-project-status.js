@@ -7,9 +7,9 @@
     .sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
 
   function statusOn(day, { start, end }) {
-    if (!start || !end) return 'undated';
+    if (!start) return 'undated';
     if (day < start) return 'upcoming';
-    if (day > end) return 'completed';
+    if (end && day > end) return 'completed';
     return 'ongoing';
   }
 
@@ -28,7 +28,10 @@
       card.dataset.status = status;
       const startLabel = card.querySelector('[data-start-label]');
       const endLabel = card.querySelector('[data-end-label]');
-      if (startLabel) startLabel.textContent = status === 'upcoming' ? 'Starts' : 'Started';
+      if (startLabel) {
+        const startedLabel = card.dataset.end ? 'Started' : 'Since';
+        startLabel.textContent = status === 'upcoming' ? 'Starts' : startedLabel;
+      }
       if (endLabel) endLabel.textContent = status === 'completed' ? 'Ended' : 'Ends';
     }
     for (const group of groups) {

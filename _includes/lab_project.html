@@ -1,9 +1,9 @@
 {% assign project = page.record %}
 {% assign project_figures = site.data.project_figures[project.slug] %}
-{% if project.research_type == 'funded' %}
-<p><a href="{{ '/research/' | relative_url }}#funded-projects">← Funded projects</a></p>
+{% if project.research_type == 'theme' %}
+<p><a href="{{ '/research-themes/' | relative_url }}">← Research themes</a></p>
 {% else %}
-<p><a href="{{ '/research/' | relative_url }}#research-themes">← Research themes</a></p>
+<p><a href="{{ '/research/' | relative_url }}#funded-projects">← Projects</a></p>
 {% endif %}
 {% if project.profile.title %}<h2>{{ project.profile.title | escape }}</h2>{% endif %}
 {% if project.period %}{% include lab_project_period.html period=project.period %}{% endif %}
@@ -15,6 +15,8 @@
   <dl>{% for item in project.funding.details %}<dt>{{ item[0] | escape }}</dt><dd>{{ item[1] | escape }}</dd>{% endfor %}</dl>
   <p>{% for source in project.funding.sources %}<a href="{{ source[1] | escape }}">{{ source[0] | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
 </section>
+{% elsif project.research_type == 'unfunded' %}
+<p><strong>Budget</strong><br>No dedicated budget.</p>
 {% endif %}
 {% if project.slug == 'ferpecle' %}{% include lab_photo_ferpecle.html %}{% endif %}
 {% if project.slug == 'flore' %}{% include lab_photo_flore.html %}{% endif %}

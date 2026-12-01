@@ -4,7 +4,7 @@ title: Projects
 permalink: /research/
 nav: true
 nav_order: 1
-description: Funded research projects in concrete assessment, strengthening and reuse.
+description: Research projects in concrete assessment, strengthening and reuse.
 ---
 
 <style>
@@ -48,26 +48,26 @@ description: Funded research projects in concrete assessment, strengthening and 
 
 <p id="research-themes" class="lab-research-group"><a href="{{ '/research-themes/' | relative_url }}">Explore the laboratory’s research themes</a>.</p>
 {% assign today = site.time | date: '%Y-%m-%d' %}
-{% assign funded = site.data.lab_research.projects | where: 'research_type', 'funded' | sort: 'name' %}
+{% assign projects = site.data.lab_research.projects | where_exp: 'project', "project.research_type != 'theme'" | sort: 'name' %}
 <section class="lab-research-group" aria-labelledby="funded-projects" data-project-statuses>
-<h2 id="funded-projects">Funded projects</h2>
+<h2 id="funded-projects">Research projects</h2>
 <p>Status follows each project’s published dates or, where indicated, its funding period.</p>
 <noscript><p>Status as of {{ site.time | date: '%-d %B %Y' }}.</p></noscript>
 {% assign groups = 'ongoing,upcoming,completed,undated' | split: ',' %}
 {% for group in groups %}
   {% capture cards %}
-    {% for project in funded %}
+    {% for project in projects %}
       {% assign start_day = project.period.start %}
       {% assign end_day = project.period.end %}
       {% assign start_precision = start_day | size %}
       {% assign end_precision = end_day | size %}
       {% if start_precision == 4 %}{% assign start_day = start_day | append: '-01-01' %}{% endif %}
       {% if end_precision == 4 %}{% assign end_day = end_day | append: '-12-31' %}{% endif %}
-      {% if start_day == nil or end_day == nil %}
+      {% if start_day == nil %}
         {% assign status = 'undated' %}
       {% elsif today < start_day %}
         {% assign status = 'upcoming' %}
-      {% elsif today > end_day %}
+      {% elsif end_day and today > end_day %}
         {% assign status = 'completed' %}
       {% else %}
         {% assign status = 'ongoing' %}
@@ -90,7 +90,7 @@ description: Funded research projects in concrete assessment, strengthening and 
   <summary>Image credits</summary>
   <p>The thumbnails are cropped from the following photographs and figures.</p>
   <ul>
-    {% for project in funded %}
+    {% for project in projects %}
       {% assign thumbnail = site.data.project_thumbnails[project.slug] %}
       {% if thumbnail %}
         {% assign source = thumbnail.source %}
