@@ -10,7 +10,9 @@
   const reset = root.querySelector('[data-case-reset]');
 
   function normalise(text) {
-    return text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    return text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
+      .replace(/([a-z0-9]):(?=[a-z0-9])/g, '$1')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
   }
 
   const methodLabels = new Map(Array.from(method.options, option => [option.value, option.textContent]));
@@ -31,13 +33,15 @@
   function render() {
     const terms = normalise(query.value).split(' ').filter(Boolean);
     const matches = new Set();
+    const showUniqueCases = Boolean(terms.length || topic.value || method.value);
 
     for (const section of groups) {
       let hasMatches = false;
       for (const item of section.cards) {
         const visible = (!topic.value || section.topic === topic.value)
           && (!method.value || item.methods.includes(method.value))
-          && terms.every(term => item.text.includes(term));
+          && terms.every(term => item.text.includes(term))
+          && (!showUniqueCases || !matches.has(item.id));
         item.card.hidden = !visible;
         if (visible) {
           matches.add(item.id);

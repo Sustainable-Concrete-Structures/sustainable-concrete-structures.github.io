@@ -151,4 +151,4 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
   {% endfor %}
 </div>
 
-<script src="{{ '/assets/js/case-catalogue.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/case-catalogue.js' | relative_url }}?v=2" defer></script>
