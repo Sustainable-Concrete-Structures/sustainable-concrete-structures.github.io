@@ -25,7 +25,8 @@ description: Department of Engineering · University of Luxembourg
 <section class="lab-home-intro" aria-labelledby="lab-approach">
   <div>
     <h2 id="lab-approach">Regenerative infrastructure engineering</h2>
-    <p>How much longer can a bridge carry traffic? Could its concrete serve in another structure? We use field measurements and structural models to uncover reserve capacity, design strengthening that extends service life, and assess elements for reuse when deconstruction becomes necessary.</p>
+    <p>Much of the civil infrastructure that future generations will rely on is already in service. We develop ways to make better use of existing concrete structures, upgrade them for today’s needs and extend their service life.</p>
+    <p>We use measurements and models that link deterioration with structural behaviour to understand what limits performance. This helps us decide when to intervene, how to restore capacity and which elements can serve again when deconstruction becomes necessary.</p>
     <p><a href="{{ '/research-themes/' | relative_url }}"><strong>Explore research themes</strong></a> · <a href="{{ '/case-studies/' | relative_url }}">Find a case study</a> · <a href="{{ '/research/' | relative_url }}">See projects</a></p>
   </div>
   <img src="{{ '/assets/research/concrete-viaduct.webp' | relative_url }}" width="900" height="624" alt="View from the bridge deck towards a series of inclined towers and cables against a mountain slope.">
@@ -35,8 +36,8 @@ description: Department of Engineering · University of Luxembourg
 <div class="lab-home-projects">
   <article>
     <img src="{{ '/assets/research/load-test-bridge.webp' | relative_url }}" width="620" height="348" loading="lazy" alt="Two orange trucks on the bridge deck during a load test, with survey equipment below the deck.">
-    <h3>Assess existing structures</h3>
-    <p>We compare strains and deflections with model predictions to understand how bridges carry loads. Sensor placement and value-of-information analysis help us choose measurements that could change an engineering decision.</p>
+    <h3>Data-informed examination of existing structures</h3>
+    <p>We use distributed fibre-optic sensing and cholesteric liquid-crystal elastomer coatings to measure how concrete bridges respond to loading. We combine these measurements with finite-element models and physics-informed machine learning to develop digital twins and assess whether the structures have untapped load-bearing capacity.</p>
     <ul>
       <li><a href="{{ '/projects/ferpecle/' | relative_url }}">Ferpècle Bridge</a></li>
       <li><a href="{{ '/projects/brice/' | relative_url }}">BriCE crack-sensing coatings</a></li>
@@ -45,8 +46,8 @@ description: Department of Engineering · University of Luxembourg
   </article>
   <article>
     <img src="{{ '/assets/research/ferpecle-sensing-strengthening.webp' | relative_url }}" width="620" height="352" loading="lazy" alt="Underside of Ferpècle Bridge with the strengthening layer and a sensing line labelled.">
-    <h3>Strengthen concrete bridges</h3>
-    <p>Thin layers of ultra-high-performance fibre-reinforced concrete (UHPFRC) can protect a deck and change how forces travel through it. We test strengthening details, measure the response before and after intervention, and compare costs and emissions across bridge networks.</p>
+    <h3>Regenerative strengthening with UHPFRC</h3>
+    <p>We develop interventions with ultra-high-performance fibre-reinforced concrete (UHPFRC) to improve load-bearing performance and durability so existing bridges can meet current requirements. We study how strengthening changes structural behaviour and link lower-impact UHPFRC mixes to life-cycle comparisons of carbon emissions and costs across bridge networks.</p>
     <ul>
       <li><a href="{{ '/projects/bridgen/' | relative_url }}">BRIDGEN monitoring and strengthening</a></li>
       <li><a href="{{ '/projects/matters/' | relative_url }}">MATTERS repair and service-life extension</a></li>
@@ -56,7 +57,7 @@ description: Department of Engineering · University of Luxembourg
   <article>
     <img src="{{ '/assets/research/slab-installation.webp' | relative_url }}" width="620" height="413" loading="lazy" alt="Two workers in high-visibility clothing guide a slab hanging from four chains at a deconstruction site.">
     <h3><a href="{{ '/projects/concrete-reuse/' | relative_url }}">Concrete reuse</a></h3>
-    <p>A saw-cut floor slab, a recovered girder and a railway sleeper each bring a different loading history into their next use. We study what to measure before recovery and how to verify strength and durability for a second service life.</p>
+    <p>When deconstruction is unavoidable, we study how to reuse large concrete elements for a second service life. We test the strength and durability of reclaimed elements and develop models for their use in new structures. We apply this work to saw-cut slabs for floors and investigate the reuse of railway sleepers and prestressed concrete girders.</p>
     <ul>
       <li><a href="{{ '/projects/rescue/' | relative_url }}">ERC RESCUE and second-life design</a></li>
       <li><a href="{{ '/projects/flore/' | relative_url }}">FLO:RE reclaimed floor prototype</a></li>
@@ -68,7 +69,7 @@ description: Department of Engineering · University of Luxembourg
 <h2>Regenerative maintenance of civil infrastructure</h2>
 <figure class="lab-home-framework">
   <a href="{{ '/assets/research/regenerative-engineering-framework.webp' | relative_url }}"><img src="{{ '/assets/research/regenerative-engineering-framework.webp' | relative_url }}" width="914" height="400" alt="Structural performance over time. A green curve rises after strengthening and carries on to deconstruction and a second life. A dashed purple curve tracks successive maintenance interventions to demolition." loading="lazy"></a>
-  <figcaption>Measurements help identify what governs performance as a structure ages. Strengthening can restore capacity before the safety limit is reached. At deconstruction, suitable elements can enter a second service life. The curves illustrate these possible paths. Figure from the laboratory’s research overview.</figcaption>
+  <figcaption>The regenerative maintenance framework links assessment, strengthening and reuse over the life of a structure. Timely strengthening can restore performance and extend its first service life. When deconstruction becomes necessary, suitable elements can start a second service life. Figure from the laboratory’s research overview.</figcaption>
 </figure>
 
 <details>
