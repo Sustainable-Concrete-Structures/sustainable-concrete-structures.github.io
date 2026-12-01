@@ -1,21 +1,23 @@
 "use strict";
 
-// Quantities per yielded m³ from Zingg et al. (2016), Table 3, conventional UHPFRC.
-// Production factors in kg CO₂e/kg from DOI 10.3390/jcs10060308, Table 2.
+// Numa Bertola's UB Standard worksheet. Quantities are per m³ and production factors are per kg.
+const swissConcreteSource = { label: "Swiss concrete calculator", url: "https://rechner.pawis.ch/betonrechner/frontend" };
+const habertSource = { label: "Habert et al. (2013)", url: "https://doi.org/10.1016/j.cemconcomp.2012.11.008" };
+const silicaSource = { label: "Silica Fume Association", url: "https://www.silicafume.org/pdf/silicafume-users-manual.pdf#page=175.99" };
+const referenceTransportRate = 10;
 const referenceMix = [
-  { name: "Portland cement", quantity: 650, factor: 0.913 },
-  { name: "Limestone filler", quantity: 559, factor: 0.019 },
-  { name: "Silica fume", quantity: 137, factor: 0.024 },
-  { name: "Quartz sand", quantity: 573.5, factor: 0.023 },
-  { name: "Water", quantity: 180, factor: 0.0003 },
-  { name: "Superplasticizer", quantity: 42.5, factor: 0.72 },
-  { name: "Steel fibres", quantity: 314, factor: 1.4965 },
+  { name: "CEM I cement", quantity: 1000, factor: 0.7565, source: swissConcreteSource },
+  { name: "Sand", quantity: 1000, factor: 0.003, source: swissConcreteSource },
+  { name: "Silica fume", quantity: 100, factor: 0.02, source: silicaSource },
+  { name: "Steel fibres", quantity: 300, factor: 2.68, source: habertSource },
+  { name: "Water", quantity: 150, factor: 0 },
+  { name: "Superplasticizer (HRWRA)", quantity: 50, factor: 0.75, source: habertSource },
 ];
 
 const colors = ["#12685b", "#ba793b", "#8161a5", "#437ba1", "#7d8c50", "#a84f60", "#274b65", "#ac6125", "#37847c", "#9b557f"];
 const impactFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 2 });
 const factorFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 8 });
-const intensityFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 4 });
+const intensityFormat = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const signedFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 2, signDisplay: "exceptZero" });
 const percentFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 1, style: "percent" });
 const signedPercent = new Intl.NumberFormat("en", { maximumFractionDigits: 1, style: "percent", signDisplay: "exceptZero" });
@@ -25,7 +27,9 @@ const byId = (id) => document.getElementById(id);
 const rows = byId("inventory-rows");
 const rowTemplate = byId("material-row");
 const addButton = byId("add-material");
-let nextColor = 0;
+const transportInput = byId("transport-rate");
+const materialKey = (name) => name.toLowerCase().replace(/\s+/g, " ");
+const referenceColors = new Map(referenceMix.map(({ name }, index) => [materialKey(name), colors[index % colors.length]]));
 
 function evaluateMix(materials) {
   let mass = 0;
@@ -44,6 +48,21 @@ function evaluateMix(materials) {
   return { contributions, mass, massValid: Number.isFinite(mass), total, positive, credits, valid };
 }
 
+function includeTransport(production, rate) {
+  const transport = Math.max(0, production.total) * (rate / 100);
+  const total = production.total + transport;
+  const positive = production.positive + transport;
+  return {
+    ...production,
+    contributions: [...production.contributions, { name: "Transport allowance", impact: transport, color: "#52616d" }],
+    production: production.total,
+    transport,
+    total,
+    positive,
+    valid: production.valid && Number.isFinite(total) && Number.isFinite(positive) && rate >= 0,
+  };
+}
+
 function displayImpact(value) {
   if (value !== 0 && (Math.abs(value) < 0.005 || Math.abs(value) >= 1e9)) return scientificFormat.format(value);
   return impactFormat.format(value);
@@ -53,8 +72,14 @@ function renderIntensity(id, mix) {
   const output = byId(id);
   if (!output) return;
   const intensity = mix.valid && mix.massValid && mix.mass > 0 ? mix.total / mix.mass : NaN;
-  const formatter = intensity !== 0 && (Math.abs(intensity) < 0.00005 || Math.abs(intensity) >= 1e9) ? scientificFormat : intensityFormat;
+  const formatter = intensity !== 0 && (Math.abs(intensity) < 0.005 || Math.abs(intensity) >= 1e9) ? scientificFormat : intensityFormat;
   output.textContent = `${Number.isFinite(intensity) ? formatter.format(intensity) : "—"} kg CO₂e/kg`;
+}
+
+function renderBreakdown(id, mix) {
+  const output = byId(id);
+  if (!output) return;
+  output.textContent = mix.valid ? `Production ${displayImpact(mix.production)} + transport ${displayImpact(mix.transport)} kg CO₂e/m³` : "";
 }
 
 function materialLabel(row) {
@@ -74,7 +99,6 @@ function addRow({ name = "", quantity = 0, factor = 0 } = {}) {
   row.querySelector('[data-field="name"]').value = name;
   row.querySelector('[data-field="quantity"]').value = quantity;
   row.querySelector('[data-field="factor"]').value = factor;
-  row.dataset.color = colors[nextColor++ % colors.length];
   rows.append(row);
   labelRow(row);
   return row;
@@ -96,78 +120,86 @@ function readRow(row) {
     name: materialLabel(row),
     quantity: mass,
     factor: impactFactor,
-    color: row.dataset.color,
   };
 }
 
-function barScale(container, min, max) {
-  // Scale first to avoid overflow when large values occur on opposite sides of zero.
-  const scale = Math.max(1, -min, max);
-  const range = max / scale - min / scale || 1;
-  const position = (value) => ((value / scale - min / scale) / range) * 100;
-  const zero = position(0);
-  container.style.setProperty("--zero", `${zero}%`);
-  return { position, zero };
-}
-
-function drawBar(bar, value, { position, zero }) {
-  const end = position(value);
-  bar.style.left = `${Math.min(zero, end)}%`;
-  bar.style.width = `${Math.abs(end - zero)}%`;
-}
-
-function renderBars(current, reference) {
-  const tiles = byId("comparison-bars");
-  tiles.hidden = !Number.isFinite(current);
-  if (tiles.hidden) return;
-
-  const min = Math.min(0, current, reference);
-  const max = Math.max(0, current, reference);
-  const scale = barScale(tiles, min, max);
-  drawBar(byId("current-bar"), current, scale);
-  drawBar(byId("reference-bar"), reference, scale);
-  byId("axis-min").textContent = displayImpact(min);
-  byId("axis-max").textContent = `${displayImpact(max)} kg CO₂e/m³`;
-  byId("axis-zero").hidden = min === 0 || max === 0;
-}
-
-function compareMaterials(current, reference) {
-  const materials = new Map();
-  for (const [mix, key] of [[reference, "reference"], [current, "current"]]) {
-    for (const { name, impact } of mix.contributions) {
-      const label = name.toLowerCase().replace(/\s+/g, " ");
-      if (!materials.has(label)) materials.set(label, { name, current: 0, reference: 0 });
-      materials.get(label)[key] += impact;
-    }
+function renderStack(id, mix, position) {
+  const column = byId(id);
+  column.replaceChildren();
+  let positive = 0;
+  let negative = 0;
+  for (const { name, impact, color } of mix.contributions) {
+    if (impact === 0) continue;
+    const start = impact > 0 ? positive : negative;
+    const end = start + impact;
+    const segment = document.createElement("span");
+    segment.style.bottom = `${position(Math.min(start, end))}%`;
+    segment.style.height = `${Math.abs(position(end) - position(start))}%`;
+    segment.style.backgroundColor = color;
+    segment.title = `${name} · ${displayImpact(impact)} kg CO₂e/m³`;
+    if (impact > 0) positive = end;
+    else negative = end;
+    column.append(segment);
   }
-  return Array.from(materials.values());
 }
 
-function renderMaterialBars(current, reference) {
-  const chart = byId("material-bars");
+function materialSwatch(color) {
+  const swatch = document.createElement("span");
+  swatch.className = "swatch";
+  swatch.style.backgroundColor = color;
+  swatch.setAttribute("aria-hidden", "true");
+  return swatch;
+}
+
+function renderStacks(current, reference) {
+  const chart = byId("stacked-comparison");
   if (!chart) return;
   chart.hidden = !current.valid;
   if (chart.hidden) return;
 
-  const materials = compareMaterials(current, reference);
-  let min = 0;
-  let max = 0;
-  for (const material of materials) {
-    min = Math.min(min, material.current, material.reference);
-    max = Math.max(max, material.current, material.reference);
+  const min = Math.min(current.credits, reference.credits);
+  const max = Math.max(current.positive, reference.positive);
+  // Normalize before scaling so the span remains finite for large signed values.
+  const magnitude = Math.max(-min, max) || 1;
+  const low = min / magnitude;
+  const high = max / magnitude || (min === 0 ? 1 : 0);
+  const decade = 10 ** Math.floor(Math.log10(magnitude)) / magnitude;
+  const step = [0.2, 0.5, 1, 2, 5].map((multiple) => multiple * decade).find((candidate) => candidate >= (high - low) / 4)
+    ?? (high - low) / 4;
+  const first = Math.floor(low / step);
+  const last = Math.ceil(high / step);
+  const position = (value) => 100 * (value / magnitude / step - first) / (last - first);
+  renderStack("current-stack", current, position);
+  renderStack("reference-stack", reference, position);
+
+  const axis = byId("stacked-axis");
+  const grid = byId("stacked-grid");
+  axis.replaceChildren();
+  grid.replaceChildren();
+  for (let tick = first; tick <= last; tick++) {
+    const value = tick * step * magnitude;
+    if (!Number.isFinite(value)) continue;
+    const label = document.createElement("span");
+    const line = document.createElement("span");
+    label.textContent = displayImpact(value);
+    line.classList.toggle("zero", tick === 0);
+    label.style.bottom = line.style.bottom = `${100 * (tick - first) / (last - first)}%`;
+    axis.append(label);
+    grid.append(line);
   }
-  const scale = barScale(chart, min, max);
-  const template = byId("material-bar-row");
-  const items = materials.map((material) => {
-    const item = template.content.firstElementChild.cloneNode(true);
-    item.querySelector(".bar-material").textContent = material.name;
-    for (const mix of ["current", "reference"]) {
-      drawBar(item.querySelector(`.bar-fill.${mix}`), material[mix], scale);
-      item.querySelector(`.${mix}-value`).textContent = displayImpact(material[mix]);
-    }
-    return item;
-  });
-  byId("material-bar-rows").replaceChildren(...items);
+
+  const legend = byId("stacked-legend");
+  legend.replaceChildren();
+  const materials = new Set();
+  for (const { name, impact, color } of [...reference.contributions, ...current.contributions]) {
+    const key = materialKey(name);
+    if (impact === 0 || materials.has(key)) continue;
+    materials.add(key);
+    const item = document.createElement("li");
+    item.append(materialSwatch(color), name);
+    legend.append(item);
+  }
+  byId("stacked-credits").hidden = min === 0;
 }
 
 function renderPie(id, result, measure = "impact") {
@@ -206,18 +238,14 @@ function renderPie(id, result, measure = "impact") {
     const end = index === positiveRows.length - 1 ? 100 : cumulative;
 
     const item = document.createElement("li");
-    const swatch = document.createElement("span");
     const label = document.createElement("span");
     const shareLabel = document.createElement("span");
-    swatch.className = "swatch";
-    swatch.style.backgroundColor = color;
-    swatch.setAttribute("aria-hidden", "true");
     label.className = "material-label";
     label.textContent = name;
     shareLabel.className = "share";
     const unit = massChart ? " kg" : "";
     shareLabel.textContent = `${displayImpact(value)}${unit} · ${share < 0.001 ? "<0.1%" : percentFormat.format(share)}`;
-    item.append(swatch, label, shareLabel);
+    item.append(materialSwatch(color), label, shareLabel);
     legend.append(item);
 
     return `${color} ${start}% ${end}%`;
@@ -226,30 +254,41 @@ function renderPie(id, result, measure = "impact") {
   pie.style.backgroundImage = `conic-gradient(${stops.join(", ")})`;
 }
 
-const reference = evaluateMix(referenceMix.map((material, index) => ({ ...material, color: colors[index % colors.length] })));
+const referenceProduction = evaluateMix(referenceMix.map((material) => ({ ...material, color: referenceColors.get(materialKey(material.name)) })));
+const reference = includeTransport(referenceProduction, referenceTransportRate);
 
 function update() {
-  const current = evaluateMix(Array.from(rows.rows, readRow));
+  const mixColors = new Map(referenceColors);
+  const production = evaluateMix(Array.from(rows.rows, (row) => {
+    const material = readRow(row);
+    const key = materialKey(material.name);
+    if (!mixColors.has(key)) mixColors.set(key, colors[mixColors.size % colors.length]);
+    return { ...material, color: mixColors.get(key) };
+  }));
+  const validRate = !transportInput || (transportInput.validity.valid && Number.isFinite(transportInput.valueAsNumber));
+  if (transportInput) transportInput.setAttribute("aria-invalid", String(!validRate));
+  const rate = validRate ? (transportInput?.valueAsNumber ?? referenceTransportRate) : NaN;
+  const current = includeTransport(production, rate);
   const error = byId("input-error");
   if (error.hidden !== current.valid) {
     error.hidden = current.valid;
-    error.textContent = current.valid ? "" : "Enter finite quantities and impact factors. Quantities must be zero or greater.";
+    error.textContent = current.valid ? "" : "Enter finite quantities, impact factors and transport allowance. Quantities and the allowance must be zero or greater.";
   }
   const difference = current.total - reference.total;
   const relativeDifference = reference.total === 0 ? NaN : difference / Math.abs(reference.total);
   byId("current-total").textContent = current.valid ? displayImpact(current.total) : "—";
   renderIntensity("current-mass-value", current);
+  renderBreakdown("current-breakdown", current);
   byId("difference-percent").textContent = current.valid && Number.isFinite(relativeDifference) ? signedPercent.format(relativeDifference) : "—";
   byId("difference-absolute").textContent = current.valid && Number.isFinite(difference) ? `${signedFormat.format(difference)} kg CO₂e/m³` : "";
-  renderBars(current.valid ? current.total : NaN, reference.total);
-  renderMaterialBars(current, reference);
-  renderPie("current-pie", current);
-  renderPie("current-mass-pie", current, "quantity");
+  renderStacks(current, reference);
+  renderPie("current-pie", production);
+  renderPie("current-mass-pie", production, "quantity");
 }
 
 function restoreReference() {
   rows.replaceChildren();
-  nextColor = 0;
+  if (transportInput) transportInput.value = referenceTransportRate;
   referenceMix.forEach(addRow);
   update();
 }
@@ -276,17 +315,29 @@ addButton.addEventListener("click", () => {
   row.querySelector("input").focus();
 });
 byId("reset").addEventListener("click", restoreReference);
+transportInput?.addEventListener("input", update);
 
 byId("reference-total").textContent = displayImpact(reference.total);
 renderIntensity("reference-mass-value", reference);
+renderBreakdown("reference-breakdown", reference);
 const referenceRows = byId("reference-rows");
-for (const { name, quantity, factor, impact } of reference.contributions) {
+for (const [index, { name, quantity, factor, impact }] of referenceProduction.contributions.entries()) {
   const row = referenceRows.insertRow();
   for (const value of [name, impactFormat.format(quantity), factorFormat.format(factor), displayImpact(impact)]) {
     row.insertCell().textContent = value;
   }
+  const source = referenceMix[index].source;
+  const sourceCell = row.insertCell();
+  if (source) {
+    const link = document.createElement("a");
+    link.href = source.url;
+    link.textContent = source.label;
+    sourceCell.append(link);
+  } else {
+    sourceCell.textContent = "Mix worksheet";
+  }
 }
-renderPie("reference-pie", reference);
-renderPie("reference-mass-pie", reference, "quantity");
+renderPie("reference-pie", referenceProduction);
+renderPie("reference-mass-pie", referenceProduction, "quantity");
 restoreReference();
 byId("calculator").hidden = false;
