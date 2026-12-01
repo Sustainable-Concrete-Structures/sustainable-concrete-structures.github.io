@@ -1,3 +1,6 @@
+{% if page.case_finding_figures %}
+
+<div class="case-finding-figures" markdown="0">
 {% for reference in page.case_finding_figures %}
   {% assign figure_paper_slug = reference[0] %}
   {% assign figure_asset = reference[1] %}
@@ -8,6 +11,9 @@
     {% include lab_evidence_figure.html fig=result_figure doi=figure_paper.doi %}
   {% endif %}
 {% endfor %}
+</div>
+
+{% endif %}
 
 <h2 id="publications">Publications</h2>
 <ul>
