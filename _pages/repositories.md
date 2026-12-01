@@ -25,6 +25,15 @@ tool_groups:
           - [Start with two sensor layouts, "/assets/tools/sensor-placement-preview.html#layout-decision"]
           - [Bridge load-testing study, /papers/load-test-value/]
           - [Monitoring cost sensitivity, "/assets/tools/monitoring-value-of-information.html#cost-sensitivity"]
+  - title: Bridge strengthening
+    id: bridge-strengthening
+    tools:
+      - title: Assess UHPFRC intervention across a bridge network
+        id: uhpfrc-bridge-network-assessment
+        url: /tools/uhpfrc-assessment/
+        description: Compare strengthening and replacement over time. Explore the Swiss network scenarios or enter a replacement schedule to estimate carbon and cost savings.
+        references:
+          - [Swiss network study, /papers/swiss-bridge-network/]
   - title: Floor reuse
     id: floor-reuse
     tools:
@@ -40,15 +49,6 @@ tool_groups:
         references:
           - [Reclaimed-slab floor study, /papers/cut-slab-floors/]
           - ["FLO:RE prototype", /case-studies/flore/]
-  - title: Bridge strengthening
-    id: bridge-strengthening
-    tools:
-      - title: Assess UHPFRC intervention across a bridge network
-        id: uhpfrc-bridge-network-assessment
-        url: /tools/uhpfrc-assessment/
-        description: Compare strengthening and replacement over time. Explore the Swiss network scenarios or enter a replacement schedule to estimate carbon and cost savings.
-        references:
-          - [Swiss network study, /papers/swiss-bridge-network/]
 ---
 
 <style>
