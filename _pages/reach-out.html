@@ -1,0 +1,68 @@
+---
+layout: page
+title: Reach Out
+permalink: /reach-out/
+nav: true
+nav_order: 5
+description: Contact the Sustainable Concrete Structures Laboratory about research collaborations and enquiries.
+---
+
+<style>
+  .lab-contact { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; margin-top: 1.5rem; align-items: start; }
+  .lab-contact h2 { margin: 0 0 .6rem; font-size: 1.25rem; }
+  .lab-contact form:not([hidden]) { display: grid; gap: .85rem; }
+  .lab-contact label { display: grid; gap: .3rem; font-weight: 600; }
+  .lab-contact input, .lab-contact textarea { box-sizing: border-box; width: 100%; padding: .55rem .65rem; border: 1px solid var(--global-divider-color, #9eaaaa); border-radius: .3rem; background: var(--global-bg-color, white); color: var(--global-text-color, #222); font: inherit; font-weight: 400; }
+  .lab-contact textarea { min-height: 7rem; resize: vertical; }
+  .lab-contact button { justify-self: start; padding: .5rem .85rem; border: 1px solid var(--global-theme-color, #11675c); border-radius: .3rem; background: transparent; color: var(--global-text-color, #222); font: inherit; font-weight: 650; cursor: pointer; }
+  .lab-contact :is(button, input, textarea):focus-visible { outline: 2px solid var(--global-theme-color, #11675c); outline-offset: 3px; }
+  .lab-contact .contact-help { margin: 0; font-size: .9rem; }
+  .lab-contact aside { padding: 1rem; border: 1px solid var(--global-divider-color, #9eaaaa); border-radius: .4rem; overflow-wrap: anywhere; }
+  .lab-contact aside p:last-child { margin-bottom: 0; }
+  @media (max-width: 640px) { .lab-contact { grid-template-columns: 1fr; } }
+</style>
+
+<div class="lab-contact">
+  <section id="contact-compose" aria-labelledby="contact-compose-heading" hidden>
+    <h2 id="contact-compose-heading">Write a message</h2>
+    <form id="contact-form">
+      <label for="contact-subject">
+        Subject
+        <input id="contact-subject" name="subject" type="text" required />
+      </label>
+      <label for="contact-message">
+        Message
+        <textarea id="contact-message" name="message" rows="6" required></textarea>
+      </label>
+      <button type="submit" aria-describedby="contact-send-help">Open email draft</button>
+      <p class="contact-help" id="contact-send-help">Review and send the draft from your email app.</p>
+    </form>
+  </section>
+  <aside aria-labelledby="contact-email-heading">
+    <h2 id="contact-email-heading">Email the lab</h2>
+    <p>Numa Bertola<br />University of Luxembourg</p>
+    <p><a id="contact-email" href="mailto:numa.bertola@uni.lu">numa.bertola@uni.lu</a></p>
+  </aside>
+</div>
+
+<script>
+  (() => {
+    const form = document.getElementById("contact-form");
+    const subject = document.getElementById("contact-subject");
+    const message = document.getElementById("contact-message");
+    const recipient = document.getElementById("contact-email").getAttribute("href");
+
+    form.addEventListener("input", (event) => event.target.setCustomValidity(""));
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      subject.setCustomValidity(subject.value.trim() ? "" : "Enter a subject.");
+      message.setCustomValidity(message.value.trim() ? "" : "Enter a message.");
+      if (!form.reportValidity()) return;
+
+      const emailSubject = encodeURIComponent(subject.value.trim());
+      const emailBody = encodeURIComponent(message.value.trim().replace(/\r?\n/g, "\r\n"));
+      window.location.href = `${recipient}?subject=${emailSubject}&body=${emailBody}`;
+    });
+    document.getElementById("contact-compose").hidden = false;
+  })();
+</script>
