@@ -1,0 +1,18 @@
+{% assign current_case_slug = page.permalink | split: '/' | last %}
+{% assign related_cases = site.data.case_catalogue.cases[current_case_slug].related %}
+{% if related_cases %}
+
+<section aria-labelledby="related-case-studies" markdown="0">
+  <h2 id="related-case-studies">Related case studies</h2>
+  <ul>
+    {% for reference in related_cases %}
+      {% assign related_permalink = '/case-studies/' | append: reference[0] | append: '/' %}
+      {% assign related_case = site.pages | where: 'permalink', related_permalink | first %}
+      {% if related_case %}
+        <li><a href="{{ related_case.url | relative_url }}">{{ related_case.title | escape }}</a> · {{ reference[1] | escape }}</li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</section>
+
+{% endif %}

@@ -49,6 +49,7 @@ description: Regenerative infrastructure engineering for existing concrete struc
       <li><a href="{{ '/projects/ferpecle/' | relative_url }}">Ferpècle Bridge</a></li>
       <li><a href="{{ '/projects/brice/' | relative_url }}">BriCE crack-sensing coatings</a></li>
       <li><a href="{{ '/projects/measurement-system-design/' | relative_url }}">Measurement-system design and value of information</a></li>
+      <li><a href="{{ '/case-studies/' | relative_url }}?topic=monitoring">Explore monitoring case studies</a></li>
     </ul>
   </div>
   <img src="{{ '/assets/research/load-test-bridge.webp' | relative_url }}" width="620" height="348" loading="lazy" alt="Two trucks on a bridge during a load test, with survey equipment below the deck.">
@@ -62,6 +63,7 @@ description: Regenerative infrastructure engineering for existing concrete struc
       <li><a href="{{ '/projects/uhpfrc/' | relative_url }}">UHPFRC strengthening and new design</a></li>
       <li><a href="{{ '/projects/bridgen/' | relative_url }}">BRIDGEN monitoring and strengthening</a></li>
       <li><a href="{{ '/projects/matters/' | relative_url }}">MATTERS repair and service-life extension</a></li>
+      <li><a href="{{ '/case-studies/' | relative_url }}?topic=uhpfrc-strengthening">Explore UHPFRC strengthening case studies</a></li>
     </ul>
   </div>
   <img src="{{ '/assets/research/ferpecle-sensing-strengthening.webp' | relative_url }}" width="620" height="352" loading="lazy" alt="Underside of the Ferpècle Bridge with its strengthening layer and sensing line labelled.">
@@ -75,6 +77,7 @@ description: Regenerative infrastructure engineering for existing concrete struc
       <li><a href="{{ '/projects/concrete-reuse/' | relative_url }}">Concrete reuse case studies and publications</a></li>
       <li><a href="{{ '/projects/rescue/' | relative_url }}">ERC RESCUE second-life assessment and design</a></li>
       <li><a href="{{ '/case-studies/flore/' | relative_url }}">FLO:RE reclaimed floor prototype</a></li>
+      <li><a href="{{ '/case-studies/' | relative_url }}?topic=reuse">Explore reuse case studies</a></li>
     </ul>
   </div>
   <figure>

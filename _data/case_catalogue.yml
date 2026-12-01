@@ -1,0 +1,122 @@
+methods:
+  - [field-load-testing, Field load testing]
+  - [dynamic-monitoring, Vibration and acoustic sensing]
+  - [fibre-optic-sensing, Distributed fibre-optic sensing]
+  - [sensor-placement, Sensor and measurement selection]
+  - [model-updating, Structural identification and model updating]
+  - [condition-assessment, Inspection and material testing]
+  - [laboratory-testing, Prototype and laboratory testing]
+  - [life-cycle-assessment, Life-cycle assessment]
+  - [decision-analysis, Multi-criteria decision analysis]
+
+cases:
+  aiguillon:
+    methods: [laboratory-testing]
+    keywords: railway Switzerland railway bridge UHPFRC prefabrication keying joint crack digital image correlation DIC
+    related:
+      - [chaumeny, "See another precast UHPFRC bridge installed during a railway closure."]
+      - [fruttli, "Compare a short-span bridge that uses UHPFRC as a deck over timber girders."]
+  alpine-pass:
+    methods: [condition-assessment]
+    keywords: road inspection inventory risk ranking structural safety Switzerland bridge network
+    related:
+      - [girarde, "See how a single bridge was examined when the original drawings were unavailable."]
+      - [swiss-overpasses, "Compare how a project-level intervention study informs a bridge network."]
+  bukit-panjang:
+    methods: [sensor-placement, model-updating]
+    keywords: excavation soil retaining wall inclinometer Singapore geotechnical information gain EDMF
+    related:
+      - [rail-pad, "See how the same idea of selecting individual measurements applies to rail-pad force histories."]
+      - [powder-mill, "See how measurement selection changes when more than one structural model is plausible."]
+  chaumeny:
+    keywords: footbridge UHPFRC precast post-tensioning Switzerland Montreux staircase prefabrication installation
+    related:
+      - [aiguillon, "Compare the fabrication and installation sequence for a precast UHPFRC railway deck."]
+      - [fruttli, "See a different way of using UHPFRC in a new bridge deck."]
+  cret-de-lanneau:
+    methods: [field-load-testing, model-updating, condition-assessment]
+    keywords: viaduct Switzerland load test weigh in motion WIM fatigue value of information VoI
+    related:
+      - [exeter, "See how bridge measurements can change a reserve-capacity decision."]
+      - [girarde, "Compare a bridge examination that combines load testing and material investigations."]
+  cut-slab-floors:
+    methods: [life-cycle-assessment]
+    keywords: concrete reuse circular economy reclaimed slab cut design carbon LCA embodied carbon
+    related:
+      - [flore, "See a built, load-tested floor using the reclaimed-slab approach."]
+      - [reused-truss, "Compare material selection when reclaimed members come from a finite stock."]
+  exeter:
+    methods: [field-load-testing, sensor-placement, model-updating, decision-analysis]
+    keywords: Bascule United Kingdom UK hydraulic jack truck load tests MCDA SMAA PROMETHEE value of information VoI
+    related:
+      - [cret-de-lanneau, "Compare the information provided by load tests, long-term strain and traffic data."]
+      - [rockingham, "Compare algorithms for choosing gauge positions before a bridge load test."]
+  ferpecle:
+    methods: [fibre-optic-sensing, field-load-testing, model-updating, life-cycle-assessment]
+    keywords: DFOS distributed fiber optic strain crack detection strengthening Valais Switzerland truck LVDT carbon LCA
+    related:
+      - [cret-de-lanneau, "Compare what load tests and longer monitoring campaigns can reveal about a bridge."]
+      - [swiss-overpasses, "See how the carbon and cost consequences of strengthening were assessed across a network."]
+  flore:
+    methods: [laboratory-testing, life-cycle-assessment]
+    keywords: concrete reuse saw cut concrete reused steel structural reuse circular economy LCA carbon proof load test
+    related:
+      - [cut-slab-floors, "Compare design options and transport distances for similar reclaimed-slab floors."]
+      - [reused-truss, "See a design study that also starts from the properties of available reclaimed components."]
+  fruttli:
+    methods: [life-cycle-assessment]
+    keywords: Rigi Switzerland timber glulam composite UHPFRC road bridge deck carbon LCA life cycle cost LCC
+    related:
+      - [swiss-overpasses, "Compare the life-cycle impacts of UHPFRC strengthening and replacement."]
+      - [aiguillon, "See how UHPFRC was used in a railway trough with restricted clearance."]
+  galexis:
+    keywords: existing flat slab punching shear flexure factory building UHPFRC overlay Switzerland
+    related:
+      - [ferpecle, "Compare an intervention that also uses UHPFRC to change the load path of an existing structure."]
+  girarde:
+    methods: [field-load-testing, dynamic-monitoring, model-updating, condition-assessment]
+    keywords: Lausanne Switzerland bridge examination condition assessment GPR radar truck vibration
+    related:
+      - [singapore, "Compare the contribution of static and dynamic measurements to structural identification."]
+      - [alpine-pass, "See how inspections are interpreted across a whole portfolio of bridges."]
+  powder-mill:
+    methods: [field-load-testing, sensor-placement, model-updating]
+    keywords: Barre Massachusetts USA United States truck load strain gauge multi-model class optimisation optimization
+    related:
+      - [rockingham, "Compare optimisation algorithms for bridge sensor placement."]
+      - [bukit-panjang, "See how measurement selection applies to inclinometer readings during excavation."]
+  rail-pad:
+    methods: [dynamic-monitoring, sensor-placement, model-updating]
+    keywords: railway Singapore wheel flat sleeper rail pad train track force time history
+    related:
+      - [bukit-panjang, "Compare the selection of informative data points in a different type of measurement record."]
+      - [singapore, "See how dynamic data are used to identify bridge rather than track parameters."]
+  reused-truss:
+    methods: [decision-analysis]
+    keywords: steel truss stock reuse MCDA environmental impact design optimisation optimization
+    related:
+      - [flore, "See how reclaimed steel sections were used in a built floor prototype."]
+      - [exeter, "Compare a multi-criteria decision analysis for bridge measurement layouts."]
+  rockingham:
+    methods: [field-load-testing, sensor-placement, model-updating]
+    keywords: Perth Australia truck gauge greedy genetic algorithm GA PGSL optimisation optimization structural identification
+    related:
+      - [powder-mill, "Compare gauge placement across alternative structural models."]
+      - [exeter, "See how access, cost and information gain change the recommended layout."]
+  singapore:
+    methods: [field-load-testing, dynamic-monitoring, sensor-placement, model-updating]
+    keywords: Singapore flyover accelerometer modal frequency static dynamic truck vibration finite element FEM
+    related:
+      - [girarde, "Compare static and dynamic tests on a bridge whose structural details had to be inferred."]
+      - [rockingham, "See how greedy and global searches compare when selecting gauges for a static test."]
+  swiss-overpasses:
+    methods: [life-cycle-assessment]
+    keywords: motorway Switzerland bridge network UHPFRC intervention replacement LCA carbon life cycle cost LCC
+    related:
+      - [fruttli, "Compare the carbon and life-cycle costs of alternatives for a new short-span bridge."]
+      - [ferpecle, "See a field monitoring programme for a completed UHPFRC intervention."]
+  uhpfrc-curing:
+    methods: [dynamic-monitoring, laboratory-testing]
+    keywords: early age UHPFRC ultrasonic acoustic emission AE stiffness curing shrinkage embedded transducer
+    related:
+      - [aiguillon, "Compare material monitoring with an instrumented test of a full-scale structural joint."]
