@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Compare the embodied carbon of a UHPFRC mix against a fixed reference per cubic metre." />
     <title>UHPFRC mix environmental impact · Sustainable Concrete Structures Laboratory</title>
-    <link rel="stylesheet" href="styles.css?v=2" />
-    <script defer src="calculator.js?v=2"></script>
+    <link rel="stylesheet" href="styles.css?v=4" />
+    <script defer src="calculator.js?v=4"></script>
   </head>
   <body>
     <main>
@@ -22,35 +22,44 @@
       <noscript><p class="panel">Enable JavaScript to calculate the mix impact.</p></noscript>
       <div id="calculator" hidden>
         <section class="panel" aria-labelledby="comparison-title">
-          <h2 id="comparison-title">Global warming potential</h2>
+          <h2 id="comparison-title">Global warming potential with transport</h2>
           <dl class="metrics" aria-live="polite" aria-atomic="true">
             <div class="metric">
               <dt>Your mix</dt>
               <dd><strong id="current-total"></strong> <span>kg CO₂e/m³</span></dd>
               <dd><span id="current-mass-value"></span></dd>
+              <dd><span id="current-breakdown"></span></dd>
             </div>
             <div class="metric">
-              <dt>Reference mix</dt>
+              <dt>UB Standard reference</dt>
               <dd><strong id="reference-total"></strong> <span>kg CO₂e/m³</span></dd>
               <dd><span id="reference-mass-value"></span></dd>
+              <dd><span id="reference-breakdown"></span></dd>
             </div>
             <div class="metric">
               <dt>Change vs. reference</dt>
               <dd><strong id="difference-percent"></strong> <span id="difference-absolute"></span></dd>
             </div>
           </dl>
-          <div class="comparison-bars" id="comparison-bars" aria-hidden="true" hidden>
-            <div class="bar-label">Your mix</div>
-            <div class="bar-track"><span class="bar-fill current" id="current-bar"></span></div>
-            <div class="bar-label">Reference</div>
-            <div class="bar-track"><span class="bar-fill reference" id="reference-bar"></span></div>
-            <div class="bar-axis" id="bar-axis"><span id="axis-min"></span><span id="axis-zero">0</span><span id="axis-max"></span></div>
-          </div>
+          <figure class="stacked-comparison" id="stacked-comparison" hidden>
+            <figcaption>Embodied carbon by mix <span>kg CO₂e/m³</span></figcaption>
+            <div class="stacked-chart" aria-hidden="true">
+              <div id="stacked-axis" class="stacked-axis"></div>
+              <div class="stacked-columns">
+                <div id="stacked-grid" class="stacked-grid"></div>
+                <div id="current-stack" class="stacked-track"></div>
+                <div id="reference-stack" class="stacked-track"></div>
+              </div>
+              <div class="stacked-labels"><span>Your mix</span><span>Reference mix</span></div>
+            </div>
+            <ul id="stacked-legend" class="stacked-legend" aria-label="Materials in the stacked columns"></ul>
+            <p class="pie-note" id="stacked-credits" hidden>Credits extend below zero and are included in the net GWP above.</p>
+          </figure>
         </section>
 
         <section class="panel" aria-labelledby="inventory-title">
           <h2 id="inventory-title">Mix inputs</h2>
-          <p>Enter quantities per cubic metre of finished mix and a production impact factor per kilogram of material.</p>
+          <p>Enter the quantities for your own mix per cubic metre and a production impact factor per kilogram of material. For Swiss factors, see the <a href="https://www.kbob.admin.ch/fr/donnees-ecobilans-dans-la-construction">KBOB/ecobau life-cycle assessment database for construction</a>.</p>
           <p id="input-error" role="alert" hidden></p>
           <table class="inventory">
             <thead>
@@ -68,19 +77,15 @@
             <button type="button" class="primary" id="add-material">Add material</button>
             <button type="button" id="reset">Reset to reference</button>
           </div>
+          <label class="transport-control" for="transport-rate">
+            <span>Transport allowance <small>% of production GWP</small></span>
+            <input id="transport-rate" type="number" min="0" step="any" value="10" required />
+          </label>
         </section>
 
         <section class="panel" aria-labelledby="breakdown-title">
-          <h2 id="breakdown-title">Impact by material</h2>
-          <div class="material-bars" id="material-bars" hidden>
-            <p class="comparison-key">
-              <span class="current">Your mix</span>
-              <span class="reference">Reference mix</span>
-              <span class="chart-unit">kg CO₂e/m³</span>
-            </p>
-            <ul id="material-bar-rows" aria-label="Carbon contributions of both mixes by material"></ul>
-          </div>
-          <h3>Share of positive impact</h3>
+          <h2 id="breakdown-title">Production impact by material</h2>
+          <p>Contributions in kg CO₂e/m³ and shares of the positive total.</p>
           <div class="pies">
             <figure class="pie-card" id="current-pie">
               <figcaption>Your mix</figcaption>
@@ -117,8 +122,8 @@
 
         <section class="panel" aria-labelledby="method-title">
           <h2 id="method-title">Calculation and reference mix</h2>
-          <p>The calculator multiplies each quantity by its impact factor and sums the contributions. The impact per kilogram divides that total by the sum of the material quantities. The scope covers the production of the listed constituents. Mixing, delivery to site, construction, use and end of life are excluded.</p>
-          <p>The illustrative reference combines the conventional steel-fibre recipe in <a href="https://doi.org/10.3929/ethz-a-010687664">Zingg et al. (2016), Table 3</a> with generic embodied carbon factors from <a href="https://doi.org/10.3390/jcs10060308">Journal of Composites Science (2026), Table 2</a>. Use supplier-specific factors with consistent system boundaries for a project assessment.</p>
+          <p>The UB Standard reference comes from Numa Bertola’s mix worksheet. The quantities total 2,600 kg/m³. Production contributes 1,603 kg CO₂e/m³ and the worksheet adds 10% for transport, giving 1,763.3 kg CO₂e/m³ or 0.68 kg CO₂e/kg. The chart applies the transport percentage to net production GWP, with a minimum transport contribution of zero.</p>
+          <p>The cement and sand factors use Swiss averages. The calculator uses 0.7565 kg CO₂e/kg for cement and 0.003 for sand to reproduce the worksheet total from the rounded inputs. The fixed inputs below link to the sources cited in the worksheet.</p>
           <details>
             <summary>View fixed reference inputs</summary>
             <div class="reference-scroll">
@@ -129,6 +134,7 @@
                     <th scope="col">kg/m³</th>
                     <th scope="col">kg CO₂e/kg</th>
                     <th scope="col">kg CO₂e/m³</th>
+                    <th scope="col">Source</th>
                   </tr>
                 </thead>
                 <tbody id="reference-rows"></tbody>
@@ -147,15 +153,6 @@
         <td class="contribution-cell"><span data-contribution></span></td>
         <td class="remove-cell"><button type="button" data-remove>Remove</button></td>
       </tr>
-    </template>
-    <template id="material-bar-row">
-      <li class="material-bar-row">
-        <strong class="bar-material"></strong>
-        <div class="bar-track" aria-hidden="true"><span class="bar-fill current"></span></div>
-        <div class="bar-value"><span class="visually-hidden">Your mix </span><span class="current-value"></span></div>
-        <div class="bar-track" aria-hidden="true"><span class="bar-fill reference"></span></div>
-        <div class="bar-value"><span class="visually-hidden">Reference mix </span><span class="reference-value"></span></div>
-      </li>
     </template>
   </body>
 </html>
