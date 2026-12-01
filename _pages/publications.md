@@ -7,7 +7,7 @@ nav_order: 3
 description: Journal articles by Numa Bertola, including work from earlier appointments.
 ---
 
-<p><a href="https://scholar.google.com/citations?user=tbWJkVsAAAAJ">Google Scholar</a> · <a href="{{ '/research/' | relative_url }}">Browse by project or theme</a></p>
+<p><a href="https://scholar.google.com/citations?user=tbWJkVsAAAAJ">Google Scholar</a> · <a href="{{ '/research/' | relative_url }}">Funded projects</a> · <a href="{{ '/research-themes/' | relative_url }}">Research themes</a></p>
 <label for="paper-search">Search by title, author, journal or year</label><br>
 <input id="paper-search" type="search" style="width:100%;padding:.5rem" placeholder="e.g. load testing">
 <p role="status" id="result-count"></p>

@@ -1,10 +1,10 @@
 ---
 layout: page
-title: Research
+title: Projects
 permalink: /research/
 nav: true
 nav_order: 1
-description: Funded projects and research themes in concrete assessment, strengthening and reuse.
+description: Funded research projects in concrete assessment, strengthening and reuse.
 ---
 
 <style>
@@ -46,7 +46,7 @@ description: Funded projects and research themes in concrete assessment, strengt
   .lab-project-credits { margin-top: 1rem; }
 </style>
 
-<nav aria-label="Research categories"><a href="#funded-projects">Funded projects</a> · <a href="#research-themes">Research themes</a></nav>
+<p id="research-themes" class="lab-research-group"><a href="{{ '/research-themes/' | relative_url }}">Explore the laboratory’s research themes</a>.</p>
 {% assign today = site.time | date: '%Y-%m-%d' %}
 {% assign funded = site.data.lab_research.projects | where: 'research_type', 'funded' | sort: 'name' %}
 <section class="lab-research-group" aria-labelledby="funded-projects" data-project-statuses>
@@ -84,21 +84,13 @@ description: Funded projects and research themes in concrete assessment, strengt
 {% endfor %}
 </section>
 
-<section class="lab-research-group" aria-labelledby="research-themes">
-<h2 id="research-themes">Research themes</h2>
-<p>These themes bring together publications, field studies and tools across individual grants.</p>
-<ul class="lab-project-grid">
-{% assign themes = site.data.lab_research.projects | where: 'research_type', 'theme' %}
-{% for project in themes %}{% include lab_research_card.html project=project %}{% endfor %}
-</ul>
-</section>
 <script src="{{ '/assets/js/research-project-status.js' | relative_url }}" defer></script>
 
 <details class="lab-project-credits">
   <summary>Image credits</summary>
   <p>The thumbnails are cropped from the following photographs and figures.</p>
   <ul>
-    {% for project in site.data.lab_research.projects %}
+    {% for project in funded %}
       {% assign thumbnail = site.data.project_thumbnails[project.slug] %}
       {% if thumbnail %}
         {% assign source = thumbnail.source %}
