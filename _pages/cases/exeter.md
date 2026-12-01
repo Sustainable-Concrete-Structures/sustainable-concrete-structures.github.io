@@ -12,15 +12,21 @@ case_alt: "Bridge elevation and night-time truck load test on the Exeter Bascule
 case_credit: "Bertola, Proverbio and Smith · Fig. 8"
 case_source: "https://doi.org/10.3389/fbuil.2020.00065"
 case_license: "CC BY 4.0"
+case_finding_figures: [["load-test-value","/assets/papers/load-test-value-fig13.webp"],["multi-criteria-load-testing","/assets/papers/multi-criteria-load-testing-fig9.webp"]]
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
-Hydraulic jacks influence how this 17.3 m movable bridge carries traffic when closed. Researchers positioned a truck at five locations and measured strain in the steelwork and deflection at the girder. The responses helped identify the contribution of the jacks to the bridge’s stiffness.
+## Assessment
 
-**What the decision study showed.** A load test can improve estimates of stiffness while leaving uncertainty about ultimate resistance. The team compared the value of candidate sensor layouts against the decisions an owner could change after testing.
+Hydraulic jacks affect the stiffness of the 17.3 m bascule bridge when it is closed. A truck was positioned at five locations, and the team measured strain in the steelwork and vertical deflection. The analysis linked candidate sensor layouts to the serviceability and resistance decisions that the measurements might change.
+
+## Key findings
+
+- The load tests provided information on the contribution of the jacks to stiffness. Strength and nonlinear response remained important sources of uncertainty in ultimate resistance.
+- Adding measurements narrowed the range of uncertain monitoring decisions for serviceability, with little effect on the benefit–cost threshold at which testing paid off.
 
 {% include case_publications.html %}
 

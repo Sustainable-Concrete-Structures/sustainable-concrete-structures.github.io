@@ -11,15 +11,23 @@ case_image: "/assets/cases/ferpecle.webp"
 case_alt: "A static truck load test on the widened Ferpècle Bridge."
 case_credit: "Fabbricatore and Bertola · Fig. 4b"
 case_source: "https://doi.org/10.1177/14759217251384701"
+case_external: [["Information gain of distributed fiber optic sensors for concrete bridge monitoring","https://doi.org/10.1016/j.prostr.2026.08.002"]]
+case_finding_figures: [["ferpecle-dfos","/assets/papers/ferpecle-dfos-fig13.webp"],["ferpecle-static-system","/assets/papers/ferpecle-static-system-fig13.webp"]]
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
-The 35 m bridge had to accommodate a wider roadway. In 2023, an ultra-high-performance fibre-reinforced concrete (UHPFRC) intervention widened the deck from 5.3 to 7.9 m and restrained rotation at its ends. The original prestressed girders remained in service.
+## Assessment
 
-**What the measurements showed.** Distributed fibre-optic sensors recorded how strain varied along both girders during truck load tests. The profiles provided evidence that the new end restraints were effective and revealed local strain peaks that discrete deflection measurements could miss.
+In 2023, a UHPFRC intervention widened the deck from 5.3 to 7.9 m and restrained the ends of the original prestressed girders. The team then used distributed fibre-optic sensing on both girders during truck load tests in 2023, 2024 and 2025. Independent displacement transducers provided a check on the deflections inferred from the strain profiles.
+
+## Key findings
+
+- The measured strain profiles in the two-truck test were closer to the fixed-ended beam prediction. This provided a field check on whether the strengthening had achieved the intended end restraint.
+- The three-year monitoring analysis reported an average best-fit deflection discrepancy of 0.16 mm. In the 2024 two-truck test, the illustrated crack-detection procedure flagged 16 local strain peaks on girder CH2.
+- The design study estimated 42% lower life-cycle cost and 55% lower environmental impact than replacement for the alternatives it examined.
 
 {% include case_publications.html %}
 

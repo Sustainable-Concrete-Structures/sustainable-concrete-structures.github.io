@@ -22,19 +22,25 @@ case_second_alt: "Plan views and cross-sections locate the survey targets and st
 case_second_credit: "Bertola et al. · Fig. 6"
 case_second_source: "https://doi.org/10.3390/s17122904"
 case_second_license: "CC BY 4.0"
+case_finding_figures: [["multi-type-sensors","/assets/papers/multi-type-sensors-fig15.webp"],["static-dynamic-testing","/assets/papers/static-dynamic-testing-fig20.webp"]]
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
 {% include case_figure.html image=page.case_image full=page.case_full_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
-The field team measured strain, inclination and deflection under different truck arrangements. Accelerometers recorded the bridge response to vibrations. Together, the tests helped investigate girder stiffness and the restraint provided by the bearings.
+## Assessment
+
+The team instrumented the 32 m prestressed concrete span with strain gauges, inclinometers and targets for deflection measurements. Three truck positions excited different parts of the structure. Accelerometer data provided a complementary view of the bridge’s dynamic response.
 
 {% include case_figure.html image=page.installation_image alt=page.installation_alt credit=page.installation_credit source=page.installation_source %}
 
-**What the placement study showed.** Several sensors can give strong signals yet distinguish the same set of structural models. Comparing predicted responses across load cases identified alternative layouts that provided more information about the uncertain parameters.
-
 {% include case_figure.html image=page.case_second_image alt=page.case_second_alt credit=page.case_second_credit source=page.case_second_source license=page.case_second_license %}
+
+## Key findings
+
+- Ranking sensor locations across all three truck positions gave more information for a fixed number of observations than considering only a subset. Sensors with strong signals could still add little if they distinguished the same models.
+- In the dynamic placement study, five accelerometers chosen by the weighted method closely reproduced the first natural frequency obtained with the full array. The equal-weight approach required eight.
 
 {% include case_publications.html %}
 

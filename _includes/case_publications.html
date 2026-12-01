@@ -1,3 +1,12 @@
+{% for reference in page.case_finding_figures %}
+  {% assign source_paper = site.data.lab_research.papers | where: 'slug', reference[0] | first %}
+  {% assign evidence = site.data.paper_evidence[reference[0]] %}
+  {% assign fig = evidence.figures | where: 'asset', reference[1] | first %}
+  {% if source_paper and fig %}
+    {% include lab_evidence_figure.html fig=fig doi=source_paper.doi %}
+  {% endif %}
+{% endfor %}
+
 <h2 id="publications">Publications</h2>
 <ul>
 {% for slug in page.case_papers %}

@@ -13,15 +13,23 @@ case_alt: "Lifting the joined UHPFRC elements into position at the Aiguillon rai
 case_credit: "Bertola et al. · Fig. 2c"
 case_source: "https://doi.org/10.1617/s11527-022-01931-x"
 case_license: "CC BY 4.0"
+case_finding_figures: [["uhpfrc-keying-joint","/assets/papers/uhpfrc-keying-joint-fig9.webp"]]
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
-Limited access and clearance above the road constrained the depth and installation of the replacement bridge. Two precast elements were joined beside the railway so the completed span could be lifted into place.
+## Assessment
 
-**What the experiment checked.** The team tested the cast UHPFRC keying joint at full scale at EPFL to verify how it transferred load between the elements. Numa Bertola contributed to the joint design, laboratory experiment and installation checks.
+The 6.6 m railway span had to fit within tight clearance above the road and be installed during a short closure. Two precast UHPFRC elements were assembled beside the railway with a longitudinal cast-in-place keying joint. At EPFL, the team tested a full-scale transverse beam reproducing that joint. Displacement sensors and digital image correlation tracked its response up to failure.
+
+## Key findings
+
+- The joint assembly remained elastic under the service loading cycles, which reached 60 kN in the laboratory setup.
+- The measured peak resistance agreed with the analytical prediction, and the specimen continued to deform after peak load. The crack at the joint interface opened as that deformation progressed.
+
+Numa Bertola contributed to the joint design, laboratory test and installation checks.
 
 {% include case_publications.html %}
 

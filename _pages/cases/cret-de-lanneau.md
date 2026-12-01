@@ -12,14 +12,20 @@ case_alt: "Two views of the Crêt de l’Anneau Viaduct during the monitoring st
 case_credit: "Bertola, Henriques and Brühwiler · Fig. 1a–b"
 case_source: "https://doi.org/10.1007/s13349-023-00685-6"
 case_license: "CC BY 4.0"
+case_finding_figures: [["monitoring-information-gain","/assets/papers/monitoring-information-gain-fig9.webp"],["monitoring-information-value","/assets/papers/monitoring-information-value-fig16.webp"]]
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
-Comparing the value of four monitoring techniques on a 195 m composite viaduct.
+## Assessment
 
-Static load tests, continuous strain measurements, weigh-in-motion records and non-destructive tests informed different parts of the assessment. Their ranking changed depending on whether the objective was to improve the average structural verification or resolve a particular deficient check. The combined evidence revealed reserve capacity.
+The team reassessed 25 resistance, fatigue and serviceability checks for the 195 m composite viaduct. It incorporated static load tests, three years of strain records, weigh-in-motion data and non-destructive material tests, first individually and then in combination.
+
+## Key findings
+
+- The measurements answered different questions. Weigh-in-motion informed flexural checks at the supports, long-term strains informed reinforcement fatigue, and load tests helped assess slab deflection.
+- The measured outcomes raised the mean degree of compliance by 36% and brought both initially insufficient fatigue checks above the compliance threshold. The technique that ranked highest changed with the assessment objective.
 
 {% include case_publications.html %}
