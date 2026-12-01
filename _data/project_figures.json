@@ -175,6 +175,16 @@
       "source_url": "/papers/ferpecle-static-system/"
     },
     {
+      "asset": "/assets/papers/ferpecle-dfos-fig5.webp",
+      "width": 1370,
+      "height": 1251,
+      "alt": "Elevation, plan and installation photographs showing fibre-optic cables and displacement transducers.",
+      "caption": "The fibre-optic cables record strain along both girders. Displacement transducers provide independent measurements to check the deflections inferred from the strain profiles.",
+      "credit": "Fabbricatore and Bertola (2025), Fig. 5",
+      "section": "DFOS installation and data collection",
+      "source_url": "/papers/ferpecle-dfos/"
+    },
+    {
       "asset": "/assets/papers/ferpecle-dfos-fig13.webp",
       "width": 1287,
       "height": 342,

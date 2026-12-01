@@ -1,9 +1,9 @@
 {
   "projects": [
     {
-      "name": "Ferpècle",
+      "name": "Ferpècle Bridge",
       "slug": "ferpecle",
-      "description": "Ferpècle Bridge in Switzerland is a field site for testing new sensing technologies on an existing prestressed concrete bridge. The project combines distributed fibre-optic sensing, colour-changing coatings and load tests to monitor structural response and crack development.",
+      "description": "The Ferpècle Bridge in Switzerland is a full-scale test site for new bridge monitoring technologies. Repeated truck load tests and distributed fibre-optic sensing (DFOS) reveal how the strengthened bridge carries loads and where cracks open during loading.",
       "url": "https://sites.google.com/view/numabertola/monitoring",
       "links": [],
       "profile": {
@@ -13,26 +13,59 @@
             "In 2023, engineers widened the deck of this 35 m prestressed bridge from 5.3 m to 7.9 m. UHPFRC connections restrain rotation where the old girders meet the abutments, redistributing bending moments towards the supports. The design study reported a 47% increase in flexural capacity."
           ],
           [
+            "DFOS installation and data collection",
+            "Two fibre-optic cables, each about 32 m long, run along the outside webs of the prestressed girders. The cables were bonded into shallow grooves about 0.5 m above the girder soffits and protected by aluminium covers. Luna ODiSI interrogators recorded longitudinal strain at 2.6 mm intervals and 5 Hz, giving roughly 12,000 measurement points per girder. Mechanically isolated fibres provide a temperature reference. Six displacement transducers (LVDTs) and thermocouples recorded vertical movement and temperature during the July 2025 campaign."
+          ],
+          [
+            "Load-test campaigns",
+            "The team installed the fibres during the 2023 widening and carried out controlled truck load tests in 2023, 2024 and 2025. Different truck positions let the team compare the response of the two girders and check how the bridge carries load near midspan and the quarter points. The July 2025 campaign included nine static tests for the temperature study, with truck positions at midspan, quarter-span and three-quarter-span. It also collected vibration measurements from accelerometers and distributed acoustic sensing (DAS), along with terrestrial laser scans of the bridge."
+          ],
+          [
             "Checking the supports under truck loads",
-            "Fibre-optic cables on both girders recorded longitudinal strain at 2.6 mm intervals during five static load configurations. With two trucks near midspan, the measured profiles followed the fixed-ended beam prediction more closely than the simply supported prediction. Displacement transducers provided an independent check on deflections estimated from the strains."
+            "The strain profiles show how the two girders share traffic loads and how the restrained supports redistribute bending. With two trucks near midspan, the measured profiles followed the fixed-ended beam prediction more closely than the simply supported prediction. The team checked deflections estimated from the strain profiles against the LVDTs. Local strain peaks also indicate where cracks open under load. A crack map from drone photogrammetry helped corroborate their locations where the concrete surface was visible."
           ],
           [
             "Testing colour-changing coatings on the bridge",
             "In collaboration with BriCE, the team installed patches of cholesteric liquid-crystal elastomers on the bridge to assess how their colour response and durability hold up under outdoor exposure. The coatings are being developed to detect and track concrete cracks."
+          ],
+          [
+            "Collaborations",
+            "The University of Luxembourg team leads the monitoring programme. EPFL helped install the sensors and collect field data. TU Graz collaborated on the July 2025 campaign and the study of how temperature affects the measured bridge response. ETH Zürich and irmos technologies AG helped collect and process accelerometer measurements. SwissInspect contributed to the image-based survey of the bridge. The Canton of Valais road authorities supported field operations and supplied the load-test trucks."
+          ],
+          [
+            "Planned monitoring with telecom fibre",
+            "The University of Luxembourg, EPFL, TU Graz and Stanford University are planning a follow-on study to test whether an existing telecom fibre can record vehicle-induced vibrations using DAS. The study would compare those measurements with data from sensors installed on the bridge."
           ]
         ],
         "title": "New sensing technologies for bridge monitoring",
         "section_links": {
+          "DFOS installation and data collection": [
+            [
+              "DFOS methodology and instrumentation",
+              "/papers/ferpecle-dfos/"
+            ]
+          ],
+          "Load-test campaigns": [
+            [
+              "Temperature study with TU Graz (EWSHM 2026)",
+              "https://orbilu.uni.lu/bitstream/10993/68829/1/EWSHM_2026_1356.pdf"
+            ]
+          ],
           "Testing colour-changing coatings on the bridge": [
             [
               "BriCE crack-sensing coatings",
               "/projects/brice/"
             ]
+          ],
+          "Collaborations": [
+            [
+              "Field campaign and partner acknowledgements",
+              "https://www.linkedin.com/posts/numa-bertola_uhpfrc-fiberoptic-concretebridge-activity-7256593150167728128-Ztfk"
+            ]
           ]
         }
       },
       "research_type": "unfunded",
-      "research_title": "Ferpècle – New sensing technologies for bridge monitoring",
       "period": {
         "start": "2024"
       }

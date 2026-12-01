@@ -38,7 +38,7 @@ description: Department of Engineering · University of Luxembourg
     <h3>Assess existing structures</h3>
     <p>We compare strains and deflections with model predictions to understand how bridges carry loads. Sensor placement and value-of-information analysis help us choose measurements that could change an engineering decision.</p>
     <ul>
-      <li><a href="{{ '/projects/ferpecle/' | relative_url }}">Ferpècle bridge load tests</a></li>
+      <li><a href="{{ '/projects/ferpecle/' | relative_url }}">Ferpècle Bridge</a></li>
       <li><a href="{{ '/projects/brice/' | relative_url }}">BriCE crack-sensing coatings</a></li>
       <li><a href="{{ '/projects/measurement-system-design/' | relative_url }}">Sensor placement and value of information</a></li>
     </ul>

@@ -46,7 +46,7 @@ description: Regenerative infrastructure engineering for existing concrete struc
     <h2 id="examination-title">Data-informed examination of existing structures</h2>
     <p>How much capacity does an existing bridge still have? We combine load tests and measurements from distributed fibre optics and cholesteric liquid-crystal elastomer coatings with finite-element models and physics-informed machine learning. We use these data to test how well models describe the structure and to identify capacity that an initial assessment may overlook. Sensor placement and value-of-information analysis help determine which measurements can change a decision.</p>
     <ul>
-      <li><a href="{{ '/projects/ferpecle/' | relative_url }}">Ferpècle bridge monitoring and load testing</a></li>
+      <li><a href="{{ '/projects/ferpecle/' | relative_url }}">Ferpècle Bridge</a></li>
       <li><a href="{{ '/projects/brice/' | relative_url }}">BriCE crack-sensing coatings</a></li>
       <li><a href="{{ '/projects/measurement-system-design/' | relative_url }}">Measurement-system design and value of information</a></li>
     </ul>
