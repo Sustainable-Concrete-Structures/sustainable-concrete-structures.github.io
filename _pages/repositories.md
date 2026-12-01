@@ -25,7 +25,7 @@ tool_groups:
           - [Start with two sensor layouts, "/assets/tools/sensor-placement-preview.html#layout-decision"]
           - [Bridge load-testing study, /papers/load-test-value/]
           - [Monitoring cost sensitivity, "/assets/tools/monitoring-value-of-information.html#cost-sensitivity"]
-  - title: Regenerative strengthening of concrete bridges
+  - title: Regenerative strengthening of concrete bridges with UHPFRC
     id: bridge-strengthening
     tools:
       - title: Assess UHPFRC intervention across a bridge network
@@ -60,9 +60,6 @@ tool_groups:
 .lab-tools-grid p { margin:0 0 .8rem; }
 .lab-tools-grid footer { margin-top:auto; font-size:.88rem; }
 .lab-tools-grid a { overflow-wrap:anywhere; }
-.lab-tools-inline { margin-top:1rem; }
-.lab-tools-inline > summary { cursor:pointer; width:fit-content; font-weight:600; }
-.lab-tools-inline[open] > summary { margin-bottom:1rem; }
 </style>
 
 <nav class="lab-tools-topics" aria-label="Tool categories">
@@ -83,12 +80,6 @@ tool_groups:
     </article>
   {% endfor %}
   </div>
-  {% if group.id == 'bridge-strengthening' %}
-  <details id="uhpfrc-inline" class="lab-tools-inline" open>
-    <summary>UHPFRC network calculator</summary>
-    {% include uhpfrc_calculator.html %}
-  </details>
-  {% endif %}
 </section>
 {% endfor %}
 
