@@ -5,6 +5,12 @@
       "cases": ["ferpecle"]
     }
   ],
+  "concrete-reuse": [
+    {
+      "heading": "Reclaimed concrete floors",
+      "cases": ["cut-slab-floors", "flore"]
+    }
+  ],
   "flore": [
     {
       "heading": "Floor designs and full-scale prototype",

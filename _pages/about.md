@@ -55,7 +55,7 @@ description: Department of Engineering · University of Luxembourg
   </article>
   <article>
     <img src="{{ '/assets/research/slab-installation.webp' | relative_url }}" width="620" height="413" loading="lazy" alt="Two workers in high-visibility clothing guide a slab hanging from four chains at a deconstruction site.">
-    <h3>Reuse structural elements</h3>
+    <h3><a href="{{ '/projects/concrete-reuse/' | relative_url }}">Concrete reuse</a></h3>
     <p>A saw-cut floor slab, a recovered girder and a railway sleeper each bring a different loading history into their next use. We study what to measure before recovery and how to verify strength and durability for a second service life.</p>
     <ul>
       <li><a href="{{ '/projects/rescue/' | relative_url }}">ERC RESCUE and second-life design</a></li>

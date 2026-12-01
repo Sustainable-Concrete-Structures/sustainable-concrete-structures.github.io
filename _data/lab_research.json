@@ -48,6 +48,50 @@
       "research_title": "UHPFRC strengthening and new design"
     },
     {
+      "name": "Concrete reuse",
+      "slug": "concrete-reuse",
+      "description": "We study how to recover concrete slabs, walls and beams from existing structures, assess their strength and durability, and design with them for a second service life.",
+      "url": "",
+      "links": [],
+      "profile": {
+        "sections": [
+          [
+            "Recovering concrete for new floors",
+            "The FLO:RE prototype combined slabs cut from a donor building with reclaimed steel girders. We study how the available elements, the new span and transport distances affect floor design and embodied carbon."
+          ],
+          [
+            "Assessing and designing for a second service life",
+            "ERC RESCUE will investigate what engineers can measure before deconstruction and how cutting and prior exposure affect reinforcement anchorage, load-bearing capacity and durability. The project will use these results to develop performance-based design guidance for recovered elements."
+          ],
+          [
+            "Carbon uptake and durability",
+            "NEXUS investigates how much CO₂ recovered concrete can absorb and how carbonation affects its durability in a second use."
+          ]
+        ],
+        "section_links": {
+          "Recovering concrete for new floors": [
+            [
+              "FLO:RE floor design and full-scale testing",
+              "/projects/flore/"
+            ]
+          ],
+          "Assessing and designing for a second service life": [
+            [
+              "ERC RESCUE research programme",
+              "/projects/rescue/"
+            ]
+          ],
+          "Carbon uptake and durability": [
+            [
+              "NEXUS carbon uptake and durability research",
+              "/projects/nexus/"
+            ]
+          ]
+        }
+      },
+      "research_type": "theme"
+    },
+    {
       "name": "FLO:RE",
       "slug": "flore",
       "description": "A 30 m² office-floor prototype combines saw-cut concrete slabs and reclaimed steel. The EPFL calculator explores floor layouts and embodied carbon for different donor structures.",
@@ -863,7 +907,8 @@
       "slug": "flore-prototype",
       "kind": "Journal paper",
       "projects": [
-        "flore"
+        "flore",
+        "concrete-reuse"
       ],
       "background": [
         "rescue"
@@ -982,7 +1027,8 @@
       "slug": "cut-slab-floors",
       "kind": "Journal paper",
       "projects": [
-        "flore"
+        "flore",
+        "concrete-reuse"
       ],
       "background": [
         "rescue"
