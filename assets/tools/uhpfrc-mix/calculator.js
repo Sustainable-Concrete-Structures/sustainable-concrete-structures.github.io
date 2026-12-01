@@ -73,7 +73,7 @@ function renderIntensity(id, mix) {
   if (!output) return;
   const intensity = mix.valid && mix.massValid && mix.mass > 0 ? mix.total / mix.mass : NaN;
   const formatter = intensity !== 0 && (Math.abs(intensity) < 0.005 || Math.abs(intensity) >= 1e9) ? scientificFormat : intensityFormat;
-  output.textContent = `${Number.isFinite(intensity) ? formatter.format(intensity) : "—"} kg CO₂e/kg`;
+  output.textContent = Number.isFinite(intensity) ? formatter.format(intensity) : "—";
 }
 
 function renderBreakdown(id, mix) {
