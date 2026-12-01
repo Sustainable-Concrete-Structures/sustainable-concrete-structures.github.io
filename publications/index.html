@@ -26,7 +26,7 @@
   input.addEventListener('input', filter);
   filter();
 })();
-</script> <h2 id="recent-journal-articles-by-group-members">Recent journal articles by group members</h2> <p>This list looks up the latest journal articles indexed under the ORCID IDs on the People page. It can include work from earlier appointments.</p> <div id="member-works"> <a data-member-orcid="0000-0002-4151-3123" href="https://orcid.org/0000-0002-4151-3123" rel="external nofollow noopener" target="_blank">Numa Bertola</a><br> <a data-member-orcid="0009-0003-2198-6868" href="https://orcid.org/0009-0003-2198-6868" rel="external nofollow noopener" target="_blank">Francesco Fabbricatore</a><br> <button id="refresh-works" type="button">Load recent publications</button> <p role="status" id="works-status"></p> <div id="recent-works"></div> </div> <script>
+</script> <h2 id="recent-journal-articles-by-group-members">Recent journal articles by group members</h2> <p>This list looks up the latest journal articles indexed under the ORCID IDs on the People page. It can include work from earlier appointments.</p> <div id="member-works"> <button id="refresh-works" type="button">Load recent publications</button> <p role="status" id="works-status"></p> <div id="recent-works"></div> </div> <script>
 (() => {
   const button = document.getElementById('refresh-works');
   const list = document.getElementById('recent-works');
