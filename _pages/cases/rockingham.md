@@ -7,6 +7,7 @@ case_order: 7
 case_summary: "Checking a sensor-placement prediction against what the instruments actually revealed."
 case_groups: ["Monitoring"]
 case_papers: ["validate-sensor-placement"]
+case_external: [["A comparison of greedy and global searches for measurement-system design in bridge load testing","https://sbenrc.com.au/wp-content/uploads/2021/11/A-comparison-of-greedy-and-global-serches-for-measurement-system-design-in-bridge-load-testing.pdf"]]
 case_image: "/assets/cases/rockingham.webp"
 case_alt: "The instrumented cross-sections and sensor positions used during the Rockingham Bridge load test."
 case_credit: "Bertola, Costa and Smith · Fig. 2c"
@@ -41,6 +42,16 @@ The parametric bridge model treated the concrete Young’s moduli of the precast
 <div class="case-method-figures" markdown="0">
 {% include case_figure.html image="/assets/cases/details/rockingham-trucks-fem.jpg" alt="Trucks positioned for the static load test and the ANSYS model with sensor locations. The later validation analysis used a subset of the installed gauges." source="https://sbenrc.com.au/wp-content/uploads/2021/11/A-comparison-of-greedy-and-global-serches-for-measurement-system-design-in-bridge-load-testing.pdf#page=6" credit="Bertola et al. · Fig. 2" license="CC BY 4.0" %}
 </div>
+
+## Sensor placement algorithm comparison
+
+The optimisation study compared sequential greedy search, a genetic algorithm (GA) and Probabilistic Global Search Lausanne (PGSL). It ranked candidate strain-gauge layouts by joint entropy, a measure of expected information gain, and compared the results with the layout selected by the field engineers.
+
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/rockingham-optimisation-comparison.jpg" alt="Joint entropy versus sensor count for greedy search, PGSL, the genetic algorithm and the engineers’ layout. The right panel enlarges the range up to 17 sensors." source="https://sbenrc.com.au/wp-content/uploads/2021/11/A-comparison-of-greedy-and-global-serches-for-measurement-system-design-in-bridge-load-testing.pdf#page=7" credit="Bertola and Smith · Fig. 3" license="CC BY 4.0" %}
+</div>
+
+At **two and four sensors**, the global searches found layouts with slightly higher joint entropy than the greedy search. At **six, ten and sixteen sensors**, the greedy search gave higher joint entropy under the study’s computational budget. The global searches still offered several similarly informative layouts, giving engineers alternatives when on-site access constrained gauge placement.
 
 ## Key findings
 

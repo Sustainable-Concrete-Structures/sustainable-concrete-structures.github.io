@@ -23,6 +23,19 @@ case_finding_figures: [["flore-prototype","/assets/papers/flore-prototype-fig10.
 
 The 30 m² full-scale office floor combined concrete pieces cut from a donor building with reclaimed steel profiles. Material tests informed the design, and the completed floor was load-tested. The team dismantled it, reassembled it and dismantled it again to check whether the components could be recovered a second time.
 
+## From donor buildings to the assembled floor
+
+The concrete slabs and steel beams came from two different donor buildings. The team saw-cut and drilled the slabs, trimmed and prepared the steel sections, then bolted the reclaimed elements together in the prototype.
+
+<div class="case-method-figures" markdown="0">
+<figure style="margin:1rem 0 1.5rem">
+  <a href="{{ '/assets/cases/details/flore-sourcing-and-assembly.jpg' | relative_url }}" aria-label="Enlarge the FLO:RE sourcing and assembly figure">
+    <img src="{{ '/assets/cases/details/flore-sourcing-and-assembly.jpg' | relative_url }}" alt="Three illustrated sequences show concrete slab extraction and preparation, steel profile recovery and preparation, and the bolted assembly of the FLO:RE floor." width="1221" height="1387" loading="lazy" style="display:block;width:100%;height:auto">
+  </a>
+  <figcaption>From saw-cutting and salvaging the structural elements to bolting them together in the FLO:RE prototype. <a href="https://doi.org/10.1007/s44150-025-00138-2">Küpfer et al. · Fig. 7</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+</figure>
+</div>
+
 ## Key findings
 
 - Visual inspections after disassembly found no damage to the reclaimed elements.

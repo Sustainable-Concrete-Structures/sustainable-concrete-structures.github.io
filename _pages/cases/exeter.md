@@ -12,7 +12,7 @@ case_alt: "Bridge elevation and night-time truck load test on the Exeter Bascule
 case_credit: "Bertola, Proverbio and Smith · Fig. 8"
 case_source: "https://doi.org/10.3389/fbuil.2020.00065"
 case_license: "CC BY 4.0"
-case_finding_figures: [["load-test-value","/assets/papers/load-test-value-fig13.webp"],["multi-criteria-load-testing","/assets/papers/multi-criteria-load-testing-fig9.webp"]]
+case_finding_figures: [["load-test-value","/assets/papers/load-test-value-fig13.webp"]]
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
@@ -42,6 +42,32 @@ Five static truck-loading configurations tested the bridge in its closed positio
 ### Model and interpretation
 
 A parametric finite-element model varied the equivalent stiffness of the aluminium deck, the rotational stiffness of the north-bank hinges and the axial stiffness of the hydraulic jacks. The jack stiffness controlled the amount of additional restraint at their connection points. Predicted responses were compared across the possible sensor layouts to assess which measurements could change serviceability or resistance decisions.
+
+## Recommended sensor layouts
+
+The multi-criteria decision analysis (MCDA) first ranked candidate sensors by joint entropy. It then used SMAA–PROMETHEE to compare layouts by expected information gain, monitoring cost, installation effort, outlier detection and robustness to sensor failure. The trade-off curves show why the choice depends on priorities. Information gain rose rapidly at first and then levelled off as more sensors were added, while costs continued to rise.
+
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/exeter-mcda-tradeoff.jpg" alt="Expected joint entropy and monitoring cost versus sensor count for five static load tests with sensor locations outside the area over the river." source="https://doi.org/10.1016/j.aei.2019.01.004" credit="Bertola et al. · Fig. 10" %}
+</div>
+
+All five preference settings retained the **five truck-load positions** and placed sensors away from the area over the river. Extra load positions added information at relatively little cost, whereas installing sensors over the river added expense for a small information gain.
+
+| Setting | Asset manager’s priority | Recommended sensors |
+| --- | --- | ---: |
+| 1 | Equal weight across criteria | 6 |
+| 2 | Information gain, with specified weight ranges | 11 |
+| 3 | Information gain, with criteria ranked by importance | 12 |
+| 4 | Low cost, with specified weight ranges | 4 |
+| 5 | Low cost, with criteria ranked by importance | 3 |
+
+Most recommended gauges lay between the north-bank bearing devices and the hydraulic jack, where the strains informed the uncertain support stiffnesses. The deflection target was selected only in the two layouts that prioritised information gain.
+
+<div class="case-method-figures" markdown="0">
+{% assign exeter_mcda = site.data.paper_evidence['multi-criteria-load-testing'] %}
+{% assign exeter_choices = exeter_mcda.figures | where: 'label', 'Figure 9' | first %}
+{% include lab_evidence_figure.html fig=exeter_choices doi="10.1016/j.aei.2019.01.004" %}
+</div>
 
 ## Key findings
 

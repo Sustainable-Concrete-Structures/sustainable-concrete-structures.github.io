@@ -22,7 +22,7 @@ case_second_alt: "Plan views and cross-sections locate the survey targets and st
 case_second_credit: "Bertola et al. · Fig. 6"
 case_second_source: "https://doi.org/10.3390/s17122904"
 case_second_license: "CC BY 4.0"
-case_finding_figures: [["multi-type-sensors","/assets/papers/multi-type-sensors-fig15.webp"],["static-dynamic-testing","/assets/papers/static-dynamic-testing-fig20.webp"]]
+case_finding_figures: [["multi-type-sensors","/assets/papers/multi-type-sensors-fig15.webp"]]
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
@@ -61,7 +61,13 @@ Parametric finite-element models represented the deck, four prestressed girders 
 ## Key findings
 
 - Ranking sensor locations across all three truck positions gave more information for a fixed number of observations than considering only a subset. Sensors with strong signals could still add little if they distinguished the same models.
-- In the dynamic placement study, five accelerometers chosen by the weighted method closely reproduced the first natural frequency obtained with the full array. The equal-weight approach required eight.
+- **Static measurements alone.** Truck-load deflections and inclinations narrowed the ranges for concrete stiffness and bearing rotational stiffness.
+- **Dynamic measurements alone.** Natural frequencies narrowed the ranges for concrete stiffness and density.
+- **Both together.** The combined data narrowed all four parameter ranges, including longitudinal bearing stiffness, which either test alone constrained weakly.
+
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/singapore-static-dynamic-comparison.jpg" alt="Parallel-coordinate plot of the four parameter ranges retained with static data alone (purple), dynamic data alone (green) and both together (red)." source="https://doi.org/10.1016/j.jsv.2019.114953" credit="Bertola and Smith · Fig. 19" %}
+</div>
 
 {% include case_publications.html %}
 
