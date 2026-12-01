@@ -7,7 +7,7 @@ nav: true
 nav_order: 2
 description: Plan bridge measurements, compare strengthening scenarios and estimate the embodied carbon of floor reuse.
 tool_groups:
-  - title: Monitoring and assessment
+  - title: Data-informed examination of existing structures
     id: monitoring
     tools:
       - title: Rank candidate sensor locations
@@ -25,7 +25,7 @@ tool_groups:
           - [Start with two sensor layouts, "/assets/tools/sensor-placement-preview.html#layout-decision"]
           - [Bridge load-testing study, /papers/load-test-value/]
           - [Monitoring cost sensitivity, "/assets/tools/monitoring-value-of-information.html#cost-sensitivity"]
-  - title: Bridge strengthening
+  - title: Regenerative strengthening of concrete bridges
     id: bridge-strengthening
     tools:
       - title: Assess UHPFRC intervention across a bridge network
@@ -34,7 +34,7 @@ tool_groups:
         description: Compare strengthening and replacement over time. Explore the Swiss network scenarios or enter a replacement schedule to estimate carbon and cost savings.
         references:
           - [Swiss network study, /papers/swiss-bridge-network/]
-  - title: Floor reuse
+  - title: Concrete reuse
     id: floor-reuse
     tools:
       - title: Explore reclaimed-slab floor designs at EPFL
