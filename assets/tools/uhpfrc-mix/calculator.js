@@ -79,7 +79,7 @@ function renderIntensity(id, mix) {
 function renderBreakdown(id, mix) {
   const output = byId(id);
   if (!output) return;
-  output.textContent = mix.valid ? `Production ${displayImpact(mix.production)} + transport ${displayImpact(mix.transport)} kg CO₂e/m³` : "";
+  output.textContent = mix.valid ? `Production ${displayImpact(mix.production)} + transport ${displayImpact(mix.transport)} kg\u00a0CO₂e/m³` : "";
 }
 
 function materialLabel(row) {
