@@ -98,7 +98,7 @@
     download('EDMF-results.zip',T.archive({'candidate-models.csv':csv(a),'model-classification.csv':csv(b),'thresholds-and-falsification.csv':csv(d),'predicted-observed.csv':csv(h),'identified-parameters.csv':csv(p),'run-settings.json':JSON.stringify({models:r.n,candidateModels:r.candidateCount,confidence:r.confidence,sidakCount:r.sidak,scenario:r.scenario,seconds:r.timing},null,2)}));
   }
   function comparisonHost(prefix){return {indH:el(prefix+'-ind-h'),indF:el(prefix+'-ind-f'),joint:el(prefix+'-joint'),fals:el(prefix+'-fals')};}
-  const bench=globalThis.EDMFBenchmarks?.cases||[],validation=globalThis.EDMFBenchmarks?.validation||[];
+  const bench=globalThis.EDMFBenchmarks?.cases||[],historical=globalThis.EDMFBenchmarks?.validation||[],additional=globalThis.EDMFBenchmarks?.additionalValidation||[],validation=[...historical,...additional];
   function renderBenchmark(){
     const b=bench.find(c=>c.id===el('benchmark-select').value);
     if(!b)return;
@@ -131,10 +131,16 @@
   opts(el('benchmark-select'),bench.map(b=>({label:b.name,value:b.id})));el('benchmark-select').addEventListener('change',renderBenchmark);el('bench-param-select').addEventListener('change',renderBenchmarkParam);renderBenchmark();
   opts(el('validation-select'),validation.map(b=>({label:b.name,value:b.id})));el('validation-select').addEventListener('change',renderValidation);renderValidation();
   function legend(id,items){el(id).replaceChildren(...items.map(item=>{const span=tag('span'),swatch=tag('i');swatch.style.background=item.color;span.append(swatch,document.createTextNode(item.name.replace(' · 2020 comparison','')));return span;}));}
-  if(validation.length){
-    const s=H.scatter(el('val-scatter'),validation);legend('val-scatter-legend',s.legend);setText('scatter-note','Normalized by each configuration’s maximum individual value; '+s.n+' points'+(s.r2===null?'':', recomputed regression R² = '+fmt(s.r2,3))+'. The dashed line is equality. The 2020 paper reported R² = 0.867; the current regression uses all 21 individual points, including three coincident zero-information points.');
-    const g=globalThis.EDMFBenchmarks?.newInfo||[],m=H.scatter(el('new-info-scatter'),g,{title:'New information metric: predicted versus observed',xLabel:'Predicted new information (N entropy)',yLabel:'Observed new information (N fals)'});
-    legend('new-info-legend',m.legend);setText('new-info-note','Reconstructed '+m.n+' points · R² = '+fmt(m.r2,3)+' (published: 0.984). The regression uses the recovered plotted sequence for each configuration; Exeter’s reconstructed observed sequence differs in order from its predicted sequence.');
+  function renderValidationScatters(){
+    const original=el('validation-scope').value==='original',groups=original?historical:validation;
+    if(!groups.length)return;
+    const s=H.scatter(el('val-scatter'),groups);legend('val-scatter-legend',s.legend);
+    setText('scatter-note','Each bridge is normalized by its maximum individual entropy and falsification. '+groups.length+' bridges · '+s.n+' points. Solid: least-squares fit through (0, 0). Dashed: equality. Centered R² = '+fmt(s.r2,3)+'. '+(original?'The 2020 paper reported R² = 0.867 for its original unconstrained regression.':'Expanded validation combines the three 2020 reconstructions with Girarde, Crêt de l’Anneau and the Slovenian bridge, using matched pre-test and field-data ensembles.'));
+    const originalNew=globalThis.EDMFBenchmarks?.newInfo||[],g=original?originalNew:[...originalNew,...additional.map(H.newInfoForCase)];
+    const m=H.scatter(el('new-info-scatter'),g,{title:'New information metric: predicted versus observed',xLabel:'Predicted new information (N entropy)',yLabel:'Observed new information (N fals)'});
+    legend('new-info-legend',m.legend);setText('new-info-note',g.length+' bridges · '+m.n+' points · origin-constrained fit (centered R² = '+fmt(m.r2,3)+'). '+(original?'The published unconstrained fit gave R² = 0.984.':'The expanded dataset uses Eq. (7) on the same predicted hierarchy for the three added bridges.')+' Exeter’s historical observed sequence differs in order from its predicted sequence.');
   }
+  el('validation-scope').addEventListener('change',renderValidationScatters);
+  renderValidationScatters();
   welcome();
 })();

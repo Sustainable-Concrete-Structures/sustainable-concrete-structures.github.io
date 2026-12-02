@@ -23,10 +23,11 @@ tool_groups:
       - title: Error-domain model falsification (EDMF)
         id: error-domain-model-falsification
         url: /assets/tools/edmf/
-        description: Identify model instances compatible with field measurements, uncertainty thresholds and multiple load tests. Explore archived bridge case studies, parameter identification and the reconstructed 2020 predicted-information versus observed-falsification figures.
+        description: Identify model instances compatible with field measurements, uncertainty thresholds and multiple load tests. Explore archived bridge case studies, parameter identification and the original 2020 and expanded six-bridge predicted-information versus observed-falsification figures.
         references:
+          - [Excel input template, /assets/tools/edmf/EDMF-template.xlsx]
           - [Archived EDMF results, "/assets/tools/edmf/#case-studies"]
-          - [2020 validation figures, "/assets/tools/edmf/#validation-2020"]
+          - [Six-bridge field validation, "/assets/tools/edmf/#validation-2020"]
           - [Validation of sensor placement, /papers/validate-sensor-placement/]
           - [Source code and verification notes, "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/assets/tools/edmf"]
       - title: Compare the value of monitoring plans

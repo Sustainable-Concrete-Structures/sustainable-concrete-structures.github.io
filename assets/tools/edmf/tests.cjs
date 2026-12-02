@@ -40,3 +40,26 @@ test('archival summaries and Eq 7 reproduction',()=>{
  const points=b.newInfo.flatMap(c=>c.channels.map(x=>[x.entropy,x.falsified])),n=points.length,mx=points.reduce((s,p)=>s+p[0],0)/n,my=points.reduce((s,p)=>s+p[1],0)/n,xx=points.reduce((s,p)=>s+(p[0]-mx)**2,0),yy=points.reduce((s,p)=>s+(p[1]-my)**2,0),xy=points.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0);
  assert.ok(Math.abs(xy**2/(xx*yy)-.984)<.001);
 });
+
+test('editable Excel template imports and runs',async()=>{
+ const fs=require('node:fs'),path=require('node:path'),bytes=fs.readFileSync(path.join(__dirname,'EDMF-template.xlsx'));
+ const study=await I.load([{name:'EDMF-template.xlsx',size:bytes.length,arrayBuffer:async()=>bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)}]);
+ const r=C.analyse(I.resolve(study,'default'),{confidence:.95,samples:1000000,seed:2026});
+ assert.equal(r.n,9);assert.equal(r.fit,2);assert.equal(r.candidateCount,2);assert.equal(r.channels[2].use,'holdout');assert.equal(r.channels[2].compatible,1);assert.equal(r.parameters.length,2);
+});
+test('validation regression through origin and six matched bridges',()=>{
+ require('./benchmarks.js');require('./charts.js');const b=globalThis.EDMFBenchmarks,H=globalThis.EDMFCharts;
+ const normalized=groups=>groups.flatMap(g=>{const mx=Math.max(...g.channels.map(c=>c.entropy)),my=Math.max(...g.channels.map(c=>c.falsified));return g.channels.map(c=>({x:c.entropy/mx,y:c.falsified/my}))});
+ const fit=H.fitThroughOrigin([{x:0,y:0},{x:1,y:2},{x:2,y:4}]);assert.equal(fit.slope,2);assert.equal(fit.r2,1);
+ for(const c of b.additionalValidation){
+   const original=b.cases.find(a=>a.id===c.id);assert.equal(c.comparison.at(-1).falsified,c.n-original.cms);
+   for(const ch of c.channels)assert.equal(ch.falsified,original.channels.find(a=>a.label===ch.label).falsified);
+   const newInfo=H.newInfoForCase(c);assert.equal(newInfo.channels[0].entropy,1);assert.equal(newInfo.channels[0].falsified,1);
+   assert.ok(newInfo.channels.every(ch=>ch.entropy>=0&&ch.entropy<=1.000001&&ch.falsified>=0&&ch.falsified<=1.000001));
+ }
+ const all=[...b.validation,...b.additionalValidation],metrics=[...b.newInfo,...b.additionalValidation.map(H.newInfoForCase)];
+ assert.equal(all.length,6);assert.equal(metrics.length,6);
+ const individual=H.fitThroughOrigin(normalized(all)),configuration=H.fitThroughOrigin(normalized(metrics));
+ assert.equal(individual.n,47);assert.ok(Math.abs(individual.slope-.8781875764)<1e-9);assert.ok(Math.abs(individual.r2-.6550706785)<1e-9);
+ assert.equal(configuration.n,41);assert.ok(Math.abs(configuration.slope-.9118090139)<1e-9);assert.ok(Math.abs(configuration.r2-.889935956)<1e-9);
+});

@@ -45,6 +45,29 @@
     lineChart(host.joint,[0,...steps.map(c=>c.entropy)],{title:'Predicted joint entropy',yTitle:'Joint entropy [bits]',max:Math.log2(n)||1,labels,color:C.teal});
     lineChart(host.fals,[0,...steps.map(c=>100*c.falsified/n)],{title:'Observed cumulative falsification',yTitle:'Falsified [%]',max:100,labels:steps.map(c=>c.obsLabel||c.label),color:C.amber});
   }
+  /** Least-squares fit with intercept fixed at zero. Centered R² uses the mean-y baseline. */
+  function fitThroughOrigin(points){
+    const n=points.length,xx=points.reduce((a,p)=>a+p.x*p.x,0),xy=points.reduce((a,p)=>a+p.x*p.y,0);
+    if(!n||!xx)return {n,slope:null,r2:null};
+    const slope=xy/xx,meanY=points.reduce((a,p)=>a+p.y,0)/n;
+    const sse=points.reduce((a,p)=>a+(p.y-slope*p.x)**2,0),sst=points.reduce((a,p)=>a+(p.y-meanY)**2,0);
+    return {n,slope,r2:sst>0?1-sse/sst:null};
+  }
+  /** Equation (7) on the same predicted hierarchical order for both series. */
+  function newInfoForCase(c){
+    const byLabel=new Map(c.channels.map(ch=>[ch.label,ch])),channels=[];
+    let prevH=0,prevF=0;
+    c.comparison.forEach((s,i)=>{
+      const ch=byLabel.get(s.label);
+      if(ch&&ch.entropy>0&&ch.falsified>0){
+        const entropy=i===0?1:Math.max(0,(s.entropy-prevH)/ch.entropy*prevH/Math.log2(c.n));
+        const falsified=i===0?1:Math.max(0,(s.falsified-prevF)/ch.falsified*prevF/(c.n-1));
+        channels.push({label:'Step '+(i+1)+' · '+s.label,entropy,falsified});
+      }
+      prevH=s.entropy;prevF=s.falsified;
+    });
+    return {name:c.name,channels};
+  }
   function scatter(el,groups,{title='Normalized predicted vs observed individual information gain',xLabel='Normalized predicted information entropy',yLabel='Normalized observed falsification'}={}){
     const palette=[C.teal,C.amber,C.blue,'#7f6996','#516f49','#9d5663'],w=640,h=405,l=64,r=20,t=35,b=62,s=svg(el,w,h,title);
     let points=[];
@@ -52,11 +75,15 @@
     const x=v=>l+(w-l-r)*v,y=v=>h-b-(h-t-b)*v;
     for(let i=0;i<=5;i++){let v=i/5;line(s,x(v),t,x(v),h-b);line(s,l,y(v),w-r,y(v));txt(s,l-10,y(v)+4,fmt(v,1),{'text-anchor':'end'});txt(s,x(v),h-b+19,fmt(v,1),{'text-anchor':'middle'});}
     line(s,x(0),y(0),x(1),y(1),{stroke:C.gray,'stroke-width':2,'stroke-dasharray':'6 4'});
-    const n=points.length,mx=n?points.reduce((a,z)=>a+z.x,0)/n:0,my=n?points.reduce((a,z)=>a+z.y,0)/n:0,xx=points.reduce((a,z)=>a+(z.x-mx)**2,0),yy=points.reduce((a,z)=>a+(z.y-my)**2,0),xy=points.reduce((a,z)=>a+(z.x-mx)*(z.y-my),0);
-    let r2=null;if(xx&&yy){const slope=xy/xx,intercept=my-slope*mx;r2=xy*xy/(xx*yy);const x0=slope?Math.max(0,Math.min(1,-intercept/slope)):0,x1=slope?Math.max(0,Math.min(1,(1-intercept)/slope)):1;
-      line(s,x(Math.min(x0,x1)),y(Math.max(0,Math.min(1,intercept+slope*Math.min(x0,x1)))),x(Math.max(x0,x1)),y(Math.max(0,Math.min(1,intercept+slope*Math.max(x0,x1)))),{stroke:C.ink,'stroke-width':2});txt(s,l,t-12,'Linear fit · R² = '+fmt(r2,3)+' · '+n+' points',{fill:C.ink,'font-weight':650});}
+    const fit=fitThroughOrigin(points),{n,slope,r2}=fit;
+    if(slope!==null){
+      const end=slope>1?1/slope:1;
+      const fitLine=node('line',{x1:x(0),y1:y(0),x2:x(end),y2:y(slope*end),stroke:C.ink,'stroke-width':2.4});
+      fitLine.append(node('title',{},'Origin-constrained linear fit: y = '+fmt(slope,4)+' x'));s.append(fitLine);
+      txt(s,l,t-12,'y = '+fmt(slope,3)+' x · R² (centered) = '+(r2===null?'—':fmt(r2,3))+' · '+n+' points',{fill:C.ink,'font-weight':650});
+    }
     points.forEach(p=>{const c=node('circle',{cx:x(p.x),cy:y(p.y),r:4.6,fill:p.color,stroke:'#fff','stroke-width':1,opacity:.88,tabindex:0});c.append(node('title',{},p.name+' · Ĥ '+fmt(p.x,3)+' · F̂ '+fmt(p.y,3)));s.append(c);});
-    txt(s,l+(w-l-r)/2,h-12,xLabel,{'text-anchor':'middle','font-weight':650,fill:C.ink});txt(s,17,t+(h-t-b)/2,yLabel,{transform:'rotate(-90 17 '+(t+(h-t-b)/2)+')','text-anchor':'middle','font-weight':650,fill:C.ink});return {r2,n,legend:groups.map((g,i)=>({name:g.name,color:palette[i%palette.length]}))};
+    txt(s,l+(w-l-r)/2,h-12,xLabel,{'text-anchor':'middle','font-weight':650,fill:C.ink});txt(s,17,t+(h-t-b)/2,yLabel,{transform:'rotate(-90 17 '+(t+(h-t-b)/2)+')','text-anchor':'middle','font-weight':650,fill:C.ink});return {...fit,legend:groups.map((g,i)=>({name:g.name,color:palette[i%palette.length]}))};
   }
   function histogram(el,h,{title='Distribution',label='Value',accept=null,observed=null}={}){
     if(!h)return empty(el,'No distribution.');
@@ -80,5 +107,5 @@
     sampled(Array.from({length:n},(_,i)=>i),150).forEach(i=>draw(i,C.gray,.35));sampled(candidates,150).forEach(i=>draw(i,C.teal,.52));
     for(let j=0;j<count;j++){line(s,x(j),t,x(j),h-b,{stroke:C.ink,'stroke-width':1});txt(s,x(j),t-10,fmt(range[j].max,4),{'text-anchor':'middle','font-size':10});txt(s,x(j),h-b+15,fmt(range[j].min,4),{'text-anchor':'middle','font-size':10});txt(s,x(j),h-b+33,short(parameters.names[j],16),{'text-anchor':'middle','font-size':11,'font-weight':600,fill:C.ink});}
   }
-  root.EDMFCharts={empty,lineChart,bars,compare,scatter,histogram,parallel,fmt,C};
+  root.EDMFCharts={empty,lineChart,bars,compare,scatter,fitThroughOrigin,newInfoForCase,histogram,parallel,fmt,C};
 })(globalThis);
