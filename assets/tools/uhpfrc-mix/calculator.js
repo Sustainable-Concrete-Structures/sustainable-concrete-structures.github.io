@@ -15,8 +15,8 @@ const ubMix = [
 ];
 const uaQuantities = { "CEM I cement": 700, "Sand": 1350, "Steel fibres": 250 };
 const mixes = {
-  UB: { label: "UB Standard", materials: ubMix },
-  UA: { label: "UA example", materials: ubMix.map((material) => ({ ...material, quantity: uaQuantities[material.name] ?? material.quantity })) },
+  UB: { label: "UB (SIA 2052)", materials: ubMix },
+  UA: { label: "UA (SIA 2052)", materials: ubMix.map((material) => ({ ...material, quantity: uaQuantities[material.name] ?? material.quantity })) },
 };
 
 const colors = ["#12685b", "#ba793b", "#8161a5", "#437ba1", "#7d8c50", "#a84f60", "#274b65", "#ac6125", "#37847c", "#9b557f"];
