@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Uncertainty-aware hierarchical sensor placement for structural monitoring. Upload Excel or CSV predictions and uncertainties, compare information entropy and export rankings.">
 <title>Sensor placement and information gain · Sustainable Concrete Structures</title>
-<link rel="stylesheet" href="style.css?v=templates-1">
+<link rel="stylesheet" href="style.css?v=study-1">
 </head>
 <body>
 <nav class="navigation"><div class="wrap nav-inner"><a class="brand" href="/">Sustainable Concrete Structures <span>Laboratory</span></a><a href="/tools/">← Tools &amp; Data</a></div></nav>
@@ -20,34 +20,47 @@
 <section class="panel inputs" aria-labelledby="inputs-title">
   <div class="section-head"><div><div class="kicker">01 / INPUT DATA</div><h2 id="inputs-title">Model ensemble and uncertainties</h2></div><span class="privacy"><span class="privacy-dot"></span> Local computation · no file uploads</span></div>
   <div class="example-strip">
-    <div><strong>Try an example</strong><span class="muted">Synthetic data, ready to analyse.</span></div>
-    <div class="example-controls"><label class="sr-only" for="example">Example dataset</label><select id="example"><option value="multi">Multiple sensor types · 5 load tests</option><option value="small">Verification example · 2 load tests</option></select><button type="button" id="load-example" class="secondary">Load example</button><button type="button" id="download-example" class="link-button">CSV example files ↓</button></div>
+    <div><strong>Try an example</strong><span class="muted">Published theoretical beam or synthetic verification data.</span></div>
+    <div class="example-controls"><label class="sr-only" for="example">Example dataset</label><select id="example"><option value="beam" selected>2021 theoretical beam · 961 models</option><option value="multi">Multiple sensor types · 5 load tests</option><option value="small">Verification example · 2 load tests</option></select><button type="button" id="load-example" class="secondary">Load example</button><button type="button" id="download-example" class="link-button">Excel beam example ↓</button></div>
   </div>
 
+  <div id="beam-example-panel" class="beam-panel">
+    <div><strong>Analytical beam benchmark · Bertola, Pai &amp; Smith (2021)</strong><p class="help">10 m beam, uniform load, 9 strain gauges, 961 model instances. No real bridge data. <a href="https://doi.org/10.1007/s13349-020-00454-9">Read the paper ↗</a></p></div>
+    <label class="field">Uncertainty scenario<select id="beam-scenario"><option value="no">No uncertainty</option><option value="normal" selected>Normal uncertainty</option><option value="large">Large uncertainty</option><option value="very-large">Very large uncertainty</option></select></label>
+  </div>
   <div class="template-strip" aria-labelledby="templates-title">
     <div class="template-head">
-      <div><div class="kicker">INPUT TEMPLATES</div><h3 id="templates-title">Prepare your Excel files</h3><p>Download working, editable XLSX examples. Every workbook includes a second sheet with formatting instructions.</p></div>
+      <div><div class="kicker">INPUT TEMPLATES</div><h3 id="templates-title">One Excel workbook per load test</h3><p>Keep predictions, the sensor catalogue and all uncertainty sources together. Edit each load test independently.</p></div>
       <button type="button" id="download-templates" class="primary">Download Excel template pack ↓</button>
     </div>
-    <div class="template-test"><strong>Quick test:</strong> unzip the pack, select <code>P-LT1.xlsx</code> and <code>P-LT2.xlsx</code> below as predictions, then select <strong>only</strong> <code>U-components.xlsx</code> as uncertainty. Leave Auto-detect selected and run. Expected: 8 models, 4 sensors, 2 load tests, 3.000 bits.</div>
-    <div class="template-individual"><label for="template-file">Individual Excel template</label><select id="template-file"><option value="P-LT1.xlsx">Prediction · Load test 1</option><option value="P-LT2.xlsx">Prediction · Load test 2</option><option value="U-components.xlsx">Uncertainty · components (recommended)</option><option value="U-widths.xlsx">Uncertainty · pre-computed widths</option><option value="U-legacy.xlsx">Uncertainty · original fixed-row format</option><option value="Para-two-load-tests.xlsx">Optional · sensor type parameters</option></select><button type="button" id="download-template" class="secondary">Download XLSX ↓</button></div>
-    <details class="template-guide"><summary>How to format your own data</summary>
+    <div class="template-test"><strong>Quick test:</strong> unzip the pack and select <code>LT1.xlsx</code> and <code>LT2.xlsx</code> together as load-test workbooks. Run with defaults. Expected: 8 models, 4 sensors, 2 load tests, 3.000 bits.</div>
+    <div class="template-individual"><label for="template-file">Individual Excel template</label><select id="template-file"><option value="LT1.xlsx">Combined workbook · LT1</option><option value="LT2.xlsx">Combined workbook · LT2</option><option value="P-LT1.xlsx">Legacy · Prediction LT1</option><option value="P-LT2.xlsx">Legacy · Prediction LT2</option><option value="U-components.xlsx">Legacy · Uncertainty components</option><option value="U-widths.xlsx">Legacy · Pre-computed widths</option><option value="U-legacy.xlsx">Legacy · Original fixed-row format</option><option value="Para-two-load-tests.xlsx">Legacy · Sensor parameters</option></select><button type="button" id="download-template" class="secondary">Download XLSX ↓</button><button type="button" id="download-legacy-templates" class="link-button">Legacy template pack ↓</button></div>
+    <details class="template-guide"><summary>How to organise each workbook</summary>
       <div class="template-guide-grid">
-        <div><h4>Predictions (one file per load test)</h4><div class="template-table-scroll"><table><thead><tr><th>model_id</th><th>SG1</th><th>SG2</th><th>D1</th></tr></thead><tbody><tr><td>M1</td><td>10.1</td><td>12.5</td><td>0.12</td></tr><tr><td>M2</td><td>13.5</td><td>15.2</td><td>0.19</td></tr></tbody></table></div><p class="help">Row 1 = header; one sensor per column; one model per row. Keep the same sensor names and model IDs in every load test.</p></div>
-        <div><h4>Uncertainties (recommended component format)</h4><div class="template-table-scroll"><table><thead><tr><th>sensor</th><th>role</th><th>distribution</th><th>a</th><th>b</th></tr></thead><tbody><tr><td>SG1</td><td>model</td><td>uniform</td><td>-8</td><td>12</td></tr><tr><td>SG1</td><td>measurement</td><td>uniform</td><td>-2</td><td>2</td></tr><tr><td>SG2</td><td>measurement</td><td>uniform</td><td>-2</td><td>2</td></tr><tr><td>D1</td><td>measurement</td><td>normal</td><td>0</td><td>0.02</td></tr></tbody></table></div><p class="help">One row per independent uncertainty component; repeat sensor names for additional sources. For uniform use lower/upper bounds; for normal use mean/standard deviation. Define every sensor in its prediction units.</p></div>
+        <div><h4>1 · Predictions</h4><div class="template-table-scroll"><table><thead><tr><th>model_id</th><th>SG1</th><th>SG2</th><th>D1</th></tr></thead><tbody><tr><td>M1</td><td>10.1</td><td>12.5</td><td>0.12</td></tr><tr><td>M2</td><td>13.5</td><td>15.2</td><td>0.19</td></tr></tbody></table></div><p class="help">One model per row, one sensor per column. Keep identical model IDs and sensor names across tests.</p></div>
+        <div><h4>2 · Sensors</h4><div class="template-table-scroll"><table><thead><tr><th>sensor</th><th>sensor_type</th><th>unit</th></tr></thead><tbody><tr><td>SG1</td><td>strain</td><td>microstrain</td></tr><tr><td>SG2</td><td>strain</td><td>microstrain</td></tr><tr><td>D1</td><td>deflection</td><td>mm</td></tr></tbody></table></div><p class="help">One row per physical sensor. Use the same names, types and units across load tests.</p></div>
       </div>
-      <p class="help"><strong>Common import issues:</strong> sensor names or model IDs do not match, missing cells, titles or units in numeric columns, uncertainty missing for a sensor, incorrect legacy row ranges, or formulas without saved values. Use the first worksheet for data and save or paste calculated values. Choose <em>one</em> uncertainty format; do not upload all three alternatives for one test.</p>
+      <h4>3 · Uncertainties</h4>
+      <div class="template-table-scroll"><table><thead><tr><th>scenario</th><th>target</th><th>source</th><th>role</th><th>distribution</th><th>basis</th><th>a</th><th>b</th><th>reference</th></tr></thead><tbody>
+      <tr><td>*</td><td>*</td><td>Load magnitude</td><td>model</td><td>uniform</td><td>percent</td><td>−2</td><td>5</td><td>mean_abs</td></tr>
+      <tr><td>*</td><td>type:strain</td><td>Sensor accuracy</td><td>measurement</td><td>uniform</td><td>absolute</td><td>−2</td><td>2</td><td></td></tr>
+      <tr><td>*</td><td>D1</td><td>Sensor accuracy</td><td>measurement</td><td>normal</td><td>absolute</td><td>0</td><td>0.02</td><td></td></tr>
+      <tr><td>large</td><td>*</td><td>Load magnitude</td><td>model</td><td>uniform</td><td>percent</td><td>−5</td><td>15</td><td>mean_abs</td></tr>
+      </tbody></table></div>
+      <p class="help"><strong>Scope:</strong> <code>*</code> applies to all sensors; <code>type:strain</code> applies to a sensor type; an exact sensor name applies only to that sensor. A named scenario overrides the shared rule for the same source. More specific targets can override shared targets; ambiguous overlaps are rejected. Different sources are treated as independent.</p>
+      <p class="help"><strong>Values:</strong> uniform = lower and upper bounds; normal = mean and standard deviation. For absolute components use sensor units and leave reference blank; for percent use percent points (e.g. −2, 5) and <code>mean_abs</code>, <code>max_abs</code> or a numerical reference magnitude. The example workbook also contains an Instructions sheet.</p>
     </details>
   </div>
-  <div class="uploads">
+  <label class="field input-mode-field">Input architecture<select id="input-mode"><option value="combined" selected>One workbook per load test (recommended)</option><option value="separate">Separate prediction and uncertainty files (legacy)</option></select></label>
+  <div class="uploads combined" id="uploads">
     <div class="upload-card">
-      <span class="file-number">01</span><h3>Prediction files</h3>
-      <p>One XLSX or CSV per load test. Each row is one model; each column is one candidate sensor.</p>
-      <label class="file-label" for="prediction">Select prediction file(s)</label>
-      <input type="file" id="prediction" multiple accept=".xlsx,.csv,.tsv">
+      <span class="file-number">01</span><h3 id="prediction-title">Load-test workbooks</h3>
+      <p id="prediction-help">Select one XLSX per load test, with Predictions, Sensors and Uncertainties sheets.</p>
+      <label class="file-label" id="prediction-label" for="prediction">Select load-test workbook(s)</label>
+      <input type="file" id="prediction" multiple accept=".xlsx">
       <div id="prediction-list" class="file-list">No files selected.</div>
     </div>
-    <div class="upload-card">
+    <div class="upload-card" id="uncertainty-card" hidden>
       <span class="file-number">02</span><h3>Uncertainty files</h3>
       <p>One shared file, or one per load test. Use the original Excel format, labelled components or combined widths.</p>
       <label class="file-label" for="uncertainty">Select uncertainty file(s)</label>
@@ -56,7 +69,8 @@
     </div>
   </div>
   <div id="pairing" class="pairing" aria-live="polite"></div>
-  <details class="settings-details"><summary>Input format &amp; advanced uncertainty settings</summary>
+  <div id="study-scenario-panel"><label class="field input-mode-field">Workbook uncertainty scenario<select id="study-scenario"><option value="auto">Auto (normal if available)</option></select></label><p class="help" id="study-scenario-note">Select the workbook(s) to discover available scenarios.</p></div>
+  <details id="legacy-options" class="settings-details" hidden><summary>Input format &amp; advanced uncertainty settings</summary>
     <div class="format-grid">
       <label class="field">Uncertainty format<select id="format"><option value="auto">Auto-detect</option><option value="legacy">Original Excel workbook</option><option value="components">Labelled uncertainty components</option><option value="widths">Pre-computed full widths</option></select></label>
       <label class="field">Prediction header row<input type="number" id="header-row" min="1" value="1"></label>
@@ -83,7 +97,7 @@ D1,deflection,measurement,normal,0,0.02</pre></div></div>
     <label class="field">Uncertainty calculation<select id="method"><option value="auto">Auto · deterministic if possible</option><option value="exact">Deterministic only</option><option value="mc">Monte Carlo</option></select></label>
   </div>
   <details class="settings-details compact"><summary>Ranking and Monte Carlo settings</summary><div class="format-grid"><label class="field">Šidák count (optional)<input id="sidak" type="number" min="1" step="1" placeholder="Sensors × load tests"></label><label class="field">Monte Carlo samples<input id="samples" type="number" min="1000" max="5000000" step="1000" value="1000000"></label><label class="field">Random seed<input id="seed" type="number" min="0" step="1" value="2026"></label><label class="field">Tie-break order<select id="tie"><option value="last">Last sensor (legacy MATLAB)</option><option value="first">First sensor</option></select></label></div><label class="check"><input type="checkbox" id="stop"> Stop when the marginal gain is zero</label></details>
-  <div class="run-bar"><div><div id="source" class="source"><span class="source-dot"></span> Example: five load tests</div><div class="help">All chosen load tests are evaluated jointly for each physical sensor.</div></div><div class="run-actions"><button id="cancel" type="button" class="secondary" hidden>Cancel</button><button id="run" type="button" class="primary">Run hierarchical analysis <span>→</span></button></div></div>
+  <div class="run-bar"><div><div id="source" class="source"><span class="source-dot"></span> Example: theoretical beam</div><div class="help">All chosen load tests are evaluated jointly for each physical sensor.</div></div><div class="run-actions"><button id="cancel" type="button" class="secondary" hidden>Cancel</button><button id="run" type="button" class="primary">Run hierarchical analysis <span>→</span></button></div></div>
   <div id="progress-box" class="progress-box" hidden><progress id="progress" max="1" value="0"></progress><span id="progress-label" role="status"></span></div>
   <p id="error" role="alert" hidden></p>
 </section>
@@ -117,9 +131,9 @@ D1,deflection,measurement,normal,0,0.02</pre></div></div>
   <details class="panel" open><summary>Sensor entropy and uncertainty intervals</summary><p class="muted">Inspect the complete channel-level results for each load case, including uncertainty bounds and occupied prediction intervals.</p><div class="chart-control"><label>Load case <select id="detail-case"></select></label><button id="export-channels" type="button" class="secondary">Channel CSV ↓</button></div><div class="table-scroll"><table><thead><tr><th>Sensor</th><th>Type</th><th>Lower</th><th>Upper</th><th>Full width</th><th>Method</th><th>Bins</th><th>H (bits)</th></tr></thead><tbody id="channel-rows"></tbody></table></div></details>
   <details class="panel"><summary>Computational time and export</summary><div class="table-scroll"><table><thead><tr><th>Stage</th><th>Wall time (s)</th></tr></thead><tbody id="timing-rows"></tbody></table></div><div class="export-row"><button type="button" id="export-single" class="secondary">Per-sensor entropy CSV ↓</button><button type="button" id="export-candidates" class="secondary">All candidate scores CSV ↓</button><button type="button" id="export-timing" class="secondary">Timing CSV ↓</button></div></details>
 </section>
-<details class="panel method"><summary>Methodology, limitations and references</summary><p>Predictions are discretised into uncertainty-based intervals anchored at each channel's minimum. Joint entropy is calculated from the occupied groups of equally weighted model instances. At each step, the hierarchical algorithm selects the location that maximises the joint Shannon entropy across the selected load cases.</p><p>For independent uncertainty components, the interval is obtained from the distribution of measurement error minus modelling error using a Šidák-adjusted confidence level. Deterministic quantiles are used for supported uniform-only or normal-only distributions; mixed distributions use seeded Monte Carlo. The algorithm is greedy, not an exhaustive global optimisation. Information gain describes model discrimination within the supplied ensemble, not in-situ structural reliability.</p><p><a href="https://doi.org/10.3390/s17122904">Bertola et al. (2017), Optimal multi-type sensor placement</a> · <a href="https://doi.org/10.1016/j.aei.2019.01.004">Bertola et al. (2019), Multi-criteria measurement-system design</a> · <a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement">Python code and validation</a>.</p><p class="help">This browser implementation uses the same deterministic metric and tie-breaking rule as the Python research code. Monte Carlo uses a browser-specific seeded random sequence; small sampling differences are expected.</p></details>
+<details class="panel method"><summary>Methodology, limitations and references</summary><p>Predictions are discretised into uncertainty-based intervals anchored at each channel's minimum. Joint entropy is calculated from the occupied groups of equally weighted model instances. At each step, the hierarchical algorithm selects the location that maximises the joint Shannon entropy across the selected load cases.</p><p>For independent uncertainty components, the interval is obtained from the distribution of measurement error minus modelling error using a Šidák-adjusted confidence level. Deterministic quantiles are used for supported uniform-only or normal-only distributions; mixed distributions use seeded Monte Carlo. The algorithm is greedy, not an exhaustive global optimisation. Information gain describes model discrimination within the supplied ensemble, not in-situ structural reliability.</p><p><a href="https://doi.org/10.1007/s13349-020-00454-9">Bertola et al. (2021), Multiple plausible model classes</a> · <a href="https://doi.org/10.3390/s17122904">Bertola et al. (2017), Optimal multi-type sensor placement</a> · <a href="https://doi.org/10.1016/j.aei.2019.01.004">Bertola et al. (2019), Multi-criteria measurement-system design</a> · <a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement">Python code and validation</a>.</p><p class="help">This browser implementation uses the same deterministic metric and tie-breaking rule as the Python research code. Monte Carlo uses a browser-specific seeded random sequence; small sampling differences are expected.</p></details>
 </main>
 <footer class="site-foot"><div class="wrap">Sustainable Concrete Structures Laboratory · University of Luxembourg <a href="/tools/">All tools →</a></div></footer>
-<script src="io.js"></script><script src="engine.js"></script><script src="charts.js"></script><script src="templates.js?v=1"></script><script src="app.js?v=templates-1"></script>
+<script src="io.js"></script><script src="engine.js"></script><script src="charts.js"></script><script src="templates.js?v=study-1"></script><script src="study.js?v=1"></script><script src="beam-example.js?v=1"></script><script src="app.js?v=study-1"></script>
 </body>
 </html>

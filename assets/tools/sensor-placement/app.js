@@ -1,13 +1,14 @@
 /* Interface controller for the browser sensor-placement solver. */
 (function(){
   'use strict';
-  const IO=SensorPlacementIO,Charts=SensorPlacementCharts,el=id=>document.getElementById(id);
-  let mode='example',activeExample='multi',result=null,worker=null,revision=0,busy=false;
+  const IO=SensorPlacementIO,Charts=SensorPlacementCharts,Study=SensorPlacementStudy,Beam=SensorPlacementBeam,el=id=>document.getElementById(id);
+  let mode='example',activeExample='beam',activeBeamScenario='normal',result=null,worker=null,revision=0,busy=false;
   const number=x=>new Intl.NumberFormat('en-US').format(x);
   const fmt=(x,d=3)=>Number(x).toFixed(d);
   const small=x=>Math.abs(x)>0&&(Math.abs(x)<.001||Math.abs(x)>=100000)?x.toExponential(3):Number(x.toPrecision(6)).toString();
   const label=s=>/^\s*[=+@-]/.test(String(s))?"'"+s:String(s);
   function exampleData(key){
+    if(key==='beam')return Beam.example(activeBeamScenario);
     const small=key==='small';
     if(small){
       const predictions=[
@@ -44,15 +45,46 @@
   function setModeText(){
     el('source').replaceChildren();
     const dot=document.createElement('span');dot.className='source-dot';
-    el('source').append(dot,mode==='example'?(activeExample==='multi'?'Example: 5 load tests · 12 sensors':'Example: 2 load tests · 4 sensors'):'Your prediction and uncertainty files');
+    el('source').append(dot,mode==='example'?(activeExample==='beam'?'Theoretical beam · 961 models · 9 sensors':activeExample==='multi'?'Example: 5 load tests · 12 sensors':'Example: 2 load tests · 4 sensors'):el('input-mode').value==='combined'?'Your load-test workbooks':'Your prediction and uncertainty files');
   }
   function updatePairing(){
     const p=fileList('prediction','prediction-list'),u=fileList('uncertainty','uncertainty-list');
-    if(!p.length&&!u.length)el('pairing').textContent='';
+    if(el('input-mode').value==='combined')el('pairing').textContent=p.length?p.length+' load-test workbook'+(p.length===1?'':'s')+' selected. Each contains its own uncertainty definitions.':'';
+    else if(!p.length&&!u.length)el('pairing').textContent='';
     else if(u.length===1&&p.length)el('pairing').textContent='Shared uncertainty: '+u[0].name+' → '+p.length+' load test'+(p.length===1?'':'s')+'.';
     else if(p.length===u.length&&p.length)el('pairing').textContent='Paired by listed order: '+p.map((x,i)=>x.name+' ↔ '+u[i].name).join(' · ');
     else el('pairing').textContent='Choose one shared uncertainty file or as many uncertainty files as prediction files.';
     setModeText();
+  }
+  function updateExampleOptions(){
+    const beam=el('example').value==='beam';
+    el('beam-example-panel').hidden=!beam;
+    el('download-example').textContent=beam?'Excel beam example ↓':'CSV example files ↓';
+  }
+  function updateInputMode(){
+    const combined=el('input-mode').value==='combined';
+    el('uploads').classList.toggle('combined',combined);
+    el('prediction-title').textContent=combined?'Load-test workbooks':'Prediction files';
+    el('prediction-help').textContent=combined?'Select one XLSX per load test, with Predictions, Sensors and Uncertainties sheets.':'One XLSX or CSV per load test. Each row is one model; each column is one candidate sensor.';
+    el('prediction-label').textContent=combined?'Select load-test workbook(s)':'Select prediction file(s)';
+    el('prediction').accept=combined?'.xlsx':'.xlsx,.csv,.tsv';
+    el('uncertainty-card').hidden=combined;el('legacy-options').hidden=combined;
+    el('study-scenario-panel').hidden=!combined;
+  }
+  function setStudyOptions(options){
+    const selected=el('study-scenario').value;
+    selectOptions('study-scenario',[['auto','Auto (normal if available)'],...options.map(x=>[x,x])]);
+    el('study-scenario').value=options.includes(selected)?selected:'auto';
+    el('study-scenario-note').textContent=options.length?'Available across all selected load tests: '+options.join(', ')+'.':'Select the workbook(s) to discover available scenarios.';
+  }
+  async function inspectScenarios(){
+    const v=revision,files=[...el('prediction').files];
+    if(el('input-mode').value!=='combined'||!files.length){setStudyOptions([]);return;}
+    el('study-scenario-note').textContent='Reading available scenarios…';
+    try{
+      const lists=await Promise.all(files.map(async f=>Study.scenariosFromRows(await IO.readFile(f,'Uncertainties'))));
+      if(v===revision)setStudyOptions(Study.chooseScenario(lists).options);
+    }catch(error){if(v===revision){setStudyOptions([]);el('study-scenario-note').textContent=error.message;}}
   }
   function clearResult(){
     result=null;el('results').hidden=true;el('jump-results').hidden=true;el('error').hidden=true;
@@ -74,12 +106,30 @@
       sidakCount:integer('sidak',true),samples,seed,tieBreak:el('tie').value,stopNoGain:el('stop').checked};
   }
   async function readInput(){
+    if(mode==='example'&&activeExample==='beam'){
+      const w=Beam.study(),pred=IO.readPrediction(w.predictionRows,{name:w.name});
+      const resolved=Study.resolve([{prediction:pred,sensorRows:w.sensorRows,uncertaintyRows:w.uncertaintyRows}],activeBeamScenario);
+      return {...IO.align([pred],resolved.uncertainties),uncertaintyScenario:resolved.selected};
+    }
     if(mode==='example'){
       const dataset=exampleData(activeExample),preds=dataset.predictions.map(x=>IO.readPrediction(x.rows,{name:x.name}));
       const u=IO.readUncertainty(dataset.uncertainties,preds[0].sensors,{format:'components'});
       return IO.align(preds,preds.map(()=>u));
     }
     const p=[...el('prediction').files],u=[...el('uncertainty').files];
+    if(el('input-mode').value==='combined'){
+      if(!p.length)throw Error('Select at least one load-test XLSX workbook.');
+      const inputs=[];
+      for(const f of p){
+        if(!/\.xlsx$/i.test(f.name))throw Error('The combined format requires one XLSX workbook per load test.');
+        const rows=await IO.readFile(f,'Predictions');
+        const prediction=IO.readPrediction(rows,{name:f.name.replace(/\.xlsx$/i,'')});
+        inputs.push({prediction,sensorRows:await IO.readFile(f,'Sensors'),uncertaintyRows:await IO.readFile(f,'Uncertainties')});
+      }
+      const resolved=Study.resolve(inputs,el('study-scenario').value);
+      setStudyOptions(resolved.options);
+      return {...IO.align(inputs.map(x=>x.prediction),resolved.uncertainties),uncertaintyScenario:resolved.selected};
+    }
     if(!p.length||!(u.length===1||u.length===p.length))throw Error('Select prediction files and one shared uncertainty file (or one uncertainty file per test).');
     const blocks=el('blocks').value.trim().split(/[\s,;]+/).filter(Boolean);
     if(blocks.length&&blocks.length!==p.length)throw Error('Provide one uncertainty column block per prediction file.');
@@ -113,6 +163,7 @@
       const data=await readInput();
       if(v!==revision)return;
       const inputSeconds=(performance.now()-start)/1000;
+      if(data.uncertaintyScenario)opts.uncertaintyScenario=data.uncertaintyScenario;
       if(opts.budget!==null&&opts.budget>data.sensors.length)throw Error('Maximum selected sensors exceeds '+data.sensors.length+' candidates.');
       if(data.sensors.length>300)throw Error('The browser interface supports up to 300 candidate sensors. Use the Python implementation for larger designs.');
       progress('Preparing uncertainty intervals…',0,data.sensors.length*data.cases.length);
@@ -166,7 +217,7 @@
   }
   function render(){
     const r=result,n=r.modelCount,last=r.steps.at(-1),h=last?.entropy??0,groups=last?.groups??1;
-    el('results').hidden=false;el('jump-results').hidden=false;el('result-status').textContent=(mode==='example'?'Synthetic example':'Your uploaded data')+' · '+r.caseNames.join(' · ');
+    el('results').hidden=false;el('jump-results').hidden=false;el('result-status').textContent=(mode==='example'?(activeExample==='beam'?'Theoretical beam (2021)':'Synthetic example'):'Your uploaded data')+' · '+r.caseNames.join(' · ')+(r.settings.uncertaintyScenario?' · Scenario: '+r.settings.uncertaintyScenario:'');
     el('metric-models').textContent=number(n);el('metric-sensors').textContent=number(r.sensors.length);
     el('metric-cases').textContent=r.caseNames.length+' load test'+(r.caseNames.length===1?'':'s');
     el('metric-entropy').textContent=fmt(h)+' bits';el('metric-bound').textContent=r.maxEntropy?fmt(h/r.maxEntropy*100,1)+'% of '+fmt(r.maxEntropy)+' bits':'Theoretical maximum: 0 bits';
@@ -214,19 +265,25 @@
     const end=header(22,v=>{v.setUint32(0,0x06054b50,true);v.setUint16(8,Object.keys(files).length,true);v.setUint16(10,Object.keys(files).length,true);v.setUint32(12,size,true);v.setUint32(16,offset,true);});
     return new Blob([...pieces,...central,end],{type:'application/zip'});
   }
-  el('download-templates').onclick=()=>download('sensor-placement-excel-templates.zip',SensorPlacementTemplates.templatePack(),'application/zip');
-  el('download-template').onclick=()=>{const name=el('template-file').value;download(name,SensorPlacementTemplates.templateFiles()[name],'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');};
+  el('download-templates').onclick=()=>download('sensor-placement-excel-templates.zip',SensorPlacementTemplates.studyTemplatePack(),'application/zip');
+  el('download-legacy-templates').onclick=()=>download('sensor-placement-legacy-templates.zip',SensorPlacementTemplates.templatePack(),'application/zip');
+  el('download-template').onclick=()=>{const name=el('template-file').value;download(name,(SensorPlacementTemplates.studyTemplateFiles()[name]||SensorPlacementTemplates.templateFiles()[name]),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');};
   el('download-example').onclick=()=>{
+    if(el('example').value==='beam'){download('theoretical-beam-2021.zip',Beam.pack(),'application/zip');return;}
     const x=exampleData(el('example').value),files=Object.fromEntries(x.predictions.map(p=>[p.name+'.csv',IO.csv(p.rows)]));
     files['uncertainties.csv']=IO.csv(x.uncertainties);
     download('sensor-placement-example.zip',zipFiles(files),'application/zip');
   };
   el('load-example').onclick=()=>{
-    stopRun();mode='example';activeExample=el('example').value;
+    stopRun();mode='example';activeExample=el('example').value;activeBeamScenario=el('beam-scenario').value;
     ['prediction','uncertainty','parameters','budget'].forEach(id=>el(id).value='');
-    updatePairing();run();
+    setStudyOptions([]);updatePairing();run();
   };
-  for(const id of ['prediction','uncertainty','parameters'])el(id).onchange=()=>{stopRun();mode='files';clearResult();updatePairing();};
+  el('example').onchange=updateExampleOptions;
+  el('beam-scenario').onchange=()=>{if(mode==='example'&&activeExample==='beam'&&el('example').value==='beam'){activeBeamScenario=el('beam-scenario').value;run();}};
+  el('input-mode').onchange=()=>{stopRun();clearResult();updateInputMode();updatePairing();inspectScenarios();};
+  el('study-scenario').onchange=()=>{if(mode==='files'){stopRun();clearResult();}};
+  for(const id of ['prediction','uncertainty','parameters'])el(id).onchange=()=>{stopRun();mode='files';clearResult();updatePairing();if(id==='prediction')inspectScenarios();};
   for(const id of ['format','header-row','model-id','prediction-sheet','uncertainty-sheet','model-rows','measurement-rows','model-normal-rows','measurement-normal-rows','blocks','budget','confidence','method','sidak','samples','seed','tie','stop'])
     el(id).addEventListener('change',()=>{stopRun();clearResult();});
   el('cancel').onclick=()=>{stopRun();el('error').hidden=false;el('error').textContent='Analysis cancelled. You can change the settings and run again.';};
@@ -239,5 +296,5 @@
   document.querySelectorAll('[data-chart]').forEach(button=>button.onclick=()=>{
     const svg=el(button.dataset.chart).querySelector('svg');if(svg)download(button.dataset.chart+'.svg',new XMLSerializer().serializeToString(svg),'image/svg+xml');
   });
-  updatePairing();run();
+  updateInputMode();updateExampleOptions();updatePairing();run();
 })();

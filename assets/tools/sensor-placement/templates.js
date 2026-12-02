@@ -93,6 +93,35 @@
   }
   const readme='SENSOR PLACEMENT — EXCEL INPUT TEMPLATES\nSustainable Concrete Structures Laboratory\n\nQUICK TEST (fully working synthetic example)\n1. Unzip this archive.\n2. Open the online sensor-placement tool.\n3. Select P-LT1.xlsx AND P-LT2.xlsx in Prediction files.\n4. Select only U-components.xlsx in Uncertainty files. Leave Auto-detect and all other settings at their defaults, and Run hierarchical analysis.\n5. Expected: 8 models, 4 sensors, 2 load tests, final joint entropy 3.000 bits. The first selected sensor is SG1.\n\nALTERNATIVE UNCERTAINTY FORMATS\nUse ONE of U-components.xlsx (recommended), U-widths.xlsx (precomputed full widths), or U-legacy.xlsx (original fixed-row format). They are mutually exclusive alternatives, not three uncertainty files for the same run.\nPara-two-load-tests.xlsx is optional and belongs in the advanced parameter-file input only.\n\nPREPARE YOUR OWN FILES\nReplace the synthetic example data. Keep the first worksheet as the input, using row 1 headings. Each prediction row is a model, each sensor column has a unique name, and all load tests contain the exact same model IDs and sensor names. Every sensor must have an uncertainty definition in the same physical units. The second worksheet in each file gives detailed instructions. Leave no blank prediction cells; save formulas with cached results or paste values.\n\nThese example numbers are synthetic, not real bridge measurements.\n';
   function templatePack(){return archive({...templateFiles(),'READ-ME-FIRST.txt':readme});}
-  const api={archive,workbook,templateFiles,templatePack,readme};
+  function studyTemplateFiles(){
+    const catalogue=[['sensor','sensor_type','unit'],...sensors.map((s,i)=>[s,types[i],units[i]])];
+    const rules=[['scenario','target','source','role','distribution','basis','a','b','reference'],
+      ['*','type:strain','Model variability','model','uniform','absolute',-.2,.2,''],
+      ['*','type:strain','Sensor accuracy','measurement','uniform','absolute',-.1,.1,''],
+      ['*','D1','Model variability','model','uniform','percent',-20,20,'mean_abs'],
+      ['*','D1','Sensor accuracy','measurement','uniform','absolute',-.2,.2,''],
+      ['*','F1','Model variability','model','uniform','absolute',-.05,.05,''],
+      ['*','F1','Sensor accuracy','measurement','uniform','absolute',-.02,.02,'']];
+    const instructions=guide([
+      ['One workbook per LT','Keep the three named data sheets in each workbook, plus these optional instructions. Select all load-test XLSX files together. Use unique filenames.'],
+      ['Predictions','One model per row with a unique model_id; one sensor per column. Model IDs and physical sensor names must match across all load tests. Values must be finite, with no missing cells.'],
+      ['Sensors','One row per physical sensor. The sensor name must match the prediction header exactly; sensor_type and unit must be consistent throughout all load tests.'],
+      ['Uncertainties','One row per independent error source. role = model or measurement; distribution = uniform (a = lower, b = upper) or normal (a = mean, b = standard deviation).'],
+      ['Scope (target)','* applies to all sensors; type:strain applies to all strain sensors; SG1 applies to that sensor only. Use exactly the sensor names and types in Sensors.'],
+      ['Scenarios','* means shared by all scenarios. Name a scenario (e.g. normal or large) when a source differs. Choose the same named scenario across all tests.'],
+      ['Source','Use a consistent unique source label within each role. For the same source, a more specific target/scenario overrides the broader rule; ambiguous overlaps are rejected rather than double-counted.'],
+      ['Basis and reference','absolute: a and b in sensor units, reference blank. percent: a and b in percent points; reference = mean_abs, max_abs or a nonnegative nominal magnitude in sensor units.'],
+      ['Example','Synthetic dataset only. Select LT1.xlsx and LT2.xlsx together; leave defaults. Expected 8 models, 4 sensors, 2 load tests, final entropy 3.000 bits.']
+    ]);
+    return Object.fromEntries([P1,P2].map((rows,i)=>['LT'+(i+1)+'.xlsx',workbook([
+      {name:'Predictions',rows,widths:[16,16,16,16,16],filter:true},
+      {name:'Sensors',rows:catalogue,widths:[16,20,20],filter:true},
+      {name:'Uncertainties',rows:rules,widths:[18,19,25,18,18,16,13,13,19],filter:true},
+      instructions
+    ])]));
+  }
+  const studyReadme='SENSOR PLACEMENT — ONE EXCEL WORKBOOK PER LOAD TEST\n\nUpload LT1.xlsx and LT2.xlsx together (recommended combined format). Each has Predictions, Sensors, Uncertainties and Instructions sheets. Expected: 8 models, 4 sensors, 2 load tests, 3.000 bits final joint entropy.\n\nEdit each workbook independently: predictions in physical units; matching sensor names, types, units and model IDs across tests; one row per uncertainty source, with absolute or percent basis. Use * for shared rules, type:strain for a type, or an exact sensor name. All model/measurement sources are treated as independent. The Instructions sheet explains all fields.\n\nSynthetic examples only; no real bridge data.\n';
+  function studyTemplatePack(){return archive({...studyTemplateFiles(),'READ-ME-FIRST.txt':studyReadme});}
+  const api={archive,workbook,templateFiles,templatePack,readme,studyTemplateFiles,studyTemplatePack,studyReadme};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.SensorPlacementTemplates=api;
 })(globalThis);

@@ -61,3 +61,25 @@ node code/sensor-placement/tests/browser-engine.test.cjs
 # Optional: verify the original private ZAG workbook as well.
 node code/sensor-placement/tests/browser-engine.test.cjs assets/tools/sensor-placement '/path/to/Sensors_ZAG copy'
 ```
+
+
+## Theoretical beam benchmark and one-workbook-per-LT input
+
+The online tool generates a self-contained `Beam-LT1.xlsx` using Eq. (9) of Bertola, Pai & Smith (2021), §4.1 ([DOI](https://doi.org/10.1007/s13349-020-00454-9)). The supplied idealised beam workbook uses 31 elastic moduli (25–40 GPa) and 31 rotational stiffnesses (8e10–1.2e11 N mm/rad, linear grid), rather than a newly generated log-spaced grid. All 8,649 predicted absolute strains agree with the supplied theoretical workbook to a maximum absolute difference of 7.11e-14 microstrain. The original normal-uncertainty workbook and the new rule-based workbook produce the identical ranking and cumulative entropy at every step using the deterministic 95% confidence method.
+
+| Scenario | Ultimate joint entropy (bits) | First three selected sensors |
+| --- | ---: | --- |
+| no | 6.155841 | S1, S5, S2 |
+| normal | 5.132224 | S1, S6, S2 |
+| large | 3.478096 | S1, S2, S4 |
+| very-large | 0.557638 | S1, S9, S8 |
+
+The browser and Python implementations agree on these results. The 2021 paper used historical uncertainty sampling; the deterministic results are not claimed to exactly reproduce all published plots. The generated two-load-test, multi-type template also gives 3.000 bits, with SG1 ranked first and F1 ranked second. The regression test exercises shared type-level rules, percent conversion, sensor-specific overrides, ambiguous-source rejection, inconsistent units and scenario selection.
+
+```bash
+node code/sensor-placement/tests/browser-study.test.cjs
+# Optional: compare all predictions to the supplied theoretical beam workbook:
+node code/sensor-placement/tests/browser-study.test.cjs assets/tools/sensor-placement '/path/to/Beam test'
+```
+
+No original workbooks or real bridge measurement data are distributed with this benchmark.

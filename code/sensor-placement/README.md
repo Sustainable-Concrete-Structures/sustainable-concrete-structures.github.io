@@ -4,7 +4,7 @@ Sustainable Concrete Structures Laboratory · University of Luxembourg
 
 A standalone Python implementation of the hierarchical joint-entropy method developed for measurement-system design. It reproduces the uncertainty-based discretisation and forward selection in the supplied historical MATLAB workflow, including the extension that jointly considers multiple load tests at the same physical sensor.
 
-**Inputs:** predicted responses from equally likely model instances, and uncertainty files (Excel or CSV). **Outputs:** information entropy by sensor and load test, cumulative joint entropy and marginal gain by selected sensor, all candidate scores, and computational time. Sensor types and load tests are not hard-coded. The solver uses a sparse partition-refinement representation of the hierarchical tree rather than constructing every possible histogram intersection.
+**Inputs:** one workbook per load test (recommended), or separate prediction and uncertainty files (Excel or CSV). **Outputs:** information entropy by sensor and load test, cumulative joint entropy and marginal gain by selected sensor, all candidate scores, and computational time. Sensor types and load tests are not hard-coded. The solver uses a sparse partition-refinement representation of the hierarchical tree rather than constructing every possible histogram intersection.
 
 ## Browser interface
 
@@ -27,7 +27,35 @@ python -m unittest discover -s tests -v
 
 The included example has 8 models, 4 physical sensors and 2 load tests. S1 carries 2 bits jointly across the tests, F1 contributes one independent bit, and the remaining sensors add no further information (3 bits is the theoretical maximum). The data are synthetic. The command defaults to ranking every candidate, including the plateau, as in the original MATLAB results. Add `--stop-no-gain` to stop at the first zero-gain step. Set `--max-sensors 12` to return only 12 selections.
 
-## Inputs
+## Recommended input: one Excel workbook per load test
+
+Download the ready-to-use workbooks from the [online tool](https://sustainable-concrete-structures.github.io/assets/tools/sensor-placement/#templates-title). Each load test (LT1.xlsx, LT2.xlsx, etc.) contains three named data sheets:
+
+| Sheet | Columns |
+| --- | --- |
+| Predictions | model_id, then one column per sensor; one row per model instance |
+| Sensors | sensor, sensor_type, unit |
+| Uncertainties | scenario, target, source, role, distribution, basis, a, b, reference |
+
+All load tests must share the same physical sensor names and units and the same model IDs. Their prediction values and uncertainty definitions may differ. In Uncertainties, use one row per independent error source:
+
+| scenario | target | source | role | distribution | basis | a | b | reference |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | --- |
+| * | * | Load magnitude | model | uniform | percent | -2 | 5 | mean_abs |
+| * | type:strain | Sensor accuracy | measurement | uniform | absolute | -2 | 2 | |
+| * | D1 | Sensor accuracy | measurement | normal | absolute | 0 | 0.02 | |
+| large | * | Load magnitude | model | uniform | percent | -5 | 15 | mean_abs |
+
+A target of `*` applies to all candidates (use physical units carefully), `type:strain` applies to that sensor type, and an exact name applies to one sensor. The scenario `*` applies everywhere. A named scenario and/or more specific target can override the same role/source; ambiguous overlaps are rejected. The scenario must exist in all workbooks that define named scenarios. Each source is independent. Uniform a/b are lower/upper bounds; normal a/b are mean/std. Absolute values use the sensor's unit; for percentages use percentage points and a reference of `mean_abs` (mean absolute prediction in this LT), `max_abs`, or a nonnegative numerical reference. Leave reference blank for absolute components.
+
+```bash
+python -m sensor_placement --study LT1.xlsx LT2.xlsx --output results
+python -m sensor_placement --study Beam-LT1.xlsx --scenario normal --output beam-results
+```
+
+The public beam benchmark reconstructs the idealised analytical example in Bertola, Pai & Smith (2021), §4.1, Eq. (9), [DOI](https://doi.org/10.1007/s13349-020-00454-9). It has 961 model instances, nine strain gauges and four selectable uncertainty scenarios in a single workbook. The historical theoretical prediction workbook is reproduced to numerical precision; no actual Powder Mill or other bridge measurements or unpublished field-model predictions are distributed.
+
+## Legacy inputs (still supported)
 
 ### Predictions (one file per load test)
 
