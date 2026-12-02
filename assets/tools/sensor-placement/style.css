@@ -12,3 +12,5 @@
 
 /* Read-only research verification gallery */
 .verified-cases{margin:1.25rem 0}.verified-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.verified-note{background:#f1f8f5;border-left:3px solid #087b6c;color:#234742;padding:.85rem 1rem;border-radius:5px}.verified-cases .legend-item[hidden]{display:none!important}.verified-cases .chart-card h3{margin-top:.25rem}.verified-cases .chart-grid{margin-top:1rem}@media(max-width:800px){.verified-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.comparison-legend{display:contents}#verified-paper[hidden]{display:none!important}#verified-setting:empty{display:none}

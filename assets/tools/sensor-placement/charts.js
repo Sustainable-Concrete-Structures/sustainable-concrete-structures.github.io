@@ -67,7 +67,7 @@
     s.append(node('text',{x:17,y:t+plotH/2,transform:'rotate(-90 17 '+(t+plotH/2)+')','text-anchor':'middle',fill:C.ink,'font-size':13,'font-weight':650},axisLabel));
     return colors;
   }
-  function jointChart(container,result,{reference,reference2}={}){
+  function jointChart(container,result,{reference,reference2,comparisons=[]}={}){
     const w=650,h=450,l=56,r=32,t=54,b=62,ph=h-t-b,pw=w-l-r;
     const s=svg(container,w,h,'Joint entropy as a function of the number of selected sensors','The cumulative joint Shannon entropy starts at zero and increases as each sensor is selected.');
     const max=Math.max(1,result.settings.budget,result.steps.length),ymax=result.maxEntropy||1;
@@ -82,7 +82,7 @@
     const area=[...points,[last[0],y(0)],[x(0),y(0)]].map(p=>p.join(',')).join(' ');
     s.append(node('polygon',{points:area,fill:C.soft,opacity:.9}));
     s.append(node('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:C.teal,'stroke-width':3.2,'stroke-linejoin':'round','stroke-linecap':'round'}));
-    for(const [ref,color] of [[reference,'#b15c21'],[reference2,'#3c668c']]){
+    for(const [ref,color] of [[reference,'#b15c21'],[reference2,'#3c668c'],...comparisons.map(d=>[d.curve,d.color])]){
       if(!ref?.length)continue;
       const rp=[[x(0),y(0)],...ref.map((v,i)=>[x(i+1),y(v)])];
       s.append(node('polyline',{points:rp.map(p=>p.join(',')).join(' '),fill:'none',stroke:color,'stroke-dasharray':'5 4','stroke-width':1.8,opacity:.9}));
