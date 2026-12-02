@@ -10,13 +10,14 @@ tool_groups:
   - title: Data-informed examination of existing structures
     id: monitoring
     tools:
-      - title: Rank candidate sensor locations
+      - title: Sensor placement and information gain
         id: sensor-placement-for-structural-monitoring
-        url: /assets/tools/sensor-placement-preview.html
-        description: Rank feasible sensor locations from predicted load-test responses. Account for existing sensors, access and installation costs. Send two layouts to the value-of-information applet to compare their effect on a strengthening decision. The downloadable Python research code independently computes uncertainty bounds, hierarchical joint entropy and computational time.
+        url: /assets/tools/sensor-placement/
+        description: Load Excel or CSV prediction and uncertainty files. Explore individual sensor entropy, cumulative joint entropy and sensor rankings in a spider chart across multiple load tests. Export the results and computational time.
         references:
           - [Measurement-system design research, /projects/measurement-system-design/]
           - [Singapore Flyover case, /case-studies/singapore/]
+          - [Installation constraints and layout comparison, /assets/tools/sensor-placement-preview.html]
           - [Full Python algorithm (Excel/CSV inputs), "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement"]
           - [Algorithm validation and timings, "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement/validation"]
       - title: Compare the value of monitoring plans

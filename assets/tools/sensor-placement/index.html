@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Uncertainty-aware hierarchical sensor placement for structural monitoring. Upload Excel or CSV predictions and uncertainties, compare information entropy and export rankings.">
+<title>Sensor placement and information gain · Sustainable Concrete Structures</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navigation"><div class="wrap nav-inner"><a class="brand" href="/">Sustainable Concrete Structures <span>Laboratory</span></a><a href="/tools/">← Tools &amp; Data</a></div></nav>
+<main class="wrap">
+<header class="hero">
+  <div class="eyebrow">DATA-INFORMED EXAMINATION · RESEARCH TOOL</div>
+  <h1>Sensor placement <span>&amp; information gain</span></h1>
+  <p>Identify the most informative measurement locations and quantify the added value of each sensor across one or several load tests.</p>
+  <div class="hero-links"><a id="jump-results" href="#results" hidden>View analysis results ↓</a><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement">Python implementation ↗</a><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement/validation">Validation ↗</a><a href="../sensor-placement-preview.html#layout-decision">Installation constraints &amp; VoI comparison ↗</a></div>
+</header>
+
+<section class="panel inputs" aria-labelledby="inputs-title">
+  <div class="section-head"><div><div class="kicker">01 / INPUT DATA</div><h2 id="inputs-title">Model ensemble and uncertainties</h2></div><span class="privacy"><span class="privacy-dot"></span> Local computation · no file uploads</span></div>
+  <div class="example-strip">
+    <div><strong>Try an example</strong><span class="muted">Synthetic data, ready to analyse.</span></div>
+    <div class="example-controls"><label class="sr-only" for="example">Example dataset</label><select id="example"><option value="multi">Multiple sensor types · 5 load tests</option><option value="small">Verification example · 2 load tests</option></select><button type="button" id="load-example" class="secondary">Load example</button><button type="button" id="download-example" class="link-button">Example files ↓</button></div>
+  </div>
+  <div class="uploads">
+    <div class="upload-card">
+      <span class="file-number">01</span><h3>Prediction files</h3>
+      <p>One XLSX or CSV per load test. Each row is one model; each column is one candidate sensor.</p>
+      <label class="file-label" for="prediction">Select prediction file(s)</label>
+      <input type="file" id="prediction" multiple accept=".xlsx,.csv,.tsv">
+      <div id="prediction-list" class="file-list">No files selected.</div>
+    </div>
+    <div class="upload-card">
+      <span class="file-number">02</span><h3>Uncertainty files</h3>
+      <p>One shared file, or one per load test. Use the original Excel format, labelled components or combined widths.</p>
+      <label class="file-label" for="uncertainty">Select uncertainty file(s)</label>
+      <input type="file" id="uncertainty" multiple accept=".xlsx,.csv,.tsv">
+      <div id="uncertainty-list" class="file-list">No files selected.</div>
+    </div>
+  </div>
+  <div id="pairing" class="pairing" aria-live="polite"></div>
+  <details class="settings-details"><summary>Input format &amp; advanced uncertainty settings</summary>
+    <div class="format-grid">
+      <label class="field">Uncertainty format<select id="format"><option value="auto">Auto-detect</option><option value="legacy">Original Excel workbook</option><option value="components">Labelled uncertainty components</option><option value="widths">Pre-computed full widths</option></select></label>
+      <label class="field">Prediction header row<input type="number" id="header-row" min="1" value="1"></label>
+      <label class="field">Model ID column (optional)<input type="text" id="model-id" placeholder="model_id or auto"></label>
+      <label class="field">Prediction sheet (optional)<input type="text" id="prediction-sheet" placeholder="First sheet"></label>
+      <label class="field">Uncertainty sheet (optional)<input type="text" id="uncertainty-sheet" placeholder="First sheet"></label>
+      <label class="field">Sensor parameter file (optional)<input type="file" id="parameters" accept=".xlsx,.csv,.tsv"></label>
+    </div>
+    <h4>Legacy workbook row ranges</h4><p class="help">Defaults match the supplied ZAG uncertainty workbook. Specify inclusive row pairs or <code>none</code>. The optional normal rows are disabled by default.</p>
+    <div class="format-grid"><label class="field">Model · uniform<input id="model-rows" value="6:13"></label><label class="field">Measurement · uniform<input id="measurement-rows" value="14:17"></label><label class="field">Model · normal<input id="model-normal-rows" placeholder="none"></label><label class="field">Measurement · normal<input id="measurement-normal-rows" placeholder="none"></label></div>
+    <label class="field block-field">Uncertainty column blocks (optional)<input id="blocks" placeholder="A:M, O:AA, AC:AO"></label><p class="help">For a workbook containing several load-test blocks, provide one block per prediction file, in the displayed order. Without blocks, legacy columns follow the first prediction file for a shared uncertainty file.</p>
+    <h4>File format examples</h4>
+    <div class="format-examples"><div><strong>Predictions</strong><pre>model_id,SG1,D1
+M1,10.1,0.12
+M2,13.5,0.19</pre></div><div><strong>Uncertainty components</strong><pre>sensor,sensor_type,role,distribution,a,b
+SG1,strain,model,uniform,-8,12
+SG1,strain,measurement,uniform,-2,2
+D1,deflection,measurement,normal,0,0.02</pre></div></div>
+    <p class="help">Alternatively, use <code>sensor,sensor_type,width</code> with pre-computed full interval widths. Units must agree with predictions. All tests must use the same model IDs (or identical row order) and physical sensor names. Excel formulas must contain cached values.</p>
+  </details>
+  <div class="settings-grid">
+    <label class="field">Maximum selected sensors<input type="number" id="budget" min="1" step="1" placeholder="All candidates"></label>
+    <label class="field">Target confidence (%)<input type="number" id="confidence" min="0.01" max="99.99" step="0.01" value="95"></label>
+    <label class="field">Uncertainty calculation<select id="method"><option value="auto">Auto · deterministic if possible</option><option value="exact">Deterministic only</option><option value="mc">Monte Carlo</option></select></label>
+  </div>
+  <details class="settings-details compact"><summary>Ranking and Monte Carlo settings</summary><div class="format-grid"><label class="field">Šidák count (optional)<input id="sidak" type="number" min="1" step="1" placeholder="Sensors × load tests"></label><label class="field">Monte Carlo samples<input id="samples" type="number" min="1000" max="5000000" step="1000" value="1000000"></label><label class="field">Random seed<input id="seed" type="number" min="0" step="1" value="2026"></label><label class="field">Tie-break order<select id="tie"><option value="last">Last sensor (legacy MATLAB)</option><option value="first">First sensor</option></select></label></div><label class="check"><input type="checkbox" id="stop"> Stop when the marginal gain is zero</label></details>
+  <div class="run-bar"><div><div id="source" class="source"><span class="source-dot"></span> Example: five load tests</div><div class="help">All chosen load tests are evaluated jointly for each physical sensor.</div></div><div class="run-actions"><button id="cancel" type="button" class="secondary" hidden>Cancel</button><button id="run" type="button" class="primary">Run hierarchical analysis <span>→</span></button></div></div>
+  <div id="progress-box" class="progress-box" hidden><progress id="progress" max="1" value="0"></progress><span id="progress-label" role="status"></span></div>
+  <p id="error" role="alert" hidden></p>
+</section>
+
+<section id="results" aria-labelledby="results-title" hidden>
+  <div class="section-head results-head"><div><div class="kicker">02 / ANALYSIS RESULTS</div><h2 id="results-title">Information gain and ranking</h2><p id="result-status" class="muted" aria-live="polite"></p></div><button type="button" id="export-all" class="secondary">Download all results (.zip) ↓</button></div>
+  <div class="metrics">
+    <div><span>Model instances</span><strong id="metric-models">—</strong><small>Equally weighted</small></div>
+    <div><span>Candidate sensors</span><strong id="metric-sensors">—</strong><small id="metric-cases">—</small></div>
+    <div><span>Final joint entropy</span><strong id="metric-entropy">—</strong><small id="metric-bound">—</small></div>
+    <div><span>Selected sensors</span><strong id="metric-selected">—</strong><small id="metric-groups">—</small></div>
+    <div><span>Computation time</span><strong id="metric-time">—</strong><small id="metric-rank-time">—</small></div>
+  </div>
+  <div class="chart-grid">
+    <article class="panel chart-card entropy-card">
+      <div class="chart-head"><div><span class="chart-index">A</span><h3>Information entropy by sensor</h3><p>Information available at each location, independently of the other sensors.</p></div><button type="button" class="chart-export" data-chart="entropy-chart" aria-label="Download individual entropy chart as SVG">SVG ↓</button></div>
+      <div class="chart-control"><label>Load tests <select id="entropy-case"><option value="all">All tests · joint per sensor</option></select></label><label>Order <select id="entropy-order"><option value="desc">Highest entropy first</option><option value="input">Input order</option></select></label></div>
+      <div class="chart-scroll bars"><div id="entropy-chart" class="chart" aria-live="polite"></div></div><div id="entropy-key" class="legend"></div>
+    </article>
+    <article class="panel chart-card">
+      <div class="chart-head"><div><span class="chart-index">B</span><h3>Joint entropy vs. number of sensors</h3><p>Cumulative information gained as the hierarchy adds sensors.</p></div><button type="button" class="chart-export" data-chart="joint-chart" aria-label="Download joint entropy curve as SVG">SVG ↓</button></div>
+      <div class="chart-scroll"><div id="joint-chart" class="chart"></div></div><div class="legend"><span class="legend-item"><i style="background:#087b6c"></i> Cumulative joint entropy</span><span class="legend-item"><i class="dashed"></i> Theoretical maximum</span></div>
+    </article>
+    <article class="panel chart-card">
+      <div class="chart-head"><div><span class="chart-index">C</span><h3>Sensor-ranking spider chart</h3><p>Hierarchical rank of the selected sensors. Rank 1 is on the outside.</p></div><button type="button" class="chart-export" data-chart="radar-chart" aria-label="Download sensor-ranking spider chart as SVG">SVG ↓</button></div>
+      <div class="chart-control"><label>Display <select id="radar-limit"><option value="8">Top 8</option><option value="12">Top 12</option><option value="16" selected>Top 16</option><option value="24">Top 24</option></select></label><label>Ranking <select id="radar-basis"><option value="hierarchical">Hierarchical joint entropy</option><option value="individual">Individual entropy</option></select></label></div>
+      <div class="chart-scroll"><div id="radar-chart" class="chart"></div></div><div class="legend"><span class="legend-item"><i style="background:#087b6c"></i> Rank score</span><span class="help" id="radar-note"></span></div>
+    </article>
+  </div>
+  <article class="panel"><div class="section-head"><div><h3>Hierarchical selection</h3><p class="muted">Select sensors in this order to maximise the cumulative information at each step.</p></div><button id="export-ranking" class="secondary" type="button">Ranking CSV ↓</button></div><div class="table-scroll"><table><thead><tr><th>Rank</th><th>Sensor</th><th>Type</th><th>Individual H (bits)</th><th>Joint H (bits)</th><th>Gain (bits)</th><th>Groups</th><th>Ambiguous models</th><th>Time (s)</th></tr></thead><tbody id="ranking-rows"></tbody></table></div><p id="ranking-note" class="help"></p></article>
+  <details class="panel" open><summary>Sensor entropy and uncertainty intervals</summary><p class="muted">Inspect the complete channel-level results for each load case, including uncertainty bounds and occupied prediction intervals.</p><div class="chart-control"><label>Load case <select id="detail-case"></select></label><button id="export-channels" type="button" class="secondary">Channel CSV ↓</button></div><div class="table-scroll"><table><thead><tr><th>Sensor</th><th>Type</th><th>Lower</th><th>Upper</th><th>Full width</th><th>Method</th><th>Bins</th><th>H (bits)</th></tr></thead><tbody id="channel-rows"></tbody></table></div></details>
+  <details class="panel"><summary>Computational time and export</summary><div class="table-scroll"><table><thead><tr><th>Stage</th><th>Wall time (s)</th></tr></thead><tbody id="timing-rows"></tbody></table></div><div class="export-row"><button type="button" id="export-single" class="secondary">Per-sensor entropy CSV ↓</button><button type="button" id="export-candidates" class="secondary">All candidate scores CSV ↓</button><button type="button" id="export-timing" class="secondary">Timing CSV ↓</button></div></details>
+</section>
+<details class="panel method"><summary>Methodology, limitations and references</summary><p>Predictions are discretised into uncertainty-based intervals anchored at each channel's minimum. Joint entropy is calculated from the occupied groups of equally weighted model instances. At each step, the hierarchical algorithm selects the location that maximises the joint Shannon entropy across the selected load cases.</p><p>For independent uncertainty components, the interval is obtained from the distribution of measurement error minus modelling error using a Šidák-adjusted confidence level. Deterministic quantiles are used for supported uniform-only or normal-only distributions; mixed distributions use seeded Monte Carlo. The algorithm is greedy, not an exhaustive global optimisation. Information gain describes model discrimination within the supplied ensemble, not in-situ structural reliability.</p><p><a href="https://doi.org/10.3390/s17122904">Bertola et al. (2017), Optimal multi-type sensor placement</a> · <a href="https://doi.org/10.1016/j.aei.2019.01.004">Bertola et al. (2019), Multi-criteria measurement-system design</a> · <a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement">Python code and validation</a>.</p><p class="help">This browser implementation uses the same deterministic metric and tie-breaking rule as the Python research code. Monte Carlo uses a browser-specific seeded random sequence; small sampling differences are expected.</p></details>
+</main>
+<footer class="site-foot"><div class="wrap">Sustainable Concrete Structures Laboratory · University of Luxembourg <a href="/tools/">All tools →</a></div></footer>
+<script src="io.js"></script><script src="engine.js"></script><script src="charts.js"></script><script src="app.js"></script>
+</body>
+</html>

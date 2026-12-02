@@ -49,3 +49,15 @@ python validation/validate.py --output validation/output
 The 13 unit tests cover known entropy values, redundant sensors, complementary load observations, tie-handling, empty bins, exact bin boundaries, zero width, 1,000-model entropy bounds, full-tuple oracle comparison, independently evaluated uncertainty quantiles, seeded Monte Carlo, Excel/CSV formats, cached formulas, model-ID reordering and rejection of missing inputs. The second command runs the 13 synthetic study designs without any private inputs.
 
 Relevant publications: [Bertola et al. (2017)](https://doi.org/10.3390/s17122904), [Bertola et al. (2019)](https://doi.org/10.1016/j.aei.2019.01.004), and [Bertola & Smith (2019)](https://doi.org/10.3929/ethz-b-000384919).
+
+## 4. Browser implementation verification
+
+The [interactive browser interface](https://sustainable-concrete-structures.github.io/assets/tools/sensor-placement/) uses an independent JavaScript implementation of the same partition-refinement metric. Tested with the original ZAG XLSX workbooks in the browser: all 16,807 model instances were read, all 13 selected sensors agreed in order, and final joint entropy was 9.984893 bits. In Node, all deterministic joint-entropy values agreed with the Python reference within 1e-12 bits. Sixty randomized direct-histogram comparisons across 1–7 load tests, analytic uncertainty checks, mixed Monte Carlo repeatability and input checks also passed.
+
+Run from the repository root (Node.js 22+):
+
+```bash
+node code/sensor-placement/tests/browser-engine.test.cjs
+# Optional: verify the original private ZAG workbook as well.
+node code/sensor-placement/tests/browser-engine.test.cjs assets/tools/sensor-placement '/path/to/Sensors_ZAG copy'
+```

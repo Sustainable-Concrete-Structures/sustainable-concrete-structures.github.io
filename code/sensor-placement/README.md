@@ -6,6 +6,10 @@ A standalone Python implementation of the hierarchical joint-entropy method deve
 
 **Inputs:** predicted responses from equally likely model instances, and uncertainty files (Excel or CSV). **Outputs:** information entropy by sensor and load test, cumulative joint entropy and marginal gain by selected sensor, all candidate scores, and computational time. Sensor types and load tests are not hard-coded. The solver uses a sparse partition-refinement representation of the hierarchical tree rather than constructing every possible histogram intersection.
 
+## Browser interface
+
+[Open the interactive sensor-placement tool](https://sustainable-concrete-structures.github.io/assets/tools/sensor-placement/). The browser version reads the same Excel/CSV inputs locally, computes per-sensor and joint entropy, displays a ranking radar chart, and exports SVG figures and CSV results. No workbooks are uploaded. The deterministic implementation was checked against the Python reference and the complete ZAG workbook (13/13 ranks; all entropy values match within 1e-12 bits).
+
 ## Quick start
 
 Use Python 3.10 or later. No Python packages or MATLAB are required.
