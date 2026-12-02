@@ -635,6 +635,124 @@
       }
     },
     {
+      "name": "Cyber Civil Infrastructure",
+      "slug": "cyber-civil-infrastructure",
+      "research_type": "past",
+      "description": "A past research programme at the Singapore-ETH Centre’s Future Cities Laboratory, led by Prof. Ian F. C. Smith (Principal Investigator). Numa Bertola contributed as a doctoral researcher, studying how to design and interpret structural monitoring systems before joining the University of Luxembourg.",
+      "period": {
+        "label": "Numa Bertola’s doctoral research period",
+        "start": "2016",
+        "end": "2020"
+      },
+      "url": "https://sec.ethz.ch/news-events/news/2018/10/cyber-civil-infrastructure-and-digital-underground.html",
+      "url_label": "Singapore-ETH Centre · Cyber Civil Infrastructure",
+      "links": [
+        {
+          "title": "Future Cities Laboratory · Doctoral research and award",
+          "url": "https://fcl.ethz.ch/news-events/news/2021/01/distinction-in-civil-and-environmental-engineering.html"
+        },
+        {
+          "title": "Measurement-system design and value of information · Current research theme",
+          "url": "/projects/measurement-system-design/"
+        }
+      ],
+      "profile": {
+        "title": "Data-informed assessment of civil infrastructure",
+        "facts": [
+          [
+            "Host institution",
+            "Singapore-ETH Centre (SEC), Future Cities Laboratory (FCL)"
+          ],
+          [
+            "Principal Investigator (PI)",
+            "Prof. Ian F. C. Smith (EPFL)"
+          ],
+          [
+            "Numa Bertola’s role",
+            "Doctoral researcher, 2016–2020"
+          ]
+        ],
+        "sections": [
+          [
+            "Research context",
+            "The programme investigated how measurements, structural models and information science can support the assessment and management of civil infrastructure. The doctoral work focused on the design of informative monitoring systems, accounting for modelling and measurement uncertainties to support structural identification."
+          ],
+          [
+            "Sensor-system design",
+            "Information-theoretic approaches compared candidate sensor types, positions and load configurations. Joint entropy accounted for the redundancy of measurements; optimisation and multi-criteria decision analysis helped select practically feasible monitoring systems under different cost and information objectives."
+          ],
+          [
+            "Structural identification and monitoring decisions",
+            "The research explored physics-based predictions and measured structural responses, including combining static and dynamic loading information and selecting informative observations. Value-of-information analysis connected the outcomes of load tests to reserve-capacity assessment and engineering decisions."
+          ],
+          [
+            "Acknowledgement",
+            "This work was conducted at the Singapore-ETH Centre within the Future Cities Laboratory under the leadership of Prof. Ian F. C. Smith. It is historical research predating the Sustainable Concrete Structures Laboratory at the University of Luxembourg; the original field investigations and external collaborators are credited on the corresponding case-study pages."
+          ]
+        ],
+        "team": [
+          [
+            "Prof. Ian F. C. Smith",
+            "Principal Investigator"
+          ],
+          [
+            "Numa Bertola",
+            "Doctoral researcher"
+          ]
+        ]
+      },
+      "additional_publications": [
+        {
+          "year": 2020,
+          "title": "Measurement-system design for structural identification",
+          "authors": "N. J. Bertola",
+          "venue": "EPFL doctoral thesis 8040",
+          "url": "https://doi.org/10.5075/epfl-thesis-8040",
+          "category": "projects"
+        },
+        {
+          "year": 2020,
+          "title": "A novel strategy to design measurement systems for bridge load testing",
+          "authors": "N. J. Bertola and I. F. C. Smith",
+          "venue": "The Monitor, Summer 2020",
+          "url": "https://ishmii.org/wp-content/uploads/2026/08/Monitor-Summer-2020.pdf#page=11",
+          "category": "projects"
+        },
+        {
+          "year": 2019,
+          "title": "A comparison of greedy and global searches for measurement-system design in bridge load testing",
+          "authors": "N. J. Bertola and I. F. C. Smith",
+          "venue": "SMAR 2019",
+          "url": "https://doi.org/10.3929/ethz-b-000384919",
+          "category": "projects"
+        },
+        {
+          "year": 2019,
+          "title": "Measurement-system-design framework using multi-objective optimization for bridge load testing",
+          "authors": "N. J. Bertola, M. Cinelli, S. Casset, S. Corrente and I. F. C. Smith",
+          "venue": "WCRRAM 2019 · Author’s preprint collection",
+          "url": "https://sites.google.com/view/numabertola/publications#:~:text=Measurement-system-design%20framework%20using%20multi-objective%20optimization",
+          "category": "projects"
+        },
+        {
+          "year": 2018,
+          "title": "Adaptive approach for sensor placement combining a quantitative strategy with engineering practice",
+          "authors": "N. J. Bertola and I. F. C. Smith",
+          "venue": "EG-ICE 2018",
+          "url": "https://doi.org/10.1007/978-3-319-91638-5_11",
+          "category": "projects"
+        },
+        {
+          "year": 2017,
+          "title": "Comparing algorithms for measurement-system design for bridge load testing",
+          "authors": "N. Bertola, M. Papadopoulou, D. Vernay and I. F. C. Smith",
+          "venue": "SHMII-8 · Author’s preprint collection",
+          "url": "https://sites.google.com/view/numabertola/publications#:~:text=Comparing%20Algorithms%20for%20Measurement-System%20Design",
+          "category": "projects"
+        }
+      ]
+    },
+    {
       "name": "Measurement-System Design and Value of Information",
       "slug": "measurement-system-design",
       "description": "Where should sensors be placed, which readings are worth keeping, and when could monitoring change a bridge owner’s decision?",
@@ -1327,7 +1445,9 @@
       "projects": [
         "measurement-system-design"
       ],
-      "background": [],
+      "background": [
+        "cyber-civil-infrastructure"
+      ],
       "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al_CSHM_OpenAccess-MultModelClass-2021.pdf",
       "applet": "Study findings",
       "mode": "findings",
@@ -1434,7 +1554,9 @@
       "projects": [
         "measurement-system-design"
       ],
-      "background": [],
+      "background": [
+        "cyber-civil-infrastructure"
+      ],
       "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Wang-et-al-POSTPRINT-2021-Systematic-ADVEI.pdf",
       "applet": "Study findings",
       "mode": "findings",
@@ -1458,7 +1580,8 @@
       "slug": "load-test-value",
       "kind": "Journal paper",
       "projects": [
-        "measurement-system-design"
+        "measurement-system-design",
+        "cyber-civil-infrastructure"
       ],
       "background": [],
       "pdf": "https://infoscience.epfl.ch/server/api/core/bitstreams/4d65c7e0-ab37-407f-b841-3fbefc333e3f/content",
@@ -1484,7 +1607,8 @@
       "slug": "validate-sensor-placement",
       "kind": "Journal paper",
       "projects": [
-        "measurement-system-design"
+        "measurement-system-design",
+        "cyber-civil-infrastructure"
       ],
       "background": [],
       "applet": "Study findings",
@@ -1509,7 +1633,8 @@
       "slug": "static-dynamic-testing",
       "kind": "Journal paper",
       "projects": [
-        "measurement-system-design"
+        "measurement-system-design",
+        "cyber-civil-infrastructure"
       ],
       "background": [],
       "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al-POSTPRINT-JSV-stat-dyn.pdf",
@@ -1535,7 +1660,8 @@
       "slug": "multi-criteria-load-testing",
       "kind": "Journal paper",
       "projects": [
-        "measurement-system-design"
+        "measurement-system-design",
+        "cyber-civil-infrastructure"
       ],
       "background": [],
       "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al-POSTPRINT-ADVEI2019.pdf",
@@ -1610,7 +1736,8 @@
       "kind": "Journal paper",
       "projects": [],
       "background": [
-        "measurement-system-design"
+        "measurement-system-design",
+        "cyber-civil-infrastructure"
       ],
       "pdf": "https://www.mdpi.com/1424-8220/18/6/1702/pdf?version=1527166496",
       "applet": "Study findings",
@@ -1635,7 +1762,8 @@
       "slug": "multi-type-sensors",
       "kind": "Journal paper",
       "projects": [
-        "measurement-system-design"
+        "measurement-system-design",
+        "cyber-civil-infrastructure"
       ],
       "background": [],
       "pdf": "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al-Postprint-2017-Sensors.pdf",

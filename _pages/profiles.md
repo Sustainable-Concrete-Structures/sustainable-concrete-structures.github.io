@@ -9,6 +9,9 @@ member_groups:
   - title: Current Members
     members:
       - name: Numa Bertola
+        photo: "https://www.uni.lu/en/person-image/NTAwNzM1MDJfX051bWEgSm95IEJFUlRPTEE=--2048x2048"
+        photo_position: "50% 20%"
+        photo_source: https://www.uni.lu/fstm-en/research-groups/sustainable-concrete-structures/people/
         role: Assistant Professor and Group Head
         bio: >-
           Numa leads the Sustainable Concrete Structures Laboratory at the University of Luxembourg.
@@ -19,6 +22,8 @@ member_groups:
         github: NumaBertola
         orcid: 0000-0002-4151-3123
       - name: Marco Rampini
+        photo: "https://www.dica.polimi.it/assets/dottorandi/10305109_1790588793.jpg"
+        photo_source: https://www.dica.polimi.it/en/dottorato/phd-graduates/
         role: Postdoctoral Researcher
         bio: >-
           Marco works on BriCE, which uses colour-changing coatings to detect and track cracks in concrete.
@@ -26,6 +31,9 @@ member_groups:
         profile_url: /projects/brice/
         profile_label: BriCE project
       - name: Francesco Fabbricatore
+        photo: "https://www.uni.lu/en/person-image/NTAwODUwNDdfX0ZyYW5jZXNjbyBGQUJCUklDQVRPUkU=--2048x2048"
+        photo_position: "50% 10%"
+        photo_source: https://www.uni.lu/fstm-en/research-groups/sustainable-concrete-structures/people/
         role: Doctoral Researcher
         bio: >-
           Francesco develops methods to assess prestressed concrete bridges using distributed fibre-optic sensing and static load tests.
@@ -56,6 +64,8 @@ member_groups:
   - title: Past Members
     members:
       - name: Perla El Boueiz
+        photo: "https://events.luxinnovation.lu/images/event/745990e0-6470-f111-ac9a-000d3aac2300/entity/person/91ea7f8f-7c70-f111-ac9b-6045bd954d86/photo/perla-el-boueiz.webp?mw=160&stamp=2026-06-25T11%3A00%3A48.51"
+        photo_source: https://events.luxinnovation.lu/e/european-funding-opportunities-for-the-constructio/speaker/91ea7f8f-7c70-f111-ac9b-6045bd954d86/perla-el-boueiz
         role: Research Assistant
         bio: >-
           Perla contributed to BriCE and co-authored a study on using colour-changing coatings to detect and track cracks in concrete.
@@ -63,22 +73,69 @@ member_groups:
         profile_label: BriCE project
 ---
 
+
+<style>
+  .lab-member-group { margin: 1.75rem 0 2rem; }
+  .lab-member-card {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--global-divider-color, #a9b6b8);
+  }
+  .lab-member-card h3 { margin: 0 0 .3rem; font-size: 1.25rem; }
+  .lab-member-role { font-weight: 600; margin: 0 0 .6rem; }
+  .lab-member-card p:last-child { margin-bottom: 0; }
+  .lab-member-photo, .lab-member-initials {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: .45rem;
+    object-fit: cover;
+  }
+  .lab-member-initials {
+    display: grid;
+    place-items: center;
+    font-size: 1.7rem;
+    font-weight: 600;
+    background: #84939722;
+    color: var(--global-text-color);
+    border: 1px solid #84939755;
+  }
+  .lab-member-photo[hidden], .lab-member-initials[hidden] { display: none; }
+  .lab-member-links { font-size: .93rem; }
+  @media (max-width: 480px) {
+    .lab-member-card { grid-template-columns: 4.5rem minmax(0, 1fr); gap: .8rem; }
+    .lab-member-initials { font-size: 1.25rem; }
+  }
+</style>
+
 {% for group in page.member_groups %}
-## {{ group.title }}
-
-{% for member in group.members %}
-### {{ member.name }}
-
-**{{ member.role }}**
-
-{{ member.bio }}
-
-{% assign profile_url = member.profile_url %}
-{% assign profile_prefix = profile_url | slice: 0, 1 %}
-{% if profile_prefix == '/' %}{% assign profile_url = profile_url | relative_url %}{% endif %}
-[{{ member.profile_label }}]({{ profile_url }}){% if member.github %} · [GitHub](https://github.com/{{ member.github }}){% endif %}{% if member.orcid %} · [ORCID](https://orcid.org/{{ member.orcid }}){% endif %}
-
-{% endfor %}
+<section class="lab-member-group" markdown="0" aria-labelledby="member-group-{{ forloop.index }}">
+  <h2 id="member-group-{{ forloop.index }}">{{ group.title | escape }}</h2>
+  {% for member in group.members %}
+    <article class="lab-member-card">
+      <div class="lab-member-avatar">
+        {% assign names = member.name | split: ' ' %}
+        {% assign last_name = names | last %}
+        {% if member.photo %}
+          <img class="lab-member-photo" src="{{ member.photo | escape }}" alt="Portrait of {{ member.name | escape }}" width="320" height="320" loading="lazy" decoding="async" style="object-position: {{ member.photo_position | default: '50% 50%' | escape }}" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+        {% endif %}
+        <div class="lab-member-initials" aria-hidden="true"{% if member.photo %} hidden{% endif %}>{{ names.first | slice: 0, 1 }}{{ last_name | slice: 0, 1 }}</div>
+      </div>
+      <div>
+        <h3>{{ member.name | escape }}</h3>
+        <p class="lab-member-role">{{ member.role | escape }}</p>
+        <p>{{ member.bio | escape }}</p>
+        {% assign profile_url = member.profile_url %}
+        {% assign profile_prefix = profile_url | slice: 0, 1 %}
+        {% if profile_prefix == '/' %}{% assign profile_url = profile_url | relative_url %}{% endif %}
+        <p class="lab-member-links"><a href="{{ profile_url | escape }}">{{ member.profile_label | escape }}</a>{% if member.github %} · <a href="https://github.com/{{ member.github }}">GitHub</a>{% endif %}{% if member.orcid %} · <a href="https://orcid.org/{{ member.orcid }}">ORCID</a>{% endif %}{% if member.photo_source %} · <a href="{{ member.photo_source | escape }}">Photo credit</a>{% endif %}</p>
+      </div>
+    </article>
+  {% endfor %}
+</section>
 {% endfor %}
 
 [University group directory](https://www.uni.lu/fstm-en/research-groups/sustainable-concrete-structures/people/) · [Lab GitHub organization](https://github.com/Sustainable-Concrete-Structures)

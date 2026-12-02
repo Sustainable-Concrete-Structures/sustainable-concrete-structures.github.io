@@ -329,5 +329,17 @@
       "credit": "Laboratory VoI applet, two-plan example",
       "source_url": "/assets/tools/monitoring-value-of-information.html#cost-sensitivity"
     }
+  ],
+  "cyber-civil-infrastructure": [
+    {
+      "section": "Sensor-system design",
+      "asset": "/assets/papers/multi-type-sensors-fig6.webp",
+      "width": 1300,
+      "height": 938,
+      "alt": "Plan, elevation and cross-section of the Singapore flyover with locations for measuring strain, deflection and rotation.",
+      "caption": "On the Singapore flyover, the choice of sensor type and position was studied across three truck positions. The same sensor could distinguish different model predictions as the load moved.",
+      "credit": "Bertola et al. (2017), Fig. 6",
+      "source_url": "/papers/multi-type-sensors/#study-findings"
+    }
   ]
 }

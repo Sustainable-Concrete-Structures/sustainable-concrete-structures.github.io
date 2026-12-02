@@ -79,5 +79,24 @@
       "note": "Earlier floor studies examine the reuse of saw-cut concrete. The steel truss study illustrates the trade-offs involved in selecting members from a reclaimed stock.",
       "cases": ["cut-slab-floors", "flore", "reused-truss"]
     }
+  ],
+  "cyber-civil-infrastructure": [
+    {
+      "heading": "Earlier bridge monitoring and measurement-system design",
+      "note": "These case studies predate the Luxembourg laboratory. Rockingham and Powder Mill draw on field measurements provided by colleagues in Australia and the United States, respectively; see individual case-study credits.",
+      "cases": [
+        "singapore",
+        "exeter",
+        "rockingham",
+        "powder-mill"
+      ]
+    },
+    {
+      "heading": "Selection of monitoring observations",
+      "cases": [
+        "bukit-panjang",
+        "rail-pad"
+      ]
+    }
   ]
 }
