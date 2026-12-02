@@ -120,14 +120,5 @@
     for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;txt(s,x(v),height-b+18,fmt(v,5),{'text-anchor':'middle','font-size':11});}
     txt(s,l+(w-l-r)/2,height-13,label,{'text-anchor':'middle','font-weight':650,fill:C.ink});
   }
-  function parallel(el,parameters,ids,candidates){
-    if(!parameters||!parameters.names.length)return empty(el,'No Parameters sheet provided.');
-    const count=parameters.names.length;if(count===1)return empty(el,'The parameter histogram above describes the single available parameter.');
-    const w=Math.max(620,count*115),h=290,l=50,r=50,t=30,b=75,s=svg(el,w,h,'Parallel-coordinate plot of initial and candidate model parameters'),n=ids.length,range=parameters.values.map(v=>EDMFCore.range(v)),x=j=>l+(w-l-r)*j/(count-1),y=(j,v)=>h-b-(h-t-b)*(range[j].max===range[j].min?.5:(v-range[j].min)/(range[j].max-range[j].min));
-    function sampled(values,limit){if(values.length<=limit)return values;return Array.from({length:limit},(_,i)=>values[Math.floor(i*(values.length-1)/(limit-1))]);}
-    const draw=(i,color,opacity)=>s.append(node('polyline',{points:parameters.values.map((v,j)=>[x(j),y(j,v[i])].join(',')).join(' '),stroke:color,'stroke-width':1,opacity,fill:'none'}));
-    sampled(Array.from({length:n},(_,i)=>i),150).forEach(i=>draw(i,C.gray,.35));sampled(candidates,150).forEach(i=>draw(i,C.teal,.52));
-    for(let j=0;j<count;j++){line(s,x(j),t,x(j),h-b,{stroke:C.ink,'stroke-width':1});txt(s,x(j),t-10,fmt(range[j].max,4),{'text-anchor':'middle','font-size':10});txt(s,x(j),h-b+15,fmt(range[j].min,4),{'text-anchor':'middle','font-size':10});txt(s,x(j),h-b+33,short(parameters.names[j],16),{'text-anchor':'middle','font-size':11,'font-weight':600,fill:C.ink});}
-  }
-  root.EDMFCharts={empty,lineChart,bars,compare,responseSummary,responseOverviewData,responseOverview,histogram,parallel,fmt,C};
+  root.EDMFCharts={empty,lineChart,bars,compare,responseSummary,responseOverviewData,responseOverview,histogram,fmt,C};
 })(globalThis);

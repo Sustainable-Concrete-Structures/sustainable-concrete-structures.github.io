@@ -69,7 +69,8 @@
     opts(el('response-select'),r.channels.map((ch,i)=>({label:name(ch)+' · '+ch.unit,value:String(i)})));renderResponse();
     opts(el('parameter-select'),r.parameters.map((p,i)=>({label:p.name,value:String(i)})));renderParameter();
     rows('parameter-table',r.parameters.map(p=>[p.name,fmt(p.initial.min,5),fmt(p.initial.max,5),fmt(p.candidate?.min,5),fmt(p.candidate?.max,5),p.reduction===null?'—':pct(p.reduction)]));
-    H.parallel(el('parallel-plot'),resolved.parameters,resolved.ids,r.candidates);
+    const plotted=EDMFParallel.render(el('parallel-plot'),resolved,r,name);
+    if(plotted)setText('own-parallel-note','Showing '+fmt(plotted.rejected,0)+' of '+fmt(n-c,0)+' falsified models and '+fmt(plotted.candidate,0)+' of '+fmt(c,0)+' candidate models.'+(plotted.rejected<n-c||plotted.candidate<c?' Large ensembles are evenly sampled in each class for visualization only.':' All model instances are shown.'));
     const publicLike={n,channels:fit.map(ch=>({label:name(ch),entropy:ch.entropy,falsified:ch.individualFalsified})),comparison:r.comparison.map(s=>({...s,label:name(r.channels[s.channelIndex])}))};
     H.compare(comparisonHost('own'),publicLike);
   }
@@ -100,14 +101,18 @@
     download('EDMF-results.zip',T.archive({'candidate-models.csv':csv(a),'model-classification.csv':csv(b),'thresholds-and-falsification.csv':csv(d),'predicted-observed.csv':csv(h),'identified-parameters.csv':csv(p),'run-settings.json':JSON.stringify({models:r.n,candidateModels:r.candidateCount,confidence:r.confidence,sidakCount:r.sidak,scenario:r.scenario,seconds:r.timing},null,2)}));
   }
   function comparisonHost(prefix){return {indH:el(prefix+'-ind-h'),indF:el(prefix+'-ind-f'),joint:el(prefix+'-joint'),fals:el(prefix+'-fals')};}
-  const bench=globalThis.EDMFBenchmarks?.cases||[];
+  const bench=(globalThis.EDMFBenchmarks?.cases||[]).filter(b=>b.id!=='exeter-archived');
   function renderBenchmark(){
     const b=bench.find(c=>c.id===el('benchmark-select').value);
     if(!b)return;
-    setText('benchmark-note',b.note);setText('bench-n',fmt(b.n,0));setText('bench-cms',fmt(b.cms,0));setText('bench-rate',pct(1-b.cms/b.n));setText('bench-fit',b.fit);
+    setText('benchmark-note',b.note.replace(/archive-to-paper/gi,'source-to-paper').replace(/archived result/gi,'original result').replace(/archived/gi,'original').replace(/archive/gi,'dataset'));setText('bench-n',fmt(b.n,0));setText('bench-cms',fmt(b.cms,0));setText('bench-rate',pct(1-b.cms/b.n));setText('bench-fit',b.fit);
     H.bars(el('bench-bars'),b.channels.map(ch=>({name:ch.label,value:100*ch.falsified/b.n})),{title:'Individual observed falsification',yTitle:'Falsified [%]',max:100,color:H.C.amber});
     H.lineChart(el('bench-reduction'),[b.n,...b.reduction.map(s=>s.survivors)],{title:'Cumulative candidate model count',yTitle:'Surviving models',max:b.n,labels:b.reduction.map(s=>s.label)});
     renderBenchmarkOverview(b);
+    const image=el('bench-parallel-image'),src='parallel-plots/'+b.id+'.webp?v=1';
+    image.src=src;image.alt=b.name+' · '+(b.n-b.cms)+' falsified models (gray), '+b.cms+' candidate models (blue), measured responses and EDMF thresholds';
+    el('bench-parallel-open').href=src;
+    setText('bench-parallel-note','All '+fmt(b.n,0)+' model instances shown: '+fmt(b.n-b.cms,0)+' falsified and '+fmt(b.cms,0)+' candidate models.');
     opts(el('bench-param-select'),b.parameters.map((p,i)=>({label:p.name,value:String(i)})));renderBenchmarkParam();
     rows('bench-param-table',b.parameters.map(p=>[p.name,p.reduction===null?'—':pct(p.reduction)]));
   }
@@ -116,7 +121,7 @@
   }
   function renderBenchmarkParam(){
     const b=bench.find(c=>c.id===el('benchmark-select').value),p=b?.parameters[Number(el('bench-param-select').value)];
-    if(!p)return H.empty(el('bench-param'),'Parameter distributions are unavailable for this archive.');
+    if(!p)return H.empty(el('bench-param'),'Parameter distributions are unavailable for this case study.');
     H.histogram(el('bench-param'),{...p.hist,min:0,max:100},{title:p.name,label:'Normalized initial parameter interval [%]'});
   }
   el('load').addEventListener('click',async()=>{
