@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Source code, reproducibility resources and research papers for the sensor placement and information gain applet.">
+<title>Code &amp; Papers · Sensor placement · Sustainable Concrete Structures</title>
+<link rel="stylesheet" href="style.css?v=field-2">
+<link rel="stylesheet" href="resources.css?v=1">
+</head>
+<body>
+<nav class="navigation"><div class="wrap nav-inner"><a class="brand" href="/">Sustainable Concrete Structures <span>Laboratory</span></a><a href="/tools/">← Tools &amp; Data</a></div></nav>
+<main class="wrap">
+<header class="hero">
+  <div class="eyebrow">DATA-INFORMED EXAMINATION · RESEARCH TOOL</div>
+  <h1>Sensor placement <span>&amp; information gain</span></h1>
+  <p>Source code, reproducibility resources and the scientific publications behind the applet.</p>
+  <nav class="applet-tabs" aria-label="Sensor placement applet sections"><a href="./">Interactive app</a><a href="code-and-papers.html" aria-current="page">Code &amp; Papers</a></nav>
+</header>
+<section class="panel" aria-labelledby="source-title">
+  <div class="section-head"><div><div class="kicker">01 / IMPLEMENTATION</div><h2 id="source-title">Source code</h2><p class="muted">Explore the browser implementation and the standalone Python numerical reference on GitHub.</p></div><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io">GitHub repository ↗</a></div>
+  <div class="resource-grid">
+    <article class="resource-card">
+      <div class="kicker">JAVASCRIPT</div><h3>Browser applet</h3><p>Local Excel/CSV input processing, uncertainty intervals, hierarchical information entropy and visualisation.</p>
+      <a class="resource-action" href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/assets/tools/sensor-placement">Browse app source ↗</a>
+      <ul class="resource-links"><li><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/assets/tools/sensor-placement/engine.js">Numerical engine (engine.js)</a></li><li><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/assets/tools/sensor-placement/study.js">Study workbook handling (study.js)</a></li><li><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/assets/tools/sensor-placement/app.js">Interactive app controller (app.js)</a></li><li><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/assets/tools/sensor-placement/field-validation.js">Field-validation interface</a></li></ul>
+    </article>
+    <article class="resource-card">
+      <div class="kicker">PYTHON</div><h3>Standalone algorithm</h3><p>Uncertainty-aware multi-load-test sensor ranking, executable from the command line without additional Python packages.</p>
+      <a class="resource-action" href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement">Browse Python implementation ↗</a>
+      <ul class="resource-links"><li><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/code/sensor-placement/README.md">Usage and input format</a></li><li><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/code/sensor-placement/sensor_placement/core.py">Hierarchical entropy algorithm (core.py)</a></li><li><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/code/sensor-placement/sensor_placement/uncertainty.py">Uncertainty and Šidák correction</a></li><li><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement/examples">Example inputs</a></li></ul>
+    </article>
+    <article class="resource-card">
+      <div class="kicker">REPRODUCIBILITY</div><h3>Validation and tests</h3><p>Numerical comparisons with research benchmarks and independent algorithm checks.</p>
+      <a class="resource-action" href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement/validation">Browse validation code ↗</a>
+      <ul class="resource-links"><li><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/code/sensor-placement/validation/README.md">Validation report and reference results</a></li><li><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/code/sensor-placement/validation/validate.py">Run numerical validation</a></li><li><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/code/sensor-placement/tests/test_algorithm.py">Unit tests</a></li><li><a href="./#validation-2020">Interactive field validation</a></li></ul>
+    </article>
+  </div>
+  <p class="help resource-foot">The public repository includes code, synthetic examples and aggregate research results. Private field measurements and model prediction matrices are not distributed.</p>
+</section>
+<section class="panel" aria-labelledby="papers-title">
+  <div class="section-head"><div><div class="kicker">02 / SCIENTIFIC FOUNDATIONS</div><h2 id="papers-title">Research papers</h2><p class="muted">Core methodology, extensions and validation. Follow the DOI links to the published articles.</p></div></div>
+  <div class="paper-list">
+    <article class="paper-row">
+      <span class="paper-year">2017</span><div><h3>Optimal Multi-Type Sensor Placement for Structural Identification by Static-Load Testing</h3><p class="paper-citation">Bertola, Papadopoulou, Vernay &amp; Smith · <i>Sensors</i></p><p class="muted">Core multi-type, multi-load-test hierarchical entropy methodology.</p></div>
+      <a class="resource-action" href="https://doi.org/10.3390/s17122904">Read paper ↗</a>
+    </article>
+    <article class="paper-row">
+      <span class="paper-year">2019</span><div><h3>A methodology for measurement-system design combining information from static and dynamic excitations for bridge load testing</h3><p class="paper-citation">Bertola &amp; Smith · <i>Journal of Sound and Vibration</i></p><p class="muted">Joint use of static measurements and modal information; Singapore Flyover.</p></div>
+      <a class="resource-action" href="https://doi.org/10.1016/j.jsv.2019.114953">Read paper ↗</a>
+    </article>
+    <article class="paper-row">
+      <span class="paper-year">2020</span><div><h3>Strategy to Validate Sensor-Placement Methodologies in the Context of Sparse Measurement in Complex Urban Systems</h3><p class="paper-citation">Bertola, Costa &amp; Smith · <i>IEEE Sensors Journal</i></p><p class="muted">Field validation of predicted information entropy against observed model falsification.</p></div>
+      <a class="resource-action" href="https://doi.org/10.1109/JSEN.2020.2969470">Read paper ↗</a>
+    </article>
+    <article class="paper-row">
+      <span class="paper-year">2021</span><div><h3>A methodology to design measurement systems when multiple model classes are plausible</h3><p class="paper-citation">Bertola, Pai &amp; Smith · <i>Journal of Civil Structural Health Monitoring</i></p><p class="muted">Multiple plausible model classes and the analytical beam benchmark.</p></div>
+      <a class="resource-action" href="https://doi.org/10.1007/s13349-020-00454-9">Read paper ↗</a>
+    </article>
+    <article class="paper-row">
+      <span class="paper-year">2021</span><div><h3>Systematic selection of field response measurements for excavation back analysis</h3><p class="paper-citation">Wang, Bertola, Goh &amp; Smith · <i>Advanced Engineering Informatics</i></p><p class="muted">Entropy-based selection of measurement points for excavation back analysis.</p></div>
+      <a class="resource-action" href="https://doi.org/10.1016/j.aei.2021.101296">Read paper ↗</a>
+    </article>
+    <article class="paper-row">
+      <span class="paper-year">2023</span><div><h3>Methodology for selecting measurement points that optimize information gain for model updating</h3><p class="paper-citation">Bertola, Wang, Cao &amp; Smith · <i>Journal of Civil Structural Health Monitoring</i></p><p class="muted">Information-efficient measurement-point selection for large monitoring datasets.</p></div>
+      <a class="resource-action" href="https://doi.org/10.1007/s13349-023-00711-7">Read paper ↗</a>
+    </article>
+  </div>
+</section>
+<section class="panel" aria-labelledby="extensions-title">
+  <div class="section-head"><div><div class="kicker">03 / APPLICATIONS AND DECISION SUPPORT</div><h2 id="extensions-title">Related research</h2></div></div>
+  <div class="paper-list">
+    <article class="paper-row">
+      <span class="paper-year">2018</span><div><h3>Adaptive Approach for Sensor Placement Combining a Quantitative Strategy with Engineering Practice</h3><p class="paper-citation">Bertola &amp; Smith · <i>Book chapter</i></p><p class="muted">Combining information-theoretic selection with engineering judgement.</p></div>
+      <a class="resource-action" href="https://doi.org/10.1007/978-3-319-91638-5_11">Read paper ↗</a>
+    </article>
+    <article class="paper-row">
+      <span class="paper-year">2019</span><div><h3>A multi-criteria decision framework to support measurement-system design for bridge load testing</h3><p class="paper-citation">Bertola, Cinelli, Casset, Corrente &amp; Smith · <i>Advanced Engineering Informatics</i></p><p class="muted">Sensor configuration selection using practical and multiple decision criteria.</p></div>
+      <a class="resource-action" href="https://doi.org/10.1016/j.aei.2019.01.004">Read paper ↗</a>
+    </article>
+    <article class="paper-row">
+      <span class="paper-year">2020</span><div><h3>Framework to Approximate the Value of Information of Bridge Load Testing for Reserve Capacity Assessment</h3><p class="paper-citation">Bertola, Proverbio &amp; Smith · <i>Frontiers in Built Environment</i></p><p class="muted">Assessing the value of monitoring information for reserve-capacity decisions.</p></div>
+      <a class="resource-action" href="https://doi.org/10.3389/fbuil.2020.00065">Read paper ↗</a>
+    </article>
+  </div>
+</section>
+<p class="muted"><a href="./">← Back to interactive sensor-placement applet</a></p>
+</main>
+</body>
+</html>

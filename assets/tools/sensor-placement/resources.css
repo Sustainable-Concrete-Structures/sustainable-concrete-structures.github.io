@@ -1,0 +1,22 @@
+/* Navigation and resources specific to the sensor-placement applet. */
+.applet-tabs{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.55rem;margin:1.35rem 0 1.2rem;border-bottom:1px solid var(--line)}
+.applet-tabs a{display:inline-flex;align-items:center;color:var(--muted);font-size:.95rem;font-weight:700;text-decoration:none;padding:.65rem 1.1rem .7rem;border:1px solid transparent;border-bottom:3px solid transparent;border-radius:7px 7px 0 0;transition:background .15s}
+.applet-tabs a:hover{background:var(--soft);color:var(--teal-dark)}
+.applet-tabs a[aria-current="page"]{background:var(--white);color:var(--teal-dark);border-color:var(--line);border-bottom-color:var(--teal)}
+.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:.65rem}
+.resource-card{border:1px solid var(--line);border-radius:8px;padding:1.15rem;display:flex;flex-direction:column;background:var(--white)}
+.resource-card p{color:var(--muted);margin:.35rem 0 1rem;flex:1}
+.resource-action{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;text-align:center;text-decoration:none;font-weight:680;border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:.55rem .9rem;white-space:nowrap}
+.resource-action:hover{border-color:var(--teal);background:var(--white)}
+.resource-links{margin:.9rem 0 0;padding-left:1.15rem;font-size:.9rem}
+.resource-links li{margin:.35rem 0}
+.resource-foot{margin:1.2rem 0 0}
+.paper-list{display:grid;gap:0}
+.paper-row{display:grid;grid-template-columns:4rem minmax(0,1fr) auto;align-items:start;gap:1rem;padding:1.15rem 0;border-top:1px solid var(--line)}
+.paper-row:last-child{padding-bottom:.2rem}
+.paper-row h3{font-size:1.05rem;margin:0 0 .25rem}
+.paper-row p{margin:.2rem 0;font-size:.91rem}
+.paper-citation{color:var(--ink)}
+.paper-year{color:var(--teal-dark);font-size:1.05rem;font-weight:750;padding-top:.05rem}
+@media(max-width:850px){.resource-grid{grid-template-columns:1fr}.paper-row{grid-template-columns:3rem minmax(0,1fr)}.paper-row>.resource-action{grid-column:2}.resource-card p{flex:initial}}
+@media(max-width:420px){.applet-tabs a{padding:.65rem .8rem .7rem}.paper-row{gap:.65rem}}
