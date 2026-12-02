@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Compare the embodied carbon of a UHPFRC mix against a fixed reference per cubic metre." />
     <title>UHPFRC mix environmental impact · Sustainable Concrete Structures Laboratory</title>
-    <link rel="stylesheet" href="styles.css?v=5" />
-    <script defer src="calculator.js?v=6"></script>
+    <link rel="stylesheet" href="styles.css?v=6" />
+    <script defer src="calculator.js?v=7"></script>
   </head>
   <body>
     <main>
@@ -16,13 +16,20 @@
           <a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/assets/tools/uhpfrc-mix">Source code on GitHub</a>
         </nav>
         <h1>UHPFRC mix environmental impact</h1>
-        <p>Compare the embodied carbon of your mix against a fixed reference for 1 m³ of UHPFRC.</p>
+        <p>Compare the embodied carbon of your mix against a fixed UB or UA reference for 1 m³ of UHPFRC.</p>
       </header>
 
       <noscript><p class="panel">Enable JavaScript to calculate the mix impact.</p></noscript>
       <div id="calculator" hidden>
         <section class="panel" aria-labelledby="comparison-title">
           <h2 id="comparison-title">Global warming potential with transport</h2>
+          <div class="mix-controls">
+            <label for="reference-choice">Reference mix</label>
+            <select id="reference-choice">
+              <option value="UB" selected>UB Standard</option>
+              <option value="UA">UA example</option>
+            </select>
+          </div>
           <dl class="metrics" aria-live="polite" aria-atomic="true">
             <div class="metric">
               <dt>Your mix</dt>
@@ -31,7 +38,7 @@
               <dd><span id="current-breakdown"></span></dd>
             </div>
             <div class="metric">
-              <dt>UB Standard reference</dt>
+              <dt data-reference-label>UB Standard reference</dt>
               <dd><strong id="reference-mass-value"></strong> <span>kg CO₂e/kg</span></dd>
               <dd><span id="reference-total"></span> <span>kg CO₂e/m³</span></dd>
               <dd><span id="reference-breakdown"></span></dd>
@@ -50,7 +57,7 @@
                 <div id="current-stack" class="stacked-track"></div>
                 <div id="reference-stack" class="stacked-track"></div>
               </div>
-              <div class="stacked-labels"><span>Your mix</span><span>Reference mix</span></div>
+              <div class="stacked-labels"><span>Your mix</span><span data-reference-label>UB Standard reference</span></div>
             </div>
             <ul id="stacked-legend" class="stacked-legend" aria-label="Materials in the stacked columns"></ul>
             <p class="pie-note" id="stacked-credits" hidden>Credits extend below zero and are included in the net GWP above.</p>
@@ -60,6 +67,11 @@
         <section class="panel" aria-labelledby="inventory-title">
           <h2 id="inventory-title">Mix inputs</h2>
           <p>Enter the quantities for your own mix per cubic metre and a production impact factor per kilogram of material. For Swiss factors, see the <a href="https://www.kbob.admin.ch/fr/donnees-ecobilans-dans-la-construction">KBOB/ecobau life-cycle assessment database for construction</a>.</p>
+          <div class="mix-controls" role="group" aria-label="Load a mix preset">
+            <span>Load mix</span>
+            <button type="button" data-load-mix="UB">UB Standard</button>
+            <button type="button" data-load-mix="UA">UA example</button>
+          </div>
           <p id="input-error" role="alert" hidden></p>
           <table class="inventory">
             <thead>
@@ -94,7 +106,7 @@
               <ul class="pie-legend" aria-label="Your mix material contributions"></ul>
             </figure>
             <figure class="pie-card" id="reference-pie">
-              <figcaption>Reference mix</figcaption>
+              <figcaption><span data-reference-label>UB Standard reference</span></figcaption>
               <div class="pie" aria-hidden="true"></div>
               <p class="pie-note" hidden></p>
               <ul class="pie-legend" aria-label="Reference mix material contributions"></ul>
@@ -112,7 +124,7 @@
               <ul class="pie-legend" aria-label="Your mix mass shares by material"></ul>
             </figure>
             <figure class="pie-card" id="reference-mass-pie">
-              <figcaption>Reference mix <span class="pie-total"></span></figcaption>
+              <figcaption><span data-reference-label>UB Standard reference</span> <span class="pie-total"></span></figcaption>
               <div class="pie" aria-hidden="true"></div>
               <p class="pie-note" hidden></p>
               <ul class="pie-legend" aria-label="Reference mix mass shares by material"></ul>
@@ -123,10 +135,11 @@
         <section class="panel" aria-labelledby="method-title">
           <h2 id="method-title">Calculation and reference mix</h2>
           <p>The UB Standard reference comes from Numa Bertola’s mix worksheet. The quantities total 2,600 kg/m³. Production contributes 1,603 kg CO₂e/m³ and the worksheet adds 10% for transport, giving 1,763.3 kg CO₂e/m³ or 0.68 kg CO₂e/kg. The chart applies the transport percentage to net production GWP, with a minimum transport contribution of zero.</p>
+          <p>The UA example uses 700 kg/m³ of cement, 250 kg/m³ of steel fibres and 1,350 kg/m³ of sand. The other quantities, impact factors and reference transport allowance are shared with UB. Both recipes are indicative. UA and UB are performance classes that require experimental verification.</p>
           <p>The cement and sand factors use Swiss averages. The calculator uses 0.7565 kg CO₂e/kg for cement and 0.003 for sand to reproduce the worksheet total from the rounded inputs. The fixed inputs below link to the sources cited in the worksheet.</p>
           <p>For the Fruttli Bridge application, see the <a href="https://doi.org/10.3390/su132212399">environmental assessment (Bertola et al., 2021)</a> and the <a href="https://infoscience.epfl.ch/record/302931/files/2023_NB_UHPC_Fruttli-Bridge.pdf">life-cycle cost and environmental evaluation (Bertola et al., 2023)</a>.</p>
           <details>
-            <summary>View fixed reference inputs</summary>
+            <summary>View fixed reference inputs (<span id="reference-table-class">UB Standard</span>)</summary>
             <div class="reference-scroll">
               <table class="reference-table">
                 <thead>
