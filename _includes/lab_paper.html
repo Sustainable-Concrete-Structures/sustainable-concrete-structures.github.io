@@ -13,6 +13,7 @@
 {% endif %}{% endfor %}
 {% assign placement_papers = 'multi-type-sensors,static-dynamic-testing,validate-sensor-placement' | split: ',' %}
 {% if placement_papers contains paper.slug %}<p><a href="{{ '/assets/tools/sensor-placement-preview.html' | relative_url }}">Explore sensor placement with your own model predictions</a></p>{% endif %}
+{% if paper.slug == 'validate-sensor-placement' %}<p><a href="{{ '/assets/tools/edmf/' | relative_url }}#validation-2020">Explore the reconstructed 2020 predicted information and observed falsification figures</a> · <a href="{{ '/assets/tools/edmf/' | relative_url }}">Run your own EDMF study</a> · <a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/assets/tools/edmf">Applet source</a></p>{% endif %}
 {% if paper.slug == 'load-test-value' %}<p><a href="{{ '/assets/tools/monitoring-value-of-information.html' | relative_url }}">Try the illustrative value-of-information calculator for bridge monitoring</a></p>{% endif %}
 {% if paper.slug == 'swiss-bridge-network' %}<p><a href="{{ '/tools/uhpfrc-assessment/' | relative_url }}">Open the UHPFRC bridge network assessment tool</a></p>{% endif %}
 {% if paper.mode == 'findings' %}<span id="applet"></span>{% endif %}

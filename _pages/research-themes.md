@@ -49,6 +49,7 @@ description: Regenerative infrastructure engineering for existing concrete struc
       <li><a href="{{ '/projects/ferpecle/' | relative_url }}">Ferpècle Bridge</a></li>
       <li><a href="{{ '/projects/brice/' | relative_url }}">BriCE crack-sensing coatings</a></li>
       <li><a href="{{ '/projects/measurement-system-design/' | relative_url }}">Measurement-system design and value of information</a></li>
+      <li><a href="{{ '/assets/tools/edmf/' | relative_url }}">Error-domain model falsification (EDMF) applet</a></li>
       <li><a href="{{ '/case-studies/' | relative_url }}?topic=monitoring">Explore monitoring case studies</a></li>
     </ul>
   </div>

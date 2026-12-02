@@ -20,6 +20,15 @@ tool_groups:
           - [Installation constraints and layout comparison, /assets/tools/sensor-placement-preview.html]
           - [Full Python algorithm (Excel/CSV inputs), "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement"]
           - [Algorithm validation and timings, "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement/validation"]
+      - title: Error-domain model falsification (EDMF)
+        id: error-domain-model-falsification
+        url: /assets/tools/edmf/
+        description: Identify model instances compatible with field measurements, uncertainty thresholds and multiple load tests. Explore archived bridge case studies, parameter identification and the reconstructed 2020 predicted-information versus observed-falsification figures.
+        references:
+          - [Archived EDMF results, "/assets/tools/edmf/#case-studies"]
+          - [2020 validation figures, "/assets/tools/edmf/#validation-2020"]
+          - [Validation of sensor placement, /papers/validate-sensor-placement/]
+          - [Source code and verification notes, "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/assets/tools/edmf"]
       - title: Compare the value of monitoring plans
         id: value-of-bridge-monitoring
         url: /assets/tools/monitoring-value-of-information.html
