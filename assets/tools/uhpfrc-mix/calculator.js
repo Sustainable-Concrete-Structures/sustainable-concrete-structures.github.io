@@ -5,7 +5,7 @@ const swissConcreteSource = { label: "Swiss concrete calculator", url: "https://
 const habertSource = { label: "Habert et al. (2013)", url: "https://doi.org/10.1016/j.cemconcomp.2012.11.008" };
 const silicaSource = { label: "Silica Fume Association", url: "https://www.silicafume.org/pdf/silicafume-users-manual.pdf#page=175.99" };
 const referenceTransportRate = 10;
-const referenceMix = [
+const ubMix = [
   { name: "CEM I cement", quantity: 1000, factor: 0.7565, source: swissConcreteSource },
   { name: "Sand", quantity: 1000, factor: 0.003, source: swissConcreteSource },
   { name: "Silica fume", quantity: 100, factor: 0.02, source: silicaSource },
@@ -13,6 +13,11 @@ const referenceMix = [
   { name: "Water", quantity: 150, factor: 0 },
   { name: "Superplasticizer (HRWRA)", quantity: 50, factor: 0.75, source: habertSource },
 ];
+const uaQuantities = { "CEM I cement": 700, "Sand": 1350, "Steel fibres": 250 };
+const mixes = {
+  UB: { label: "UB Standard", materials: ubMix },
+  UA: { label: "UA example", materials: ubMix.map((material) => ({ ...material, quantity: uaQuantities[material.name] ?? material.quantity })) },
+};
 
 const colors = ["#12685b", "#ba793b", "#8161a5", "#437ba1", "#7d8c50", "#a84f60", "#274b65", "#ac6125", "#37847c", "#9b557f"];
 const impactFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 2 });
@@ -28,8 +33,9 @@ const rows = byId("inventory-rows");
 const rowTemplate = byId("material-row");
 const addButton = byId("add-material");
 const transportInput = byId("transport-rate");
+const referenceChoice = byId("reference-choice");
 const materialKey = (name) => name.toLowerCase().replace(/\s+/g, " ");
-const referenceColors = new Map(referenceMix.map(({ name }, index) => [materialKey(name), colors[index % colors.length]]));
+const referenceColors = new Map(ubMix.map(({ name }, index) => [materialKey(name), colors[index % colors.length]]));
 
 function evaluateMix(materials) {
   let mass = 0;
@@ -254,10 +260,15 @@ function renderPie(id, result, measure = "impact") {
   pie.style.backgroundImage = `conic-gradient(${stops.join(", ")})`;
 }
 
-const referenceProduction = evaluateMix(referenceMix.map((material) => ({ ...material, color: referenceColors.get(materialKey(material.name)) })));
-const reference = includeTransport(referenceProduction, referenceTransportRate);
+function evaluateReference(mix) {
+  const production = evaluateMix(mix.materials.map((material) => ({ ...material, color: referenceColors.get(materialKey(material.name)) })));
+  return { production, total: includeTransport(production, referenceTransportRate) };
+}
+
+const referenceResults = Object.fromEntries(Object.entries(mixes).map(([name, mix]) => [name, evaluateReference(mix)]));
 
 function update() {
+  const reference = referenceResults[referenceChoice.value].total;
   const mixColors = new Map(referenceColors);
   const production = evaluateMix(Array.from(rows.rows, (row) => {
     const material = readRow(row);
@@ -286,11 +297,15 @@ function update() {
   renderPie("current-mass-pie", production, "quantity");
 }
 
-function restoreReference() {
+function loadMix(name) {
   rows.replaceChildren();
   if (transportInput) transportInput.value = referenceTransportRate;
-  referenceMix.forEach(addRow);
+  mixes[name].materials.forEach(addRow);
   update();
+}
+
+function restoreReference() {
+  loadMix(referenceChoice.value);
 }
 
 rows.addEventListener("input", (event) => {
@@ -316,28 +331,47 @@ addButton.addEventListener("click", () => {
 });
 byId("reset").addEventListener("click", restoreReference);
 transportInput?.addEventListener("input", update);
-
-byId("reference-total").textContent = displayImpact(reference.total);
-renderIntensity("reference-mass-value", reference);
-renderBreakdown("reference-breakdown", reference);
-const referenceRows = byId("reference-rows");
-for (const [index, { name, quantity, factor, impact }] of referenceProduction.contributions.entries()) {
-  const row = referenceRows.insertRow();
-  for (const value of [name, impactFormat.format(quantity), factorFormat.format(factor), displayImpact(impact)]) {
-    row.insertCell().textContent = value;
-  }
-  const source = referenceMix[index].source;
-  const sourceCell = row.insertCell();
-  if (source) {
-    const link = document.createElement("a");
-    link.href = source.url;
-    link.textContent = source.label;
-    sourceCell.append(link);
-  } else {
-    sourceCell.textContent = "Mix worksheet";
-  }
+for (const button of document.querySelectorAll("[data-load-mix]")) {
+  button.addEventListener("click", () => loadMix(button.dataset.loadMix));
 }
-renderPie("reference-pie", referenceProduction);
-renderPie("reference-mass-pie", referenceProduction, "quantity");
+
+function renderReference() {
+  const name = referenceChoice.value;
+  const mix = mixes[name];
+  const { production, total: reference } = referenceResults[name];
+  for (const label of document.querySelectorAll("[data-reference-label]")) {
+    label.textContent = `${mix.label} reference`;
+  }
+  byId("reference-table-class").textContent = mix.label;
+  byId("reference-total").textContent = displayImpact(reference.total);
+  renderIntensity("reference-mass-value", reference);
+  renderBreakdown("reference-breakdown", reference);
+  const referenceRows = byId("reference-rows");
+  referenceRows.replaceChildren();
+  for (const [index, { name, quantity, factor, impact }] of production.contributions.entries()) {
+    const row = referenceRows.insertRow();
+    for (const value of [name, impactFormat.format(quantity), factorFormat.format(factor), displayImpact(impact)]) {
+      row.insertCell().textContent = value;
+    }
+    const source = mix.materials[index].source;
+    const sourceCell = row.insertCell();
+    if (source) {
+      const link = document.createElement("a");
+      link.href = source.url;
+      link.textContent = source.label;
+      sourceCell.append(link);
+    } else {
+      sourceCell.textContent = "Mix worksheet";
+    }
+  }
+  renderPie("reference-pie", production);
+  renderPie("reference-mass-pie", production, "quantity");
+}
+
+referenceChoice.addEventListener("change", () => {
+  renderReference();
+  update();
+});
+renderReference();
 restoreReference();
 byId("calculator").hidden = false;

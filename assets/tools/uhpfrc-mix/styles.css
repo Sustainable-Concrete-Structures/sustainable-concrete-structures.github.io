@@ -55,10 +55,13 @@ th span:not(.visually-hidden) { display: block; font-weight: 400; color: var(--m
 .contribution-cell { width: 16%; }
 .remove-cell { text-align: right; }
 .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .9rem; }
+.mix-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; margin: .8rem 0; }
+.mix-controls > :is(label, span) { font-weight: 620; }
 .transport-control { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-top: 1rem; }
 .transport-control small { display: block; color: var(--muted); font-size: .875rem; }
 .transport-control input { width: 7rem; }
-input, button { font: inherit; color: var(--ink); background: #fff; border: 1px solid #748b87; border-radius: .3rem; }
+input, button, select { font: inherit; color: var(--ink); background: #fff; border: 1px solid #748b87; border-radius: .3rem; }
+select { padding: .4rem .65rem; max-width: 100%; min-height: 2.6rem; }
 input { width: 100%; min-width: 0; padding: .43rem .5rem; }
 input[type="number"] { font-variant-numeric: tabular-nums; }
 button { cursor: pointer; min-height: 2.6rem; padding: .4rem .72rem; font-weight: 620; }
