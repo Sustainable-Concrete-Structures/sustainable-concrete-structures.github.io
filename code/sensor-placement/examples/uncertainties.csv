@@ -1,0 +1,9 @@
+sensor,sensor_type,role,distribution,a,b
+S1,strain,model,uniform,-0.2,0.2
+S1,strain,measurement,uniform,-0.1,0.1
+S2,strain,model,uniform,-0.2,0.2
+S2,strain,measurement,uniform,-0.1,0.1
+D1,displacement,model,uniform,-0.4,0.4
+D1,displacement,measurement,uniform,-0.2,0.2
+F1,frequency,model,normal,0,0.05
+F1,frequency,measurement,normal,0,0.02

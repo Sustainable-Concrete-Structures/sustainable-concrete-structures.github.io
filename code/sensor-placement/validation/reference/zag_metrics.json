@@ -1,0 +1,109 @@
+{
+  "models": 16807,
+  "reference_runs": 2,
+  "older_same_size_runs_not_compared": 3,
+  "archived_cpu_seconds": [
+    566.79,
+    559.94
+  ],
+  "exact": {
+    "order": [
+      13,
+      9,
+      11,
+      10,
+      7,
+      5,
+      4,
+      3,
+      2,
+      8,
+      6,
+      12,
+      1
+    ],
+    "entropy": [
+      1.9945966196686944,
+      3.9719923835933724,
+      5.933462322151611,
+      7.625907350427484,
+      9.22223046506809,
+      9.44782181669307,
+      9.634777050505694,
+      9.796745235811942,
+      9.94431172450572,
+      9.984060199694639,
+      9.984893185950366,
+      9.984893185950366,
+      9.984893185950366
+    ],
+    "max_error_per_reference": [
+      0.004662322151610887,
+      0.003592649572516038
+    ],
+    "oracle_max_error_bits": 6.572520305780927e-14,
+    "input_wall_seconds": 0.9669485,
+    "analysis_wall_seconds": 0.24193404200000046,
+    "analysis_cpu_seconds": 0.24193200000000026,
+    "timing": {
+      "uncertainty_wall_seconds": 0.0011190420000000145,
+      "uncertainty_cpu_seconds": 0.001120000000000232,
+      "binning_and_preparation_wall_seconds": 0.09985762500000028,
+      "binning_and_preparation_cpu_seconds": 0.09985399999999967,
+      "ranking_wall_seconds": 0.13726416699999966,
+      "ranking_cpu_seconds": 0.1372629999999999,
+      "analysis_wall_seconds": 0.23824083399999996,
+      "analysis_cpu_seconds": 0.2382369999999998
+    }
+  },
+  "mc": {
+    "order": [
+      13,
+      9,
+      11,
+      10,
+      7,
+      5,
+      4,
+      3,
+      2,
+      8,
+      6,
+      12,
+      1
+    ],
+    "entropy": [
+      1.994493314704575,
+      3.971958448387223,
+      5.935239392041277,
+      7.627681729836051,
+      9.22453659200069,
+      9.449363860262636,
+      9.636104968497,
+      9.798395383406566,
+      9.945987759898214,
+      9.985539659535236,
+      9.986372645790963,
+      9.986372645790963,
+      9.986372645790963
+    ],
+    "max_error_per_reference": [
+      0.006439392041277081,
+      0.0018182701639490872
+    ],
+    "oracle_max_error_bits": null,
+    "input_wall_seconds": 0.9669485,
+    "analysis_wall_seconds": 8.100767666,
+    "analysis_cpu_seconds": 8.090602,
+    "timing": {
+      "uncertainty_wall_seconds": 7.858882877999997,
+      "uncertainty_cpu_seconds": 7.848733999999999,
+      "binning_and_preparation_wall_seconds": 0.09616449700000373,
+      "binning_and_preparation_cpu_seconds": 0.0961470000000002,
+      "ranking_wall_seconds": 0.14336950000000037,
+      "ranking_cpu_seconds": 0.14336899999999986,
+      "analysis_wall_seconds": 8.098416875000002,
+      "analysis_cpu_seconds": 8.088249999999999
+    }
+  }
+}

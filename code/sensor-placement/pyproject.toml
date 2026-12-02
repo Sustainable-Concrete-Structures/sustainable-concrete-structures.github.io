@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scs-sensor-placement"
+version = "1.0.0"
+description = "Uncertainty-aware hierarchical joint-entropy sensor placement"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+sensor-placement = "sensor_placement.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["sensor_placement*"]

@@ -13,10 +13,12 @@ tool_groups:
       - title: Rank candidate sensor locations
         id: sensor-placement-for-structural-monitoring
         url: /assets/tools/sensor-placement-preview.html
-        description: Rank feasible sensor locations from predicted load-test responses. Account for existing sensors, access and installation costs. Send two layouts to the value-of-information applet to compare their effect on a strengthening decision.
+        description: Rank feasible sensor locations from predicted load-test responses. Account for existing sensors, access and installation costs. Send two layouts to the value-of-information applet to compare their effect on a strengthening decision. The downloadable Python research code independently computes uncertainty bounds, hierarchical joint entropy and computational time.
         references:
           - [Measurement-system design research, /projects/measurement-system-design/]
           - [Singapore Flyover case, /case-studies/singapore/]
+          - [Full Python algorithm (Excel/CSV inputs), "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement"]
+          - [Algorithm validation and timings, "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement/validation"]
       - title: Compare the value of monitoring plans
         id: value-of-bridge-monitoring
         url: /assets/tools/monitoring-value-of-information.html
