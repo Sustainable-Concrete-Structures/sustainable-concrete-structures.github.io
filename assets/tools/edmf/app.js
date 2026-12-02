@@ -2,7 +2,7 @@
   'use strict';
   const I=EDMFInput,C=EDMFCore,H=EDMFCharts,T=SensorPlacementTemplates,IO=SensorPlacementIO,el=id=>document.getElementById(id),fmt=(v,d=4)=>v===null||v===undefined?'—':H.fmt(v,d);
   const pct=v=>fmt(100*v,2)+'%',tag=(name,text)=>{const x=document.createElement(name);if(text!==undefined)x.textContent=String(text);return x;};
-  let study=null,resolved=null,result=null,worker=null,busy=false,runToken=0;
+  let study=null,resolved=null,result=null,worker=null,busy=false,runToken=0,ownOverviewRows=[];
   function setText(id,value){el(id).textContent=String(value);}
   function rows(id,data){const tbody=el(id).querySelector('tbody');tbody.replaceChildren(...data.map(row=>{const tr=tag('tr');row.forEach(v=>{const td=tag('td');if(v&&typeof v==='object'&&v.nodeType)td.append(v);else td.textContent=String(v??'—');tr.append(td);});return tr;}));}
   function opts(select,values){select.replaceChildren(...values.map(v=>new Option(v.label,v.value)));select.disabled=!values.length;}
@@ -65,6 +65,7 @@
     H.lineChart(el('reduction'),[n,...r.cumulative.map(x=>x.survivors)],{title:'Initial to candidate model set',yTitle:'Surviving models',max:n,labels:r.cumulative.map(x=>name(r.channels[x.channelIndex]))});
     H.bars(el('reject-bars'),fit.map(ch=>({name:name(ch),value:100*ch.individualFalsified/n,second:100*ch.uniqueFalsified/n})),{title:'Model falsification by channel',yTitle:'Falsified [% of IMS]',max:100,color:H.C.amber,second:H.C.teal});
     rows('threshold-table',r.channels.map(ch=>[name(ch),ch.use,fmt(ch.lower,6),fmt(ch.upper,6),ch.individualFalsified===null?'—':pct(ch.individualFalsified/n),ch.leaveOneOut===null?'—':fmt(ch.leaveOneOut,0),ch.use==='holdout'?fmt(ch.compatible,0)+' / '+fmt(c,0):'—']));
+    ownOverviewRows=H.responseOverviewData(resolved,r,name);renderOwnOverview();
     opts(el('response-select'),r.channels.map((ch,i)=>({label:name(ch)+' · '+ch.unit,value:String(i)})));renderResponse();
     opts(el('parameter-select'),r.parameters.map((p,i)=>({label:p.name,value:String(i)})));renderParameter();
     rows('parameter-table',r.parameters.map(p=>[p.name,fmt(p.initial.min,5),fmt(p.initial.max,5),fmt(p.candidate?.min,5),fmt(p.candidate?.max,5),p.reduction===null?'—':pct(p.reduction)]));
@@ -72,6 +73,7 @@
     const publicLike={n,channels:fit.map(ch=>({label:name(ch),entropy:ch.entropy,falsified:ch.individualFalsified})),comparison:r.comparison.map(s=>({...s,label:name(r.channels[s.channelIndex])}))};
     H.compare(comparisonHost('own'),publicLike);
   }
+  function renderOwnOverview(){H.responseOverview(el('own-response-overview'),ownOverviewRows,{focus:el('own-response-focus').checked});}
   function renderResponse(){
     if(!result)return;const i=Number(el('response-select').value),r=result.channels[i],data=resolved.channels[i];if(!r||!data)return;
     const hist=C.histogram(data.predictions,result.candidates),accept=r.measurement===null||r.use==='predict'?null:{min:r.measurement+r.lower,max:r.measurement+r.upper};
@@ -98,24 +100,24 @@
     download('EDMF-results.zip',T.archive({'candidate-models.csv':csv(a),'model-classification.csv':csv(b),'thresholds-and-falsification.csv':csv(d),'predicted-observed.csv':csv(h),'identified-parameters.csv':csv(p),'run-settings.json':JSON.stringify({models:r.n,candidateModels:r.candidateCount,confidence:r.confidence,sidakCount:r.sidak,scenario:r.scenario,seconds:r.timing},null,2)}));
   }
   function comparisonHost(prefix){return {indH:el(prefix+'-ind-h'),indF:el(prefix+'-ind-f'),joint:el(prefix+'-joint'),fals:el(prefix+'-fals')};}
-  const bench=globalThis.EDMFBenchmarks?.cases||[],historical=globalThis.EDMFBenchmarks?.validation||[],additional=globalThis.EDMFBenchmarks?.additionalValidation||[],validation=[...historical,...additional];
+  const bench=globalThis.EDMFBenchmarks?.cases||[];
   function renderBenchmark(){
     const b=bench.find(c=>c.id===el('benchmark-select').value);
     if(!b)return;
     setText('benchmark-note',b.note);setText('bench-n',fmt(b.n,0));setText('bench-cms',fmt(b.cms,0));setText('bench-rate',pct(1-b.cms/b.n));setText('bench-fit',b.fit);
     H.bars(el('bench-bars'),b.channels.map(ch=>({name:ch.label,value:100*ch.falsified/b.n})),{title:'Individual observed falsification',yTitle:'Falsified [%]',max:100,color:H.C.amber});
     H.lineChart(el('bench-reduction'),[b.n,...b.reduction.map(s=>s.survivors)],{title:'Cumulative candidate model count',yTitle:'Surviving models',max:b.n,labels:b.reduction.map(s=>s.label)});
+    renderBenchmarkOverview(b);
     opts(el('bench-param-select'),b.parameters.map((p,i)=>({label:p.name,value:String(i)})));renderBenchmarkParam();
     rows('bench-param-table',b.parameters.map(p=>[p.name,p.reduction===null?'—':pct(p.reduction)]));
+  }
+  function renderBenchmarkOverview(b=bench.find(c=>c.id===el('benchmark-select').value)){
+    H.responseOverview(el('bench-response-overview'),globalThis.EDMFResponseOverviews?.[b?.id]||[],{focus:el('bench-response-focus').checked});
   }
   function renderBenchmarkParam(){
     const b=bench.find(c=>c.id===el('benchmark-select').value),p=b?.parameters[Number(el('bench-param-select').value)];
     if(!p)return H.empty(el('bench-param'),'Parameter distributions are unavailable for this archive.');
     H.histogram(el('bench-param'),{...p.hist,min:0,max:100},{title:p.name,label:'Normalized initial parameter interval [%]'});
-  }
-  function renderValidation(){
-    const b=validation.find(c=>c.id===el('validation-select').value);if(!b)return;
-    setText('validation-note',b.note);H.compare(comparisonHost('val'),b);
   }
   el('load').addEventListener('click',async()=>{
     const files=Array.from(el('files').files||[]);if(!files.length)return setText('data-status','Choose one or more .xlsx workbooks.');
@@ -125,23 +127,12 @@
   el('example').addEventListener('click',welcome);el('run').addEventListener('click',run);el('cancel').addEventListener('click',cancel);
   el('all-fit').addEventListener('click',()=>useAll('fit'));el('all-holdout').addEventListener('click',()=>useAll('holdout'));
   ['confidence','scenario','method','samples','sidak','seed'].forEach(id=>el(id).addEventListener('change',markDirty));
+  el('own-response-focus').addEventListener('change',renderOwnOverview);el('bench-response-focus').addEventListener('change',()=>renderBenchmarkOverview());
   el('response-select').addEventListener('change',renderResponse);el('parameter-select').addEventListener('change',renderParameter);
   el('export').addEventListener('click',exportResults);
   el('download-example').addEventListener('click',()=>download('EDMF-Excel-example.zip',T.archive(EDMFExample.files(T))));
   const requestedCase=new URLSearchParams(location.search).get('case');
   opts(el('benchmark-select'),bench.map(b=>({label:b.name,value:b.id})));if(bench.some(b=>b.id===requestedCase))el('benchmark-select').value=requestedCase;el('benchmark-select').addEventListener('change',renderBenchmark);el('bench-param-select').addEventListener('change',renderBenchmarkParam);renderBenchmark();
-  opts(el('validation-select'),validation.map(b=>({label:b.name,value:b.id})));if(validation.some(b=>b.id===requestedCase))el('validation-select').value=requestedCase;el('validation-select').addEventListener('change',renderValidation);renderValidation();
-  function legend(id,items){el(id).replaceChildren(...items.map(item=>{const span=tag('span');span.append(H.legendMarker(item),document.createTextNode(item.name.replace(' · 2020 comparison','')));return span;}));}
-  function renderValidationScatters(){
-    const original=el('validation-scope').value==='original',groups=original?historical:validation;
-    if(!groups.length)return;
-    const s=H.scatter(el('val-scatter'),groups);legend('val-scatter-legend',s.legend);
-    setText('scatter-note','Each bridge is normalized by its maximum individual entropy and falsification. '+groups.length+' bridges · '+s.n+' points. Solid: least-squares fit through (0, 0). Dashed: equality. Centered R² = '+fmt(s.r2,3)+'. '+(original?'The 2020 paper reported R² = 0.867 for its original unconstrained regression.':'Expanded validation combines the three 2020 reconstructions with Girarde, Crêt de l’Anneau, the Slovenian bridge and Ferpècle, using matched pre-test predictions and field observations.'));
-    const originalNew=globalThis.EDMFBenchmarks?.newInfo||[],g=original?originalNew:[...originalNew,...additional.map(H.newInfoForCase)];
-    const m=H.scatter(el('new-info-scatter'),g,{title:'New information metric: predicted versus observed',xLabel:'Predicted new information (N entropy)',yLabel:'Observed new information (N fals)'});
-    legend('new-info-legend',m.legend);setText('new-info-note',g.length+' bridges · '+m.n+' points · origin-constrained fit (centered R² = '+fmt(m.r2,3)+'). '+(original?'The published unconstrained fit gave R² = 0.984.':'The expanded dataset uses Eq. (7) on the same predicted hierarchy for the four added bridges.')+' Exeter’s historical observed sequence differs in order from its predicted sequence.');
-  }
-  el('validation-scope').addEventListener('change',renderValidationScatters);
-  renderValidationScatters();
+  if(location.hash==='#validation-2020')location.replace('../sensor-placement/'+location.search+'#validation-2020');
   welcome();
 })();

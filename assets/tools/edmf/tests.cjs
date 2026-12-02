@@ -1,3 +1,4 @@
+function fieldCharts(){try{require('../sensor-placement/field-validation-charts.js')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;require('../sensor-web-work/field-validation-charts.js')}return globalThis.SensorPlacementFieldCharts;}
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const C=require('./core'),I=require('./input'),X=require('./example');
@@ -37,7 +38,7 @@ test('measured reference and input model ID alignment',()=>{
 test('archival summaries and Eq 7 reproduction',()=>{
  require('./benchmarks.js');const b=globalThis.EDMFBenchmarks;
  for(const c of b.cases){assert.equal(c.reduction.at(-1).survivors,c.cms);assert.equal(c.comparison.at(-1).falsified,c.n-c.cms);for(const p of c.parameters){assert.equal(p.hist.initial.reduce((a,x)=>a+x,0),c.n);assert.equal(p.hist.candidate.reduce((a,x)=>a+x,0),c.cms);}}
- const points=b.newInfo.flatMap(c=>c.channels.map(x=>[x.entropy,x.falsified])),n=points.length,mx=points.reduce((s,p)=>s+p[0],0)/n,my=points.reduce((s,p)=>s+p[1],0)/n,xx=points.reduce((s,p)=>s+(p[0]-mx)**2,0),yy=points.reduce((s,p)=>s+(p[1]-my)**2,0),xy=points.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0);
+ try{require('../sensor-placement/field-validation-data.js')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;require('../sensor-web-work/field-validation-data.js')}const points=SensorPlacementFieldValidation.newInfo.flatMap(c=>c.channels.map(x=>[x.entropy,x.falsified])),n=points.length,mx=points.reduce((s,p)=>s+p[0],0)/n,my=points.reduce((s,p)=>s+p[1],0)/n,xx=points.reduce((s,p)=>s+(p[0]-mx)**2,0),yy=points.reduce((s,p)=>s+(p[1]-my)**2,0),xy=points.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0);
  assert.ok(Math.abs(xy**2/(xx*yy)-.984)<.001);
 });
 
@@ -48,7 +49,7 @@ test('editable Excel template imports and runs',async()=>{
  assert.equal(r.n,9);assert.equal(r.fit,2);assert.equal(r.candidateCount,2);assert.equal(r.channels[2].use,'holdout');assert.equal(r.channels[2].compatible,1);assert.equal(r.parameters.length,2);
 });
 test('validation regression through origin and seven matched bridges',()=>{
- require('./benchmarks.js');require('./charts.js');const b=globalThis.EDMFBenchmarks,H=globalThis.EDMFCharts;
+ require('./benchmarks.js');const b={...globalThis.EDMFBenchmarks,...globalThis.SensorPlacementFieldValidation};const H=fieldCharts();
  const normalized=groups=>groups.flatMap(g=>{const mx=Math.max(...g.channels.map(c=>c.entropy)),my=Math.max(...g.channels.map(c=>c.falsified));return g.channels.map(c=>({x:c.entropy/mx,y:c.falsified/my}))});
  const fit=H.fitThroughOrigin([{x:0,y:0},{x:1,y:2},{x:2,y:4}]);assert.equal(fit.slope,2);assert.equal(fit.r2,1);
  for(const c of b.additionalValidation){
@@ -65,8 +66,8 @@ test('validation regression through origin and seven matched bridges',()=>{
  const f=b.additionalValidation.find(c=>c.id==='ferpecle');assert.equal(f.n,97);assert.equal(f.cms,17);assert.equal(f.comparison[5].entropy,f.comparison[6].entropy);assert.equal(f.comparison[6].falsified-f.comparison[5].falsified,29);
 });
 test('validation scatter plots use distinct matching case markers',()=>{
- require('./benchmarks.js');require('./charts.js');
- const b=globalThis.EDMFBenchmarks,H=globalThis.EDMFCharts;
+ require('./benchmarks.js');
+ const b={...globalThis.EDMFBenchmarks,...globalThis.SensorPlacementFieldValidation},H=fieldCharts();
  function element(tag){return {tag,attrs:{},children:[],style:{},setAttribute(k,v){this.attrs[k]=String(v)},append(...children){this.children.push(...children)},replaceChildren(...children){this.children=children}};}
  const originalDocument=globalThis.document;
  globalThis.document={createElementNS:(namespace,tag)=>element(tag)};
@@ -89,4 +90,30 @@ test('validation scatter plots use distinct matching case markers',()=>{
      }
    }
  }finally{if(originalDocument===undefined)delete globalThis.document;else globalThis.document=originalDocument;}
+});
+test('response overview compares measurements, model ranges and fixed EDMF thresholds',()=>{
+ require('./charts');require('./benchmarks');require('./response-overviews');
+ const H=EDMFCharts;
+ const a=H.responseSummary([-2,0,1,2,4],[1,2],{use:'fit',measurement:1,lower:-2,upper:1});
+ assert.deepEqual(a.bounds,{lower:-1,upper:.5});assert.deepEqual(a.initial,{min:-1.5,q1:-.5,median:0,q3:.5,max:1.5});assert.deepEqual(a.candidate,{min:-.5,q1:-.375,median:-.25,q3:-.125,max:0});assert.equal(a.fallback,false);
+ assert.equal(H.responseSummary([5,6],[],{use:'fit',measurement:5,lower:0,upper:0}).candidate,null);
+ assert.equal(H.responseSummary([5,6],[],{use:'fit',measurement:5,lower:0,upper:0}).fallback,true);
+ assert.equal(H.responseSummary([5,6],[],{use:'predict',measurement:null,lower:0,upper:0}),null);
+ for(const c of EDMFBenchmarks.cases){
+   const rows=EDMFResponseOverviews[c.id];assert.ok(rows.length>=c.fit);assert.equal(rows.filter(r=>r.use==='fit').length,c.fit);
+   for(const r of rows){
+    for(const v of [r.initial,r.candidate].filter(Boolean)){
+     assert.ok([v.min,v.q1,v.median,v.q3,v.max].every(Number.isFinite));assert.ok(v.min<=v.q1&&v.q1<=v.median&&v.median<=v.q3&&v.q3<=v.max);
+    }
+    if(r.use==='fit'&&r.candidate){assert.ok(r.candidate.min>=r.bounds.lower-.0001);assert.ok(r.candidate.max<=r.bounds.upper+.0001);}
+    assert.ok(!('prediction' in r)&&!('measurement' in r)&&!('scale' in r));
+   }
+ }
+ function element(tag){return {tag,attrs:{},children:[],style:{},setAttribute(k,v){this.attrs[k]=String(v)},append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x}};}
+ const prev=globalThis.document;globalThis.document={createElementNS:(ns,tag)=>element(tag)};
+ try{
+   const host=element('div');
+   function valid(e){for(const v of Object.values(e.attrs||{}))assert.ok(!/NaN|Infinity/.test(v));for(const q of e.children||[])valid(q);}
+   for(const rows of Object.values(EDMFResponseOverviews)){for(const focus of [false,true]){H.responseOverview(host,rows,{focus});assert.equal(host.children[0].tag,'svg');valid(host);}}
+ }finally{if(prev===undefined)delete globalThis.document;else globalThis.document=prev;}
 });
