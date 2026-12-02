@@ -27,6 +27,8 @@ async function main(){
   close(normal.lower,3-5*1.959963984540054,1e-7);
   const highprecision=E.interval([component('measurement','uniform',-1,1),...Array(5).fill(component('measurement','uniform',-.0001,.0001))],.025);
   close(highprecision.lower,-.95,1e-8);
+  const tiny=E.interval([component('measurement','uniform',-1,1),component('measurement','uniform',-1e-6,1e-6)],.025);
+  assert.equal(tiny.method,'exact');close(tiny.lower,-.95,1e-10);close(tiny.upper,.95,1e-10);
   const mc=[component('model','uniform',-1,1),component('measurement','normal',0,.2)];
   assert.deepEqual(E.interval(mc,.025,{samples:10000,seed:2026}),E.interval(mc,.025,{samples:10000,seed:2026}));
   assert.throws(()=>E.interval(mc,.025,{method:'exact'}));

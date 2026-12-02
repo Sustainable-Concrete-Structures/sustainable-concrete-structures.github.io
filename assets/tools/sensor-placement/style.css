@@ -9,3 +9,6 @@
 
 /* Combined load-test workbook workflow */
 .uploads.combined{grid-template-columns:1fr}.beam-panel{display:flex;justify-content:space-between;align-items:center;gap:1rem;border:1px solid var(--line,#dce6e4);border-radius:8px;padding:1rem;margin:0 0 1rem;background:#f4faf8}.beam-panel .help{margin:.35rem 0 0}.beam-panel .field{min-width:220px}.input-mode-field{max-width:440px;margin:.9rem 0 .5rem}.template-guide h4{margin:1rem 0 .5rem}.template-individual{flex-wrap:wrap}.beam-panel[hidden],.upload-card[hidden],#legacy-options[hidden],#study-scenario-panel[hidden]{display:none!important}@media(max-width:650px){.beam-panel{flex-direction:column;align-items:stretch}.beam-panel .field{min-width:0}}
+
+/* Read-only research verification gallery */
+.verified-cases{margin:1.25rem 0}.verified-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.verified-note{background:#f1f8f5;border-left:3px solid #087b6c;color:#234742;padding:.85rem 1rem;border-radius:5px}.verified-cases .legend-item[hidden]{display:none!important}.verified-cases .chart-card h3{margin-top:.25rem}.verified-cases .chart-grid{margin-top:1rem}@media(max-width:800px){.verified-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}

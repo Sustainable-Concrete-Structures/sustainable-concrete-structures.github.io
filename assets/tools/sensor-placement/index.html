@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Uncertainty-aware hierarchical sensor placement for structural monitoring. Upload Excel or CSV predictions and uncertainties, compare information entropy and export rankings.">
 <title>Sensor placement and information gain · Sustainable Concrete Structures</title>
-<link rel="stylesheet" href="style.css?v=study-1">
+<link rel="stylesheet" href="style.css?v=validation-1">
 </head>
 <body>
 <nav class="navigation"><div class="wrap nav-inner"><a class="brand" href="/">Sustainable Concrete Structures <span>Laboratory</span></a><a href="/tools/">← Tools &amp; Data</a></div></nav>
@@ -14,7 +14,7 @@
   <div class="eyebrow">DATA-INFORMED EXAMINATION · RESEARCH TOOL</div>
   <h1>Sensor placement <span>&amp; information gain</span></h1>
   <p>Identify the most informative measurement locations and quantify the added value of each sensor across one or several load tests.</p>
-  <div class="hero-links"><a id="jump-results" href="#results" hidden>View analysis results ↓</a><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement">Python implementation ↗</a><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement/validation">Validation ↗</a><a href="../sensor-placement-preview.html#layout-decision">Installation constraints &amp; VoI comparison ↗</a></div>
+  <div class="hero-links"><a id="jump-results" href="#results" hidden>View analysis results ↓</a><a href="#verified-cases">Verified research cases ↓</a><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement">Python implementation ↗</a><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement/validation">Validation ↗</a><a href="../sensor-placement-preview.html#layout-decision">Installation constraints &amp; VoI comparison ↗</a></div>
 </header>
 
 <section class="panel inputs" aria-labelledby="inputs-title">
@@ -25,8 +25,8 @@
   </div>
 
   <div id="beam-example-panel" class="beam-panel">
-    <div><strong>Analytical beam benchmark · Bertola, Pai &amp; Smith (2021)</strong><p class="help">10 m beam, uniform load, 9 strain gauges, 961 model instances. No real bridge data. <a href="https://doi.org/10.1007/s13349-020-00454-9">Read the paper ↗</a></p></div>
-    <label class="field">Uncertainty scenario<select id="beam-scenario"><option value="no">No uncertainty</option><option value="normal" selected>Normal uncertainty</option><option value="large">Large uncertainty</option><option value="very-large">Very large uncertainty</option></select></label>
+    <div><strong>Analytical beam benchmark · Bertola, Pai &amp; Smith (2021)</strong><p class="help">10 m beam, uniform load, 9 strain gauges, 961 model instances. No real bridge data. <a href="https://doi.org/10.1007/s13349-020-00454-9">Read the paper ↗</a></p><p class="help">The published no-uncertainty curve is reproduced when geometric uncertainty is omitted; select the literal Table 3 alternative to retain both ±1% terms.</p></div>
+    <label class="field">Uncertainty scenario<select id="beam-scenario"><option value="no">No uncertainty · published curve</option><option value="normal" selected>Normal uncertainty</option><option value="large">Large uncertainty</option><option value="very-large">Very large uncertainty</option><option value="no-table">No load uncertainty · literal Table 3</option></select></label>
   </div>
   <div class="template-strip" aria-labelledby="templates-title">
     <div class="template-head">
@@ -131,9 +131,22 @@ D1,deflection,measurement,normal,0,0.02</pre></div></div>
   <details class="panel" open><summary>Sensor entropy and uncertainty intervals</summary><p class="muted">Inspect the complete channel-level results for each load case, including uncertainty bounds and occupied prediction intervals.</p><div class="chart-control"><label>Load case <select id="detail-case"></select></label><button id="export-channels" type="button" class="secondary">Channel CSV ↓</button></div><div class="table-scroll"><table><thead><tr><th>Sensor</th><th>Type</th><th>Lower</th><th>Upper</th><th>Full width</th><th>Method</th><th>Bins</th><th>H (bits)</th></tr></thead><tbody id="channel-rows"></tbody></table></div></details>
   <details class="panel"><summary>Computational time and export</summary><div class="table-scroll"><table><thead><tr><th>Stage</th><th>Wall time (s)</th></tr></thead><tbody id="timing-rows"></tbody></table></div><div class="export-row"><button type="button" id="export-single" class="secondary">Per-sensor entropy CSV ↓</button><button type="button" id="export-candidates" class="secondary">All candidate scores CSV ↓</button><button type="button" id="export-timing" class="secondary">Timing CSV ↓</button></div></details>
 </section>
+<section class="panel verified-cases" id="verified-cases" aria-labelledby="verified-title">
+  <div class="section-head"><div><div class="kicker">RESEARCH BENCHMARKS</div><h2 id="verified-title">Verified case-study results</h2><p class="muted">Explore read-only entropy curves and sensor rankings from archived research calculations.</p></div><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement/validation">Validation details ↗</a></div>
+  <label class="field input-mode-field">Choose a case study<select id="verified-case-select"></select></label>
+  <p class="help" id="verified-source"></p>
+  <div class="metrics verified-metrics"><div><span>Model instances</span><strong id="verified-models">—</strong></div><div><span>Candidate sensors</span><strong id="verified-count">—</strong></div><div><span>Recomputed final entropy</span><strong id="verified-recomputed">—</strong></div><div><span>Archived final entropy</span><strong id="verified-archive">—</strong></div></div>
+  <p class="verified-note" id="verified-note"></p>
+  <div class="chart-grid">
+    <article class="panel chart-card"><h3>Joint entropy vs. number of sensors</h3><div class="chart-scroll"><div id="verified-joint" class="chart"></div></div><div class="legend"><span class="legend-item"><i style="background:#087b6c"></i><span id="verified-curve-label"></span></span><span id="verified-reference-legend" class="legend-item" hidden><i style="background:#b15c21"></i> Archived reference</span><span id="verified-reference-legend2" class="legend-item" hidden><i style="background:#3c668c"></i> Second archived reference</span></div></article>
+    <article class="panel chart-card"><h3>Sensor-ranking polar chart</h3><div class="chart-scroll"><div id="verified-rank" class="chart"></div></div><p class="help">Rank 1 reaches the outer circle. Zero-gain tied sensors need not have a unique order.</p></article>
+    <article class="panel chart-card entropy-card"><h3 id="verified-bar-title">Information gain</h3><p class="help" id="verified-bar-note"></p><div class="chart-scroll bars"><div id="verified-bar" class="chart"></div></div></article>
+  </div>
+  <p class="help"><strong>Data availability:</strong> only aggregate chart values are displayed. Original model predictions, uncertainty workbooks and field measurements are not supplied to the browser. No workbook or result-download controls are provided for these cases.</p>
+</section>
 <details class="panel method"><summary>Methodology, limitations and references</summary><p>Predictions are discretised into uncertainty-based intervals anchored at each channel's minimum. Joint entropy is calculated from the occupied groups of equally weighted model instances. At each step, the hierarchical algorithm selects the location that maximises the joint Shannon entropy across the selected load cases.</p><p>For independent uncertainty components, the interval is obtained from the distribution of measurement error minus modelling error using a Šidák-adjusted confidence level. Deterministic quantiles are used for supported uniform-only or normal-only distributions; mixed distributions use seeded Monte Carlo. The algorithm is greedy, not an exhaustive global optimisation. Information gain describes model discrimination within the supplied ensemble, not in-situ structural reliability.</p><p><a href="https://doi.org/10.1007/s13349-020-00454-9">Bertola et al. (2021), Multiple plausible model classes</a> · <a href="https://doi.org/10.3390/s17122904">Bertola et al. (2017), Optimal multi-type sensor placement</a> · <a href="https://doi.org/10.1016/j.aei.2019.01.004">Bertola et al. (2019), Multi-criteria measurement-system design</a> · <a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/code/sensor-placement">Python code and validation</a>.</p><p class="help">This browser implementation uses the same deterministic metric and tie-breaking rule as the Python research code. Monte Carlo uses a browser-specific seeded random sequence; small sampling differences are expected.</p></details>
 </main>
 <footer class="site-foot"><div class="wrap">Sustainable Concrete Structures Laboratory · University of Luxembourg <a href="/tools/">All tools →</a></div></footer>
-<script src="io.js"></script><script src="engine.js"></script><script src="charts.js"></script><script src="templates.js?v=study-1"></script><script src="study.js?v=1"></script><script src="beam-example.js?v=1"></script><script src="app.js?v=study-1"></script>
+<script src="io.js"></script><script src="engine.js?v=validation-1"></script><script src="charts.js?v=validation-1"></script><script src="templates.js?v=study-1"></script><script src="study.js?v=1"></script><script src="beam-example.js?v=validation-1"></script><script src="app.js?v=validation-1"></script><script src="verified-cases.js?v=1"></script>
 </body>
 </html>

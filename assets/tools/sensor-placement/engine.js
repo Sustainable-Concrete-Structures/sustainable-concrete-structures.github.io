@@ -109,7 +109,7 @@
     }
     if(!finite(center)||!finite(variance)||widths.some(w=>!finite(w)))throw Error('Uncertainty magnitude overflows.');
     if(!widths.length&&!variance)return {lower:center,upper:center,width:0,method:'constant'};
-    const exact=(!variance&&widths.length<=12&&(!widths.length||Math.min(...widths)/Math.max(...widths)>=1e-5))||!widths.length;
+    const exact=(!variance&&widths.length<=12&&(!widths.length||Math.min(...widths)/Math.max(...widths)>=1e-12))||!widths.length;
     if(method!=='mc'&&exact){
       const half=widths.length?uniformHalf(widths,p):inverseNormal(1-p)*Math.sqrt(variance);
       return {lower:center-half,upper:center+half,width:2*half,method:'exact'};

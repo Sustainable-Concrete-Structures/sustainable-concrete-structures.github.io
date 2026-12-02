@@ -26,7 +26,7 @@ python validation/validate.py --zag-folder '/path/to/Sensors_ZAG copy' \
 
 ## 2. Prior research methodology: Singapore and Exeter
 
-The full prediction matrices for these previously published field studies were not included in the supplied inputs. Numerical agreement with the actual figures and layouts in those publications therefore cannot be claimed. Instead, the method is tested in two ways:
+During the initial validation the full prediction matrices for these field studies had not been supplied. Singapore's matrices were subsequently provided and separately checked in the additional archival cross-checks below. Numerical agreement with the original publication figures cannot be claimed from the initial synthetic checks. Instead, the method is tested in two ways:
 
 - Mathematical reproduction of equations 8–12 and the hierarchy in Figure 5 of Bertola et al. (2017), using a separately implemented direct tuple-histogram reference that recomputes all candidate joint entropies at each step. Closed-form uncertainty tests also verify uniform and Gaussian convolution, model/measurement signs, the confidence correction and Monte Carlo repeatability.
 - Synthetic experiments with the study design dimensions documented in the papers. No field observations, FEM predictions or bridge-specific parameters are used in these synthetic ensembles.
@@ -69,12 +69,13 @@ The online tool generates a self-contained `Beam-LT1.xlsx` using Eq. (9) of Bert
 
 | Scenario | Ultimate joint entropy (bits) | First three selected sensors |
 | --- | ---: | --- |
-| no | 6.155841 | S1, S5, S2 |
+| no | 6.766518 | S6, S1, S7 |
+| no-table (literal Table 3) | 6.155841 | S1, S5, S2 |
 | normal | 5.132224 | S1, S6, S2 |
 | large | 3.478096 | S1, S2, S4 |
 | very-large | 0.557638 | S1, S9, S8 |
 
-The browser and Python implementations agree on these results. The 2021 paper used historical uncertainty sampling; the deterministic results are not claimed to exactly reproduce all published plots. The generated two-load-test, multi-type template also gives 3.000 bits, with SG1 ranked first and F1 ranked second. The regression test exercises shared type-level rules, percent conversion, sensor-specific overrides, ambiguous-source rejection, inconsistent units and scenario selection.
+The published Fig. 8/Table 5 gives 6.77, 5.12, 3.48 and 0.56 bits. The published no-uncertainty curve and Fig. 9 ranking are reproduced when both geometric ±1% contributions are omitted, despite Table 3 stating that both are common to all scenarios. The literal Table 3 interpretation is separately retained as `no-table`. This is an observed numerical equivalence, not evidence about which historical script settings were actually used. The normal case differs from the rounded published value by 0.0122 bits; large and very large agree to the published precision. Ordering among zero-gain ties in the very-large scenario is not identifiable. The generated two-load-test, multi-type template also gives 3.000 bits, with SG1 ranked first and F1 ranked second. The regression test exercises shared type-level rules, percent conversion, sensor-specific overrides, ambiguous-source rejection, inconsistent units and scenario selection.
 
 ```bash
 node code/sensor-placement/tests/browser-study.test.cjs
@@ -83,3 +84,18 @@ node code/sensor-placement/tests/browser-study.test.cjs assets/tools/sensor-plac
 ```
 
 No original workbooks or real bridge measurement data are distributed with this benchmark.
+
+
+## Additional archival cross-checks (converted study workbooks)
+
+The read-only gallery publishes only aggregate entropy and ranking information, not raw data. All seven conventional load-test workbooks were read by both Python and JavaScript; the excavation dataset is not a conventional fixed-interval input.
+
+| Case | Recomputed final entropy (bits) | Archived final entropy (bits) | Ranking agreement |
+| --- | ---: | ---: | --- |
+| ZAG | 9.984893 | 9.9839–9.9865 | 13/13; previous verified reference |
+| Girarde | 3.425043 | 3.4382 | 4/4 |
+| Crêt de l’Anneau (all components, 10 sensors) | 3.879927 | 3.867093 | Six informative selections agree; zero-gain ties differ |
+
+Girarde's historical uniform frequency bounds reproduce the archived ordering. The published global framework paper reports model falsification, not a numeric entropy curve, and specifies Gaussian frequency error; the Gaussian sensitivity run gives 3.453138 bits at one million samples. The gallery therefore shows the archived curve and explicitly identifies the independently recomputed endpoint. For Crêt de l’Anneau, the archived ten-sensor case requires enabling all eight uniform source pairs (including rows 18–21). The maximum per-step entropy discrepancy is 0.0132 bits. The published 2023 Fig. 12 uses a filtered nine-sensor set and a different model population, so it cannot be classified as exact reproduction from the supplied 806 models. The filtered nine-sensor sensitivity run is close to the historical filtered endpoint but is not shown as paper reproduction. Tiny uniform uncertainty widths (down to a 1e-12 ratio) now use the stable deterministic convolution in both implementations, eliminating avoidable Monte Carlo variability in Crêt's very small terms.
+
+The supplied Singapore LT1–LT3 prediction files now run; unlike the older synthetic-only test described in Section 2, their actual uncertainty assumptions are incomplete for LT2 and LT3. Under the archived parameter interpretation and the separately reconstructed Table 2 component interpretation, the expected benefit of combining the load tests is recovered, but numerical agreement with 2017 Fig. 14 and the full Fig. 13 order has not been established. Therefore, no Singapore result is included in the verified gallery. Bukit Panjang's 600 candidates and model-instance-dependent Gaussian distributions are outside the present fixed-interval browser solver; no reduction of its per-model distributions is assumed.

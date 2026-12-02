@@ -16,8 +16,8 @@ async function main(){
   const a=S.resolve(xs).uncertainties[0].byName.get('D1').components[0];assert.equal(a.a,-.4);assert.equal(a.b,.4);
   const beam=await parse('Beam-LT1',B.files()['Beam-LT1.xlsx']);
   assert.equal(beam.prediction.ids.length,961);assert.equal(beam.prediction.sensors.length,9);
-  assert.deepEqual(S.chooseScenario([S.scenariosFromRows(beam.uncertaintyRows)]),{selected:'normal',options:['no','normal','large','very-large']});
-  const expected={'no':6.155840720887838,'normal':5.132224422192342,'large':3.4780961516334985,'very-large':.5576379173373521};
+  assert.deepEqual(S.chooseScenario([S.scenariosFromRows(beam.uncertaintyRows)]),{selected:'normal',options:['no','normal','large','very-large','no-table']});
+  const expected={'no':6.766518433926654,'no-table':6.155840720887838,'normal':5.132224422192342,'large':3.4780961516334985,'very-large':.5576379173373521};
   for(const [id,h] of Object.entries(expected)){
     const r=solve([beam],id);
     assert.ok(Math.abs(r.steps.at(-1).entropy-h)<1e-11,id+': '+r.steps.at(-1).entropy);

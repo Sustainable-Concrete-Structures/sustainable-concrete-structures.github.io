@@ -53,7 +53,7 @@ python -m sensor_placement --study LT1.xlsx LT2.xlsx --output results
 python -m sensor_placement --study Beam-LT1.xlsx --scenario normal --output beam-results
 ```
 
-The public beam benchmark reconstructs the idealised analytical example in Bertola, Pai & Smith (2021), §4.1, Eq. (9), [DOI](https://doi.org/10.1007/s13349-020-00454-9). It has 961 model instances, nine strain gauges and four selectable uncertainty scenarios in a single workbook. The historical theoretical prediction workbook is reproduced to numerical precision; no actual Powder Mill or other bridge measurements or unpublished field-model predictions are distributed.
+The public beam benchmark reconstructs the idealised analytical example in Bertola, Pai & Smith (2021), §4.1, Eq. (9), [DOI](https://doi.org/10.1007/s13349-020-00454-9). It has 961 model instances, nine strain gauges and four published uncertainty scenarios plus a literal Table 3 alternative in a single workbook. The historical theoretical prediction workbook is reproduced to numerical precision. The `no` scenario reproduces the published entropy curve when geometry uncertainties are omitted; `no-table` keeps both geometric terms as written in Table 3. See the validation report for this discrepancy; no actual Powder Mill or other bridge measurements or unpublished field-model predictions are distributed.
 
 ## Legacy inputs (still supported)
 

@@ -111,6 +111,11 @@ class UncertaintyTests(unittest.TestCase):
         lo, hi, _ = interval(xs, p)
         self.assertAlmostEqual(lo, -.95, places=8)
         self.assertAlmostEqual(hi, .95, places=8)
+        lo, hi, method = interval([Component('measurement','uniform',-1,1),
+                                   Component('measurement','uniform',-1e-6,1e-6)], p)
+        self.assertEqual(method, 'exact')
+        self.assertAlmostEqual(lo, -.95, places=10)
+        self.assertAlmostEqual(hi, .95, places=10)
 
     def test_normal_and_mixed_reproducibility(self):
         lo, hi, method = interval([Component("model", "normal", 2, 3),

@@ -41,10 +41,10 @@
     txt(s,left+plot/2,h-8,'Information entropy [bits]',{'text-anchor':'middle','font-size':13,'font-weight':650,fill:C.ink});
     return colors;
   }
-  function verticalBarChart(container,rows,{colors=typeColors(rows.map(x=>x.type)),title='Information entropy by sensor',sort=true}={}){
+  function verticalBarChart(container,rows,{colors=typeColors(rows.map(x=>x.type)),title='Information entropy by sensor',sort=true,axisLabel='Information entropy [bits]'}={}){
     const r=sort?[...rows].sort((a,b)=>b.entropy-a.entropy||a.sensorIndex-b.sensorIndex):rows;
     const w=Math.max(1000,92+60*r.length),h=375,l=75,rr=r.some(d=>d.sensor.length>9)?105:36,t=36,b=r.length>15||r.some(d=>d.sensor.length>9)?96:48,plotW=w-l-rr,plotH=h-t-b;
-    const s=svg(container,w,h,title,'Vertical bars show the individual Shannon entropy of every candidate sensor in bits.');
+    const s=svg(container,w,h,title,'Vertical bars show '+axisLabel+' for each sensor.');
     s.style.minWidth=Math.max(550,92+48*r.length)+'px';
     const maximum=niceMax(Math.max(0,...r.map(x=>x.entropy))),y=v=>h-b-plotH*v/maximum;
     const step=plotW/Math.max(1,r.length),barWidth=Math.min(54,step*.66);
@@ -64,10 +64,10 @@
       const sensorLabel=node('text',{x:tx,y:ty,fill:C.ink,'font-size':12,'font-weight':530,'text-anchor':angled?'start':'middle',...(angled?{transform:'rotate(45 '+tx+' '+ty+')'}:{})},short(d.sensor,15));
       sensorLabel.append(node('title',{},d.sensor));s.append(sensorLabel);
     }
-    s.append(node('text',{x:17,y:t+plotH/2,transform:'rotate(-90 17 '+(t+plotH/2)+')','text-anchor':'middle',fill:C.ink,'font-size':13,'font-weight':650},'Information entropy [bits]'));
+    s.append(node('text',{x:17,y:t+plotH/2,transform:'rotate(-90 17 '+(t+plotH/2)+')','text-anchor':'middle',fill:C.ink,'font-size':13,'font-weight':650},axisLabel));
     return colors;
   }
-  function jointChart(container,result){
+  function jointChart(container,result,{reference,reference2}={}){
     const w=650,h=450,l=56,r=32,t=54,b=62,ph=h-t-b,pw=w-l-r;
     const s=svg(container,w,h,'Joint entropy as a function of the number of selected sensors','The cumulative joint Shannon entropy starts at zero and increases as each sensor is selected.');
     const max=Math.max(1,result.settings.budget,result.steps.length),ymax=result.maxEntropy||1;
@@ -82,6 +82,11 @@
     const area=[...points,[last[0],y(0)],[x(0),y(0)]].map(p=>p.join(',')).join(' ');
     s.append(node('polygon',{points:area,fill:C.soft,opacity:.9}));
     s.append(node('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:C.teal,'stroke-width':3.2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+    for(const [ref,color] of [[reference,'#b15c21'],[reference2,'#3c668c']]){
+      if(!ref?.length)continue;
+      const rp=[[x(0),y(0)],...ref.map((v,i)=>[x(i+1),y(v)])];
+      s.append(node('polyline',{points:rp.map(p=>p.join(',')).join(' '),fill:'none',stroke:color,'stroke-dasharray':'5 4','stroke-width':1.8,opacity:.9}));
+    }
     for(const [i,p] of points.entries()){
       const step=result.steps[i-1],circle=node('circle',{cx:p[0],cy:p[1],r:i===points.length-1?5.5:3.7,fill:i===points.length-1?C.teal:'#fff',stroke:C.teal,'stroke-width':2,tabindex:0});
       circle.append(node('title',{},i?i+' · '+result.sensors[step.sensorIndex]+': '+fmt(step.entropy,6)+' bits (+'+fmt(step.gain,6)+')':'0 sensors · 0 bits'));s.append(circle);

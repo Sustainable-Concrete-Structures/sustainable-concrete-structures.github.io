@@ -172,7 +172,7 @@
         r.timing.inputSeconds=inputSeconds;r.timing.totalSeconds=(performance.now()-start)/1000;
         result=r;stopRun();render();
       }
-      try{worker=new Worker('worker.js');}
+      try{worker=new Worker('worker.js?v=validation-1');}
       catch(error){
         // Standalone local file opening may block Worker creation. Computation
         // remains local; the ordinary GitHub Pages path uses the worker.

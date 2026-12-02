@@ -1,5 +1,5 @@
 'use strict';
-importScripts('engine.js');
+importScripts('engine.js?v=validation-1');
 self.onmessage = event => {
   try {
     let lastUpdate=0;

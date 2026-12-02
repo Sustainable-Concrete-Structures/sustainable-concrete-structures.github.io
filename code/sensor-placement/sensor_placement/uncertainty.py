@@ -52,7 +52,7 @@ def _exact_uniform_half_width(widths: list[float], p: float) -> float:
     if len(widths) > 5 or min(widths) / max(widths) < 0.01:
         # Avoid cancellation for numerous or strongly unequal component widths.
         with localcontext() as ctx:
-            ctx.prec = 90
+            ctx.prec = max(90, 30 + sum(max(0, math.ceil(-math.log10(w/span))) for w in widths))
             ws = [Decimal(str(w)) for w in widths]
             total = sum(ws)
             rs = [w / total for w in ws]
@@ -115,7 +115,7 @@ def interval(components: list[Component], p: float, *, method: str = "auto",
     widths = [c.b - c.a for c in components if c.distribution == "uniform" and c.b > c.a]
     stds = [c.b for c in components if c.distribution == "normal" and c.b > 0]
     supported = (not stds and len(widths) <= 12 and
-                 (not widths or min(widths) / max(widths) >= 1e-5)) or not widths
+                 (not widths or min(widths) / max(widths) >= 1e-12)) or not widths
     if not widths and not stds:
         return centre, centre, "constant"
     if method != "mc" and supported:
