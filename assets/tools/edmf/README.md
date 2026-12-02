@@ -25,25 +25,28 @@ The residual is P − M; combined error is measurement minus modelling uncertain
 | Exeter saved one-fit study | 3000 | 1 | 1 | 3000 |
 | Slovenian bridge | 16807 | 13 | 13 | 15 |
 | Rockingham | 300 | 5 | 5 | 82 |
+| Ferpècle | 97 | 9 | 9 | 17 |
 
 Only population counts, entropy/falsification aggregates and normalized parameter histograms are published, not original measurements, uncertainty parameters, model identifiers or prediction matrices. Girarde agrees with the 2024 paper (12 CMS); Crêt uses the saved nine-fit/one-holdout configuration, distinct from the 2023 paper (11 CMS); no tuning was applied.
 
-## Field validation: original 2020 and expanded six-bridge dataset
+## Field validation: original 2020 and expanded seven-bridge dataset
 
 [Bertola, Costa & Smith (2020)](https://doi.org/10.1109/JSEN.2020.2969470), Figures 3–6. Singapore's 10,000 predictions match exactly between the sensor-placement and EDMF archives. Separate pre-measurement uncertainty estimates yield 6.215933 bits; field-data uncertainty estimates yield 99.3% final falsification. Exeter's NOS2 ensemble matches the falsification predictions after converting camera deflection from metres to millimetres. Its archived 11-channel entropy calculation reaches 3.780412 bits in three informative channels; the six-channel observed reconstruction yields 96.57% falsification. Individual observed values use the archived one-channel counts. The cumulative observed order S1 then S5 is inferred from the published trend, not an original selection log; the exact source-to-paper IDs of the three zero-information gauges are unconfirmed. Rockingham's original MATLAB figure files give 1.511 bits and 72.7% falsification; the independent EDMF run rejects 218 of 300 models.
 
 The original normalized individual comparison includes all 21 points (three coincident zeros). The original Eq. (7) new-information metric uses the recovered plotted sequences, omits zero denominators and reproduces the published unconstrained R² ≈ 0.984. Exeter's reconstructed observed and predicted sequences differ in order, as disclosed in the app.
 
-The expanded comparison adds Girarde, Crêt de l’Anneau and the Slovenian bridge. All 227,991 prediction entries across these three complete source matrices (360 × 4, 806 × 10, 16,807 × 13) match exactly between the converted sensor-placement workbooks and the raw EDMF archives. Predicted entropies use the separate pre-test uncertainty workbooks; Crêt and the Slovenian bridge use their legacy pre-test scenarios. Observed individual falsification counts and final CMS (12, 34, 15 respectively) match the existing archive results exactly. Šidák counts are 4, 10 and 13, respectively. The Crêt holdout channel is excluded from the comparison. Added-case Eq. (7) metrics use the same predicted hierarchy for both series, omit zero individual performance, and use the theoretical maximum log₂(IMS) for entropy and IMS − 1 for the number of falsified models.
+The expanded comparison adds Girarde, Crêt de l’Anneau, the Slovenian bridge and Ferpècle. All 227,991 prediction entries across the first three added bridges’ complete source matrices (360 × 4, 806 × 10, 16,807 × 13) match exactly between the converted sensor-placement workbooks and the raw EDMF archives. Predicted entropies use the separate pre-test uncertainty workbooks; Crêt and the Slovenian bridge use their legacy pre-test scenarios. Observed individual falsification counts and final CMS (12, 34, 15 respectively) match the existing archive results exactly. Šidák counts are 4, 10 and 13, respectively. The Crêt holdout channel is excluded from the comparison. Added-case Eq. (7) metrics use the same predicted hierarchy for both series, omit zero individual performance, and use the theoretical maximum log₂(IMS) for entropy and IMS − 1 for the number of falsified models.
+
+Ferpècle uses the 2023 DIANA archive: 97 numbered model instances, two modal frequencies, six displacements and one fibre-optic strain response. The separate measurements match the observation row in the prediction workbook. Model-relative uncertainty bounds match the 97-model prediction means; all nonzero uniform and normal components were retained. Both applets reproduce the same hierarchical order and final entropy (2.302127 bits); EDMF retains 17 models (80 falsified, 82.47%). Results were unchanged for seeds 1999 and 2027 at one million samples and for five million samples at seed 2026. The entropy reaches its maximum after six selections, while D3 at step seven falsifies 29 additional models; this discrepancy is preserved in both validation plots.
 
 Both scatter plots now fit y = βx with β = Σxy/Σx², explicitly constrained to (0, 0). The displayed R² is centered (1 − SSE/SST, SST about the observed mean), so the unconstrained published value is not represented as the new constrained fit.
 
 | Dataset | Points | Slope | Centered R² |
 | --- | ---: | ---: | ---: |
 | Individual performance, 2020 | 21 | 1.003722 | 0.892175 |
-| Individual performance, all six bridges | 47 | 0.878188 | 0.655071 |
+| Individual performance, all seven bridges | 56 | 0.845195 | 0.592265 |
 | New information, 2020 | 18 | 0.976076 | 0.973878 |
-| New information, all six bridges | 41 | 0.911809 | 0.889936 |
+| New information, all seven bridges | 48 | 0.922446 | 0.884705 |
 
 The expanded comparison is a new analysis, not a result reported in the 2020 paper. Only aggregate series are published.
 

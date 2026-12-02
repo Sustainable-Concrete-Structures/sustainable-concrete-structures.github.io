@@ -128,17 +128,18 @@
   el('response-select').addEventListener('change',renderResponse);el('parameter-select').addEventListener('change',renderParameter);
   el('export').addEventListener('click',exportResults);
   el('download-example').addEventListener('click',()=>download('EDMF-Excel-example.zip',T.archive(EDMFExample.files(T))));
-  opts(el('benchmark-select'),bench.map(b=>({label:b.name,value:b.id})));el('benchmark-select').addEventListener('change',renderBenchmark);el('bench-param-select').addEventListener('change',renderBenchmarkParam);renderBenchmark();
-  opts(el('validation-select'),validation.map(b=>({label:b.name,value:b.id})));el('validation-select').addEventListener('change',renderValidation);renderValidation();
+  const requestedCase=new URLSearchParams(location.search).get('case');
+  opts(el('benchmark-select'),bench.map(b=>({label:b.name,value:b.id})));if(bench.some(b=>b.id===requestedCase))el('benchmark-select').value=requestedCase;el('benchmark-select').addEventListener('change',renderBenchmark);el('bench-param-select').addEventListener('change',renderBenchmarkParam);renderBenchmark();
+  opts(el('validation-select'),validation.map(b=>({label:b.name,value:b.id})));if(validation.some(b=>b.id===requestedCase))el('validation-select').value=requestedCase;el('validation-select').addEventListener('change',renderValidation);renderValidation();
   function legend(id,items){el(id).replaceChildren(...items.map(item=>{const span=tag('span');span.append(H.legendMarker(item),document.createTextNode(item.name.replace(' · 2020 comparison','')));return span;}));}
   function renderValidationScatters(){
     const original=el('validation-scope').value==='original',groups=original?historical:validation;
     if(!groups.length)return;
     const s=H.scatter(el('val-scatter'),groups);legend('val-scatter-legend',s.legend);
-    setText('scatter-note','Each bridge is normalized by its maximum individual entropy and falsification. '+groups.length+' bridges · '+s.n+' points. Solid: least-squares fit through (0, 0). Dashed: equality. Centered R² = '+fmt(s.r2,3)+'. '+(original?'The 2020 paper reported R² = 0.867 for its original unconstrained regression.':'Expanded validation combines the three 2020 reconstructions with Girarde, Crêt de l’Anneau and the Slovenian bridge, using matched pre-test and field-data ensembles.'));
+    setText('scatter-note','Each bridge is normalized by its maximum individual entropy and falsification. '+groups.length+' bridges · '+s.n+' points. Solid: least-squares fit through (0, 0). Dashed: equality. Centered R² = '+fmt(s.r2,3)+'. '+(original?'The 2020 paper reported R² = 0.867 for its original unconstrained regression.':'Expanded validation combines the three 2020 reconstructions with Girarde, Crêt de l’Anneau, the Slovenian bridge and Ferpècle, using matched pre-test predictions and field observations.'));
     const originalNew=globalThis.EDMFBenchmarks?.newInfo||[],g=original?originalNew:[...originalNew,...additional.map(H.newInfoForCase)];
     const m=H.scatter(el('new-info-scatter'),g,{title:'New information metric: predicted versus observed',xLabel:'Predicted new information (N entropy)',yLabel:'Observed new information (N fals)'});
-    legend('new-info-legend',m.legend);setText('new-info-note',g.length+' bridges · '+m.n+' points · origin-constrained fit (centered R² = '+fmt(m.r2,3)+'). '+(original?'The published unconstrained fit gave R² = 0.984.':'The expanded dataset uses Eq. (7) on the same predicted hierarchy for the three added bridges.')+' Exeter’s historical observed sequence differs in order from its predicted sequence.');
+    legend('new-info-legend',m.legend);setText('new-info-note',g.length+' bridges · '+m.n+' points · origin-constrained fit (centered R² = '+fmt(m.r2,3)+'). '+(original?'The published unconstrained fit gave R² = 0.984.':'The expanded dataset uses Eq. (7) on the same predicted hierarchy for the four added bridges.')+' Exeter’s historical observed sequence differs in order from its predicted sequence.');
   }
   el('validation-scope').addEventListener('change',renderValidationScatters);
   renderValidationScatters();

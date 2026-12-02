@@ -75,7 +75,8 @@
     {color:'#008B69',shape:'triangle-up'},
     {color:'#79549A',shape:'diamond'},
     {color:'#A66B00',shape:'triangle-down'},
-    {color:'#B13271',shape:'cross'}
+    {color:'#B13271',shape:'cross'},
+    {color:'#25313C',shape:'plus'}
   ];
   function validationMarkerStyle(i){return validationStyles[i%validationStyles.length];}
   function marker(x,y,style,r=6){
@@ -84,6 +85,7 @@
     if(shape==='triangle-up')return node('polygon',{points:[[x,y-r*1.15],[x+r,y+r*.75],[x-r,y+r*.75]].map(p=>p.join(',')).join(' '),...attrs});
     if(shape==='diamond')return node('polygon',{points:[[x,y-r*1.15],[x+r,y],[x,y+r*1.15],[x-r,y]].map(p=>p.join(',')).join(' '),...attrs});
     if(shape==='triangle-down')return node('polygon',{points:[[x-r,y-r*.75],[x+r,y-r*.75],[x,y+r*1.15]].map(p=>p.join(',')).join(' '),...attrs});
+    if(shape==='plus')return node('path',{d:'M '+(x-r)+' '+y+' L '+(x+r)+' '+y+' M '+x+' '+(y-r)+' L '+x+' '+(y+r),fill:'none',stroke:color,'stroke-width':2.6,'stroke-linecap':'round'});
     if(shape==='cross')return node('path',{d:'M '+(x-r)+' '+(y-r)+' L '+(x+r)+' '+(y+r)+' M '+(x-r)+' '+(y+r)+' L '+(x+r)+' '+(y-r),fill:'none',stroke:color,'stroke-width':2.4,'stroke-linecap':'round'});
     return node('circle',{cx:x,cy:y,r,...attrs});
   }

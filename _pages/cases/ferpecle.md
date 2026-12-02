@@ -55,6 +55,12 @@ The DFOS strain profiles informed the load share between girders and were compar
 
 {% include case_publications.html %}
 
+## Interactive model identification
+
+- [Sensor-placement results for Ferpècle]({{ '/assets/tools/sensor-placement/' | relative_url }}?case=ferpecle#verified-cases)
+- [EDMF model-falsification results]({{ '/assets/tools/edmf/' | relative_url }}?case=ferpecle#case-studies)
+- [Predicted versus observed information gain]({{ '/assets/tools/edmf/' | relative_url }}?case=ferpecle#validation-2020)
+
 ## Project resources
 
 - [Ferpècle project]({{ '/projects/ferpecle/' | relative_url }})

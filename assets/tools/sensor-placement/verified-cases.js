@@ -2256,11 +2256,80 @@
     "note": "3/3 of the first three selections match the archived MATLAB run. Final entropy differs by 0.68%. Four excavation stages in the archived candidate matrix. Predictions are bias-adjusted by the model-specific mean error; the normal interval uses the average standard deviation across the ensemble, consistent with the historical code. P labels denote source-column indices, not mapped field coordinates. This is the archived candidate subset, not the 2023 full-data refinement.",
     "result": 3.157533,
     "archive": "3.1793"
+  },
+  {
+    "id": "ferpecle",
+    "name": "Ferpècle Bridge",
+    "models": 97,
+    "sensors": [
+      "F1",
+      "F2",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "FO"
+    ],
+    "types": [
+      "frequency",
+      "frequency",
+      "deflection",
+      "deflection",
+      "deflection",
+      "deflection",
+      "deflection",
+      "deflection",
+      "strain"
+    ],
+    "order": [
+      1,
+      6,
+      8,
+      0,
+      7,
+      5,
+      4,
+      3,
+      2
+    ],
+    "curve": [
+      0.972144,
+      1.56185,
+      1.812095,
+      2.061125,
+      2.211272,
+      2.302127,
+      2.302127,
+      2.302127,
+      2.302127
+    ],
+    "individual": [
+      0.925016,
+      0.972144,
+      0,
+      0,
+      0.646017,
+      0.373951,
+      0.823305,
+      0.646017,
+      0.478724
+    ],
+    "curveTitle": "Recomputed pre-test entropy (Monte Carlo)",
+    "source": "2023 Ferpècle DIANA model archive · supplied uncertainty definitions",
+    "note": "The 97 numbered model instances and nine channels match the EDMF input. Model-relative uncertainties use prediction means, and all nonzero uniform/normal components are included. The hierarchy is F2, D5, FO, F1, D6, D4, D3, D2, D1, with an entropy plateau after six selections; identical results for three seeds and five million draws. No independent historical entropy curve was supplied.",
+    "result": 2.302127,
+    "archive": "—",
+    "archiveLabel": "Independent archived entropy",
+    "meta": "95% global confidence · Šidák count 9 · seeded Monte Carlo (1,000,000 draws)",
+    "sourceUrl": "https://doi.org/10.1177/14759217251384701"
   }
 ];
   const el=id=>document.getElementById(id),select=el('verified-case-select'),C=SensorPlacementCharts;
   if(!select)return;
   select.replaceChildren(...cases.map(c=>new Option(c.name,c.id)));
+  const requestedCase=new URLSearchParams(location.search).get('case');if(cases.some(c=>c.id===requestedCase))select.value=requestedCase;
   function render(){
     const c=cases.find(x=>x.id===select.value)||cases[0];
     const steps=c.order.map((sensorIndex,i)=>({sensorIndex,step:i+1,entropy:c.curve[i],gain:Math.max(0,c.curve[i]-(c.curve[i-1]||0))}));
@@ -2268,7 +2337,7 @@
     el('verified-models').textContent=c.models.toLocaleString('en-US');
     el('verified-count').textContent=String(c.sensors.length);
     el('verified-recomputed').textContent=c.result.toFixed(3)+' bits';
-    el('verified-archive').textContent=c.archive+' bits';
+    el('verified-archive').textContent=c.archive==='—'?'—':c.archive+' bits';
     el('verified-archive-label').textContent=c.archiveLabel||'Archived final entropy';
     el('verified-source').textContent=c.source;
     el('verified-paper').hidden=!c.sourceUrl;
