@@ -25,13 +25,14 @@
   }
   function bars(el,rows,{title,yTitle,max,color=C.teal,second=null}={}){
     if(!rows.length)return empty(el,'No measured channels.');
-    const w=Math.max(580,80+rows.length*56),h=340,l=58,r=17,t=24,b=rows.length>7?100:72,s=svg(el,w,h,title),y=yAxis(s,w,h,l,r,t,b,yTitle,max);
+    const dense=rows.length>50,w=dense?Math.max(1000,80+rows.length*4.3):Math.max(580,80+rows.length*56),h=340,l=58,r=17,t=24,b=dense?65:rows.length>7?100:72,s=svg(el,w,h,title),y=yAxis(s,w,h,l,r,t,b,yTitle,max);
     s.style.minWidth=Math.max(500,w*.88)+'px';const cell=(w-l-r)/rows.length,bw=Math.min(cell*.64,31);
     rows.forEach((d,i)=>{
       const x=l+cell*(i+.5),rect=node('rect',{x:x-bw/2,y:y(d.value),width:bw,height:Math.max(0,y(0)-y(d.value)),rx:2,fill:color,opacity:.91,tabindex:0});
       rect.append(node('title',{},d.name+': '+fmt(d.value,4)));s.append(rect);
       if(second&&d.second!==null&&d.second!==undefined){const yy=y(d.second);s.append(node('rect',{x:x-bw*.25,y:yy,width:bw*.5,height:Math.max(0,y(0)-yy),fill:second,opacity:.95,rx:1}));}
       if(rows.length<=15)txt(s,x,y(d.value)-5,fmt(d.value,2),{'font-size':10,'text-anchor':'middle',fill:C.ink});
+      if(dense&&i!==0&&i!==rows.length-1&&(i+1)%25!==0)return;
       const lab=node('text',{x,y:h-b+12,transform:'rotate(42 '+x+' '+(h-b+12)+')','text-anchor':'start','font-size':11,fill:C.ink},short(d.name,22));lab.append(node('title',{},d.name));s.append(lab);
     });
   }
@@ -76,11 +77,13 @@
     {color:'#79549A',shape:'diamond'},
     {color:'#A66B00',shape:'triangle-down'},
     {color:'#B13271',shape:'cross'},
-    {color:'#25313C',shape:'plus'}
+    {color:'#25313C',shape:'plus'},
+    {color:'#0099A8',shape:'hexagon'}
   ];
   function validationMarkerStyle(i){return validationStyles[i%validationStyles.length];}
   function marker(x,y,style,r=6){
     const {color,shape}=style,attrs={fill:color,'fill-opacity':.16,stroke:color,'stroke-width':1.9,'stroke-linejoin':'round'};
+    if(shape==='hexagon')return node('polygon',{points:Array.from({length:6},(_,k)=>[x+r*Math.cos(Math.PI*k/3),y+r*Math.sin(Math.PI*k/3)].join(',')).join(' '),...attrs});
     if(shape==='square')return node('rect',{x:x-r*.85,y:y-r*.85,width:r*1.7,height:r*1.7,...attrs});
     if(shape==='triangle-up')return node('polygon',{points:[[x,y-r*1.15],[x+r,y+r*.75],[x-r,y+r*.75]].map(p=>p.join(',')).join(' '),...attrs});
     if(shape==='diamond')return node('polygon',{points:[[x,y-r*1.15],[x+r,y],[x,y+r*1.15],[x-r,y]].map(p=>p.join(',')).join(' '),...attrs});
@@ -96,7 +99,7 @@
   function scatter(el,groups,{title='Normalized predicted vs observed individual information gain',xLabel='Normalized predicted information entropy',yLabel='Normalized observed falsification'}={}){
     const w=640,h=405,l=64,r=20,t=35,b=62,s=svg(el,w,h,title);
     let points=[];
-    groups.forEach((g,i)=>{const mx=Math.max(...g.channels.map(c=>c.entropy)),my=Math.max(...g.channels.map(c=>c.falsified));if(mx<=0||my<=0)return;for(const c of g.channels)points.push({x:c.entropy/mx,y:c.falsified/my,name:g.name+' · '+c.label,...validationMarkerStyle(i)});});
+    groups.forEach((g,i)=>{const mx=Math.max(...g.channels.map(c=>c.entropy)),my=Math.max(...g.channels.map(c=>c.falsified));if(mx<=0||my<=0)return;for(const c of g.channels)points.push({x:c.entropy/mx,y:c.falsified/my,name:g.name+' · '+c.label,dense:g.channels.length>100,...validationMarkerStyle(i)});});
     const x=v=>l+(w-l-r)*v,y=v=>h-b-(h-t-b)*v;
     for(let i=0;i<=5;i++){let v=i/5;line(s,x(v),t,x(v),h-b);line(s,l,y(v),w-r,y(v));txt(s,l-10,y(v)+4,fmt(v,1),{'text-anchor':'end'});txt(s,x(v),h-b+19,fmt(v,1),{'text-anchor':'middle'});}
     line(s,x(0),y(0),x(1),y(1),{stroke:C.gray,'stroke-width':2,'stroke-dasharray':'6 4'});
@@ -107,7 +110,7 @@
       fitLine.append(node('title',{},'Origin-constrained linear fit: y = '+fmt(slope,4)+' x'));s.append(fitLine);
       txt(s,l,t-12,'y = '+fmt(slope,3)+' x · R² (centered) = '+(r2===null?'—':fmt(r2,3))+' · '+n+' points',{fill:C.ink,'font-weight':650});
     }
-    points.forEach(p=>{const c=marker(x(p.x),y(p.y),p);c.setAttribute('tabindex','0');c.setAttribute('data-marker-shape',p.shape);c.append(node('title',{},p.name+' · Ĥ '+fmt(p.x,3)+' · F̂ '+fmt(p.y,3)));s.append(c);});
+    points.forEach(p=>{const c=marker(x(p.x),y(p.y),p,p.dense?3.6:6);c.setAttribute('tabindex','0');c.setAttribute('data-marker-shape',p.shape);c.append(node('title',{},p.name+' · Ĥ '+fmt(p.x,3)+' · F̂ '+fmt(p.y,3)));s.append(c);});
     txt(s,l+(w-l-r)/2,h-12,xLabel,{'text-anchor':'middle','font-weight':650,fill:C.ink});txt(s,17,t+(h-t-b)/2,yLabel,{transform:'rotate(-90 17 '+(t+(h-t-b)/2)+')','text-anchor':'middle','font-weight':650,fill:C.ink});return {...fit,legend:groups.map((g,i)=>({name:g.name,...validationMarkerStyle(i)}))};
   }
   root.SensorPlacementFieldCharts={C,fmt,bars,lineChart,compare,fitThroughOrigin,newInfoForCase,scatter,legendMarker};
