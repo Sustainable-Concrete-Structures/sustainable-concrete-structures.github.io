@@ -20,8 +20,8 @@
   "measurement-system-design": [
     {
       "heading": "Earlier sensor-placement and validation studies",
-      "note": "These studies predate the Luxembourg laboratory. Rockingham uses field data from colleagues in Australia.",
-      "cases": ["singapore", "rockingham"]
+      "note": "These studies predate the Luxembourg laboratory. Rockingham and Powder Mill use field data from colleagues in Australia and the United States.",
+      "cases": ["singapore", "powder-mill", "rockingham"]
     },
     {
       "heading": "Measurement-point selection",
@@ -83,11 +83,12 @@
   "cyber-civil-infrastructure": [
     {
       "heading": "Earlier bridge monitoring and measurement-system design",
-      "note": "These case studies predate the Luxembourg laboratory. Rockingham draws on field measurements provided by colleagues in Australia; see individual case-study credits.",
+      "note": "These case studies predate the Luxembourg laboratory. Rockingham and Powder Mill draw on field measurements provided by colleagues in Australia and the United States, respectively; see individual case-study credits.",
       "cases": [
         "singapore",
         "exeter",
-        "rockingham"
+        "rockingham",
+        "powder-mill"
       ]
     },
     {
