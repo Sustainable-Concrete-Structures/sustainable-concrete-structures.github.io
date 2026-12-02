@@ -5,7 +5,7 @@
   const cases=[
   {
     "id": "zag",
-    "name": "ZAG benchmark",
+    "name": "Slovenian bridge",
     "models": 16807,
     "sensors": [
       "f1",
