@@ -1,0 +1,1 @@
+importScripts("../sensor-placement/engine.js","core.js"),self.onmessage=s=>{try{const e=EDMFCore.analyse(s.data.data,s.data.options,s=>self.postMessage({progress:s}));self.postMessage({result:e})}catch(s){self.postMessage({error:s.message||String(s)})}};
