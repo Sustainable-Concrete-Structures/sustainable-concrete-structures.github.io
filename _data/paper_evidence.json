@@ -623,7 +623,7 @@
     ]
   },
   "multiple-model-classes": {
-    "methodology": "A hierarchical algorithm ranked sensor locations by their mean joint entropy across plausible model classes. The authors compared the resulting layouts with the union of the layouts designed for each class separately, using a simulated beam and the Powder Mill Bridge.",
+    "methodology": "A hierarchical algorithm ranked sensor locations by their mean joint entropy across plausible model classes. The analytical beam example compares the resulting layouts with the union of the layouts designed for each class separately.",
     "figures": [
       {
         "asset": "/assets/papers/multiple-model-classes-fig10.webp",

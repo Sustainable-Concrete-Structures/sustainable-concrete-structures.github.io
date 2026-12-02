@@ -1458,8 +1458,8 @@
       "study": {
         "gap": "Before measurements are available, several structural model classes may be plausible. A layout optimised for one class can miss the locations that distinguish parameters in another.",
         "contributions": "The authors modify a hierarchical sensor-placement algorithm to score layouts across the plausible model classes. This makes the choice of sensors less dependent on an early modelling decision.",
-        "case_study": "An illustrative beam and the Powder Mill Bridge in Massachusetts were used to compare the modified strategy with selecting layouts separately for each model class.",
-        "findings": "On the illustrative beam, four sensors achieved information gains comparable to a conventional five-sensor layout. The full-scale bridge also favoured accounting for competing model classes during placement."
+        "case_study": "The illustrative beam example compares the modified strategy with selecting layouts separately for each model class.",
+        "findings": "On the illustrative beam, four sensors achieved information gains comparable to a conventional five-sensor layout."
       }
     },
     {

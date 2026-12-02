@@ -27,7 +27,6 @@ cases:
     keywords: excavation soil retaining wall inclinometer Singapore geotechnical information gain EDMF
     related:
       - [rail-pad, "See how the same idea of selecting individual measurements applies to rail-pad force histories."]
-      - [powder-mill, "See how measurement selection changes when more than one structural model is plausible."]
   chaumeny:
     keywords: footbridge UHPFRC precast post-tensioning Switzerland Montreux staircase prefabrication installation
     related:
@@ -79,12 +78,6 @@ cases:
     related:
       - [singapore, "Compare the contribution of static and dynamic measurements to structural identification."]
       - [alpine-pass, "See how inspections are interpreted across a whole portfolio of bridges."]
-  powder-mill:
-    methods: [field-load-testing, sensor-placement, model-updating]
-    keywords: Barre Massachusetts USA United States truck load strain gauge multi-model class optimisation optimization
-    related:
-      - [rockingham, "Compare optimisation algorithms for bridge sensor placement."]
-      - [bukit-panjang, "See how measurement selection applies to inclinometer readings during excavation."]
   rail-pad:
     methods: [dynamic-monitoring, sensor-placement, model-updating]
     keywords: railway Singapore wheel flat sleeper rail pad train track force time history
@@ -101,7 +94,6 @@ cases:
     methods: [field-load-testing, sensor-placement, model-updating]
     keywords: Perth Australia truck gauge greedy genetic algorithm GA PGSL optimisation optimization structural identification
     related:
-      - [powder-mill, "Compare gauge placement across alternative structural models."]
       - [exeter, "See how access, cost and information gain change the recommended layout."]
   singapore:
     methods: [field-load-testing, dynamic-monitoring, sensor-placement, model-updating]
