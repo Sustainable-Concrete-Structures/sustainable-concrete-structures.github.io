@@ -10,6 +10,7 @@ module Jekyll
         directory = "papers/#{paper.fetch('slug')}"
         route(site, directory, "index.html", paper, paper.fetch("title"), "lab_paper.html", "page")
         route(site, directory, "applet.html", paper, paper.fetch("applet"), "lab_download.html", nil)
+        route(site, directory, "code-and-papers.html", paper, "#{paper.fetch('applet')} · Code & Papers", "lab_applet_resources.html", nil)
       end
     end
 
