@@ -84,7 +84,7 @@ D1,deflection,measurement,normal,0,0.02</pre></div></div>
   <div class="chart-grid">
     <article class="panel chart-card entropy-card">
       <div class="chart-head"><div><span class="chart-index">A</span><h3>Information entropy by sensor</h3><p>Information available at each location, independently of the other sensors.</p></div><button type="button" class="chart-export" data-chart="entropy-chart" aria-label="Download individual entropy chart as SVG">SVG ↓</button></div>
-      <div class="chart-control"><label>Load tests <select id="entropy-case"><option value="all">All tests · joint per sensor</option></select></label><label>Order <select id="entropy-order"><option value="desc">Highest entropy first</option><option value="input">Input order</option></select></label></div>
+      <div class="chart-control"><label>Load tests <select id="entropy-case"><option value="all">All tests · joint per sensor</option></select></label><label>Bar orientation <select id="entropy-orientation"><option value="vertical" selected>Vertical bars</option><option value="horizontal">Horizontal bars</option></select></label><label>Order <select id="entropy-order"><option value="desc">Highest entropy first</option><option value="input">Input order</option></select></label></div>
       <div class="chart-scroll bars"><div id="entropy-chart" class="chart" aria-live="polite"></div></div><div id="entropy-key" class="legend"></div>
     </article>
     <article class="panel chart-card">
@@ -92,9 +92,9 @@ D1,deflection,measurement,normal,0,0.02</pre></div></div>
       <div class="chart-scroll"><div id="joint-chart" class="chart"></div></div><div class="legend"><span class="legend-item"><i style="background:#087b6c"></i> Cumulative joint entropy</span><span class="legend-item"><i class="dashed"></i> Theoretical maximum</span></div>
     </article>
     <article class="panel chart-card">
-      <div class="chart-head"><div><span class="chart-index">C</span><h3>Sensor-ranking spider chart</h3><p>Hierarchical rank of the selected sensors. Rank 1 is on the outside.</p></div><button type="button" class="chart-export" data-chart="radar-chart" aria-label="Download sensor-ranking spider chart as SVG">SVG ↓</button></div>
+      <div class="chart-head"><div><span class="chart-index">C</span><h3>Sensor-ranking polar chart</h3><p>One sector per sensor, with each radial ring representing a rank. Rank 1 reaches the outer circle.</p></div><button type="button" class="chart-export" data-chart="radar-chart" aria-label="Download polar sensor ranking as SVG">SVG ↓</button></div>
       <div class="chart-control"><label>Display <select id="radar-limit"><option value="8">Top 8</option><option value="12">Top 12</option><option value="16" selected>Top 16</option><option value="24">Top 24</option></select></label><label>Ranking <select id="radar-basis"><option value="hierarchical">Hierarchical joint entropy</option><option value="individual">Individual entropy</option></select></label></div>
-      <div class="chart-scroll"><div id="radar-chart" class="chart"></div></div><div class="legend"><span class="legend-item"><i style="background:#087b6c"></i> Rank score</span><span class="help" id="radar-note"></span></div>
+      <div class="chart-scroll"><div id="radar-chart" class="chart"></div></div><div class="legend"><span class="legend-item"><i style="background:#58b8c6"></i> Rank sector</span><span class="help" id="radar-note"></span></div>
     </article>
   </div>
   <article class="panel"><div class="section-head"><div><h3>Hierarchical selection</h3><p class="muted">Select sensors in this order to maximise the cumulative information at each step.</p></div><button id="export-ranking" class="secondary" type="button">Ranking CSV ↓</button></div><div class="table-scroll"><table><thead><tr><th>Rank</th><th>Sensor</th><th>Type</th><th>Individual H (bits)</th><th>Joint H (bits)</th><th>Gain (bits)</th><th>Groups</th><th>Ambiguous models</th><th>Time (s)</th></tr></thead><tbody id="ranking-rows"></tbody></table></div><p id="ranking-note" class="help"></p></article>
