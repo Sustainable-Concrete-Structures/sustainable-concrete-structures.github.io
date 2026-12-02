@@ -130,7 +130,7 @@
   el('download-example').addEventListener('click',()=>download('EDMF-Excel-example.zip',T.archive(EDMFExample.files(T))));
   opts(el('benchmark-select'),bench.map(b=>({label:b.name,value:b.id})));el('benchmark-select').addEventListener('change',renderBenchmark);el('bench-param-select').addEventListener('change',renderBenchmarkParam);renderBenchmark();
   opts(el('validation-select'),validation.map(b=>({label:b.name,value:b.id})));el('validation-select').addEventListener('change',renderValidation);renderValidation();
-  function legend(id,items){el(id).replaceChildren(...items.map(item=>{const span=tag('span'),swatch=tag('i');swatch.style.background=item.color;span.append(swatch,document.createTextNode(item.name.replace(' · 2020 comparison','')));return span;}));}
+  function legend(id,items){el(id).replaceChildren(...items.map(item=>{const span=tag('span');span.append(H.legendMarker(item),document.createTextNode(item.name.replace(' · 2020 comparison','')));return span;}));}
   function renderValidationScatters(){
     const original=el('validation-scope').value==='original',groups=original?historical:validation;
     if(!groups.length)return;

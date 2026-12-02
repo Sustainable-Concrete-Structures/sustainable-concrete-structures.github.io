@@ -63,3 +63,29 @@ test('validation regression through origin and six matched bridges',()=>{
  assert.equal(individual.n,47);assert.ok(Math.abs(individual.slope-.8781875764)<1e-9);assert.ok(Math.abs(individual.r2-.6550706785)<1e-9);
  assert.equal(configuration.n,41);assert.ok(Math.abs(configuration.slope-.9118090139)<1e-9);assert.ok(Math.abs(configuration.r2-.889935956)<1e-9);
 });
+test('validation scatter plots use distinct matching case markers',()=>{
+ require('./benchmarks.js');require('./charts.js');
+ const b=globalThis.EDMFBenchmarks,H=globalThis.EDMFCharts;
+ function element(tag){return {tag,attrs:{},children:[],style:{},setAttribute(k,v){this.attrs[k]=String(v)},append(...children){this.children.push(...children)},replaceChildren(...children){this.children=children}};}
+ const originalDocument=globalThis.document;
+ globalThis.document={createElementNS:(namespace,tag)=>element(tag)};
+ try{
+   const all=[...b.validation,...b.additionalValidation];
+   const metrics=[...b.newInfo,...b.additionalValidation.map(H.newInfoForCase)];
+   const a=element('div'),d=element('div'),first=H.scatter(a,all),second=H.scatter(d,metrics);
+   const shapes=first.legend.map(x=>x.shape);
+   assert.equal(new Set(shapes).size,all.length);
+   assert.deepEqual(first.legend,second.legend);
+   assert.deepEqual(H.scatter(element('div'),b.validation).legend,first.legend.slice(0,b.validation.length));
+   for(const [host,result,groups] of [[a,first,all],[d,second,metrics]]){
+     const markers=host.children[0].children.filter(x=>x.attrs['data-marker-shape']);
+     assert.equal(markers.length,result.n);
+     for(const [i,g] of groups.entries()){
+       const matching=markers.filter(x=>x.attrs['data-marker-shape']===result.legend[i].shape);
+       assert.equal(matching.length,g.channels.length);
+       const icon=H.legendMarker(result.legend[i]);assert.equal(icon.children[0].tag,matching[0].tag);
+       assert.equal(icon.children[0].attrs.stroke,matching[0].attrs.stroke);
+     }
+   }
+ }finally{if(originalDocument===undefined)delete globalThis.document;else globalThis.document=originalDocument;}
+});

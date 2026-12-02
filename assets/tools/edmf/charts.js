@@ -68,10 +68,33 @@
     });
     return {name:c.name,channels};
   }
+  // A bridge keeps the same color and marker in both validation plots.
+  const validationStyles=[
+    {color:'#0072B2',shape:'circle'},
+    {color:'#D55E00',shape:'square'},
+    {color:'#008B69',shape:'triangle-up'},
+    {color:'#79549A',shape:'diamond'},
+    {color:'#A66B00',shape:'triangle-down'},
+    {color:'#B13271',shape:'cross'}
+  ];
+  function validationMarkerStyle(i){return validationStyles[i%validationStyles.length];}
+  function marker(x,y,style,r=6){
+    const {color,shape}=style,attrs={fill:color,'fill-opacity':.16,stroke:color,'stroke-width':1.9,'stroke-linejoin':'round'};
+    if(shape==='square')return node('rect',{x:x-r*.85,y:y-r*.85,width:r*1.7,height:r*1.7,...attrs});
+    if(shape==='triangle-up')return node('polygon',{points:[[x,y-r*1.15],[x+r,y+r*.75],[x-r,y+r*.75]].map(p=>p.join(',')).join(' '),...attrs});
+    if(shape==='diamond')return node('polygon',{points:[[x,y-r*1.15],[x+r,y],[x,y+r*1.15],[x-r,y]].map(p=>p.join(',')).join(' '),...attrs});
+    if(shape==='triangle-down')return node('polygon',{points:[[x-r,y-r*.75],[x+r,y-r*.75],[x,y+r*1.15]].map(p=>p.join(',')).join(' '),...attrs});
+    if(shape==='cross')return node('path',{d:'M '+(x-r)+' '+(y-r)+' L '+(x+r)+' '+(y+r)+' M '+(x-r)+' '+(y+r)+' L '+(x+r)+' '+(y-r),fill:'none',stroke:color,'stroke-width':2.4,'stroke-linecap':'round'});
+    return node('circle',{cx:x,cy:y,r,...attrs});
+  }
+  function legendMarker(style){
+    const icon=node('svg',{width:18,height:18,viewBox:'0 0 18 18','aria-hidden':'true',focusable:'false'});
+    icon.append(marker(9,9,style,5.5));return icon;
+  }
   function scatter(el,groups,{title='Normalized predicted vs observed individual information gain',xLabel='Normalized predicted information entropy',yLabel='Normalized observed falsification'}={}){
-    const palette=[C.teal,C.amber,C.blue,'#7f6996','#516f49','#9d5663'],w=640,h=405,l=64,r=20,t=35,b=62,s=svg(el,w,h,title);
+    const w=640,h=405,l=64,r=20,t=35,b=62,s=svg(el,w,h,title);
     let points=[];
-    groups.forEach((g,i)=>{const mx=Math.max(...g.channels.map(c=>c.entropy)),my=Math.max(...g.channels.map(c=>c.falsified));if(mx<=0||my<=0)return;for(const c of g.channels)points.push({x:c.entropy/mx,y:c.falsified/my,name:g.name+' · '+c.label,color:palette[i%palette.length]});});
+    groups.forEach((g,i)=>{const mx=Math.max(...g.channels.map(c=>c.entropy)),my=Math.max(...g.channels.map(c=>c.falsified));if(mx<=0||my<=0)return;for(const c of g.channels)points.push({x:c.entropy/mx,y:c.falsified/my,name:g.name+' · '+c.label,...validationMarkerStyle(i)});});
     const x=v=>l+(w-l-r)*v,y=v=>h-b-(h-t-b)*v;
     for(let i=0;i<=5;i++){let v=i/5;line(s,x(v),t,x(v),h-b);line(s,l,y(v),w-r,y(v));txt(s,l-10,y(v)+4,fmt(v,1),{'text-anchor':'end'});txt(s,x(v),h-b+19,fmt(v,1),{'text-anchor':'middle'});}
     line(s,x(0),y(0),x(1),y(1),{stroke:C.gray,'stroke-width':2,'stroke-dasharray':'6 4'});
@@ -82,8 +105,8 @@
       fitLine.append(node('title',{},'Origin-constrained linear fit: y = '+fmt(slope,4)+' x'));s.append(fitLine);
       txt(s,l,t-12,'y = '+fmt(slope,3)+' x · R² (centered) = '+(r2===null?'—':fmt(r2,3))+' · '+n+' points',{fill:C.ink,'font-weight':650});
     }
-    points.forEach(p=>{const c=node('circle',{cx:x(p.x),cy:y(p.y),r:4.6,fill:p.color,stroke:'#fff','stroke-width':1,opacity:.88,tabindex:0});c.append(node('title',{},p.name+' · Ĥ '+fmt(p.x,3)+' · F̂ '+fmt(p.y,3)));s.append(c);});
-    txt(s,l+(w-l-r)/2,h-12,xLabel,{'text-anchor':'middle','font-weight':650,fill:C.ink});txt(s,17,t+(h-t-b)/2,yLabel,{transform:'rotate(-90 17 '+(t+(h-t-b)/2)+')','text-anchor':'middle','font-weight':650,fill:C.ink});return {...fit,legend:groups.map((g,i)=>({name:g.name,color:palette[i%palette.length]}))};
+    points.forEach(p=>{const c=marker(x(p.x),y(p.y),p);c.setAttribute('tabindex','0');c.setAttribute('data-marker-shape',p.shape);c.append(node('title',{},p.name+' · Ĥ '+fmt(p.x,3)+' · F̂ '+fmt(p.y,3)));s.append(c);});
+    txt(s,l+(w-l-r)/2,h-12,xLabel,{'text-anchor':'middle','font-weight':650,fill:C.ink});txt(s,17,t+(h-t-b)/2,yLabel,{transform:'rotate(-90 17 '+(t+(h-t-b)/2)+')','text-anchor':'middle','font-weight':650,fill:C.ink});return {...fit,legend:groups.map((g,i)=>({name:g.name,...validationMarkerStyle(i)}))};
   }
   function histogram(el,h,{title='Distribution',label='Value',accept=null,observed=null}={}){
     if(!h)return empty(el,'No distribution.');
@@ -107,5 +130,5 @@
     sampled(Array.from({length:n},(_,i)=>i),150).forEach(i=>draw(i,C.gray,.35));sampled(candidates,150).forEach(i=>draw(i,C.teal,.52));
     for(let j=0;j<count;j++){line(s,x(j),t,x(j),h-b,{stroke:C.ink,'stroke-width':1});txt(s,x(j),t-10,fmt(range[j].max,4),{'text-anchor':'middle','font-size':10});txt(s,x(j),h-b+15,fmt(range[j].min,4),{'text-anchor':'middle','font-size':10});txt(s,x(j),h-b+33,short(parameters.names[j],16),{'text-anchor':'middle','font-size':11,'font-weight':600,fill:C.ink});}
   }
-  root.EDMFCharts={empty,lineChart,bars,compare,scatter,fitThroughOrigin,newInfoForCase,histogram,parallel,fmt,C};
+  root.EDMFCharts={empty,lineChart,bars,compare,scatter,fitThroughOrigin,newInfoForCase,validationMarkerStyle,legendMarker,histogram,parallel,fmt,C};
 })(globalThis);
