@@ -8,7 +8,9 @@ A standalone Python implementation of the hierarchical joint-entropy method deve
 
 ## Browser interface
 
-[Open the interactive sensor-placement tool](https://sustainable-concrete-structures.github.io/assets/tools/sensor-placement/). The browser version reads the same Excel/CSV inputs locally, computes per-sensor and joint entropy, displays a ranking radar chart, and exports SVG figures and CSV results. No workbooks are uploaded. The deterministic implementation was checked against the Python reference and the complete ZAG workbook (13/13 ranks; all entropy values match within 1e-12 bits).
+[Open the interactive sensor-placement tool](https://sustainable-concrete-structures.github.io/assets/tools/sensor-placement/). The browser version reads the same Excel/CSV inputs locally, computes per-sensor and joint entropy, displays a polar ranking chart, and exports SVG figures and CSV results. No workbooks are uploaded. The deterministic implementation was checked against the Python reference and the complete ZAG workbook (13/13 ranks; all entropy values match within 1e-12 bits).
+
+The interface includes a downloadable **Excel input template pack** containing two prediction workbooks, three alternative uncertainty formats, and an optional parameter workbook. Each workbook has its data on the first sheet and instructions on a second sheet. Test the pack by loading both P-LT files and only U-components.xlsx; expected result: 8 models, 4 sensors, 2 load tests, 3.000 bits of joint entropy.
 
 ## Quick start
 

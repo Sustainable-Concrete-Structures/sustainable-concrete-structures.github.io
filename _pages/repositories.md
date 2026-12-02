@@ -13,7 +13,7 @@ tool_groups:
       - title: Sensor placement and information gain
         id: sensor-placement-for-structural-monitoring
         url: /assets/tools/sensor-placement/
-        description: Load Excel or CSV prediction and uncertainty files. Explore individual sensor entropy bars, cumulative joint entropy and sensor rankings in a polar bar chart across multiple load tests. Export the results and computational time.
+        description: Download editable Excel input templates or load your own Excel or CSV prediction and uncertainty files. Explore individual sensor entropy bars, cumulative joint entropy and sensor rankings in a polar bar chart across multiple load tests. Export the results and computational time.
         references:
           - [Measurement-system design research, /projects/measurement-system-design/]
           - [Singapore Flyover case, /case-studies/singapore/]

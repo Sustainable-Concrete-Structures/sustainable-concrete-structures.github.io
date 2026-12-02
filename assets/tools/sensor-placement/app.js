@@ -214,6 +214,8 @@
     const end=header(22,v=>{v.setUint32(0,0x06054b50,true);v.setUint16(8,Object.keys(files).length,true);v.setUint16(10,Object.keys(files).length,true);v.setUint32(12,size,true);v.setUint32(16,offset,true);});
     return new Blob([...pieces,...central,end],{type:'application/zip'});
   }
+  el('download-templates').onclick=()=>download('sensor-placement-excel-templates.zip',SensorPlacementTemplates.templatePack(),'application/zip');
+  el('download-template').onclick=()=>{const name=el('template-file').value;download(name,SensorPlacementTemplates.templateFiles()[name],'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');};
   el('download-example').onclick=()=>{
     const x=exampleData(el('example').value),files=Object.fromEntries(x.predictions.map(p=>[p.name+'.csv',IO.csv(p.rows)]));
     files['uncertainties.csv']=IO.csv(x.uncertainties);
