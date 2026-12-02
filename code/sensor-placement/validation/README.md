@@ -126,3 +126,24 @@ These are private input conversions. The raw inputs were read without modifying 
 | LT1–5 | 5.723512 |
 
 The [2019 MCDA study](https://doi.org/10.1016/j.aei.2019.01.004) instead optimizes sets of 96 OR or 48 NOR potential locations (Fig. 7), and the 2020 validation study uses six measured channels and 3,000 models. These supplied 12-channel matrices therefore support a reproducible installed-instrument comparison, not an exact numerical reproduction of either published full optimization. The gallery labels this distinction.
+
+
+## Original candidate-set archives: Singapore 2019, Exeter and excavation
+
+The newly located original model ensembles and historical MATLAB outputs were reviewed without modifying or distributing the source files. The benchmark acceptance criterion is near agreement in final joint entropy (less than 1% relative error) and agreement among the first three selected channels, with a near-equivalent third choice accepted for Exeter. This is archival validation within tolerance, not exact replication of every published figure or every rank.
+
+| Configuration | Models | Candidates | Selected | Archived final H (bits) | Recomputed H (bits) | First three (archive / recomputed) |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Singapore Flyover (2019) · static + dynamic | 1000 | 14 | 14 | 6.9988 | 7.023107 | I2, M1, P1 / I2, M1, P1 |
+| Singapore Flyover (2019) · static only | 1000 | 6 | 6 | 4.4110 | 4.410523 | I2, P1, I1 / I2, P1, I1 |
+| Singapore Flyover (2019) · dynamic only | 1000 | 8 | 8 | 3.3686 | 3.378114 | M1, M6, M7 / M1, M6, M7 |
+| Exeter Bascule Bridge · OR (5 load tests) | 1000 | 96 | 12 | 7.1452 | 7.099885 | S61, S63, S46 / S61, S63, S64 |
+| Exeter Bascule Bridge · NOR (5 load tests) | 1000 | 48 | 12 | 7.1405 | 7.095936 | S61, S63, S44 / S61, S63, S64 |
+| Bukit Panjang excavation · inclinometer S10 | 1000 | 59 | 16 | 1.9385 | 1.945580 | P45, P30, P15 / P45, P30, P15 |
+| Bukit Panjang excavation · inclinometers S4 + S10 | 1000 | 119 | 19 | 3.1793 | 3.157533 | P46, P47, P90 / P46, P47, P90 |
+
+- **Singapore 2019:** [Journal of Sound and Vibration](https://doi.org/10.1016/j.jsv.2019.114953), original 14-channel ensemble, distinct from the 2020 ten-channel benchmark. Static and dynamic standalone archives use their own uncertainty files and Šidák counts of 6 and 8; combined count is 14. First-step entropy differences remain visible in the archived-reference curves. The eight-frequency historical runs contain alternatives with M1 or M8 as the first selection; the M1 run is the reference in the table.
+- **Exeter 2019:** [Advanced Engineering Informatics](https://doi.org/10.1016/j.aei.2019.01.004), 96 OR (over the river) and 48 NOR (not over the river) potential channels, five load tests. Selection budget is 12 and the Šidák count is 12 times the included test count. To benchmark the original archive, historical uncertainty handling was retained: saved rows 6–21 as uniform components, the final normal component omitted. This includes an historical Gaussian indexing issue; it is not a corrected uncertainty specification. After the same first two sensors, the new third selection yields 5.53856 bits, versus 5.53536 bits for the archived OR third and 5.51468 for the archived NOR third when evaluated with the new metric (0.06% and 0.43% differences). Multi-load-test comparison curves are independently recomputed using the corresponding Šidák count for each test count.
+- **Excavation 2021:** [Wang et al.](https://doi.org/10.1016/j.aei.2021.101296). Historical treatment of model-specific uncertainty is preserved by subtracting model-specific mean error from each prediction and using the mean standard deviation per measurement point for its normal interval. These two archived subsets use 59 and 119 points. The 2023 study's distinct 528-point available data subset has not been reproduced. The earlier 600-point input remains outside the browser candidate limit.
+
+All seven final entropies differ from the selected historical run by less than 1%; five configurations match the first three selections exactly, and both Exeter variants match the first two. Only rounded aggregate entropy values, candidate labels and ordering are displayed. No source workbooks, model-instance predictions, field measurements, or uncertainty parameters are distributed.
