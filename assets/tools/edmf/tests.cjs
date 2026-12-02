@@ -47,7 +47,7 @@ test('editable Excel template imports and runs',async()=>{
  const r=C.analyse(I.resolve(study,'default'),{confidence:.95,samples:1000000,seed:2026});
  assert.equal(r.n,9);assert.equal(r.fit,2);assert.equal(r.candidateCount,2);assert.equal(r.channels[2].use,'holdout');assert.equal(r.channels[2].compatible,1);assert.equal(r.parameters.length,2);
 });
-test('validation regression through origin and six matched bridges',()=>{
+test('validation regression through origin and seven matched bridges',()=>{
  require('./benchmarks.js');require('./charts.js');const b=globalThis.EDMFBenchmarks,H=globalThis.EDMFCharts;
  const normalized=groups=>groups.flatMap(g=>{const mx=Math.max(...g.channels.map(c=>c.entropy)),my=Math.max(...g.channels.map(c=>c.falsified));return g.channels.map(c=>({x:c.entropy/mx,y:c.falsified/my}))});
  const fit=H.fitThroughOrigin([{x:0,y:0},{x:1,y:2},{x:2,y:4}]);assert.equal(fit.slope,2);assert.equal(fit.r2,1);
@@ -58,10 +58,11 @@ test('validation regression through origin and six matched bridges',()=>{
    assert.ok(newInfo.channels.every(ch=>ch.entropy>=0&&ch.entropy<=1.000001&&ch.falsified>=0&&ch.falsified<=1.000001));
  }
  const all=[...b.validation,...b.additionalValidation],metrics=[...b.newInfo,...b.additionalValidation.map(H.newInfoForCase)];
- assert.equal(all.length,6);assert.equal(metrics.length,6);
+ assert.equal(all.length,7);assert.equal(metrics.length,7);
  const individual=H.fitThroughOrigin(normalized(all)),configuration=H.fitThroughOrigin(normalized(metrics));
- assert.equal(individual.n,47);assert.ok(Math.abs(individual.slope-.8781875764)<1e-9);assert.ok(Math.abs(individual.r2-.6550706785)<1e-9);
- assert.equal(configuration.n,41);assert.ok(Math.abs(configuration.slope-.9118090139)<1e-9);assert.ok(Math.abs(configuration.r2-.889935956)<1e-9);
+ assert.equal(individual.n,56);assert.ok(Math.abs(individual.slope-.8451949151)<1e-9);assert.ok(Math.abs(individual.r2-.5922654059)<1e-9);
+ assert.equal(configuration.n,48);assert.ok(Math.abs(configuration.slope-.9224461787)<1e-9);assert.ok(Math.abs(configuration.r2-.8847047582)<1e-9);
+ const f=b.additionalValidation.find(c=>c.id==='ferpecle');assert.equal(f.n,97);assert.equal(f.cms,17);assert.equal(f.comparison[5].entropy,f.comparison[6].entropy);assert.equal(f.comparison[6].falsified-f.comparison[5].falsified,29);
 });
 test('validation scatter plots use distinct matching case markers',()=>{
  require('./benchmarks.js');require('./charts.js');
