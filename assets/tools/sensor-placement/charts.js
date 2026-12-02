@@ -41,6 +41,32 @@
     txt(s,left+plot/2,h-8,'Information entropy [bits]',{'text-anchor':'middle','font-size':13,'font-weight':650,fill:C.ink});
     return colors;
   }
+  function verticalBarChart(container,rows,{colors=typeColors(rows.map(x=>x.type)),title='Information entropy by sensor',sort=true}={}){
+    const r=sort?[...rows].sort((a,b)=>b.entropy-a.entropy||a.sensorIndex-b.sensorIndex):rows;
+    const w=Math.max(1000,92+60*r.length),h=375,l=75,rr=r.some(d=>d.sensor.length>9)?105:36,t=36,b=r.length>15||r.some(d=>d.sensor.length>9)?96:48,plotW=w-l-rr,plotH=h-t-b;
+    const s=svg(container,w,h,title,'Vertical bars show the individual Shannon entropy of every candidate sensor in bits.');
+    s.style.minWidth=Math.max(550,92+48*r.length)+'px';
+    const maximum=niceMax(Math.max(0,...r.map(x=>x.entropy))),y=v=>h-b-plotH*v/maximum;
+    const step=plotW/Math.max(1,r.length),barWidth=Math.min(54,step*.66);
+    for(let i=0;i<=5;i++){
+      const value=maximum*i/5,yy=y(value);
+      line(s,l,yy,w-rr,yy,{stroke:i===0?C.grey:C.grid});
+      txt(s,l-9,yy+4,Number(value.toPrecision(3)).toString(),{'text-anchor':'end','font-size':12});
+    }
+    line(s,l,t,l,h-b,{stroke:C.grey});
+    for(const [i,d] of r.entries()){
+      const x=l+step*(i+.5),fill=colors.get(d.type||'Sensor')||C.teal,yy=y(d.entropy);
+      const bar=node('rect',{x:x-barWidth/2,y:yy,width:barWidth,height:Math.max(0,h-b-yy),fill,rx:2,opacity:.94,tabindex:0});
+      bar.append(node('title',{},d.sensor+' · '+fmt(d.entropy,6)+' bits'+(d.type?' · '+d.type:'')));s.append(bar);
+      if(d.entropy===0)s.append(node('circle',{cx:x,cy:h-b,r:2.8,fill}));
+      txt(s,x,yy-7,fmt(d.entropy),{'text-anchor':'middle',fill:C.ink,'font-size':11,'font-weight':650});
+      const angled=r.length>15||d.sensor.length>9,tx=x,ty=h-b+16;
+      const sensorLabel=node('text',{x:tx,y:ty,fill:C.ink,'font-size':12,'font-weight':530,'text-anchor':angled?'start':'middle',...(angled?{transform:'rotate(45 '+tx+' '+ty+')'}:{})},short(d.sensor,15));
+      sensorLabel.append(node('title',{},d.sensor));s.append(sensorLabel);
+    }
+    s.append(node('text',{x:17,y:t+plotH/2,transform:'rotate(-90 17 '+(t+plotH/2)+')','text-anchor':'middle',fill:C.ink,'font-size':13,'font-weight':650},'Information entropy [bits]'));
+    return colors;
+  }
   function jointChart(container,result){
     const w=650,h=450,l=56,r=32,t=54,b=62,ph=h-t-b,pw=w-l-r;
     const s=svg(container,w,h,'Joint entropy as a function of the number of selected sensors','The cumulative joint Shannon entropy starts at zero and increases as each sensor is selected.');
@@ -71,31 +97,42 @@
   function radarChart(container,result,limit=16,basis='hierarchical'){
     const ranked=basis==='individual'?[...result.single].sort((a,b)=>b.entropy-a.entropy||(result.settings.tieBreak==='first'?a.sensorIndex-b.sensorIndex:b.sensorIndex-a.sensorIndex)).map((d,i)=>({sensorIndex:d.sensorIndex,rank:i+1})):result.steps.map(d=>({sensorIndex:d.sensorIndex,rank:d.step}));
     const displayed=ranked.slice(0,limit).sort((a,b)=>a.sensorIndex-b.sensorIndex),k=displayed.length;
-    const w=680,h=470,cx=340,cy=235,r=155;
-    const s=svg(container,w,h,'Sensor-ranking radar chart','Rank 1 is on outer edge, lower ranks approach the center. Top selected sensors are shown in original input order.');
+    const w=680,h=470,cx=340,cy=235,r=166,inner=23;
+    const s=svg(container,w,h,'Sensor ranking — polar bar chart','One circular sector per sensor; rank one reaches the outer ring. Sensors appear in counterclockwise input order.');
     if(!k){txt(s,cx,cy,'No informative sensor selected.',{'text-anchor':'middle',fill:C.ink,'font-size':16});return {shown:0,total:ranked.length};}
-    const angle=i=>-Math.PI/2+2*Math.PI*i/k,pt=(i,f)=>[cx+Math.cos(angle(i))*r*f,cy+Math.sin(angle(i))*r*f];
-    for(const fraction of [.25,.5,.75,1]){
-      if(k>=3)s.append(node('polygon',{points:displayed.map((_,i)=>pt(i,fraction).join(',')).join(' '),fill:'none',stroke:C.grid,'stroke-width':1.3}));
-      else s.append(node('circle',{cx,cy,r:r*fraction,fill:'none',stroke:C.grid}));
+    const delta=2*Math.PI/k,angle=i=>-Math.PI/2-delta*i,point=(a,radius)=>[cx+Math.cos(a)*radius,cy+Math.sin(a)*radius],radius=rank=>inner+(r-inner)*(k-rank+1)/k;
+    const xy=(a,rad)=>point(a,rad).join(' ');
+    s.append(node('circle',{cx,cy,r,fill:'#f8fbfa',stroke:'none'}));
+    for(const [i,d] of displayed.entries()){
+      const a=angle(i),start=a-delta/2,end=a+delta/2,outer=radius(d.rank);
+      let sector;
+      if(k===1){sector=node('circle',{cx,cy,r:outer,fill:'#58b8c6',stroke:'#225b62','stroke-width':1.25,tabindex:0});}
+      else{
+        const large=delta>Math.PI?1:0;
+        const path='M '+xy(start,inner)+' L '+xy(start,outer)+' A '+outer+' '+outer+' 0 '+large+' 1 '+xy(end,outer)+' L '+xy(end,inner)+' A '+inner+' '+inner+' 0 '+large+' 0 '+xy(start,inner)+' Z';
+        sector=node('path',{d:path,fill:'#58b8c6','fill-opacity':.92,stroke:'#24636d','stroke-width':1.15,tabindex:0});
+      }
+      sector.append(node('title',{},result.sensors[d.sensorIndex]+' · rank '+d.rank+' of '+ranked.length));
+      s.append(sector);
+    }
+    // Draw the complete rank grid above the sectors so the radial rank is readable.
+    for(let rank=1;rank<=k;rank++)s.append(node('circle',{cx,cy,r:radius(rank),fill:'none',stroke:rank===1?'#426467':'#9bb8b8','stroke-width':rank===1?1.5:.75,opacity:rank===1?1:.78,'pointer-events':'none'}));
+    for(let i=0;i<k;i++){const a=angle(i)+delta/2,[ix,iy]=point(a,inner),[ox,oy]=point(a,r);if(k>1)line(s,ix,iy,ox,oy,{stroke:'#9bb8b8','stroke-width':.85,'pointer-events':'none'});}
+    s.append(node('circle',{cx,cy,r:inner,fill:'#fff',stroke:'#477275','stroke-width':1.4}));
+    const ray=-Math.PI/8,[rx0,ry0]=point(ray,inner),[rx1,ry1]=point(ray,r);
+    line(s,rx0,ry0,rx1,ry1,{stroke:'#577a7c','stroke-width':.7,'pointer-events':'none'});
+    const stride=k>20?3:k>10?2:1;
+    for(let rank=1;rank<=k;rank++){
+      if(rank!==1&&rank!==k&&(rank-1)%stride!==0)continue;
+      const [x,y]=point(ray,radius(rank));
+      txt(s,x,y-4,String(rank),{'text-anchor':'middle',fill:'#34565a','font-size':k>16?9:10,'font-weight':650,stroke:'#fff','stroke-width':2.5,'paint-order':'stroke','pointer-events':'none'});
     }
     for(const [i,d] of displayed.entries()){
-      const [ex,ey]=pt(i,1);line(s,cx,cy,ex,ey,{stroke:'#bcd2cc'});
-      const [lx,ly]=pt(i,1.15),a=angle(i),cos=Math.cos(a),anchor=cos>.16?'start':cos<-.16?'end':'middle';
-      const label=short(result.sensors[d.sensorIndex],k>16?12:18),fs=k>16?10.5:12;
-      const labelNode=node('text',{x:lx,y:ly+(Math.sin(a)>.8?8:Math.sin(a)<-.8?-6:0),'text-anchor':anchor,fill:C.ink,'font-size':fs,'font-weight':600},label);
-      labelNode.append(node('title',{},result.sensors[d.sensorIndex]+' · rank '+d.rank));s.append(labelNode);
-      txt(s,lx,ly+(Math.sin(a)>.8?22:Math.sin(a)<-.8?-21:14),'#'+d.rank,{'text-anchor':anchor,fill:d.rank===1?C.teal:C.muted,'font-size':11,'font-weight':d.rank===1?800:500});
+      const a=angle(i),[lx,ly]=point(a,r+19),cos=Math.cos(a),sin=Math.sin(a),anchor=cos>.18?'start':cos<-.18?'end':'middle';
+      const label=node('text',{x:lx,y:ly+(sin<-.8?-3:sin>.8?8:4),'text-anchor':anchor,fill:C.ink,'font-size':k>16?10.5:13,'font-weight':600},short(result.sensors[d.sensorIndex],k>16?12:18));
+      label.append(node('title',{},result.sensors[d.sensorIndex]+' · rank '+d.rank));s.append(label);
     }
-    const values=displayed.map((d,i)=>pt(i,(k-d.rank+1)/k));
-    if(k>=3)s.append(node('polygon',{points:values.map(p=>p.join(',')).join(' '),fill:C.teal,'fill-opacity':.18,stroke:C.teal,'stroke-width':2.6,'stroke-linejoin':'round'}));
-    else if(k===2)s.append(node('polyline',{points:values.map(p=>p.join(',')).join(' '),stroke:C.teal,'stroke-width':3,fill:'none'}));
-    for(const [i,d] of displayed.entries()){
-      const [px,py]=values[i],p=node('circle',{cx:px,cy:py,r:d.rank===1?5.5:4,fill:d.rank===1?C.teal:'#fff',stroke:C.teal,'stroke-width':2,tabindex:0});
-      p.append(node('title',{},result.sensors[d.sensorIndex]+' · rank '+d.rank+' of '+ranked.length));s.append(p);
-    }
-    s.append(node('circle',{cx,cy,r:2.4,fill:C.grey}));
     return {shown:k,total:ranked.length};
   }
-  root.SensorPlacementCharts={barChart,jointChart,radarChart,typeColors};
+  root.SensorPlacementCharts={barChart,verticalBarChart,jointChart,radarChart,typeColors};
 })(globalThis);

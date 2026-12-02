@@ -8,6 +8,7 @@
 :root{color-scheme:light;--ink:#193438;--teal:#09675e;--line:#c5d7d2;--soft:#eef5f2;--muted:#48605e}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:clamp(1rem,4vw,3rem)}header{border-top:5px solid var(--teal);padding:1.25rem 0}h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.045em;line-height:1.08;margin:.55rem 0}h2{font-size:1.42rem;margin:0 0 .55rem}h3{font-size:1.08rem;margin:1.2rem 0 .35rem}p{margin:.4rem 0 .8rem}section,details.card{background:white;border:1px solid var(--line);border-radius:.6rem;padding:clamp(1rem,3vw,1.55rem);margin-bottom:1rem}details{margin:.7rem 0}summary{cursor:pointer;font-weight:650}label{font-weight:620}button,select,input{font:inherit}button,select,input[type=number]{padding:.45rem .7rem;border:1px solid #74918a;border-radius:.3rem;background:white;color:var(--ink)}input[type=file]{max-width:100%;font-size:.9rem}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:var(--teal);color:white}.actions{display:flex;align-items:center;gap:.6rem .85rem;flex-wrap:wrap;margin:.75rem 0}.field{display:grid;gap:.2rem}textarea{display:block;width:100%;min-height:10rem;font:14px/1.5 ui-monospace,monospace;padding:.8rem;resize:vertical;border:1px solid #79918a;border-radius:.3rem}a{color:var(--teal)}.help,small{color:var(--muted);font-size:.9rem}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-size:.86rem}.scroll{overflow:auto;margin:.5rem 0 1rem}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin:.8rem 0}.metrics div{padding:.8rem;background:var(--soft);border-radius:.25rem}.metrics strong,.metrics small{display:block}.metrics strong{font-size:1.45rem}.checks{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;margin:.5rem 0}.checks label{font-weight:normal}progress{width:clamp(3rem,12vw,8rem);height:.7rem;accent-color:var(--teal);margin-left:.4rem}[role=alert]{color:#962c10;font-weight:600}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #197ea3;outline-offset:2px}[hidden]{display:none!important}code{overflow-wrap:anywhere}header p{max-width:76ch}#groups td:last-child{overflow-wrap:anywhere}
 #step{max-width:100%;min-width:0}
+#entropy-bar-legacy svg{display:block;width:100%;height:auto;min-width:550px}
 #layout-decision{border:0;border-top:1px solid var(--line);border-radius:0;margin:1.25rem 0 0;padding:1.25rem 0 0;scroll-margin-top:1rem}
 .decision-layouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem}
 .decision-layouts fieldset{margin:0;padding:.6rem .85rem;border:1px solid var(--line);border-radius:.4rem;min-width:0}
@@ -37,7 +38,7 @@
 <div id="results" hidden><div class="metrics"><div><strong id="installed"></strong><small>Installed sensors</small></div><div><strong id="group-count"></strong><small>Distinct response groups</small></div><div><strong id="pair-count"></strong><small>Model pairs distinguished</small></div></div>
 <p><a href="#layout-decision">Compare two layouts for a strengthening decision ↓</a></p>
 <div class="actions"><label for="step">Inspect a ranking step</label> <select id="step"></select></div>
-<div id="placement-map"></div>
+<h3>Information entropy by sensor</h3><p class="help">Information from each location considered individually, including redundancy across load tests.</p><div class="actions"><label for="entropy-case-legacy">Load tests</label><select id="entropy-case-legacy"><option value="all">All tests · joint per sensor</option></select><label for="entropy-order-legacy">Order</label><select id="entropy-order-legacy"><option value="input">Input order</option><option value="desc">Highest entropy first</option></select></div><div class="scroll" id="entropy-bar-legacy"></div><div id="placement-map"></div>
 <div id="gain-curve"></div>
 <h3>Ranked sensor locations</h3>
 <p id="spend-summary"></p>
@@ -91,6 +92,7 @@
 </main>
 <script src="sensor-placement-map.js"></script>
 <script src="sensor-placement-gain.js"></script>
+<script src="sensor-placement/charts.js"></script>
 <script src="sensor-placement-constraints.js"></script>
 <script src="sensor-placement-decision.js"></script>
 <script>
@@ -315,6 +317,14 @@ function compareManual() {
   } else msg+='This layout exceeds the configured sensor limit.';
   el('manual-result').textContent=msg;
 }
+function renderSensorEntropy() {
+  if (!analysis || !window.SensorPlacementCharts) return;
+  const {model,tests,bins}=analysis,n=model.ids.length,caseIndex=el('entropy-case-legacy').value;
+  const observations=caseIndex==='all'?bins:tests[Number(caseIndex)];
+  const rows=model.labels.map((sensor,sensorIndex)=>({sensor,sensorIndex,type:'',entropy:refine(new Int32Array(n),observations[sensorIndex]).total}));
+  const Charts=window.SensorPlacementCharts;
+  Charts.verticalBarChart(el('entropy-bar-legacy'),rows,{colors:Charts.typeColors(['']),sort:el('entropy-order-legacy').value==='desc'});
+}
 function render() {
   const {model,tests,bins,steps,budget,constraints}=analysis,n=model.ids.length;
   const final=steps[steps.length-1] || baseline(n);
@@ -340,6 +350,8 @@ function render() {
     if (!step.existing) el('step').add(new Option((i+1)+' · '+model.labels[step.sensor],String(i+1)));
   });
   el('step').value=String(steps.length);inspectStep();
+  el('entropy-case-legacy').replaceChildren(new Option('All tests · joint per sensor','all'),...model.cases.map((c,i)=>new Option(c.name,String(i))));
+  renderSensorEntropy();
   el('case-comparison').hidden=tests.length<2;el('case-rows').replaceChildren();
   if (tests.length>1) tests.forEach((test,i)=>{
     const separate=rankSensors(test,n,budget,constraints), layout=separate.map(s=>s.sensor);
@@ -389,6 +401,7 @@ function compareUncertaintyWidths() {
   el('widths-status').textContent = available + ' of 3 widths evaluated across all imported load cases.';
 }
 el('check-widths').onclick = compareUncertaintyWidths;
+el('entropy-case-legacy').onchange=renderSensorEntropy;el('entropy-order-legacy').onchange=renderSensorEntropy;
 const exampleText=()=>el('example').value==='single'?singleExample:multiExample;
 function restore() {fieldEditor.clear();changeMatrixSource(true);el('file').value='';el('matrix').value=exampleText();el('budget').value=3;el('scale').value=1;run();}
 el('restore').onclick=restore;el('run').onclick=run;el('step').onchange=inspectStep;el('manual').onchange=compareManual;

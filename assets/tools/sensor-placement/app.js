@@ -148,14 +148,15 @@
     const c=el('entropy-case').value;
     const rows=c==='all'?result.single:result.channel.filter(x=>x.caseIndex===Number(c)).map(x=>({...x,type:result.types[x.sensorIndex]}));
     const colors=Charts.typeColors(result.types);
-    Charts.barChart(el('entropy-chart'),rows,{colors,sort:el('entropy-order').value==='desc'});
+    const chart=el('entropy-orientation').value==='vertical'?Charts.verticalBarChart:Charts.barChart;
+    chart(el('entropy-chart'),rows,{colors,sort:el('entropy-order').value==='desc'});
     const legend=el('entropy-key');legend.replaceChildren();
     for(const [key,color] of colors){const item=document.createElement('span');item.className='legend-item';const sw=document.createElement('i');sw.style.background=color;item.append(sw,key);legend.append(item);}
     const detail=document.createElement('span');detail.textContent=c==='all'?'Each sensor combines all load tests.':result.caseNames[Number(c)]+' only.';legend.append(detail);
   }
   function renderRadar(){
     if(!result)return;const info=Charts.radarChart(el('radar-chart'),result,Number(el('radar-limit').value),el('radar-basis').value);
-    el('radar-note').textContent=info.shown?'Showing '+info.shown+' of '+info.total+' ranked sensors · axes in input order':'No sensor selected.';
+    el('radar-note').textContent=info.shown?'Showing '+info.shown+' of '+info.total+' ranked sensors · input order, counterclockwise':'No sensor selected.';
   }
   function renderChannels(){
     if(!result)return;
@@ -228,7 +229,7 @@
     el(id).addEventListener('change',()=>{stopRun();clearResult();});
   el('cancel').onclick=()=>{stopRun();el('error').hidden=false;el('error').textContent='Analysis cancelled. You can change the settings and run again.';};
   el('run').onclick=run;
-  el('entropy-case').onchange=renderEntropy;el('entropy-order').onchange=renderEntropy;
+  el('entropy-case').onchange=renderEntropy;el('entropy-order').onchange=renderEntropy;el('entropy-orientation').onchange=renderEntropy;
   el('radar-limit').onchange=renderRadar;el('radar-basis').onchange=renderRadar;el('detail-case').onchange=renderChannels;
   el('export-all').onclick=()=>{if(result)download('sensor-placement-results.zip',zipFiles(filesForResult()),'application/zip');};
   for(const [id,file] of Object.entries({'export-ranking':'hierarchical_entropy.csv','export-single':'sensor_entropy.csv','export-channels':'channel_entropy.csv','export-candidates':'candidate_joint_entropy.csv','export-timing':'computational_time.csv'}))
