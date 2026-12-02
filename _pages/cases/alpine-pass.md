@@ -12,9 +12,13 @@ case_alt: "Bridge I, one of the bridges examined along the Swiss Alpine pass roa
 case_credit: "Bertola and Brühwiler · Fig. 4a"
 case_source: "https://doi.org/10.1080/15732479.2021.1959621"
 case_finding_figures: [["visual-inspection-risk","/assets/papers/visual-inspection-risk-fig8.webp"]]
+case_origin: "Earlier research"
+case_origin_detail: "Earlier published research by Numa Bertola and Eugen Brühwiler on bridge inspection and risk-based assessment."
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
+
+**Research provenance.** {{ page.case_origin_detail }}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 

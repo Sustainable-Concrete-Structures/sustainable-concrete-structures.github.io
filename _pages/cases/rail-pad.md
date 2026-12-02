@@ -12,9 +12,13 @@ case_alt: "The test track at the Singapore depot and the force sensor installed 
 case_credit: "Cao et al. · Fig. 8a–b"
 case_source: "https://doi.org/10.1177/1475921719887117"
 case_finding_figures: [["wheel-flat-identification","/assets/papers/wheel-flat-identification-fig17.webp"]]
+case_origin: "Earlier research"
+case_origin_detail: "Earlier collaborative railway-monitoring research led by Wen-Jun Cao and colleagues."
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
+
+**Research provenance.** {{ page.case_origin_detail }}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 

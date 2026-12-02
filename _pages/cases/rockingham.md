@@ -8,24 +8,28 @@ case_summary: "Checking a sensor-placement prediction against what the instrumen
 case_groups: ["Monitoring"]
 case_papers: ["validate-sensor-placement"]
 case_external: [["A comparison of greedy and global searches for measurement-system design in bridge load testing","https://sbenrc.com.au/wp-content/uploads/2021/11/A-comparison-of-greedy-and-global-serches-for-measurement-system-design-in-bridge-load-testing.pdf"]]
-case_image: "/assets/cases/rockingham.webp"
-case_alt: "The instrumented cross-sections and sensor positions used during the Rockingham Bridge load test."
-case_credit: "Bertola, Costa and Smith · Fig. 2c"
-case_source: "https://doi.org/10.1109/JSEN.2020.2969470"
+case_image: "/assets/cases/details/rockingham-bridge-photo.jpg"
+case_alt: "Side view of the prestressed concrete Rockingham Bridge crossing the railway."
+case_credit: "Bertola’s EPFL doctoral thesis · Fig. 6.47"
+case_source: "https://doi.org/10.5075/epfl-thesis-8040"
 case_finding_figures: [["validate-sensor-placement","/assets/papers/validate-sensor-placement-fig6.webp"]]
+case_origin: "Earlier research · Colleague field data"
+case_origin_detail: "The 2014 field campaign was carried out by colleagues in Western Australia. Main Roads Western Australia provided the bridge case; Numa Bertola and Ian F. C. Smith used the data in earlier Singapore-ETH Centre and EPFL studies on measurement-system design."
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
+
+**Research provenance.** {{ page.case_origin_detail }}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
 ## Assessment
 
-The Rockingham Bridge load-test data, collected in 2014, were used to validate a sensor-placement method against actual readings. The workflow compared the predicted information gained by adding a measurement with the share of candidate structural models that the measured response ruled out.
+The three-span bridge near Perth was built in the early 1970s with eight precast post-tensioned beams, a cast-in-place concrete deck and half-joints in the central span. The Rockingham Bridge load-test data collected in 2014 were used to validate a sensor-placement method against actual readings. The workflow compared the predicted information gained by adding a measurement with the share of candidate structural models that the measured response ruled out.
 
 ### Sensing system
 
-Five strain-gauge readings from the midspan section of the bridge were used. The gauges sampled the response of the prestressed-girder and cast-in-place deck system under a known static load.
+The field engineers installed strain gauges on the main beams and additional displacement and strain sensors across the half-joints. The 2020 validation study used five midspan strain-gauge readings. The separate 2019 optimisation comparison reported six installed gauges and evaluated additional candidate positions along the beams.
 
 <div class="case-method-figures" markdown="0">
 {% include case_figure.html image="/assets/cases/details/rockingham-sensors.jpg" alt="Half-joint instrumentation and field detail, followed by a plan and cross-section locating sensors and trucks for the bridge-span test." source="https://doi.org/10.5075/epfl-thesis-8040" credit="Bertola’s EPFL doctoral thesis · Figs. 6.48–6.49" %}
@@ -37,7 +41,7 @@ The field data came from a 2014 static load test. The study reanalysed the same 
 
 ### Model and interpretation
 
-The parametric bridge model treated the concrete Young’s moduli of the precast beams and the deck as separate unknowns. The study generated 300 candidate models from plausible ranges. It compared the information expected from each sensor grouping with the fraction of models rejected when its measured strains were introduced.
+The earlier numerical investigation used an ANSYS Workbench solid-element model, treating the concrete Young’s moduli of the precast beams and cast-in-place deck as separate unknowns. The authors generated 300 model instances by Latin hypercube sampling. The half-joint measurements showed no significant movement during the test, so continuity of the beams was assumed for global response interpretation. The analysis accounted for modelling and measurement uncertainty and compared expected information gain with rejection of model instances using observed strains.
 
 <div class="case-method-figures" markdown="0">
 {% include case_figure.html image="/assets/cases/details/rockingham-trucks-fem.jpg" alt="Trucks positioned for the static load test and the ANSYS model with sensor locations. The later validation analysis used a subset of the installed gauges." source="https://sbenrc.com.au/wp-content/uploads/2021/11/A-comparison-of-greedy-and-global-serches-for-measurement-system-design-in-bridge-load-testing.pdf#page=6" credit="Bertola et al. · Fig. 2" license="CC BY 4.0" %}

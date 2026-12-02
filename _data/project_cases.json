@@ -19,7 +19,8 @@
   ],
   "measurement-system-design": [
     {
-      "heading": "Sensor placement and validation",
+      "heading": "Earlier sensor-placement and validation studies",
+      "note": "These studies predate the Luxembourg laboratory. Rockingham and Powder Mill use field data from colleagues in Australia and the United States.",
       "cases": ["singapore", "powder-mill", "rockingham"]
     },
     {

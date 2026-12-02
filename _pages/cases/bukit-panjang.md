@@ -12,9 +12,13 @@ case_alt: "The Bukit Panjang excavation, where inclinometers recorded the moveme
 case_credit: "Bertola et al. Photograph courtesy of Lian Soon Construction Pte Ltd · Fig. 6"
 case_source: "https://doi.org/10.1007/s13349-023-00711-7"
 case_finding_figures: [["excavation-back-analysis","/assets/papers/excavation-back-analysis-fig8.webp"],["measurement-point-selection","/assets/papers/measurement-point-selection-fig11.webp"]]
+case_origin: "Earlier research"
+case_origin_detail: "Earlier published geotechnical-monitoring research conducted before the Luxembourg laboratory was established."
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
+
+**Research provenance.** {{ page.case_origin_detail }}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 

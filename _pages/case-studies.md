@@ -4,7 +4,7 @@ title: Case Studies
 permalink: /case-studies/
 nav: true
 nav_order: 4
-description: Explore field investigations, prototypes and design studies, with links to the publications behind each case.
+description: Explore laboratory research, earlier collaborative studies and engineering applications, with links to the publications behind each case.
 groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
 ---
 
@@ -130,7 +130,7 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
           <article class="lab-case-card" data-case-id="{{ slug | escape }}" data-case-methods="{{ method_ids | escape }}" data-case-keywords="{{ record.keywords | escape }}">
             <a href="{{ card_url }}">
               <img src="{{ thumbnail | escape }}" alt="" loading="lazy">
-              <small>{{ item.description | escape }}</small>
+              <small>{{ item.description | escape }}{% if item.case_origin %}<br>{{ item.case_origin | escape }}{% endif %}</small>
               <h3>{{ item.title | escape }}</h3>
             </a>
             <p>{{ item.case_summary | escape }}</p>

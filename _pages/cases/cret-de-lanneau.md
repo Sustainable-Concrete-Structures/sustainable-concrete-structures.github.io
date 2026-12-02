@@ -13,9 +13,13 @@ case_credit: "Bertola, Henriques and Brühwiler · Fig. 1a–b"
 case_source: "https://doi.org/10.1007/s13349-023-00685-6"
 case_license: "CC BY 4.0"
 case_finding_figures: [["monitoring-information-gain","/assets/papers/monitoring-information-gain-fig9.webp"],["monitoring-information-value","/assets/papers/monitoring-information-value-fig16.webp"]]
+case_origin: "Earlier research"
+case_origin_detail: "Earlier EPFL research on the monitoring and assessment of this Swiss viaduct."
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
+
+**Research provenance.** {{ page.case_origin_detail }}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 

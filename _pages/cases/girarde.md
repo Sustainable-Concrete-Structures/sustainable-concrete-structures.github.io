@@ -12,9 +12,13 @@ case_alt: "A side view of the Girarde Bridge, examined when its original structu
 case_credit: "Bertola, Schiltz and Brühwiler · Fig. 8A"
 case_source: "https://doi.org/10.1080/15732479.2024.2337088"
 case_finding_figures: [["data-informed-examination","/assets/papers/data-informed-examination-fig13.webp"]]
+case_origin: "Earlier research"
+case_origin_detail: "The case study originated in earlier EPFL work by Numa Bertola, Philippe Schiltz and Eugen Brühwiler. The article was published in 2024 with an additional University of Luxembourg affiliation."
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
+
+**Research provenance.** {{ page.case_origin_detail }}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 

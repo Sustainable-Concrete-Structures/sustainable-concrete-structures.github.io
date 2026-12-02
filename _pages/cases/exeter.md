@@ -13,9 +13,13 @@ case_credit: "Bertola, Proverbio and Smith · Fig. 8"
 case_source: "https://doi.org/10.3389/fbuil.2020.00065"
 case_license: "CC BY 4.0"
 case_finding_figures: [["load-test-value","/assets/papers/load-test-value-fig13.webp"]]
+case_origin: "Earlier research"
+case_origin_detail: "2017 field testing and subsequent research at the Singapore-ETH Centre and EPFL, with University of Exeter support."
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
+
+**Research provenance.** {{ page.case_origin_detail }}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
