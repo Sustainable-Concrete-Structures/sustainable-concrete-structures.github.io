@@ -25,14 +25,21 @@ description: Journal articles by Numa Bertola, including work from earlier appoi
 <script>
 (() => {
   const input = document.getElementById('paper-search');
-  const sections = document.querySelectorAll('#journal-list [data-year]');
+  function normalise(text) {
+    return text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
+      .replace(/([a-z0-9]):(?=[a-z0-9])/g, '$1')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  }
+  const sections = Array.from(document.querySelectorAll('#journal-list [data-year]'), section => ({
+    section,
+    rows: Array.from(section.querySelectorAll('article'), row => ({row, text: normalise(row.textContent)})),
+  }));
   function filter() {
-    const terms = input.value.toLocaleLowerCase().trim().split(/\s+/);
+    const terms = normalise(input.value).split(' ').filter(Boolean);
     let count = 0;
-    for (const section of sections) {
+    for (const {section, rows} of sections) {
       let matches = 0;
-      for (const row of section.querySelectorAll('article')) {
-        const text = row.textContent.toLocaleLowerCase();
+      for (const {row, text} of rows) {
         row.hidden = !terms.every(term => text.includes(term));
         if (!row.hidden) matches++;
       }
