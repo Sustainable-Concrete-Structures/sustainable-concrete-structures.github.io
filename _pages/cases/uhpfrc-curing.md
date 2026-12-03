@@ -3,13 +3,15 @@ layout: page
 title: "Early-age UHPFRC beam"
 description: "EPFL, Lausanne, Switzerland · 2025 (study) · Instrumented UHPFRC laboratory T-beam"
 permalink: /case-studies/uhpfrc-curing/
+case_result_year: 2025
+case_original: true
 case_order: 14
 case_summary: "Following the hardening of a 4.2 m UHPFRC T-beam with embedded sensors."
 case_groups: ["Monitoring"]
 case_papers: ["early-age-uhpfrc"]
-case_image: "/assets/cases/uhpfrc-curing.webp"
-case_alt: "Instrumented formwork ready for casting the UHPFRC beam."
-case_credit: "Fig. 1B in Bertola et al. (2025)"
+case_image: "/assets/cases/illustrations/uhpfrc-curing.svg"
+case_alt: "Conceptual UHPFRC T-beam with embedded sensing and published monitoring quantities; sensor positions are symbolic."
+case_credit: "Original explanatory schematic based on Bertola et al. (2025)."
 case_source: "https://doi.org/10.1016/j.conbuildmat.2025.140319"
 case_finding_figures: [["early-age-uhpfrc","/assets/papers/early-age-uhpfrc-fig13.webp"],["early-age-uhpfrc","/assets/papers/early-age-uhpfrc-fig3.webp"]]
 ---
@@ -18,7 +20,7 @@ case_finding_figures: [["early-age-uhpfrc","/assets/papers/early-age-uhpfrc-fig1
 
 {% include case_context.html %}
 
-{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
+{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license original=page.case_original %}
 
 ## Assessment
 

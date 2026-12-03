@@ -3,6 +3,7 @@ layout: page
 title: "FLO:RE floor prototype"
 description: "Fribourg, Switzerland (prototype) · 2025 (study) · Full-scale reclaimed-concrete and steel floor"
 permalink: /case-studies/flore/
+case_result_year: 2025
 case_order: 15
 case_summary: "Assembling a 30 m² office floor from saw-cut concrete elements and reclaimed steel profiles."
 case_groups: ["Reuse"]

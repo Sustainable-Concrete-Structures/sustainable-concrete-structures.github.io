@@ -3,6 +3,7 @@ layout: page
 title: "Rockingham Bridge"
 description: "Near Perth, Western Australia · 2014 (campaign) · Prestressed concrete bridge over railway"
 permalink: /case-studies/rockingham/
+case_result_year: 2020
 case_order: 7
 case_summary: "Checking a sensor-placement prediction against what the instruments actually revealed."
 case_groups: ["Monitoring"]

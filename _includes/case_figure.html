@@ -14,6 +14,7 @@
 {% if figure_license == 'CC BY-NC-ND 4.0' %}
   {% unless source_rule.intact_assets contains include.image %}{% assign display_figure = false %}{% endunless %}
 {% endif %}
+{% if include.original == true %}{% assign display_figure = true %}{% assign figure_license = nil %}{% endif %}
 {% if include.credit contains 'courtesy of' %}{% assign display_figure = false %}{% endif %}
 {% if src contains '://' %}{% assign display_figure = false %}{% else %}{% assign src = src | relative_url %}{% endif %}
 {% assign full = src %}{% if include.full %}{% assign full = include.full | relative_url %}{% endif %}

@@ -3,6 +3,7 @@ layout: page
 title: "Crêt de l’Anneau Viaduct"
 description: "Neuchâtel, Switzerland · 2016–2019 (campaigns) · Steel–concrete composite viaduct"
 permalink: /case-studies/cret-de-lanneau/
+case_result_year: 2023
 case_order: 10
 case_summary: "Comparing the value of four monitoring techniques on a 195 m composite viaduct."
 case_groups: ["Monitoring"]

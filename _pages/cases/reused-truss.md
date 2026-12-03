@@ -3,6 +3,7 @@ layout: page
 title: "Pratt roof truss with reclaimed steel"
 description: "Numerical design study (no field site) · 2021 (study) · Pratt steel roof truss"
 permalink: /case-studies/reused-truss/
+case_result_year: 2021
 case_order: 17
 case_summary: "Choosing truss members from a finite stock of reclaimed steel sections."
 case_groups: ["Reuse"]

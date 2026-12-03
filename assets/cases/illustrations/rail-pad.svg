@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="title desc">
+<title id="title">Rail-pad force monitoring</title><desc id="desc">Plan of ten instrumented pads on five sleepers and the measured wheel-flat length interval; symbolic sensor layout.</desc>
+<rect width="800" height="480" rx="12" fill="#f5f7f7"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#254043}.heading{font-size:29px;font-weight:700}.label{font-size:23px;font-weight:600}.small{font-size:19px}.metric{font-size:36px;font-weight:700;fill:#176b63}.teal{fill:#176b63}.line{stroke:#176b63;stroke-width:3;fill:none}.concrete{fill:#bdc9ca;stroke:#536c70;stroke-width:2}.outline{stroke:#536c70;stroke-width:2;fill:none}.note{font-size:18px;fill:#52686b}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#176b63"/></marker><pattern id="soil" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M-4 4l12 12M4 -4l12 12M12 -4l8 8" stroke="#a2b3b4" stroke-width="1"/></pattern></defs>
+<text x="28" y="48" class="heading">Rail-pad force monitoring</text><line x1="28" y1="65" x2="772" y2="65" stroke="#c4d1d1" stroke-width="2"/>
+
+<text x="43" y="107" class="label">Five consecutive sleepers</text>
+<g fill="#b9c7c8" stroke="#536c70" stroke-width="1.5">
+<rect x="88" y="152" width="30" height="210" rx="4"/><rect x="168" y="152" width="30" height="210" rx="4"/><rect x="248" y="152" width="30" height="210" rx="4"/><rect x="328" y="152" width="30" height="210" rx="4"/><rect x="408" y="152" width="30" height="210" rx="4"/>
+</g><g fill="#536c70"><rect x="56" y="189" width="425" height="10" rx="2"/><rect x="56" y="305" width="425" height="10" rx="2"/></g>
+<g fill="#176b63" stroke="white" stroke-width="2"><rect x="91" y="182" width="24" height="24" rx="4"/><rect x="91" y="298" width="24" height="24" rx="4"/><rect x="171" y="182" width="24" height="24" rx="4"/><rect x="171" y="298" width="24" height="24" rx="4"/><rect x="251" y="182" width="24" height="24" rx="4"/><rect x="251" y="298" width="24" height="24" rx="4"/><rect x="331" y="182" width="24" height="24" rx="4"/><rect x="331" y="298" width="24" height="24" rx="4"/><rect x="411" y="182" width="24" height="24" rx="4"/><rect x="411" y="298" width="24" height="24" rx="4"/>
+</g><path d="M82 134H453" class="line" marker-end="url(#arrow)"/><text x="262" y="128" text-anchor="middle" class="small">Train travel</text>
+<rect x="70" y="387" width="20" height="20" rx="3" fill="#176b63"/><text x="102" y="403" class="small">10 force-sensing rail pads</text>
+<rect x="529" y="90" width="240" height="328" rx="10" fill="#e6eeed"/>
+<path d="M604 192 A52 52 0 1 1 693 192 L604 192Z" fill="#9cacae" stroke="#536c70" stroke-width="3"/><line x1="604" y1="192" x2="693" y2="192" stroke="#bb6d3d" stroke-width="5"/>
+<text x="649" y="229" text-anchor="middle" class="small">Wheel flat (concept)</text>
+<text x="548" y="290" class="metric">41–54 mm</text><text x="548" y="317" class="small">retained flat length</text>
+<text x="548" y="369" class="label">50 km/h test pass</text>
+<text x="28" y="454" class="note">Explanatory schematic · not a measured drawing</text>
+</svg>
