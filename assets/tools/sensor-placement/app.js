@@ -123,7 +123,7 @@
       for(const f of p){
         if(!/\.xlsx$/i.test(f.name))throw Error('The combined format requires one XLSX workbook per load test.');
         const sheets=await IO.readWorkbook(f,['Predictions','Sensors','Uncertainties']);
-        const prediction=IO.readPrediction(sheets.Predictions,{name:f.name.replace(/\.xlsx$/i,'')});
+        const prediction=Study.readPrediction(sheets.Predictions,f.name.replace(/\.xlsx$/i,''));
         inputs.push({prediction,sensorRows:sheets.Sensors,uncertaintyRows:sheets.Uncertainties});
       }
       const resolved=Study.resolve(inputs,scenario);
@@ -172,7 +172,7 @@
         r.timing.inputSeconds=inputSeconds;r.timing.totalSeconds=(performance.now()-start)/1000;
         result=r;stopRun();render();
       }
-      try{worker=new Worker('worker.js?v=audit-1');}
+      try{worker=new Worker('worker.js?v=platform-review-1');}
       catch(error){
         // Standalone local file opening may block Worker creation. Computation
         // remains local; the ordinary GitHub Pages path uses the worker.
@@ -200,7 +200,10 @@
     const rows=c==='all'?result.single:result.channel.filter(x=>x.caseIndex===Number(c)).map(x=>({...x,type:result.types[x.sensorIndex]}));
     const colors=Charts.typeColors(result.types);
     const chart=el('entropy-orientation').value==='vertical'?Charts.verticalBarChart:Charts.barChart;
-    chart(el('entropy-chart'),rows,{colors,sort:el('entropy-order').value==='desc'});
+    const limit=el('entropy-limit').value==='all'?Infinity:Number(el('entropy-limit').value);
+    const shown=Charts.selectEntropyRows(rows,limit,el('entropy-order').value==='desc');
+    chart(el('entropy-chart'),shown,{colors,sort:false});
+    el('entropy-chart-note').textContent='Showing '+shown.length+' of '+rows.length+' sensors'+(shown.length<rows.length?' · highest entropy selected':'')+'. Scroll the chart to explore additional labels. CSV exports always contain all sensors.';
     const legend=el('entropy-key');legend.replaceChildren();
     for(const [key,color] of colors){const item=document.createElement('span');item.className='legend-item';const sw=document.createElement('i');sw.style.background=color;item.append(sw,key);legend.append(item);}
     const detail=document.createElement('span');detail.textContent=c==='all'?'Each sensor combines all load tests.':result.caseNames[Number(c)]+' only.';legend.append(detail);
@@ -276,7 +279,7 @@
     el(id).addEventListener('change',()=>{stopRun();clearResult();});
   el('cancel').onclick=()=>{stopRun();el('error').hidden=false;el('error').textContent='Analysis cancelled. You can change the settings and run again.';};
   el('run').onclick=run;
-  el('entropy-case').onchange=renderEntropy;el('entropy-order').onchange=renderEntropy;el('entropy-orientation').onchange=renderEntropy;
+  el('entropy-case').onchange=renderEntropy;el('entropy-order').onchange=renderEntropy;el('entropy-orientation').onchange=renderEntropy;el('entropy-limit').onchange=renderEntropy;
   el('radar-limit').onchange=renderRadar;el('radar-basis').onchange=renderRadar;el('detail-case').onchange=renderChannels;
   el('export-all').onclick=()=>{if(result)download('sensor-placement-results.zip',zipFiles(filesForResult()),'application/zip');};
   for(const [id,file] of Object.entries({'export-ranking':'hierarchical_entropy.csv','export-single':'sensor_entropy.csv','export-channels':'channel_entropy.csv','export-candidates':'candidate_joint_entropy.csv','export-timing':'computational_time.csv'}))

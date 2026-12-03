@@ -46,6 +46,14 @@
    const km=headroom/slope;
    return Number.isFinite(km)?{kind:'distance',km}:{kind:'outsideRange'};
   }
+  function formatDistance(km){
+    // A positive threshold must never round to "0 km".
+    if(km===0)return '0 km';
+    const useMetres=km<1;
+    const value=useMetres?km*1000:km;
+    const notation=value<0.001 || value>=1e9 ? 'scientific':'standard';
+    return new Intl.NumberFormat('en',{maximumSignificantDigits:4,notation}).format(value)+(useMetres?' m':' km');
+  }
   function convertUnit(row,value){
     if(row.unit===value)return {...row};
     if([row.unit,value].every(u=>u==='t'||u==='kg')){
@@ -54,6 +62,6 @@
     }
     return {...row,unit:value,qty:'',factor:''};
   }
-  const api={options,numberOf,optionTotals,compare,breakEven,convertUnit};
+  const api={options,numberOf,optionTotals,compare,breakEven,formatDistance,convertUnit};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.ReuseFloorCore=api;
 })(globalThis);

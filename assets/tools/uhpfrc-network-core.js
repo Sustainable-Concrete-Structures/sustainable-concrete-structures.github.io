@@ -49,9 +49,20 @@
     if(mode==='file')return uploaded?Array.from({length:years},(_,i)=>uploaded[i]??0):null;
     return Array(years).fill(manual);
   }
+  // Round cumulative counts, then recover annual increments. Rounding each
+  // year independently can erase almost every replacement on small networks.
+  function scaleReplacementSchedule(replacements,totalBridges){
+    let cumulative=0,previous=0;
+    return replacements.map(n=>{
+      cumulative+=n;
+      const rounded=Math.round(cumulative*totalBridges/DEF.totalBridges);
+      const annual=rounded-previous;
+      previous=rounded;
+      return annual;
+    });
+  }
   function swissScenarios(paper,a,years){
     const {gwpU,gwpRM,gwpRB,costU,costR,appR,dr,avgA,budgetRPY,totalBridges}=a;
-    const netScale=totalBridges/DEF.totalBridges;
     const common=totalBridges===DEF.totalBridges&&avgA===DEF.avgDeckArea&&appR===DEF.applicabilityRatio;
     // An unrelated parameter change must not switch a published curve to
     // the simplified recalculation. Keep each reference curve independently.
@@ -61,7 +72,7 @@
     const publishedGap=totalBridges===DEF.totalBridges&&budgetRPY===DEF.replacementsPerYear&&costR===DEF.costReplacement&&costU===DEF.costUhpfrc;
     const vals=rows=>rows.map(row=>row.cumulative);
     const scenarios=['s1','s2','s3'].map(key=>{
-      const replacements=paper[key+'_repl'].slice(0,years).map(n=>Math.round(n*netScale));
+      const replacements=scaleReplacementSchedule(paper[key+'_repl'].slice(0,years),totalBridges);
       return {replacements,
         carbonMean:publishedMean?paper[key+'_carbon_mean'].slice(0,years):vals(calcCC(replacements,gwpRM,gwpU,appR,avgA)),
         carbonBest:publishedBest?paper[key+'_carbon_best'].slice(0,years):vals(calcCC(replacements,gwpRB,gwpU,appR,avgA)),
@@ -74,6 +85,6 @@
     return {years:paper.years.slice(0,years),scenarios,gap,publishedMean,publishedBest,publishedCost,publishedGap,
       allDefault:publishedMean&&publishedBest&&publishedCost&&publishedGap};
   }
-  const api={DEF,START_YEAR,MAX_YEARS,calcCC,calcCCost,calcCBMG,validNumber,parseSchedule,customSchedule,swissScenarios};
+  const api={DEF,START_YEAR,MAX_YEARS,calcCC,calcCCost,calcCBMG,validNumber,parseSchedule,customSchedule,scaleReplacementSchedule,swissScenarios};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.UHPFRCNetwork=api;
 })(globalThis);

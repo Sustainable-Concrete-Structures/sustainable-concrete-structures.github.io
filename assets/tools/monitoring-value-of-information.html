@@ -31,6 +31,13 @@ dt{font-size:.9rem}dd{margin:.1rem 0 0;font-size:1.35rem;font-weight:700}
 .help{color:var(--muted);font-size:.92rem}
 #error{color:#982b22;font-weight:600}
 [hidden]{display:none!important}summary{cursor:pointer;font-weight:650}
+.expected-costs{display:grid;gap:.8rem;margin:1rem 0}
+.cost-row{display:grid;gap:.2rem;min-width:0}
+.cost-row-heading{display:flex;justify-content:space-between;gap:.7rem;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.cost-track{display:flex;height:1.15rem;background:#edf2ef;border-radius:.2rem;overflow:hidden}
+.action-cost{background:#00635a}
+.monitor-cost{background:#a96926}
+.cost-components{color:var(--muted);font-variant-numeric:tabular-nums}
 .sensitivity{margin:1.4rem 0;border-block:1px solid var(--line);padding:.7rem 0 1rem}
 .sensitivity h3{margin-top:.3rem}.sensitivity svg{display:block;width:100%;font:12px system-ui,sans-serif}
 .sensitivity .keys,.sensitivity .explore{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem}
@@ -98,11 +105,14 @@ dt{font-size:.9rem}dd{margin:.1rem 0 0;font-size:1.35rem;font-weight:700}
 <section id="result-panel" aria-labelledby="decision"><h2 id="decision">Decision value</h2>
 <p id="summary" role="status"></p>
 <div id="comparison" hidden><div class="scroll"><table><thead><tr><th scope="col">Alternative</th><th scope="col">Monitoring cost</th><th scope="col">Gross value / break-even cost</th><th scope="col">Net value</th><th scope="col">Expected total cost</th></tr></thead><tbody id="plan-rows"></tbody></table></div>
-<button type="button" id="layout-export" hidden>Download layout comparison (CSV)</button></div>
+</div>
 <dl id="single-metrics" class="metrics"><div><dt>Expected cost without monitoring</dt><dd id="base"></dd></div>
 <div><dt>Expected cost with monitoring, including the test</dt><dd id="total"></dd></div>
 <div><dt>Gross value of information / break-even test cost</dt><dd id="evsi"></dd></div>
 <div><dt>Net value after test cost</dt><dd id="net"></dd></div></dl>
+<h3 id="expected-cost-heading">Expected cost by alternative</h3>
+<p class="help">Green: expected action cost. Ochre: monitoring cost. Each bar uses the same scale; shorter totals are lower.</p>
+<div class="expected-costs" id="expected-cost-breakdown" aria-labelledby="expected-cost-heading"></div>
 <div id="cost-sensitivity" class="sensitivity" aria-labelledby="sensitivity-heading">
 <h3 id="sensitivity-heading">Sensitivity to monitoring cost</h3>
 <p>Net VoI equals the gross value of the information minus the monitoring cost. Holding test performance and action costs fixed, each extra unit spent on the test reduces its net value by one. The line crosses zero at the highest price that breaks even against acting now.</p>
@@ -117,6 +127,7 @@ dt{font-size:.9rem}dd{margin:.1rem 0 0;font-size:1.35rem;font-weight:700}
 <h3>Decision for each result</h3>
 <p class="help">The first row shows the decision before testing. The other rows show how a flag or a clear result would update the probability of insufficient reserve. Action costs in the table exclude the test itself.</p>
 <div class="scroll"><table class="outcomes"><thead><tr><th scope="col">Information available</th><th scope="col">Chance of result</th><th scope="col">Insufficient reserve</th><th scope="col">Retain as is</th><th scope="col">Strengthen</th><th scope="col">Least-cost action</th></tr></thead><tbody id="decision-rows"></tbody></table></div>
+<p><button type="button" id="layout-export" hidden>Download decision comparison (CSV)</button></p>
 </section>
 <section><details><summary>Calculation and assumptions</summary>
 <p>The calculation assumes two possible reserve conditions, two available actions and a test with two possible outcomes. It minimizes expected monetary cost. Include only actions that meet the applicable engineering requirements.</p>
@@ -232,23 +243,55 @@ function clearPlacement() {
   byId('layout-rows').replaceChildren();
 }
 
-function downloadLayoutComparison(data) {
+function downloadDecisionComparison(data) {
   if (!data) return;
   const rows = [['alternative','currency','sensor_locations_json','installation_cost','other_monitoring_cost',
     'total_monitoring_cost','prior_insufficient','flag_given_insufficient','flag_given_sufficient',
     'retain_sufficient_cost','retain_insufficient_cost','strengthen_sufficient_cost','strengthen_insufficient_cost',
-    'gross_VoI_break_even_cost','net_VoI','expected_total_cost','decision_if_flagged','decision_if_clear']];
+    'gross_VoI_break_even_cost','net_VoI','expected_total_cost','decision_if_flagged','decision_if_clear','probability_flagged','posterior_insufficient_if_flagged','probability_clear','posterior_insufficient_if_clear']];
   for (const [index,plan] of data.alternatives.entries()) {
-    const layout = imported.layouts[index-1];
+    const layout = data.layouts?.[index-1];
     rows.push([plan.name,data.currency,JSON.stringify(layout ? layout.sensors : []),layout?.installationCost || 0,
       plan.price - (layout?.installationCost || 0),plan.price,data.prior,
-      ...(layout ? data.rates[index-1] : ['','']),...data.costs.flat(),plan.gross,plan.net,plan.total,
-      ...(plan.results ? plan.results.map(r=>r.action || 'Impossible outcome') : ['',''])]);
+      ...(index ? data.rates[index-1] : ['','']),...data.costs.flat(),plan.gross,plan.net,plan.total,
+      ...(plan.results ? plan.results.map(r=>r.action || 'Impossible outcome') : ['','']),
+      ...(plan.results ? plan.results.flatMap(r=>[r.probability,r.posterior??'']) : ['','','',''])]);
   }
   const csv = rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n';
   const url = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-  const a=document.createElement('a'); a.href=url; a.download='sensor-layout-decision.csv'; a.click();
+  const a=document.createElement('a'); a.href=url; a.download=data.layouts?'sensor-layout-decision.csv':'monitoring-decision.csv'; a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function renderExpectedCosts(alternatives,money) {
+  const chart=byId('expected-cost-breakdown');
+  chart.replaceChildren();
+  const maximum=Math.max(...alternatives.map(plan=>plan.total)) || 1;
+  for(const plan of alternatives) {
+    const row=document.createElement('div');
+    row.className='cost-row';
+    const heading=document.createElement('div');
+    heading.className='cost-row-heading';
+    const label=document.createElement('strong');
+    label.textContent=plan.name;
+    const total=document.createElement('strong');
+    total.textContent=money(plan.total);
+    heading.append(label,total);
+    const track=document.createElement('div');
+    track.className='cost-track';
+    track.setAttribute('aria-hidden','true');
+    const action=plan.after??plan.total;
+    for(const [value,kind] of [[action,'action-cost'],[plan.price,'monitor-cost']]) {
+      const segment=document.createElement('div');
+      segment.className=kind;
+      segment.style.width=100*(value/maximum)+'%';
+      track.append(segment);
+    }
+    const detail=document.createElement('small');
+    detail.className='cost-components';
+    detail.textContent='Actions '+money(action)+' · monitoring '+money(plan.price);
+    row.append(heading,track,detail);
+    chart.append(row);
+  }
 }
 function appendRow(table, cells) {
   const tr = document.createElement('tr');
@@ -288,19 +331,14 @@ function render() {
   byId('net').textContent = money(model.net);
   byId('summary').textContent = model.net > 0.005 ? 'Testing lowers expected total cost by ' + money(model.net) + '.' : model.net < -0.005 ? 'Testing increases expected total cost by ' + money(-model.net) + '.' : 'With or without testing, expected total costs are equal to the nearest cent.';
   let outcomes = [model.base, ...model.results];
+  const alternatives = [
+    {name:'Act now',price:0,gross:0,net:0,total:model.base.minimum},
+    {name:nameA,price:price(''),...model}
+  ];
   if (compare) {
     const second = calculate('B');
     sensitivityPlans.push({name:nameB, price:price('B'), gross:second.gross});
-    const alternatives = [
-      {name:'Act now', price:0, gross:0, net:0, total:model.base.minimum},
-      {name:nameA, price:price(''), ...model},
-      {name:nameB, price:price('B'), ...second}
-    ];
-    if(imported){
-      comparisonExport={alternatives,costs,currency:imported.currency,prior:value('prior')/100,
-        rates:['','B'].map(s=>[value('signalBad'+s)/100,value('signalGood'+s)/100])};
-      byId('layout-export').disabled=false;
-    }
+    alternatives.push({name:nameB,price:price('B'),...second});
     const planRows = byId('plan-rows');
     planRows.replaceChildren();
     for (const plan of alternatives) {
@@ -314,6 +352,13 @@ function render() {
     const labelled = (plan, rows) => rows.map(row => ({...row, label:plan + ' · ' + row.label}));
     outcomes = [model.base, ...labelled(nameA, model.results), ...labelled(nameB, second.results)];
   }
+  renderExpectedCosts(alternatives,money);
+  comparisonExport={alternatives,costs,currency:byId('currency').value,prior:value('prior')/100,
+    layouts:imported?.layouts,rates:(compare?['','B']:['']).map(s=>[value('signalBad'+s)/100,value('signalGood'+s)/100])};
+  const exportButton=byId('layout-export');
+  exportButton.hidden=false;
+  exportButton.disabled=false;
+  exportButton.textContent=imported?'Download layout comparison (CSV)':'Download decision comparison (CSV)';
   byId('cost-sensitivity').hidden = !window.MonitoringCostSensitivity;
   window.MonitoringCostSensitivity?.update(sensitivityPlans, byId('currency').value);
   const table = byId('decision-rows');
@@ -329,7 +374,7 @@ form.addEventListener('input', render);
 form.addEventListener('change', render);
 form.addEventListener('submit', event => { event.preventDefault(); render(); });
 form.addEventListener('reset', () => {clearPlacement(); requestAnimationFrame(render);});
-byId('layout-export').addEventListener('click',()=>downloadLayoutComparison(comparisonExport));
+byId('layout-export').addEventListener('click',()=>downloadDecisionComparison(comparisonExport));
 initializePlacement();
 render();
 </script>

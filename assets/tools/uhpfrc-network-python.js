@@ -4,7 +4,6 @@
   const Network=typeof module==='object'&&module.exports?require('./uhpfrc-network-core.js'):root.UHPFRCNetwork;
   function generatePython(PAPER,assumptions,ny,cRA=null){
     const {gwpU,gwpRM,gwpRB,costU,costR,dr,appR,avgA,budgetRPY,totalBridges}=assumptions,currency=Network.DEF.currency;
-    const swiss=Network.swissScenarios(PAPER,assumptions,ny);
     return `#!/usr/bin/env python3
 """
 UHPFRC Bridge Network Assessment – Carbon & Cost Savings Calculator
@@ -60,18 +59,11 @@ N_YEARS = ${ny}
 # ================================================================
 # REPLACEMENT SCHEDULES (from paper, scaled to network size)
 # ================================================================
+# Full paper schedules are embedded below. Scaling is calculated at runtime,
+# so editing TOTAL_BRIDGES or N_YEARS also updates replacement counts.
 
-# Scenario 1: Design-based (all bridges at 80yr service life)
-S1_REPL = [${swiss.scenarios[0].replacements.join(',')}]
-
-# Scenario 2: Degradation-based (Markov-chain prediction)
-S2_REPL = [${swiss.scenarios[1].replacements.join(',')}]
-
-# Scenario 3: Budget-based (constant rate)
-S3_REPL = [${swiss.scenarios[2].replacements.join(',')}]
-
-
-# Current custom schedule, if enabled in the applet.
+# Current custom schedule at export time, if enabled in the applet.
+# Extending the horizon pads this snapshot with zero-count years.
 CUSTOM_REPL = [${cRA?.join(',')??''}]
 
 # Exact published series used only when the relevant assumptions and
@@ -187,6 +179,19 @@ def load_replacements(filepath):
 # MAIN
 # ================================================================
 
+def scale_replacements(counts, total_bridges, years):
+    """Round cumulative counts to whole bridges and recover annual increments."""
+    cumulative = previous = 0
+    scaled = []
+    for count in counts[:years]:
+        cumulative += count
+        # Exact integer arithmetic implements the browser's nearest-integer rule.
+        rounded = (2 * cumulative * total_bridges + 3903) // (2 * 3903)
+        scaled.append(rounded - previous)
+        previous = rounded
+    return scaled
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="UHPFRC Carbon & Cost Savings Calculator")
@@ -196,9 +201,14 @@ def main():
                         help='Skip plot generation')
     args = parser.parse_args()
 
-    years = np.arange(START_YEAR, START_YEAR + N_YEARS)
-    scenarios = {'S1 - Design': S1_REPL, 'S2 - Degradation': S2_REPL, 'S3 - Budget': S3_REPL}
+    if not isinstance(TOTAL_BRIDGES, int) or not 10 <= TOTAL_BRIDGES <= 50000:
+        parser.error("TOTAL_BRIDGES must be an integer between 10 and 50000")
+    if not isinstance(N_YEARS, int) or not 10 <= N_YEARS <= 80:
+        parser.error("N_YEARS must be an integer between 10 and 80")
+    scenarios = {name: scale_replacements(reference['repl'], TOTAL_BRIDGES, N_YEARS)
+                 for name, reference in PUBLISHED.items()}
 
+    years = np.arange(START_YEAR, START_YEAR + N_YEARS)
     custom = load_replacements(args.repl_file) if args.repl_file else CUSTOM_REPL
     if custom:
         scenarios['Custom'] = (custom + [0] * N_YEARS)[:N_YEARS]
@@ -224,19 +234,25 @@ def main():
         _, cum_cost = calculate_cost_savings(repl, DISCOUNT_RATE)
         _, cum_cost0 = calculate_cost_savings(repl, 0.0)
         cum_dem, cum_uhp = calculate_bmg(repl)
+        mean_source = best_source = cost_source = 'average-area estimate'
+        gap_source = 'budget/rate estimate'
         reference = PUBLISHED.get(name)
         if reference and np.array_equal(repl, reference['repl'][:N_YEARS]):
             common = TOTAL_BRIDGES == 3903 and AVG_DECK_AREA == 1005 and APPLICABILITY_RATIO == 0.9975
             if common and GWP_UHPFRC == 165 and GWP_REPLACEMENT_MEAN == 2250:
                 cum_mean = np.array(reference['carbon_mean'][:N_YEARS])
+                mean_source = 'published'
             if common and GWP_UHPFRC == 165 and GWP_REPLACEMENT_BEST == 1000:
                 cum_best = np.array(reference['carbon_best'][:N_YEARS])
+                best_source = 'published'
             if common and COST_UHPFRC == 2500 and COST_REPLACEMENT == 10000 and DISCOUNT_RATE == 2:
                 cum_cost = np.array(reference['cost'][:N_YEARS])
+                cost_source = 'published'
             if (name == 'S2 - Degradation' and TOTAL_BRIDGES == 3903 and
                 BUDGET_REPL_PER_YEAR == 10 and COST_UHPFRC == 2500 and COST_REPLACEMENT == 10000):
                 cum_dem = np.array(PUBLISHED_GAP['demolition'][:N_YEARS])
                 cum_uhp = np.array(PUBLISHED_GAP['uhpfrc'][:N_YEARS])
+                gap_source = 'published'
         results[name] = {
             'repl': repl, 'carbon_mean': cum_mean, 'carbon_best': cum_best,
             'cost': cum_cost, 'cost0': cum_cost0, 'bmg_dem': cum_dem, 'bmg_uhp': cum_uhp
@@ -244,12 +260,12 @@ def main():
         total = int(repl.sum())
         print(f"  {name}:")
         print(f"    Replacements:    {total:>6,} bridges ({total/TOTAL_BRIDGES*100:.1f}%)")
-        print(f"    CO2 saved mean:  {cum_mean[-1]:>8.2f} MtCO2eq")
-        print(f"    CO2 saved best:  {cum_best[-1]:>8.2f} MtCO2eq")
-        print(f"    Cost saved:      {cum_cost[-1]:>8.2f} B{CURRENCY} ({DISCOUNT_RATE}% disc.)")
-        print(f"    Cost saved:      {cum_cost0[-1]:>8.2f} B{CURRENCY} (undiscounted)")
-        print(f"    BMG demolition:  {int(cum_dem[-1]):>+6,} bridges")
-        print(f"    BMG UHPFRC:      {int(cum_uhp[-1]):>+6,} bridges")
+        print(f"    CO2 saved mean:  {cum_mean[-1]:>8.2f} MtCO2eq ({mean_source})")
+        print(f"    CO2 saved best:  {cum_best[-1]:>8.2f} MtCO2eq ({best_source})")
+        print(f"    Cost saved:      {cum_cost[-1]:>8.2f} B{CURRENCY} ({DISCOUNT_RATE}% disc.; {cost_source})")
+        print(f"    Cost saved:      {cum_cost0[-1]:>8.2f} B{CURRENCY} (undiscounted; average-area estimate)")
+        print(f"    BMG demolition:  {int(cum_dem[-1]):>+6,} bridges ({gap_source})")
+        print(f"    BMG UHPFRC:      {int(cum_uhp[-1]):>+6,} bridges ({gap_source})")
         print()
 
     if not args.no_plots:

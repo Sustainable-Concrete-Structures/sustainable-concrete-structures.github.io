@@ -97,6 +97,22 @@ def _quantile(sorted_values: list[float], p: float) -> float:
     return sorted_values[i] + (rank - i) * (sorted_values[i + 1] - sorted_values[i])
 
 
+def _uncertainty_terms(components):
+    widths = [c.b - c.a for c in components if c.distribution == "uniform" and c.b > c.a]
+    stds = [c.b for c in components if c.distribution == "normal" and c.b > 0]
+    supported = (not stds and len(widths) <= 12 and
+                 (not widths or min(widths) / max(widths) >= 1e-12)) or not widths
+    return widths, stds, supported
+
+
+def interval_key(components, method="auto"):
+    """Canonical component order for seeded Monte Carlo only."""
+    widths, stds, supported = _uncertainty_terms(components)
+    if (widths or stds) and (method == "mc" or (method == "auto" and not supported)):
+        return tuple(sorted(components, key=lambda c: (c.role, c.distribution, c.a, c.b)))
+    return tuple(components)
+
+
 def interval(components: list[Component], p: float, *, method: str = "auto",
              samples: int = 1_000_000, seed: int = 0) -> tuple[float, float, str]:
     """Equal-tail interval of measurement minus modelling errors.
@@ -112,10 +128,7 @@ def interval(components: list[Component], p: float, *, method: str = "auto",
     centre = math.fsum((1 if c.role == "measurement" else -1) *
                        ((c.a + c.b) / 2 if c.distribution == "uniform" else c.a)
                        for c in components)
-    widths = [c.b - c.a for c in components if c.distribution == "uniform" and c.b > c.a]
-    stds = [c.b for c in components if c.distribution == "normal" and c.b > 0]
-    supported = (not stds and len(widths) <= 12 and
-                 (not widths or min(widths) / max(widths) >= 1e-12)) or not widths
+    widths, stds, supported = _uncertainty_terms(components)
     if not widths and not stds:
         return centre, centre, "constant"
     if method != "mc" and supported:
@@ -126,6 +139,11 @@ def interval(components: list[Component], p: float, *, method: str = "auto",
         raise ValueError("Exact method supports uniform-only (up to 12 well-scaled components) or normal-only; use auto or mc")
     if samples < 2 or samples * p < 10:
         raise ValueError(f"Monte Carlo tail has fewer than 10 expected samples; increase --samples (tail={p:.3g})")
+    components = interval_key(components, method)
+    widths, stds, _ = _uncertainty_terms(components)
+    centre = math.fsum((1 if c.role == "measurement" else -1) *
+                       ((c.a + c.b) / 2 if c.distribution == "uniform" else c.a)
+                       for c in components)
     rng = random.Random(seed)
     # Centered independent contributions are symmetric; subtracting modelling
     # errors changes their means, already accounted for in centre.

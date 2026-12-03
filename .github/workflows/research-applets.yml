@@ -3,10 +3,10 @@ name: Research applet regression tests
 on:
   push:
     branches: [main]
-    paths: ["assets/tools/**", "code/sensor-placement/**", "test/lab-applets.test.cjs", ".github/workflows/research-applets.yml"]
+    paths: ["assets/tools/**", "code/sensor-placement/**", "test/lab-applets.test.cjs", "test/*-review.test.cjs", ".github/workflows/research-applets.yml"]
   pull_request:
     branches: [main]
-    paths: ["assets/tools/**", "code/sensor-placement/**", "test/lab-applets.test.cjs", ".github/workflows/research-applets.yml"]
+    paths: ["assets/tools/**", "code/sensor-placement/**", "test/lab-applets.test.cjs", "test/*-review.test.cjs", ".github/workflows/research-applets.yml"]
 
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
           python-version: "3.13"
       - name: Browser-independent JavaScript regression tests
         run: |
-          node --test test/lab-applets.test.cjs assets/tools/edmf/tests.cjs
+          node --test test/lab-applets.test.cjs test/*-review.test.cjs assets/tools/edmf/tests.cjs
           node code/sensor-placement/tests/browser-engine.test.cjs
           node code/sensor-placement/tests/browser-study.test.cjs
           node code/sensor-placement/tests/browser-templates.test.cjs
