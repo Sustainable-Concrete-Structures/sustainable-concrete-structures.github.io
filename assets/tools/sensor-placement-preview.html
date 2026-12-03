@@ -94,6 +94,7 @@
 <p><a href="https://doi.org/10.3390/s17122904">Bertola et al., multi-type sensor placement for bridge load testing</a> · <a href="/papers/multi-type-sensors/#methodology">Figures and methodology</a> · <a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/assets/tools/sensor-placement-preview.html">Applet source</a></p></details>
 </main>
 <script src="sensor-placement/io.js?v=audit-1"></script>
+<script src="sensor-placement/engine.js?v=platform-review-1"></script>
 <script src="sensor-placement-map.js"></script>
 <script src="sensor-placement-gain.js"></script>
 <script src="sensor-placement/charts.js"></script>
@@ -198,8 +199,7 @@ function channels(model, scale) {
     const min = c.values.reduce((v,row)=>Math.min(v,row[s]),Infinity), width = c.widths[s]*scale;
     if (!Number.isFinite(width) || width===0) throw Error('Unusable uncertainty width for ' + label + '.');
     return c.values.map(row=>{
-      const pos = (row[s]-min)/width, nearest = Math.round(pos);
-      const bin = Math.floor(Math.abs(pos-nearest) <= 4*Number.EPSILON*Math.max(1,Math.abs(pos)) ? nearest : pos);
+      const bin = SensorPlacementEngine.binIndex(row[s],min,width);
       if (!Number.isSafeInteger(bin)) throw Error('Increase the uncertainty width for ' + label + '.');
       return bin;
     });

@@ -16,6 +16,17 @@
     for(const i of indices)cms[bin(vals[i])]++;
     return {initial:all,candidate:cms,min:initial.min,max:initial.max,initialCount:vals.length,candidateCount:indices.length};
   }
+  function outsideResidual(prediction,measurement,lower,upper){
+    const residual=prediction-measurement;
+    if(!Number.isFinite(residual))return true;
+    if(residual>=lower&&residual<=upper)return false;
+    // Exact equality for zero-width, zero-centred intervals. Otherwise
+    // allow a few floating-point rounding units at an inclusive threshold.
+    if(lower===0&&upper===0)return true;
+    const boundary=residual<lower?lower:upper;
+    const tolerance=2*Number.EPSILON*Math.max(Math.abs(prediction),Math.abs(measurement),Math.abs(boundary));
+    return Math.abs(residual-boundary)>tolerance;
+  }
   function analyse(data,opts={},progress=()=>{}){
     const start=clock(),n=data.ids.length,fit=data.channels.filter(c=>c.use==='fit').length;
     if(!n||!fit)throw Error('At least one model and one fit measurement are required.');
@@ -24,7 +35,7 @@
     const p=E.tail(confidence,sidak),failCount=new Uint32Array(n),failed=[],channels=[],cumulative=[],cache=new Map(),fitLabels=[],fitIndices=[];
     let survivors=n;
     function bound(components){
-      const key=JSON.stringify(components);
+      const key=E.intervalKey(components,opts.method);
       if(!cache.has(key))cache.set(key,E.interval(components,p,opts));
       return cache.get(key);
     }
@@ -38,7 +49,7 @@
       if(ch.use!=='predict'){
         if(!Number.isFinite(ch.value))throw Error('No observed value for '+ch.sensor);
         mask=new Uint8Array(n);let count=0;
-        for(let i=0;i<n;i++){const residual=ch.predictions[i]-ch.value;if(residual<b.lower||residual>b.upper){mask[i]=1;count++;if(ch.use==='fit'&&failCount[i]++===0)survivors--;}}
+        for(let i=0;i<n;i++){if(outsideResidual(ch.predictions[i],ch.value,b.lower,b.upper)){mask[i]=1;count++;if(ch.use==='fit'&&failCount[i]++===0)survivors--;}}
         r.individualFalsified=count;
         if(ch.use==='fit'){
           const prior=bound(ch.predictionComponents??ch.components);
@@ -72,7 +83,8 @@
     }):[];
     return {n,fit,sidak,confidence,perChannelConfidence:Math.pow(confidence,1/sidak),tailProbability:p,
       candidateCount:candidates.length,candidates,failCount:Array.from(failCount),channels,cumulative,comparison,parameters,
-      timing:(clock()-start)/1000,scenario:opts.scenario??'default'};
+      timing:(clock()-start)/1000,scenario:opts.scenario??'default',
+      settings:{method:opts.method??'auto',samples:opts.samples??1000000,seed:opts.seed??0,comparisonCalculated:ranked.steps.length>0}};
   }
   const api={analyse,range,histogram};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.EDMFCore=api;

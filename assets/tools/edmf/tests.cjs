@@ -9,6 +9,17 @@ test('asymmetric residual convention and inclusive threshold',()=>{
  const r=C.analyse({ids:['1','2','3','4','5'],channels:[ch('D',[7,8,9,10,11],10,[u('model',1,1),u('measurement',-1,-1)])]});
  assert.equal(r.channels[0].lower,-2);assert.equal(r.channels[0].upper,-2);assert.deepEqual(r.candidates,[1]);
 });
+test('decimal residual boundaries are inclusive, but not nearby incompatible models',()=>{
+ const values=[.3,.300000000001,.299999999999];
+ const data={ids:['M1','M2','M3'],channels:[ch('D',values,.1,[u('model',-.2,-.2)])]};
+ assert.deepEqual(C.analyse(data).candidates,[0]);
+ const neg={ids:['M1','M2','M3'],channels:[ch('D',values.map(v=>-v),-.1,[u('model',.2,.2)])]};
+ assert.deepEqual(C.analyse(neg).candidates,[0]);
+ const zero={ids:['M1','M2'],channels:[ch('D',[1,1+Number.EPSILON],1,[u('model',0,0)])]};
+ assert.deepEqual(C.analyse(zero).candidates,[0]);
+ const options={method:'mc',samples:10000,seed:123,scenario:'example'};
+ assert.deepEqual(C.analyse(data,options).settings,{method:'mc',samples:10000,seed:123,comparisonCalculated:true});
+});
 test('fixed simultaneous intervals, holdouts, unique and cumulative counts',()=>{
  const d={ids:['A','B','C','D'],parameters:{names:['K'],values:[[1,2,3,4]]},channels:[ch('A',[0,0,3,3],0,[u('measurement',-1,1)]),ch('B',[0,3,0,3],0,[u('model',-1,1)]),ch('C',[3,0,0,0],0,[u('measurement',-1,1)],'holdout')]};
  const r=C.analyse(d,{confidence:.95});assert.equal(r.sidak,2);assert.deepEqual(r.candidates,[0]);assert.equal(r.channels[2].compatible,0);assert.equal(r.channels[0].uniqueFalsified,1);assert.equal(r.channels[1].leaveOneOut,2);assert.deepEqual(r.cumulative.map(v=>v.survivors),[2,1]);assert.equal(r.parameters[0].reduction,1);assert.ok(Math.abs(r.perChannelConfidence-Math.sqrt(.95))<1e-12);assert.throws(()=>C.analyse(d,{sidakCount:1}),/at least/);

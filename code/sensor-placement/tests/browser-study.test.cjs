@@ -5,10 +5,17 @@ const IO=require(path.resolve(dir,'io.js')),E=require(path.resolve(dir,'engine.j
 async function parse(name,binary){
   const wb=await IO.readXLSX(binary.buffer,'Predictions');
   assert.deepEqual(wb.sheets,['Predictions','Sensors','Uncertainties','Instructions']);
-  return {prediction:IO.readPrediction(wb.rows,{name}),sensorRows:(await IO.readXLSX(binary.buffer,'Sensors')).rows,uncertaintyRows:(await IO.readXLSX(binary.buffer,'Uncertainties')).rows};
+  return {prediction:S.readPrediction(wb.rows,name),sensorRows:(await IO.readXLSX(binary.buffer,'Sensors')).rows,uncertaintyRows:(await IO.readXLSX(binary.buffer,'Uncertainties')).rows};
 }
 const solve=(xs,scenario)=>E.analyse(IO.align(xs.map(x=>x.prediction),S.resolve(xs,scenario).uncertainties));
 async function main(){
+  assert.throws(()=>S.readPrediction([['A'],[1],[2]],'Combined'),/model ID column not found/);
+  assert.throws(()=>S.readPrediction([['model_id','A'],['M1',1],['M1',2]],'Combined'),/duplicate model IDs/);
+  assert.deepEqual(IO.readPrediction([['A'],[1],[2]],{name:'Legacy'}).ids,['1','2']);
+  const first=S.readPrediction([['model_id','A'],['M1',1],['M2',2]],'LT1');
+  const reversed=S.readPrediction([['model_id','A'],['M2',20],['M1',10]],'LT2');
+  const zero=IO.readUncertainty([['sensor','width'],['A',0]],first.sensors);
+  assert.deepEqual(IO.align([first,reversed],[zero,zero]).cases[1].values,[[10,20]]);
   const fs2=T.studyTemplateFiles(),xs=await Promise.all(Object.entries(fs2).map(([name,bin])=>parse(name,bin)));
   const t=solve(xs);
   assert.equal(t.modelCount,8);assert.equal(t.caseNames.length,2);assert.equal(t.steps.at(-1).entropy,3);

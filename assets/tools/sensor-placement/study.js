@@ -4,6 +4,9 @@
   const IO=typeof module==='object'&&module.exports?require('./io.js'):root.SensorPlacementIO;
   const {table,num:numeric}=IO;
   const required=['scenario','target','source','role','distribution','basis','a','b','reference'];
+  // Combined workbooks identify every model explicitly; the separate/legacy
+  // adapter remains available for historical tables using row-order IDs.
+  function readPrediction(rows,name){return IO.readPrediction(rows,{name,modelColumn:'model_id'});}
   function scenariosFromRows(rows){
     const all=table(rows,required,'Uncertainties').map(x=>x.scenario||'*');return [...new Set(all.filter(x=>x!=='*'))];
   }
@@ -99,6 +102,6 @@
     }
     return {selected,options,uncertainties};
   }
-  const api={scenariosFromRows,chooseScenario,catalogue,rules,selectRules,componentsFor,resolve};
+  const api={readPrediction,scenariosFromRows,chooseScenario,catalogue,rules,selectRules,componentsFor,resolve};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.SensorPlacementStudy=api;
 })(globalThis);

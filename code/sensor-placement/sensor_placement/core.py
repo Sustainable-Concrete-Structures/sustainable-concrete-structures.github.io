@@ -26,7 +26,12 @@ def bin_predictions(values: Sequence[float], width: float) -> list[int]:
         index = (v - origin) / width
         if not math.isfinite(index):
             raise ValueError("Bin index overflow: use consistent units and uncertainty widths")
-        out.append(math.floor(index))
+        # Correct only roundoff-scale errors at an integer boundary; the
+        # tolerance matches the browser implementation. Larger genuine
+        # fractional positions remain in the lower half-open bin.
+        nearest = round(index)
+        tolerance = min(1e-9, 4 * math.ulp(1.0) * max(1, abs(index)))
+        out.append(math.floor(nearest if abs(index - nearest) <= tolerance else index))
     return out
 
 

@@ -116,7 +116,7 @@ def read_study_workbooks(paths, case_names=None, scenario=None):
         raise ValueError("Use one unique case name per workbook")
     raw = []
     for p in paths:
-        pred = read_predictions(p, sheet="Predictions")
+        pred = read_predictions(p, sheet="Predictions", model_id_column="model_id")
         catalogue = _catalogue(p, pred)
         table = _table(p, "Uncertainties", _REQUIRED)
         raw.append((p, pred, catalogue, table))

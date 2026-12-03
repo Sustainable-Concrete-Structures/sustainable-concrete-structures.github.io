@@ -98,10 +98,16 @@
     const x=p*sorted.length-.5;if(x<=0)return sorted[0];if(x>=sorted.length-1)return sorted[sorted.length-1];
     const i=Math.floor(x);return sorted[i]+(x-i)*(sorted[i+1]-sorted[i]);
   }
-  function interval(components,p,options={}) {
-    if(!(p>0&&p<.5))throw Error('Invalid uncertainty-tail probability.');
-    const method=options.method||'auto',samples=options.samples??1000000,seed=options.seed??0;
-    if(!['auto','exact','mc'].includes(method))throw Error('Unknown uncertainty method.');
+  // Component order is not part of the uncertainty model. Only canonicalize
+  // stochastic integration (including its cache and seed); retain the exact
+  // integration order used by the published reference cases.
+  function canonicalMC(components) {
+    return components.map(({role,distribution,a,b})=>({role,distribution,a,b}))
+      .sort((x,y)=>(x.role<y.role?-1:x.role>y.role?1:0)
+        ||(x.distribution<y.distribution?-1:x.distribution>y.distribution?1:0)
+        ||(x.a-y.a)||(x.b-y.b));
+  }
+  function summarize(components) {
     let center=0,variance=0;
     const widths=[];
     for(const c of components){validateComponent(c);const sign=c.role==='measurement'?1:-1;
@@ -109,8 +115,20 @@
       else{center+=sign*c.a;variance+=c.b*c.b;}
     }
     if(!finite(center)||!finite(variance)||widths.some(w=>!finite(w)))throw Error('Uncertainty magnitude overflows.');
-    if(!widths.length&&!variance)return {lower:center,upper:center,width:0,method:'constant'};
+    const constant=!widths.length&&!variance;
     const exact=(!variance&&widths.length<=12&&(!widths.length||Math.min(...widths)/Math.max(...widths)>=1e-12))||!widths.length;
+    return {center,variance,widths,constant,exact};
+  }
+  function intervalKey(components,method='auto') {
+    const {constant,exact}=summarize(components);
+    return JSON.stringify(!constant&&(method==='mc'||(method==='auto'&&!exact))?canonicalMC(components):components);
+  }
+  function interval(components,p,options={}) {
+    if(!(p>0&&p<.5))throw Error('Invalid uncertainty-tail probability.');
+    const method=options.method||'auto',samples=options.samples??1000000,seed=options.seed??0;
+    if(!['auto','exact','mc'].includes(method))throw Error('Unknown uncertainty method.');
+    let {center,variance,widths,constant,exact}=summarize(components);
+    if(constant)return {lower:center,upper:center,width:0,method:'constant'};
     if(method!=='mc'&&exact){
       const normalQuantile=()=>1-p===1?-inverseNormal(p):inverseNormal(1-p);
       const half=widths.length?uniformHalf(widths,p):normalQuantile()*Math.sqrt(variance);
@@ -120,7 +138,9 @@
     if(method==='exact')throw Error('Exact uncertainty requires normal-only or up to 12 well-scaled uniform components. Use Auto or Monte Carlo for mixtures.');
     if(!Number.isInteger(samples)||samples<2||samples*p<10||samples>5000000)
       throw Error('Monte Carlo needs at least 10 expected samples per tail. Increase sample count (maximum 5 million), or use exact bounds.');
-    const rand=generator(hashSeed(seed,JSON.stringify(components))),values=new Float64Array(samples), sd=Math.sqrt(variance);
+    const ordered=canonicalMC(components);
+    ({center,variance,widths}=summarize(ordered));
+    const rand=generator(hashSeed(seed,JSON.stringify(ordered))),values=new Float64Array(samples), sd=Math.sqrt(variance);
     let spare=null;
     function gaussian(){if(spare!==null){const x=spare;spare=null;return x;}
       const r=Math.sqrt(-2*Math.log(Math.max(rand(),Number.MIN_VALUE))),theta=2*Math.PI*rand();
@@ -133,13 +153,22 @@
     if(!finite(upper-lower))throw Error('Uncertainty interval overflows.');
     return {lower,upper,width:upper-lower,method:'mc'};
   }
+  function binIndex(value,origin,width){
+    if(width===0)return value;
+    const index=(value-origin)/width,nearest=Math.round(index);
+    // Decimal endpoints such as (0.3-0.1)/0.2 can be one or two
+    // rounding units below an integer. Restore the half-open boundary
+    // without rounding genuine non-boundary values or large fractions.
+    const tolerance=Math.min(1e-9,4*Number.EPSILON*Math.max(1,Math.abs(index)));
+    return Math.floor(Math.abs(index-nearest)<=tolerance?nearest:index);
+  }
   function bins(values,width){
     if(!values.length||!finite(width)||width<0)throw Error('Invalid prediction column or interval width.');
     let min=Infinity,max=-Infinity;
     for(const v of values){if(!finite(v))throw Error('Non-finite prediction.');min=Math.min(min,v);max=Math.max(max,v);}
     const labels=new Int32Array(values.length), ids=new Map(), counts=[];
     for(let i=0;i<values.length;i++){
-      const value=width===0?values[i]:Math.floor((values[i]-min)/width);
+      const value=binIndex(values[i],min,width);
       if(!finite(value)||(width!==0&&!Number.isSafeInteger(value)))throw Error('Uncertainty width too small for the prediction range.');
       let id=ids.get(value);if(id===undefined){id=counts.length;ids.set(value,id);counts.push(0);}
       labels[i]=id;counts[id]++;
@@ -202,7 +231,7 @@
     for(let c=0;c<l;c++)for(let j=0;j<s;j++){
       const test=data.cases[c],u=test.uncertainties[j],t0=now();
       if(!u)throw Error('Missing uncertainty for '+data.sensors[j]+' in '+test.name+'.');
-      const key=JSON.stringify(u);
+      const key=u.width!==undefined?'width:'+u.width:'components:'+intervalKey(u.components,options.method);
       let bound=cache.get(key);
       if(!bound){
         if(u.width!==undefined){
@@ -234,6 +263,6 @@
       settings:{...options,sidakCount:sidak,tailProbability:p,budget:requested},
       timing:{uncertaintySeconds:uncMs/1000,preparationSeconds:(prepared-start-uncMs)/1000,rankingSeconds:(end-prepared)/1000,analysisSeconds:(end-start)/1000}};
   }
-  const api={entropy,tail,interval,bins,refine,combineCaseLabels,rank,analyse,generator,inverseNormal};
+  const api={entropy,tail,interval,intervalKey,binIndex,bins,refine,combineCaseLabels,rank,analyse,generator,inverseNormal};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.SensorPlacementEngine=api;
 })(globalThis);
