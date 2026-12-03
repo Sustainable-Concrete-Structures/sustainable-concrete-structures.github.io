@@ -9,9 +9,7 @@ member_groups:
   - title: Current Members
     members:
       - name: Numa Bertola
-        photo: "https://www.uni.lu/en/person-image/NTAwNzM1MDJfX051bWEgSm95IEJFUlRPTEE=--2048x2048"
-        photo_position: "50% 20%"
-        photo_source: https://www.uni.lu/fstm-en/research-groups/sustainable-concrete-structures/people/
+        photo: "/assets/people/numa-bertola.jpg"
         role: Assistant Professor and Group Head
         bio: >-
           Numa leads the Sustainable Concrete Structures Laboratory at the University of Luxembourg.
@@ -22,8 +20,7 @@ member_groups:
         github: NumaBertola
         orcid: 0000-0002-4151-3123
       - name: Marco Rampini
-        photo: "https://www.dica.polimi.it/assets/dottorandi/10305109_1790588793.jpg"
-        photo_source: https://www.dica.polimi.it/en/dottorato/phd-graduates/
+        photo: "/assets/people/marco-rampini.jpg"
         role: Postdoctoral Researcher
         bio: >-
           Marco works on BriCE, which uses colour-changing coatings to detect and track cracks in concrete.
@@ -31,9 +28,7 @@ member_groups:
         profile_url: /projects/brice/
         profile_label: BriCE project
       - name: Francesco Fabbricatore
-        photo: "https://www.uni.lu/en/person-image/NTAwODUwNDdfX0ZyYW5jZXNjbyBGQUJCUklDQVRPUkU=--2048x2048"
-        photo_position: "50% 10%"
-        photo_source: https://www.uni.lu/fstm-en/research-groups/sustainable-concrete-structures/people/
+        photo: "/assets/people/francesco-fabbricatore.jpg"
         role: Doctoral Researcher
         bio: >-
           Francesco develops methods to assess prestressed concrete bridges using distributed fibre-optic sensing and static load tests.
@@ -42,12 +37,14 @@ member_groups:
         profile_label: Publications
         orcid: 0009-0003-2198-6868
       - name: Raphael Saraiva
+        photo: "/assets/people/raphael-saraiva.png"
         role: Doctoral Researcher
         bio: >-
           Raphael contributes to BRIDGEN, a collaboration with Université Laval that combines structural monitoring and strengthening to extend the service life of existing concrete bridges.
         profile_url: /projects/bridgen/
         profile_label: BRIDGEN project
       - name: Jacques Aoustin
+        photo: "/assets/people/jacques-aoustin.png"
         role: Doctoral Researcher
         bio: >-
           Jacques has a background in concrete recycling and mineral carbonation.
@@ -64,8 +61,7 @@ member_groups:
   - title: Past Members
     members:
       - name: Perla El Boueiz
-        photo: "https://events.luxinnovation.lu/images/event/745990e0-6470-f111-ac9a-000d3aac2300/entity/person/91ea7f8f-7c70-f111-ac9b-6045bd954d86/photo/perla-el-boueiz.webp?mw=160&stamp=2026-06-25T11%3A00%3A48.51"
-        photo_source: https://events.luxinnovation.lu/e/european-funding-opportunities-for-the-constructio/speaker/91ea7f8f-7c70-f111-ac9b-6045bd954d86/perla-el-boueiz
+        photo: "/assets/people/perla-el-boueiz.jpg"
         role: Research Assistant
         bio: >-
           Perla contributed to BriCE and co-authored a study on using colour-changing coatings to detect and track cracks in concrete.

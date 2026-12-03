@@ -8,12 +8,11 @@ case_summary: "Choosing sensor types and locations for static truck loading and 
 case_groups: ["Monitoring"]
 case_papers: ["multi-type-sensors","static-dynamic-testing","validate-sensor-placement"]
 case_external: [["Cao, Koh and Smith (2019) — Enhancing static-load-test identification of bridges using dynamic data","https://doi.org/10.1016/j.engstruct.2019.02.041"]]
-case_image: "/assets/cases/singapore-flyover-load-test.png"
-case_full_image: "/assets/cases/singapore-flyover-night.jpg"
+case_image: "/assets/cases/singapore-load-test.jpg"
+case_full_image: "/assets/cases/singapore-load-test.jpg"
 show_photo_on_papers: true
-case_alt: "Two trucks on the Singapore flyover during the nighttime load test."
-case_credit: "Photograph supplied by Numa Bertola · Full view in Table I, Bertola et al. (2020)"
-case_source: "https://doi.org/10.1109/JSEN.2020.2969470"
+case_alt: "Trucks on the Singapore flyover during a nighttime load test."
+case_credit: "Photograph supplied by Numa Bertola"
 installation_image: "/assets/cases/singapore.webp"
 installation_alt: "Installing sensors beneath the girders of the Singapore flyover."
 installation_credit: "Cyber Civil Infrastructure, Singapore-ETH Centre · field photograph"

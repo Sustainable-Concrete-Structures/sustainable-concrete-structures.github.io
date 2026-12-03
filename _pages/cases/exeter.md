@@ -7,11 +7,9 @@ case_order: 3
 case_summary: "Testing whether information about the hydraulic supports could change a reserve-capacity assessment."
 case_groups: ["Monitoring"]
 case_papers: ["load-test-value","multi-criteria-load-testing","sparse-measurement-outliers","validate-sensor-placement"]
-case_image: "/assets/cases/exeter.webp"
-case_alt: "Bridge elevation and night-time truck load test on the Exeter Bascule Bridge."
-case_credit: "Bertola, Proverbio and Smith · Fig. 8"
-case_source: "https://doi.org/10.3389/fbuil.2020.00065"
-case_license: "CC BY 4.0"
+case_image: "/assets/cases/exeter-load-test.jpg"
+case_alt: "Truck on the Exeter Bascule Bridge during nighttime loading."
+case_credit: "Photograph supplied by Numa Bertola"
 case_finding_figures: [["load-test-value","/assets/papers/load-test-value-fig13.webp"]]
 case_origin: "Earlier research"
 case_origin_detail: "2017 field testing and subsequent research at the Singapore-ETH Centre and EPFL, with University of Exeter support."
@@ -26,6 +24,10 @@ case_origin_detail: "2017 field testing and subsequent research at the Singapore
 ## Assessment
 
 Hydraulic jacks affect the stiffness of the 17.3 m bascule bridge when it is closed. A truck was positioned at five locations, and the team measured strain in the steelwork and vertical deflection. The analysis linked candidate sensor layouts to the serviceability and resistance decisions that the measurements might change.
+
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/exeter.webp" alt="Bridge elevation identifying the deck, bearing devices and hydraulic jacks, with a photograph of the nighttime load test." source="https://doi.org/10.3389/fbuil.2020.00065" credit="Bertola, Proverbio and Smith · Fig. 8" license="CC BY 4.0" %}
+</div>
 
 ### Sensing system
 
