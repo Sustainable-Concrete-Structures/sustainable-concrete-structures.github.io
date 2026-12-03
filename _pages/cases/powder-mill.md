@@ -3,6 +3,7 @@ layout: page
 title: "Powder Mill Bridge"
 description: "Barre, Massachusetts, United States · 2011 (campaign); 2021 (study) · Steel–concrete highway bridge"
 permalink: /case-studies/powder-mill/
+case_result_year: 2021
 case_order: 8
 case_summary: "Choosing sensor locations when more than one structural model is plausible."
 case_groups: ["Monitoring"]

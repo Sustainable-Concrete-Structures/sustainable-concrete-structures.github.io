@@ -3,6 +3,7 @@ layout: page
 title: "Fruttli Bridge"
 description: "Rigi, Switzerland · 2020 (construction); 2021–2023 (studies) · Timber–UHPFRC composite road bridge"
 permalink: /case-studies/fruttli/
+case_result_year: 2023
 case_order: 28
 case_summary: "Using a UHPFRC deck to carry traffic loads and protect four timber girders."
 case_groups: ["UHPFRC new design"]

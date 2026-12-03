@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="title desc">
+<title id="title">Girarde Bridge · structural identification</title><desc id="desc">Conceptual bridge elevation showing three deflection targets and a hollow-section hypothesis, with published span and model counts.</desc>
+<rect width="800" height="480" rx="12" fill="#f5f7f7"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#254043}.heading{font-size:29px;font-weight:700}.label{font-size:23px;font-weight:600}.small{font-size:19px}.metric{font-size:36px;font-weight:700;fill:#176b63}.teal{fill:#176b63}.line{stroke:#176b63;stroke-width:3;fill:none}.concrete{fill:#bdc9ca;stroke:#536c70;stroke-width:2}.outline{stroke:#536c70;stroke-width:2;fill:none}.note{font-size:18px;fill:#52686b}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#176b63"/></marker><pattern id="soil" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M-4 4l12 12M4 -4l12 12M12 -4l8 8" stroke="#a2b3b4" stroke-width="1"/></pattern></defs>
+<text x="28" y="48" class="heading">Girarde Bridge · structural identification</text><line x1="28" y1="65" x2="772" y2="65" stroke="#c4d1d1" stroke-width="2"/>
+
+<text x="44" y="111" class="label">Load testing and vibration</text>
+<path d="M80 244h430v30H80z" class="concrete"/><path d="M80 274H130V320H65V306L80 291ZM460 274h50l15 32v14h-65z" fill="#738a8d"/>
+<path d="M218 210h81l20 16v18H194v-22h24z" fill="#176b63"/><rect x="195" y="197" width="69" height="32" rx="4" fill="#176b63"/><circle cx="212" cy="244" r="11" fill="#405a5d"/><circle cx="294" cy="244" r="11" fill="#405a5d"/>
+<g fill="#176b63"><circle cx="187.5" cy="274" r="6"/><circle cx="295" cy="274" r="6"/><circle cx="402.5" cy="274" r="6"/></g>
+<path d="M187.5 282v33M295 282v33M402.5 282v33" class="line" stroke-dasharray="5 5"/>
+<text x="80" y="346" class="small">Three deflection targets</text>
+<path d="M80 374h430" class="line" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="295" y="406" text-anchor="middle" class="label">16.5 m span</text>
+<rect x="555" y="91" width="214" height="327" rx="10" fill="#e6eeed"/>
+<text x="573" y="123" class="label">Hollow section</text>
+<rect x="578" y="150" width="168" height="56" rx="4" class="concrete"/>
+<g fill="#f5f7f7" stroke="#536c70" stroke-width="2"><ellipse cx="606" cy="178" rx="17" ry="18"/><ellipse cx="662" cy="178" rx="17" ry="18"/><ellipse cx="718" cy="178" rx="17" ry="18"/></g>
+<text x="573" y="255" class="metric">360 → 12</text><text x="573" y="281" class="small">candidate models</text>
+<text x="573" y="338" class="metric">7.44 Hz</text><text x="573" y="364" class="small">measured frequency</text>
+<text x="28" y="454" class="note">Explanatory schematic · not a measured drawing</text>
+</svg>

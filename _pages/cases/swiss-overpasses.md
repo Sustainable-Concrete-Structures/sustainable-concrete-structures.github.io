@@ -3,6 +3,7 @@ layout: page
 title: "Swiss motorway overpasses"
 description: "Swiss national motorway network · 2020 and 2024 (works); 2026 (study) · Prestressed concrete motorway overpasses"
 permalink: /case-studies/swiss-overpasses/
+case_result_year: 2026
 case_order: 23
 case_summary: "Comparing a completed strengthening intervention with a separate, comparable replacement."
 case_groups: ["UHPFRC strengthening"]

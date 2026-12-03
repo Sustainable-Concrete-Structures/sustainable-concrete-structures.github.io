@@ -3,6 +3,7 @@ layout: page
 title: "Ferpècle Bridge"
 description: "Les Haudères, Valais, Switzerland · 2023–2025 (campaigns) · Prestressed concrete girder bridge"
 permalink: /case-studies/ferpecle/
+case_result_year: 2026
 case_order: 1
 case_summary: "Using load tests to check how a 1958 prestressed bridge carries traffic after its deck was widened and its supports restrained."
 case_groups: ["Monitoring","UHPFRC strengthening"]
@@ -46,7 +47,7 @@ The campaigns in 2023, 2024 and 2025 used repeat static truck tests, with varied
 The DFOS strain profiles informed the load share between girders and were compared with simply supported and fixed-ended beam predictions. With the inferred load share and restraint, the team integrated Euler–Bernoulli curvature to predict spanwise deflection and checked the result against the LVDTs. Local strain peaks were analysed separately as possible opening or closing cracks; the independent drone imagery provides a qualitative comparison, not a reported complete detection benchmark.
 
 <div class="case-method-figures" markdown="0">
-{% include case_figure.html image="/assets/cases/details/ferpecle-fem.jpg" alt="Finite-element model of the widened bridge and its restrained ends. The colour plot shows the computed deformation pattern." source="https://sites.google.com/view/numabertola/consultancy#:~:text=Ferp%C3%A8cle%20Bridge" credit="Ferpècle design study · Numa Bertola" %}
+{% include case_figure.html image="/assets/cases/details/ferpecle-fem-original.png" alt="Finite-element model of the widened bridge and its restrained ends. The colour plot shows the computed deformation pattern." credit="Original finite-element visualization supplied by Numa Bertola" original=true %}
 </div>
 
 ## Key findings

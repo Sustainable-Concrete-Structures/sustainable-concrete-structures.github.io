@@ -3,6 +3,7 @@ layout: page
 title: "Exeter Bascule Bridge"
 description: "Exeter, United Kingdom · 2017 (campaign) · Movable bascule bridge"
 permalink: /case-studies/exeter/
+case_result_year: 2020
 case_order: 3
 case_summary: "Testing whether information about the hydraulic supports could change a reserve-capacity assessment."
 case_groups: ["Monitoring"]

@@ -3,6 +3,7 @@ layout: page
 title: "Floors made with reclaimed concrete slabs"
 description: "Switzerland (design scenarios) · 2024 (study) · Parametric reclaimed-concrete building floors"
 permalink: /case-studies/cut-slab-floors/
+case_result_year: 2024
 case_order: 16
 case_summary: "Comparing the carbon cost of different ways to reuse pieces cut from a concrete floor."
 case_groups: ["Reuse"]

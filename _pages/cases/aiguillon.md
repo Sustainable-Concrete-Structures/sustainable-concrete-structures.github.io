@@ -3,6 +3,7 @@ layout: page
 title: "Aiguillon Railway Bridge"
 description: "Aiguillon, Switzerland · 2021 (construction) · Precast UHPFRC railway bridge"
 permalink: /case-studies/aiguillon/
+case_result_year: 2022
 case_order: 5
 case_summary: "Testing the cast joint between two precast UHPFRC elements before installing a railway bridge during a short closure."
 case_groups: ["UHPFRC new design"]

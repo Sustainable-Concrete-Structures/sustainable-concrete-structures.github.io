@@ -3,13 +3,15 @@ layout: page
 title: "Girarde Bridge"
 description: "Near Lausanne, Switzerland · 2020 (campaign); 2024 (online paper) · Existing concrete slab bridge"
 permalink: /case-studies/girarde/
+case_result_year: 2024
+case_original: true
 case_order: 9
 case_summary: "Examining a 1963 concrete slab bridge whose structural drawings were missing."
 case_groups: ["Monitoring"]
 case_papers: ["data-informed-examination"]
-case_image: "/assets/cases/girarde.webp"
-case_alt: "A side view of the Girarde Bridge, examined when its original structural drawings were unavailable."
-case_credit: "Fig. 8A in Bertola, Schiltz and Brühwiler (2026)"
+case_image: "/assets/cases/illustrations/girarde.svg"
+case_alt: "Girarde Bridge: symbolic load-test elevation, hollow-section hypothesis and model-selection results."
+case_credit: "Original explanatory schematic based on Bertola, Schiltz and Brühwiler (2024 online; 2026 issue)."
 case_source: "https://doi.org/10.1080/15732479.2024.2337088"
 case_finding_figures: [["data-informed-examination","/assets/papers/data-informed-examination-fig13.webp"]]
 case_origin: "Earlier research"
@@ -20,7 +22,7 @@ case_origin_detail: "The case study originated in earlier EPFL work by Numa Bert
 
 {% include case_context.html %}
 
-{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
+{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license original=page.case_original %}
 
 ## Assessment
 

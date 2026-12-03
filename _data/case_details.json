@@ -1,7 +1,6 @@
 {
   "ferpecle": {
     "year": "2023–2025 (campaigns)",
-    "date_order": 2025,
     "place": "Les Haudères, Valais, Switzerland",
     "location": "switzerland",
     "type": "Prestressed concrete girder bridge",
@@ -37,7 +36,6 @@
   },
   "swiss-overpasses": {
     "year": "2020 and 2024 (works); 2026 (study)",
-    "date_order": 2026,
     "place": "Swiss national motorway network",
     "location": "switzerland",
     "type": "Prestressed concrete motorway overpasses",
@@ -61,7 +59,6 @@
   },
   "flore": {
     "year": "2025 (study)",
-    "date_order": 2025,
     "place": "Fribourg, Switzerland (prototype)",
     "location": "switzerland",
     "type": "Full-scale reclaimed-concrete and steel floor",
@@ -84,7 +81,6 @@
   },
   "uhpfrc-curing": {
     "year": "2025 (study)",
-    "date_order": 2025,
     "place": "EPFL, Lausanne, Switzerland",
     "location": "switzerland",
     "type": "Instrumented UHPFRC laboratory T-beam",
@@ -92,11 +88,10 @@
     "provenance": "EPFL laboratory collaboration · published 2025",
     "role": "Co-conceived the study and contributed to sensing methodology, experimental investigation, analysis and interpretation.",
     "limitation": "One beam and one mix under laboratory curing conditions; wave-derived dynamic modulus depends on the assumed density and Poisson’s ratio and is not a direct static-modulus measurement.",
-    "image_policy": "link"
+    "image_policy": "display"
   },
   "cut-slab-floors": {
     "year": "2024 (study)",
-    "date_order": 2024,
     "place": "Switzerland (design scenarios)",
     "location": "switzerland",
     "type": "Parametric reclaimed-concrete building floors",
@@ -115,7 +110,6 @@
   },
   "girarde": {
     "year": "2020 (campaign); 2024 (online paper)",
-    "date_order": 2020,
     "place": "Near Lausanne, Switzerland",
     "location": "switzerland",
     "type": "Existing concrete slab bridge",
@@ -123,7 +117,7 @@
     "provenance": "Earlier EPFL research collaboration",
     "role": "Co-authored and contributed to the data-informed examination framework and interpretation of the bridge investigation with Philippe Schiltz and Eugen Brühwiler.",
     "limitation": "One bridge with missing drawings; identified configurations depend on the chosen model classes and uncertainty bounds. Ground-penetrating radar provided a separate cross-section check.",
-    "image_policy": "link",
+    "image_policy": "display",
     "resources": [
       [
         "View published sensor-placement results",
@@ -149,7 +143,6 @@
   },
   "exeter": {
     "year": "2017 (campaign)",
-    "date_order": 2017,
     "place": "Exeter, United Kingdom",
     "location": "united-kingdom",
     "type": "Movable bascule bridge",
@@ -179,7 +172,6 @@
   },
   "singapore": {
     "year": "2016 (campaign)",
-    "date_order": 2016,
     "place": "Singapore",
     "location": "singapore",
     "type": "Prestressed concrete flyover",
@@ -213,7 +205,6 @@
   },
   "rockingham": {
     "year": "2014 (campaign)",
-    "date_order": 2014,
     "place": "Near Perth, Western Australia",
     "location": "australia",
     "type": "Prestressed concrete bridge over railway",
@@ -247,7 +238,6 @@
   },
   "powder-mill": {
     "year": "2011 (campaign); 2021 (study)",
-    "date_order": 2011,
     "place": "Barre, Massachusetts, United States",
     "location": "united-states",
     "type": "Steel–concrete highway bridge",
@@ -270,7 +260,6 @@
   },
   "cret-de-lanneau": {
     "year": "2016–2019 (campaigns)",
-    "date_order": 2019,
     "place": "Neuchâtel, Switzerland",
     "location": "switzerland",
     "type": "Steel–concrete composite viaduct",
@@ -305,7 +294,6 @@
   },
   "bukit-panjang": {
     "year": "2021–2023 (studies)",
-    "date_order": 2023,
     "place": "Bukit Panjang, Singapore",
     "location": "singapore",
     "type": "10 m excavation retaining walls",
@@ -313,7 +301,7 @@
     "provenance": "Earlier Singapore-ETH Centre / EPFL geotechnical collaboration",
     "role": "Co-authored the geotechnical measurement-selection research and contributed to the data-selection and model-identification methodology; the construction monitoring came from the project’s field team.",
     "limitation": "One excavation with four construction stages; 528 is the candidate set in the 2023 paper, not the total number of raw spreadsheet readings. Results depend on outlier treatment, model assumptions and chosen uncertainty bounds.",
-    "image_policy": "link",
+    "image_policy": "display",
     "resources": [
       [
         "View published sensor-placement results",
@@ -327,7 +315,6 @@
   },
   "alpine-pass": {
     "year": "2020 (reinspection); 2021 (online paper)",
-    "date_order": 2020,
     "place": "Swiss Alps, Switzerland (road anonymised)",
     "location": "switzerland",
     "type": "Portfolio of 60 road bridges",
@@ -335,11 +322,10 @@
     "provenance": "Earlier EPFL risk-based inspection research",
     "role": "Co-authored and developed the risk-based condition-assessment methodology with Eugen Brühwiler, including analysis of the inspection portfolio.",
     "limitation": "One 40 km road portfolio and four detailed reinspections; risk classes are qualitative and do not substitute for quantitative safety verification.",
-    "image_policy": "link"
+    "image_policy": "display"
   },
   "rail-pad": {
     "year": "2019 (online study)",
-    "date_order": 2019,
     "place": "Train depot, Singapore",
     "location": "singapore",
     "type": "Instrumented ballasted railway track",
@@ -347,7 +333,7 @@
     "provenance": "Earlier collaborative railway research led by Wen-Jun Cao",
     "role": "Co-authored the time-series data interpretation study and contributed to its measurement-selection approach; the train-track experiment was collaborative work.",
     "limitation": "One controlled train passage and a specific wheel/track model; the surviving interval depends on force-measurement and model uncertainties.",
-    "image_policy": "link",
+    "image_policy": "display",
     "resources": [
       [
         "Sensor-placement code and example templates",
@@ -357,7 +343,6 @@
   },
   "aiguillon": {
     "year": "2021 (construction)",
-    "date_order": 2021,
     "place": "Aiguillon, Switzerland",
     "location": "switzerland",
     "type": "Precast UHPFRC railway bridge",
@@ -369,7 +354,6 @@
   },
   "chaumeny": {
     "year": "2021 (construction)",
-    "date_order": 2021,
     "place": "Montreux, Switzerland",
     "location": "switzerland",
     "type": "Post-tensioned UHPFRC pedestrian bridge",
@@ -377,11 +361,10 @@
     "provenance": "Earlier engineering and design collaboration",
     "role": "Analysed the pier and checked the structural design and installation stages, as described in the project record.",
     "limitation": "One bespoke bridge and construction sequence; the reported costs and serviceability checks are project-specific, not a general comparative LCA.",
-    "image_policy": "link"
+    "image_policy": "display"
   },
   "galexis": {
     "year": "2021 (construction)",
-    "date_order": 2021,
     "place": "Ecublens, Vaud, Switzerland",
     "location": "switzerland",
     "type": "Existing reinforced-concrete industrial flat slab",
@@ -389,11 +372,10 @@
     "provenance": "Earlier engineering application",
     "role": "Contributed to the structural intervention design; the contractor Groupe Grisoni reports the construction works.",
     "limitation": "A specific slab and punching-shear design; the reported 3,000 m² and 14-day programme are contractor-reported project values, not an experimentally validated general productivity rate.",
-    "image_policy": "link"
+    "image_policy": "display"
   },
   "fruttli": {
     "year": "2020 (construction); 2021–2023 (studies)",
-    "date_order": 2020,
     "place": "Rigi, Switzerland",
     "location": "switzerland",
     "type": "Timber–UHPFRC composite road bridge",
@@ -411,7 +393,6 @@
   },
   "reused-truss": {
     "year": "2021 (study)",
-    "date_order": 2021,
     "place": "Numerical design study (no field site)",
     "location": "design-study",
     "type": "Pratt steel roof truss",

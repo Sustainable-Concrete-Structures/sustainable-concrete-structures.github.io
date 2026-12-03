@@ -66,9 +66,11 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
   {% for section in sections %}
     <section id="{{ section }}" class="lab-case-group" aria-labelledby="heading-{{ section }}" data-case-group="{{ section }}">
       {% if section == 'featured' %}<h2 id="heading-{{ section }}">Featured research</h2><p>Current and recent research on bridge assessment, regeneration and structural reuse, including collaborative work.</p>
-      {% else %}<h2 id="heading-{{ section }}">Earlier collaborations and engineering applications</h2><p>Research conducted with colleagues at EPFL, the Singapore-ETH Centre and other institutions, as well as documented engineering projects.</p>{% endif %}
+      {% else %}<h2 id="heading-{{ section }}">Earlier collaborations and engineering applications</h2><p>Research conducted with colleagues at EPFL, the Singapore-ETH Centre and other institutions, as well as documented engineering projects. Ordered by the latest published study results (newest first), not by the field campaign date.</p>{% endif %}
       <div class="lab-case-grid">
-      {% for item in cases %}
+      {% assign section_cases = cases %}
+      {% if section == 'other' %}{% assign section_cases = cases | sort: 'case_result_year' | reverse %}{% endif %}
+      {% for item in section_cases %}
         {% assign slug = item.permalink | split: '/' | last %}
         {% assign details = site.data.case_details[slug] %}
         {% assign render_section = 'other' %}
@@ -82,13 +84,13 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
           {% assign count = item.case_papers.size | plus: item.case_external.size %}
           {% assign first_paper = site.data.lab_research.papers | where: 'slug', item.case_papers.first | first %}
           {% assign first_external = item.case_external | first %}
-          <article class="lab-case-card" data-case-id="{{ slug | escape }}" data-case-topics="{{ topics | escape }}" data-case-methods="{{ method_ids | escape }}" data-case-location="{{ details.location | escape }}" data-case-keywords="{{ record.keywords | escape }}">
+          <article class="lab-case-card" data-case-id="{{ slug | escape }}" data-result-year="{{ item.case_result_year }}" data-case-topics="{{ topics | escape }}" data-case-methods="{{ method_ids | escape }}" data-case-location="{{ details.location | escape }}" data-case-keywords="{{ record.keywords | escape }}">
             <a href="{{ card_url }}">
-              {% if details.image_policy == 'display' %}<img src="{{ thumbnail | escape }}" alt="" loading="lazy">
+              {% if details.image_policy == 'display' %}<img src="{{ thumbnail | escape }}" alt="{{ item.case_alt | escape }}" loading="lazy">
               {% else %}<div class="lab-case-placeholder"><span>{{ details.type | escape }}</span></div>{% endif %}
               <h3>{{ item.title | escape }}</h3>
             </a>
-            <small class="lab-case-meta"><span>{{ details.year | escape }}</span><span>{{ details.place | escape }}</span><span>{{ details.type | escape }}</span></small>
+            <small class="lab-case-meta"><span>{% if item.case_result_kind == "project" %}Project results{% else %}Study results{% endif %}: {{ item.case_result_year }}</span><span>{{ details.place | escape }}</span><span>{{ details.type | escape }}</span></small>
             <p class="lab-case-result">{{ details.headline | escape }}</p>
             <small>{{ details.provenance | escape }}</small>
             <ul class="lab-case-areas" aria-label="Research areas">{% for topic in item.case_groups %}<li><a href="{{ '/case-studies/' | relative_url }}?topic={{ topic | slugify }}">{{ topic | escape }}</a></li>{% endfor %}</ul>
