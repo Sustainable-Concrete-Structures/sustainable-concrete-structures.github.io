@@ -125,30 +125,11 @@ dt{font-size:.9rem}dd{margin:.1rem 0 0;font-size:1.35rem;font-weight:700}
 <p>This companion calculator illustrates the decision stage of a load-testing assessment. The supplied likelihoods and costs represent the user’s assumptions about a particular test and bridge. The published framework also evaluates reserve capacity and alternative test arrangements. <a href="/papers/load-test-value/">Load-testing study and findings</a> · <a href="https://doi.org/10.3389/fbuil.2020.00065">Bertola et al. (2020)</a></p>
 </details></section>
 </main>
+<script src="monitoring-decision-core.js?v=1"></script>
 <script src="monitoring-cost-sensitivity.js"></script>
 <script>
 'use strict';
-function evaluateDecision(prior, flagBad, flagGood, actionCosts, testCost) {
-  function scenario(label, badMass, goodMass) {
-    const probability = badMass + goodMass;
-    if (probability === 0) return {label, probability};
-    const posterior = badMass / probability;
-    const expected = actionCosts.map(([goodCost, badCost]) => (goodCost * goodMass + badCost * badMass) / probability);
-    const minimum = Math.min(...expected);
-    const tolerance = 8 * Number.EPSILON * Math.max(1, ...expected);
-    const actions = ['Retain as is', 'Strengthen'].filter((_, index) => expected[index] <= minimum + tolerance);
-    return {label, probability, posterior, expected, minimum, action: actions.length === 2 ? 'Either action' : actions[0]};
-  }
-  const base = scenario('Before testing', prior, 1 - prior);
-  const results = [
-    scenario('Flagged', prior * flagBad, (1 - prior) * flagGood),
-    scenario('Clear', prior * (1 - flagBad), (1 - prior) * (1 - flagGood))
-  ];
-  const after = results.reduce((cost, result) => cost + result.probability * (result.minimum ?? 0), 0);
-  const reduction = base.minimum - after;
-  const gross = reduction <= 8 * Number.EPSILON * Math.max(1, base.minimum) ? 0 : reduction;
-  return {base, results, after, gross, total: after + testCost, net: gross - testCost};
-}
+const {evaluateDecision}=MonitoringDecisionCore;
 const byId = id => document.getElementById(id);
 const form = byId('assumptions');
 let imported = null;
@@ -281,6 +262,7 @@ function appendRow(table, cells) {
 }
 function render() {
   comparisonExport = null;
+  byId('layout-export').disabled=true;
   const compare = byId('compare').checked;
   const nameA = imported ? 'Layout A' : compare ? 'Plan A' : 'Monitoring plan';
   const nameB = imported ? 'Layout B' : 'Plan B';
@@ -290,8 +272,9 @@ function render() {
   byId('error').textContent = invalid ? (invalid.getAttribute('aria-label') || invalid.labels[0].textContent) + ' — ' + invalid.validationMessage : '';
   if (invalid) return;
   const value = id => byId(id).valueAsNumber;
-  const money = x => new Intl.NumberFormat('en', {style:'currency', currency:byId('currency').value, maximumFractionDigits:2, minimumFractionDigits:0}).format(x);
-  const percent = x => new Intl.NumberFormat('en', {style:'percent', maximumFractionDigits:2}).format(x);
+  const currencyFormat=new Intl.NumberFormat('en',{style:'currency',currency:byId('currency').value,maximumFractionDigits:2,minimumFractionDigits:0});
+  const percentFormat=new Intl.NumberFormat('en',{style:'percent',maximumFractionDigits:2});
+  const money=x=>currencyFormat.format(x),percent=x=>percentFormat.format(x);
   const costs = [[value('retainGood'), value('retainBad')], [value('strengthenGood'), value('strengthenBad')]];
   const price = suffix => value('testCost' + suffix) + (imported?.layouts[suffix ? 1 : 0].installationCost ?? 0);
   const calculate = suffix => evaluateDecision(value('prior') / 100, value('signalBad' + suffix) / 100, value('signalGood' + suffix) / 100, costs, price(suffix));
@@ -313,8 +296,11 @@ function render() {
       {name:nameA, price:price(''), ...model},
       {name:nameB, price:price('B'), ...second}
     ];
-    if (imported) comparisonExport = {alternatives, costs, currency:imported.currency, prior:value('prior')/100,
-      rates:['','B'].map(s=>[value('signalBad'+s)/100,value('signalGood'+s)/100])};
+    if(imported){
+      comparisonExport={alternatives,costs,currency:imported.currency,prior:value('prior')/100,
+        rates:['','B'].map(s=>[value('signalBad'+s)/100,value('signalGood'+s)/100])};
+      byId('layout-export').disabled=false;
+    }
     const planRows = byId('plan-rows');
     planRows.replaceChildren();
     for (const plan of alternatives) {
