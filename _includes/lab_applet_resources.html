@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Code &amp; Papers · {{ page.record.title | escape }}</title>
 <link rel="stylesheet" href="{{ '/assets/tools/sensor-placement/style.css' | relative_url }}?v=field-2">
-<link rel="stylesheet" href="{{ '/assets/tools/sensor-placement/resources.css' | relative_url }}?v=1">
+<link rel="stylesheet" href="{{ '/assets/tools/sensor-placement/resources.css' | relative_url }}?v=2">
 <link rel="stylesheet" href="{{ '/assets/tools/applet-tabs.css' | relative_url }}?v=1">
 </head>
 <body>
@@ -54,9 +54,9 @@
   </div>
 </section>
 <section class="panel" aria-labelledby="paper-title"><div class="kicker">02 / SCIENTIFIC FOUNDATIONS</div><h2 id="paper-title">Research paper</h2>
-  <article class="paper-row"><span class="paper-year">{{ paper.year }}</span><div><h3>{{ paper.title | escape }}</h3><p class="paper-citation">{{ paper.authors | escape }} · <i>{{ paper.venue | escape }}</i></p><p><a href="./">Study page</a>{% if paper.pdf %} · <a href="{{ paper.pdf | escape }}">Open PDF ↗</a>{% endif %}</p></div><a class="resource-action" href="https://doi.org/{{ paper.doi | escape }}">Read paper ↗</a></article>
+  <article class="paper-row"><span class="paper-year">{{ paper.year }}</span><div><h3>{{ paper.title | escape }}</h3><p class="paper-citation">{{ paper.authors | escape }} · <i>{{ paper.venue | escape }}</i></p><p><a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/">Study page</a>{% if paper.pdf %} · <a href="{{ paper.pdf | escape }}">Open PDF ↗</a>{% endif %}</p></div><a class="resource-action" href="https://doi.org/{{ paper.doi | escape }}">Read paper ↗</a></article>
 </section>
-<p><a href="applet.html">← Back to {% if paper.mode == 'findings' %}study findings{% else %}the interactive app{% endif %}</a></p>
+<p><a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/applet/">← Back to {% if paper.mode == 'findings' %}study findings{% else %}the interactive app{% endif %}</a></p>
 </main>
 </body>
 </html>

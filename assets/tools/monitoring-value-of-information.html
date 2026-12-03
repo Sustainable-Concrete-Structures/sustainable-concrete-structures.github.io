@@ -26,6 +26,7 @@ input[type=checkbox]{width:auto;margin-right:.4rem}fieldset{margin:.8rem 0 0;pad
 table{border-collapse:collapse;width:100%;text-align:left;margin:.4rem 0 .7rem}
 th,td{border-bottom:1px solid var(--line);padding:.55rem .55rem .55rem 0}
 thead th{font-size:.9rem;color:var(--muted)}.outcomes{min-width:43rem}
+@media(max-width:600px){.compare-table{table-layout:fixed}.compare-table th,.compare-table td{font-size:.78rem;padding:.45rem .16rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}}
 .metrics{margin:1rem 0}.metrics div{padding:.75rem;background:var(--pale);border-radius:.35rem}
 dt{font-size:.9rem}dd{margin:.1rem 0 0;font-size:1.35rem;font-weight:700}
 .help{color:var(--muted);font-size:.92rem}
@@ -104,7 +105,7 @@ dt{font-size:.9rem}dd{margin:.1rem 0 0;font-size:1.35rem;font-weight:700}
 <p id="error" role="alert"></p>
 <section id="result-panel" aria-labelledby="decision"><h2 id="decision">Decision value</h2>
 <p id="summary" role="status"></p>
-<div id="comparison" hidden><div class="scroll"><table><thead><tr><th scope="col">Alternative</th><th scope="col">Monitoring cost</th><th scope="col">Gross value / break-even cost</th><th scope="col">Net value</th><th scope="col">Expected total cost</th></tr></thead><tbody id="plan-rows"></tbody></table></div>
+<div id="comparison" hidden><div class="scroll" role="region" aria-label="Monitoring plan comparison" tabindex="0"><table class="compare-table"><thead><tr><th scope="col">Alternative</th><th scope="col">Monitoring cost</th><th scope="col">Gross value / break-even cost</th><th scope="col">Net value</th><th scope="col">Expected total cost</th></tr></thead><tbody id="plan-rows"></tbody></table></div>
 </div>
 <dl id="single-metrics" class="metrics"><div><dt>Expected cost without monitoring</dt><dd id="base"></dd></div>
 <div><dt>Expected cost with monitoring, including the test</dt><dd id="total"></dd></div>

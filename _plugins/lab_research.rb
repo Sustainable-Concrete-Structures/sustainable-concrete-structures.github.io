@@ -17,7 +17,9 @@ module Jekyll
     private
     def route(site, directory, filename, record, title, template, layout)
       page = PageWithoutAFile.new(site, site.source, directory, filename)
-      page.data.merge!("title" => title, "layout" => layout, "record" => record, "sitemap" => filename == "index.html")
+      # Keep stable directory URLs regardless of the global blog permalink setting.
+      permalink = filename == "index.html" ? "/#{directory}/" : "/#{directory}/#{File.basename(filename, '.html')}/"
+      page.data.merge!("title" => title, "layout" => layout, "record" => record, "permalink" => permalink, "sitemap" => filename == "index.html")
       page.content = "{% include #{template} %}"
       site.pages << page
     end

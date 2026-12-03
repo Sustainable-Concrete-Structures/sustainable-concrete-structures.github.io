@@ -67,7 +67,12 @@ const pages = [
     await metric(page,'#result-count',30,0);
   }],['people','/people/'],['contact','/reach-out/'],
   ['case-singapore','/case-studies/singapore/'],['case-ferpecle','/case-studies/ferpecle/'],
-  ['network-wrapper','/tools/uhpfrc-assessment/']
+  ['network-wrapper','/tools/uhpfrc-assessment/'],
+  ['paper-overview','/papers/static-dynamic-testing/'],
+  ['paper-findings','/papers/static-dynamic-testing/applet/'],
+  ['paper-resources','/papers/static-dynamic-testing/code-and-papers/'],
+  ['paper-interactive','/papers/flore-prototype/applet/'],
+  ['paper-interactive-resources','/papers/flore-prototype/code-and-papers/']
 ];
 const apps = [
   ['sensor-placement','/assets/tools/sensor-placement/',async page => {
@@ -98,7 +103,7 @@ const apps = [
   }],
   ['sensor-preview','/assets/tools/sensor-placement-preview.html',async page => {
     await chart(page,'#gain-curve svg');
-    await metric(page,'#installed',3,0);
+    assert.equal(await page.locator('#installed').innerText(),'2 / 3','stop at full discrimination rather than installing a redundant third sensor');
     await page.locator('#check-widths').click();
     await page.locator('#widths-results').waitFor({state:'visible'});
     assert.ok(await page.locator('#widths-rows tr').count() > 0);
@@ -145,9 +150,7 @@ async function main() {
   const server = http.createServer(serve);
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   const origin = 'http://127.0.0.1:' + server.address().port;
-  let browser;
-  try { browser = await chromium.launch({headless:true}); }
-  catch (error) { await new Promise(resolve=>server.close(resolve)); throw error; }
+  const browser = await chromium.launch({headless:true});
   const report = { pages:[], apps:[], sitemap:[], failures:[] };
   async function check(name, route, test, group) {
     const context = await browser.newContext({viewport:{width:1440,height:900}, acceptDownloads:true});
@@ -165,10 +168,18 @@ async function main() {
       await page.locator('h1').first().waitFor({state:'visible',timeout:45000});
       let result;
       if (test) result = await test(page);
-      await page.evaluate(()=>window.scrollTo(0,0));
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      // A fixed or wrapped navbar must not obscure a page heading.
+      entry.headerOverlap = await page.evaluate(()=>{
+        const header=document.querySelector('#navbar'); const h1=document.querySelector('h1');
+        if(!header||!h1) return 0;
+        const nav=header.getBoundingClientRect(), title=h1.getBoundingClientRect();
+        return Math.max(0,Math.min(nav.bottom,title.bottom)-Math.max(nav.top,title.top));
+      });
+      assert.ok(entry.headerOverlap<=1,'site navigation obscures the page heading');
       await page.screenshot({path:path.join(artifacts,name+'-desktop.png'),animations:'disabled',timeout:20000});
       if (result) {
-        await page.locator(result).evaluate(element=>element.scrollIntoView({block:'start'}));
+        await page.locator(result).evaluate(element=>element.scrollIntoView({block:'start',behavior:'instant'}));
         await page.screenshot({path:path.join(artifacts,name+'-results.png'),animations:'disabled',timeout:20000});
       }
       /* Audit rendered local links, ignoring external sites and same-page fragment
@@ -180,16 +191,21 @@ async function main() {
         catch { entry.brokenLinks.push(href.slice(origin.length)); }
       }
       await page.setViewportSize({width:390,height:844});
-      await page.evaluate(()=>window.scrollTo(0,0));
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.waitForTimeout(200);
       entry.mobileOverflow = await page.evaluate(()=>({
         viewport:document.documentElement.clientWidth,
         document:document.documentElement.scrollWidth,
         extra:Math.max(0,document.documentElement.scrollWidth-document.documentElement.clientWidth)
       }));
+      assert.ok(entry.mobileOverflow.extra<=1,'page must not scroll horizontally at 390 px');
+      if(name==='monitoring-voi'||name==='reuse-carbon'){
+        const table=name==='monitoring-voi'?'#comparison .compare-table':'.results-table';
+        assert.ok(await page.locator(table).evaluate(el=>el.scrollWidth<=el.parentElement.clientWidth+1),'comparison table should fit the mobile viewport');
+      }
       await page.screenshot({path:path.join(artifacts,name+'-mobile.png'),animations:'disabled',timeout:20000});
       if (result) {
-        await page.locator(result).evaluate(element=>element.scrollIntoView({block:'start'}));
+        await page.locator(result).evaluate(element=>element.scrollIntoView({block:'start',behavior:'instant'}));
         await page.screenshot({path:path.join(artifacts,name+'-mobile-results.png'),animations:'disabled',timeout:20000});
       }
       if (group === report.apps) {
@@ -223,6 +239,12 @@ async function main() {
       for (const url of locations) {
         if (!url.startsWith('https://sustainable-concrete-structures.github.io/')) continue;
         const found = !!localFile(url); report.sitemap.push({url,found});
+        if (new URL(url).pathname.startsWith('/papers/')) {
+          for (const segment of ['applet/','code-and-papers/']) {
+            const related=new URL(segment,url).href;
+            if (!localFile(related)) report.failures.push('Generated paper view missing: '+related);
+          }
+        }
         if (!found) report.failures.push('Sitemap route missing: '+url);
       }
       console.log('Sitemap local routes checked: '+report.sitemap.length);
