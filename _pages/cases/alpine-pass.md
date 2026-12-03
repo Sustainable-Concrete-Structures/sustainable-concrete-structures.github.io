@@ -4,14 +4,14 @@ title: "Swiss Alpine pass road"
 description: "Swiss Alps, Switzerland (road anonymised) · 2020 (reinspection); 2021 (online paper) · Portfolio of 60 road bridges"
 permalink: /case-studies/alpine-pass/
 case_result_year: 2021
-case_original: true
+case_existing_photo: true
 case_order: 13
 case_summary: "Reassessing inspection records for 60 bridges along a 40 km road."
 case_groups: ["Monitoring"]
 case_papers: ["visual-inspection-risk"]
-case_image: "/assets/cases/illustrations/alpine-pass.svg"
-case_alt: "Illustrative Alpine road portfolio and five-condition-by-three-consequence risk matrix; no actual locations or ratings are depicted."
-case_credit: "Original explanatory schematic based on Bertola and Brühwiler (2021 online; 2023 issue)."
+case_image: "/assets/cases/alpine-pass.webp"
+case_alt: "Bridge I, one of the bridges examined along the Swiss Alpine pass road."
+case_credit: "Fig. 4a in Bertola and Brühwiler (2023)"
 case_source: "https://doi.org/10.1080/15732479.2021.1959621"
 case_finding_figures: [["visual-inspection-risk","/assets/papers/visual-inspection-risk-fig8.webp"]]
 case_origin: "Earlier research"
@@ -22,7 +22,7 @@ case_origin_detail: "Earlier published research by Numa Bertola and Eugen Brühw
 
 {% include case_context.html %}
 
-{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license original=page.case_original %}
+{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license previously_displayed=page.case_existing_photo %}
 
 ## Assessment
 

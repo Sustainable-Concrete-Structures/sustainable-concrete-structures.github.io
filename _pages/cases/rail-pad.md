@@ -4,14 +4,14 @@ title: "Train-depot wheel-flat test"
 description: "Train depot, Singapore · 2019 (online study) · Instrumented ballasted railway track"
 permalink: /case-studies/rail-pad/
 case_result_year: 2019
-case_original: true
+case_existing_photo: true
 case_order: 12
 case_summary: "Estimating wheel-flat size from the force transmitted into the track."
 case_groups: ["Monitoring"]
 case_papers: ["wheel-flat-identification"]
-case_image: "/assets/cases/illustrations/rail-pad.svg"
-case_alt: "Conceptual plan of five sleepers and ten force-sensing rail pads, plus the inferred wheel-flat length."
-case_credit: "Original explanatory schematic based on Cao et al. (2019 online; 2023 issue)."
+case_image: "/assets/cases/rail-pad.webp"
+case_alt: "The test track at the Singapore depot and the force sensor installed beneath the rail."
+case_credit: "Fig. 8a–b in Cao et al. (2023)"
 case_source: "https://doi.org/10.1177/1475921719887117"
 case_finding_figures: [["wheel-flat-identification","/assets/papers/wheel-flat-identification-fig17.webp"]]
 case_origin: "Earlier research"
@@ -22,7 +22,7 @@ case_origin_detail: "Earlier collaborative railway-monitoring research led by We
 
 {% include case_context.html %}
 
-{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license original=page.case_original %}
+{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license previously_displayed=page.case_existing_photo %}
 
 ## Assessment
 

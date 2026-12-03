@@ -79,7 +79,8 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
           {% assign record = site.data.case_catalogue.cases[slug] %}
           {% assign method_ids = record.methods | join: ' ' %}
           {% assign topics = item.case_groups | join: '|' %}
-          {% assign thumbnail = item.case_image | relative_url %}
+          {% assign thumbnail = item.case_image %}
+          {% unless thumbnail contains '://' %}{% assign thumbnail = thumbnail | relative_url %}{% endunless %}
           {% assign card_url = item.url | relative_url %}
           {% assign count = item.case_papers.size | plus: item.case_external.size %}
           {% assign first_paper = site.data.lab_research.papers | where: 'slug', item.case_papers.first | first %}
