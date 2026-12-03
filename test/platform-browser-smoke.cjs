@@ -171,8 +171,8 @@ const apps = [
     assert.match(summary,/7\.72/); assert.match(summary,/14\.86/);
     await chart(page,'.recharts-surface');
     await page.getByRole('button',{name:'Parameters',exact:true}).click();
-    await page.getByLabel('Use Swiss motorway network defaults').uncheck();
-    await page.getByLabel('Total bridges in network').fill('10');
+    await page.getByRole('checkbox',{name:'Use Swiss motorway network defaults',exact:true}).uncheck();
+    await page.getByRole('spinbutton',{name:'Total bridges in network',exact:true}).fill('10');
     await page.getByRole('button',{name:'View results',exact:true}).click();
     const counts=await page.locator('.scenario-card').evaluateAll(cards=>cards.map(card=>card.querySelector('.metric-value').textContent));
     assert.deepEqual(counts.map(numeric),[10,8,2]);
