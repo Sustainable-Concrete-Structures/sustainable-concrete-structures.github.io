@@ -3,5 +3,5 @@
 {% assign full = src %}{% if include.full %}{% assign full = include.full | relative_url %}{% endif %}
 <figure style="margin:1rem 0 1.5rem">
   <a href="{{ full | escape }}"><img src="{{ src | escape }}" alt="{{ include.alt | escape }}" style="display:block;width:auto;max-width:100%;max-height:32rem;margin:auto" /></a>
-  <figcaption>{{ include.alt | escape }} <a href="{{ include.source | escape }}">{{ include.credit | escape }}</a>{% if include.license == "CC BY 4.0" %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% elsif include.license == "CC BY-NC-ND 4.0" %} · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>{% endif %}</figcaption>
+  <figcaption>{{ include.alt | escape }} {% if include.source %}<a href="{{ include.source | escape }}">{{ include.credit | escape }}</a>{% else %}{{ include.credit | escape }}{% endif %}{% if include.license == "CC BY 4.0" %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% elsif include.license == "CC BY-NC-ND 4.0" %} · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>{% endif %}</figcaption>
 </figure>

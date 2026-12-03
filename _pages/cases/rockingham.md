@@ -8,10 +8,9 @@ case_summary: "Checking a sensor-placement prediction against what the instrumen
 case_groups: ["Monitoring"]
 case_papers: ["validate-sensor-placement"]
 case_external: [["A comparison of greedy and global searches for measurement-system design in bridge load testing","https://sbenrc.com.au/wp-content/uploads/2021/11/A-comparison-of-greedy-and-global-serches-for-measurement-system-design-in-bridge-load-testing.pdf"]]
-case_image: "/assets/cases/details/rockingham-bridge-photo.jpg"
-case_alt: "Side view of the prestressed concrete Rockingham Bridge crossing the railway."
-case_credit: "Bertola’s EPFL doctoral thesis · Fig. 6.47"
-case_source: "https://doi.org/10.5075/epfl-thesis-8040"
+case_image: "/assets/cases/rockingham-load-test.jpg"
+case_alt: "Truck on Rockingham Bridge above the railway tracks."
+case_credit: "Photograph supplied by Numa Bertola"
 case_finding_figures: [["validate-sensor-placement","/assets/papers/validate-sensor-placement-fig6.webp"]]
 case_origin: "Earlier research · Colleague field data"
 case_origin_detail: "The 2014 field campaign was carried out by colleagues in Western Australia. Main Roads Western Australia provided the bridge case; Numa Bertola and Ian F. C. Smith used the data in earlier Singapore-ETH Centre and EPFL studies on measurement-system design."
