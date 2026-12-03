@@ -1,1 +1,1 @@
-importScripts("../sensor-placement/engine.js?v=audit-1","core.js?v=audit-1"),self.onmessage=s=>{try{const e=EDMFCore.analyse(s.data.data,s.data.options,s=>self.postMessage({progress:s}));self.postMessage({result:e})}catch(s){self.postMessage({error:s.message||String(s)})}};
+importScripts("../sensor-placement/engine.js?v=platform-review-1","core.js?v=platform-review-1"),self.onmessage=e=>{try{const s=EDMFCore.analyse(e.data.data,e.data.options,e=>self.postMessage({progress:e}));self.postMessage({result:s})}catch(e){self.postMessage({error:e.message||String(e)})}};

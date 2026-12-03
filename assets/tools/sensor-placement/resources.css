@@ -1,8 +1,8 @@
-/* Navigation and resources specific to the sensor-placement applet. */
-.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:.65rem}
-.resource-card{border:1px solid var(--line);border-radius:8px;padding:1.15rem;display:flex;flex-direction:column;background:var(--white)}
+/* Shared Code & Papers page cards and publication rows. */
+.resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:.65rem}
+.resource-card{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:8px;padding:1.15rem;display:flex;flex-direction:column;background:var(--white)}
 .resource-card p{color:var(--muted);margin:.35rem 0 1rem;flex:1}
-.resource-action{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;text-align:center;text-decoration:none;font-weight:680;border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:.55rem .9rem;white-space:nowrap}
+.resource-action{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;text-align:center;text-decoration:none;font-weight:680;border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:.55rem .9rem;box-sizing:border-box;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .resource-action:hover{border-color:var(--teal);background:var(--white)}
 .resource-links{margin:.9rem 0 0;padding-left:1.15rem;font-size:.9rem}
 .resource-links li{margin:.35rem 0}
@@ -10,6 +10,7 @@
 .paper-list{display:grid;gap:0}
 .paper-row{display:grid;grid-template-columns:4rem minmax(0,1fr) auto;align-items:start;gap:1rem;padding:1.15rem 0;border-top:1px solid var(--line)}
 .paper-row:last-child{padding-bottom:.2rem}
+.paper-row>div{min-width:0;overflow-wrap:anywhere}
 .paper-row h3{font-size:1.05rem;margin:0 0 .25rem}
 .paper-row p{margin:.2rem 0;font-size:.91rem}
 .paper-citation{color:var(--ink)}
