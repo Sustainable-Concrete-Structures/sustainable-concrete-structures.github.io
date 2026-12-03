@@ -16,8 +16,11 @@
 #decision-insufficient{min-height:4.25rem;margin:.25rem 0;width:min(100%,28rem)}
 #layout-decision input[type=number]{width:9rem}
 </style>
+<link rel="stylesheet" href="/assets/tools/applet-tabs.css?v=1">
 </head><body><main>
-<header><a href="/projects/measurement-system-design/">Measurement-system design research</a><h1>Sensor placement</h1><p>Use model predictions to choose sensor locations for a load test. Compare layouts, combine load cases and see which structural models a layout can distinguish.</p><p><a href="/assets/tools/sensor-placement/">Download Excel input templates and open the full hierarchical entropy analysis →</a></p></header>
+<header><a href="/projects/measurement-system-design/">Measurement-system design research</a><h1>Sensor placement</h1><p>Use model predictions to choose sensor locations for a load test. Compare layouts, combine load cases and see which structural models a layout can distinguish.</p><p><a href="/assets/tools/sensor-placement/">Download Excel input templates and open the full hierarchical entropy analysis →</a></p>
+<nav class="applet-tabs" aria-label="Applet sections"><a href="/assets/tools/sensor-placement-preview.html" aria-current="page">Interactive app</a><a href="/assets/tools/sensor-placement-preview-code-and-papers.html">Code &amp; Papers</a></nav>
+</header>
 <section aria-labelledby="input-title"><h2 id="input-title">Model predictions</h2>
 <div class="actions"><label for="example">Example</label><select id="example"><option value="multi">Two truck positions · synthetic</option><option value="single">One load test · synthetic</option></select><button id="restore">Load example</button><button id="template">Download example CSV</button></div>
 <div class="actions"><label for="file">Import CSV</label><input type="file" id="file" accept=".csv,text/csv" multiple></div>

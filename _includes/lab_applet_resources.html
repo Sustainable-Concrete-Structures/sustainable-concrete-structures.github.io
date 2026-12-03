@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code &amp; Papers · {{ page.record.title | escape }}</title>
+<link rel="stylesheet" href="{{ '/assets/tools/sensor-placement/style.css' | relative_url }}?v=field-2">
+<link rel="stylesheet" href="{{ '/assets/tools/sensor-placement/resources.css' | relative_url }}?v=1">
+<link rel="stylesheet" href="{{ '/assets/tools/applet-tabs.css' | relative_url }}?v=1">
+</head>
+<body>
+{% assign paper = page.record %}
+<nav class="navigation"><div class="wrap nav-inner"><a class="brand" href="{{ '/' | relative_url }}">Sustainable Concrete Structures <span>Laboratory</span></a><a href="{{ '/publications/' | relative_url }}">← Publications</a></div></nav>
+<main class="wrap">
+<header class="hero">
+  <div class="eyebrow">PUBLICATION · RESEARCH APPLET</div><h1>{{ paper.applet | escape }}</h1><p>{{ paper.title | escape }}</p>
+  <nav class="applet-tabs" aria-label="Applet sections"><a href="applet.html">Interactive app</a><a href="code-and-papers.html" aria-current="page">Code &amp; Papers</a></nav>
+</header>
+<section class="panel" aria-labelledby="source-title">
+  <div class="section-head"><div><div class="kicker">01 / IMPLEMENTATION</div><h2 id="source-title">Source code &amp; resources</h2></div></div>
+  <div class="resource-grid">
+    <article class="resource-card"><div class="kicker">WEBSITE IMPLEMENTATION</div><h3>Study applet source</h3>
+      {% if paper.mode == 'findings' %}<p>This view presents the published study findings and figures; it does not reproduce the paper's numerical algorithm.</p><a class="resource-action" href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/_includes/lab_study_findings.html">Study-view template ↗</a>
+      {% else %}<p>The interactive calculation is implemented in the shared lab applet template.</p><a class="resource-action" href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/_includes/lab_applet.html">Applet source ↗</a>{% endif %}
+      <ul class="resource-links"><li><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/_data/lab_research.json">Publication and study metadata</a></li><li><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/_includes/lab_download.html">Applet page template</a></li></ul>
+    </article>
+    {% if paper.applet_source or paper.original_code or paper.original_applet or paper.dataset %}
+    <article class="resource-card"><div class="kicker">PUBLISHED RESEARCH</div><h3>Original research resources</h3><p>Software, supplementary material or data linked to this publication.</p>
+      <ul class="resource-links">
+        {% if paper.applet_source %}<li><a href="{{ paper.applet_source | escape }}">Published applet / companion code ↗</a></li>{% endif %}
+        {% if paper.original_code and paper.original_code != paper.applet_source %}<li><a href="{{ paper.original_code | escape }}">Supplementary material ↗</a></li>{% endif %}
+        {% if paper.original_applet %}<li><a href="{{ paper.original_applet | escape }}">Original external applet ↗</a></li>{% endif %}
+        {% if paper.dataset %}<li><a href="{{ paper.dataset | escape }}">Study data ↗</a></li>{% endif %}
+      </ul>
+    </article>
+    {% endif %}
+    {% assign related_tool = nil %}
+    {% case paper.slug %}
+      {% when 'multi-type-sensors', 'static-dynamic-testing', 'multiple-model-classes', 'measurement-point-selection', 'excavation-back-analysis', 'multi-criteria-load-testing' %}
+        {% assign related_tool = '/assets/tools/sensor-placement/code-and-papers.html' %}
+      {% when 'validate-sensor-placement', 'sparse-measurement-outliers' %}
+        {% assign related_tool = '/assets/tools/edmf/code-and-papers.html' %}
+      {% when 'load-test-value', 'monitoring-information-value', 'monitoring-information-gain' %}
+        {% assign related_tool = '/assets/tools/monitoring-value-of-information-code-and-papers.html' %}
+      {% when 'swiss-bridge-network', 'swiss-uhpfrc-review', 'ferpecle-static-system' %}
+        {% assign related_tool = '/assets/tools/uhpfrc-assessment-code-and-papers.html' %}
+      {% when 'bridge-design-impacts' %}
+        {% assign related_tool = '/assets/tools/uhpfrc-mix/code-and-papers.html' %}
+      {% when 'cut-slab-floors', 'flore-prototype', 'reused-component-decisions' %}
+        {% assign related_tool = '/assets/tools/reuse-floor-carbon-code-and-papers.html' %}
+    {% endcase %}
+    {% if related_tool %}
+    <article class="resource-card"><div class="kicker">RELATED LAB TOOL</div><h3>Interactive calculator or analysis</h3><p>Explore the related research applet and its implementation.</p><a class="resource-action" href="{{ related_tool | relative_url }}">Related app: Code &amp; Papers ↗</a></article>
+    {% endif %}
+  </div>
+</section>
+<section class="panel" aria-labelledby="paper-title"><div class="kicker">02 / SCIENTIFIC FOUNDATIONS</div><h2 id="paper-title">Research paper</h2>
+  <article class="paper-row"><span class="paper-year">{{ paper.year }}</span><div><h3>{{ paper.title | escape }}</h3><p class="paper-citation">{{ paper.authors | escape }} · <i>{{ paper.venue | escape }}</i></p><p><a href="./">Study page</a>{% if paper.pdf %} · <a href="{{ paper.pdf | escape }}">Open PDF ↗</a>{% endif %}</p></div><a class="resource-action" href="https://doi.org/{{ paper.doi | escape }}">Read paper ↗</a></article>
+</section>
+<p><a href="applet.html">← Back to the study applet</a></p>
+</main>
+</body>
+</html>

@@ -194,6 +194,7 @@ button:hover { background: var(--pale); }
 .lab-assessment-legend li {display:flex;align-items:center;gap:.35rem;font-size:.85rem}
 .lab-assessment-legend svg {flex-shrink:0}
 </style>
+<link rel="stylesheet" href="/assets/tools/applet-tabs.css?v=1">
 </head>
 <body>
 <div id="root"></div>
@@ -473,6 +474,7 @@ function App(){
         <a href="/tools/">← Research tools</a>
         <h1>UHPFRC bridge network assessment</h1>
         <p>Compare strengthening with bridge replacement across a network. Explore carbon savings, discounted costs and the number of bridges the maintenance budget can cover.</p>
+        <nav className="applet-tabs" aria-label="Applet sections"><a href="/assets/tools/uhpfrc-assessment.html" aria-current="page">Interactive app</a><a href="/assets/tools/uhpfrc-assessment-code-and-papers.html">Code &amp; Papers</a></nav>
       </header>
       <nav className="assessment-nav" aria-label="Calculator views">
         {[["parameters","Parameters"],["results","Results"],["custom","Custom scenario"],["python","Python code"],["about","About"]].map(([key,label])=>

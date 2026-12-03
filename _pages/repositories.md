@@ -15,6 +15,7 @@ tool_groups:
         url: /assets/tools/sensor-placement/
         description: Download editable Excel input templates or load your own Excel or CSV prediction and uncertainty files. Explore individual sensor entropy bars, cumulative joint entropy and sensor rankings in a polar bar chart across multiple load tests. Export the results and computational time.
         references:
+          - [Code & Papers, /assets/tools/sensor-placement/code-and-papers.html]
           - [Measurement-system design research, /projects/measurement-system-design/]
           - [Singapore Flyover case, /case-studies/singapore/]
           - [Installation constraints and layout comparison, /assets/tools/sensor-placement-preview.html]
@@ -25,6 +26,7 @@ tool_groups:
         url: /assets/tools/edmf/
         description: Identify model instances compatible with field measurements, uncertainty thresholds and multiple load tests. Explore archived bridge case studies, parameter identification and the original 2020 and expanded seven-bridge predicted-information versus observed-falsification figures.
         references:
+          - [Code & Papers, /assets/tools/edmf/code-and-papers.html]
           - [Excel input template, /assets/tools/edmf/EDMF-template.xlsx]
           - [Archived EDMF results, "/assets/tools/edmf/#case-studies"]
           - [Seven-bridge field validation, "/assets/tools/edmf/#validation-2020"]
@@ -35,6 +37,7 @@ tool_groups:
         url: /assets/tools/monitoring-value-of-information.html
         description: Compare retaining or strengthening a bridge with and without monitoring. Use two layouts from the sensor-placement applet or enter test assumptions directly. The cost plot shows each plan’s break-even price.
         references:
+          - [Code & Papers, /assets/tools/monitoring-value-of-information-code-and-papers.html]
           - [Start with two sensor layouts, "/assets/tools/sensor-placement-preview.html#layout-decision"]
           - [Bridge load-testing study, /papers/load-test-value/]
           - [Monitoring cost sensitivity, "/assets/tools/monitoring-value-of-information.html#cost-sensitivity"]
@@ -46,12 +49,14 @@ tool_groups:
         url: /tools/uhpfrc-assessment/
         description: Compare strengthening and replacement over time. Explore the Swiss network scenarios or enter a replacement schedule to estimate carbon and cost savings.
         references:
+          - [Code & Papers, /assets/tools/uhpfrc-assessment-code-and-papers.html]
           - [Swiss network study, /papers/swiss-bridge-network/]
       - title: Calculate the environmental impact of a UHPFRC mix
         id: uhpfrc-mix-impact
         url: /assets/tools/uhpfrc-mix/
         description: Edit material quantities and impact factors, or add constituents, to compare the global warming potential per cubic metre with a fixed reference mix.
         references:
+          - [Code & Papers, /assets/tools/uhpfrc-mix/code-and-papers.html]
           - [Source code on GitHub, "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/assets/tools/uhpfrc-mix"]
   - title: Concrete reuse
     id: floor-reuse
@@ -61,11 +66,13 @@ tool_groups:
         url: https://flore.epfl.ch/
         description: Use the original FLO:RE calculator to explore floor configurations made with reclaimed concrete elements and compare their embodied carbon.
         references:
+          - [Code & Papers, /assets/tools/flore-code-and-papers.html]
           - ["FLO:RE project", /projects/flore/]
       - title: Calculate floor carbon from project quantities
         url: /assets/tools/reuse-floor-carbon.html
         description: Compare a floor made with reclaimed components against a reference design. Enter component quantities, emission factors and haul distances to see the estimated emissions per square metre.
         references:
+          - [Code & Papers, /assets/tools/reuse-floor-carbon-code-and-papers.html]
           - [Reclaimed-slab floor study, /papers/cut-slab-floors/]
           - ["FLO:RE prototype", /case-studies/flore/]
 ---
