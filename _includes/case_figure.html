@@ -16,7 +16,10 @@
 {% endif %}
 {% if include.original == true %}{% assign display_figure = true %}{% assign figure_license = nil %}{% endif %}
 {% if include.credit contains 'courtesy of' %}{% assign display_figure = false %}{% endif %}
-{% if src contains '://' %}{% assign display_figure = false %}{% else %}{% assign src = src | relative_url %}{% endif %}
+{% if include.previously_displayed == true %}{% assign display_figure = true %}{% assign figure_license = nil %}{% endif %}
+{% if src contains '://' %}
+  {% unless include.previously_displayed == true and src == 'https://www.groupe-grisoni.ch/wp-content/uploads/2021/04/bfup_1-768x1024.jpg' %}{% assign display_figure = false %}{% endunless %}
+{% else %}{% assign src = src | relative_url %}{% endif %}
 {% assign full = src %}{% if include.full %}{% assign full = include.full | relative_url %}{% endif %}
 {% if display_figure %}
 <figure style="margin:1rem 0 1.5rem">

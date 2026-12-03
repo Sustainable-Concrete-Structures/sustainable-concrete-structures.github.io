@@ -4,16 +4,16 @@ title: "Bukit Panjang Hawker Centre excavation"
 description: "Bukit Panjang, Singapore · 2021–2023 (studies) · 10 m excavation retaining walls"
 permalink: /case-studies/bukit-panjang/
 case_result_year: 2023
-case_license: "CC BY 4.0"
 og_image: "/assets/cases/details/bukit-fem.jpg"
 case_order: 11
 case_summary: "Selecting wall-deflection readings across four excavation stages."
 case_groups: ["Monitoring"]
 case_papers: ["measurement-point-selection","excavation-back-analysis"]
-case_image: "/assets/cases/details/bukit-fem.jpg"
-case_alt: "Excavation sections and three-dimensional finite-element model showing inclinometer locations, walls and struts."
-case_credit: "Fig. 7 in Bertola et al. (2023)"
-case_source: "https://link.springer.com/article/10.1007/s13349-023-00711-7/figures/7"
+case_existing_photo: true
+case_image: "/assets/cases/bukit-panjang.webp"
+case_alt: "The Bukit Panjang excavation, where inclinometers recorded the movement of the retaining wall."
+case_credit: "Fig. 6 in Bertola et al. (2023) · Photograph courtesy of Lian Soon Construction Pte Ltd"
+case_source: "https://doi.org/10.1007/s13349-023-00711-7"
 case_finding_figures: [["excavation-back-analysis","/assets/papers/excavation-back-analysis-fig8.webp"],["measurement-point-selection","/assets/papers/measurement-point-selection-fig11.webp"]]
 case_origin: "Earlier research"
 case_origin_detail: "Earlier published geotechnical-monitoring research conducted before the Luxembourg laboratory was established."
@@ -23,7 +23,7 @@ case_origin_detail: "Earlier published geotechnical-monitoring research conducte
 
 {% include case_context.html %}
 
-{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
+{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license previously_displayed=page.case_existing_photo %}
 
 ## Assessment
 
@@ -41,7 +41,9 @@ This was stage-by-stage geotechnical monitoring during construction. Readings we
 
 Two- and three-dimensional PLAXIS models simulated the excavation sequence, groundwater flow and consolidation. The soils were represented by the Hardening Soil model with small-strain stiffness, and the rock by Hoek–Brown. The 2D model generated candidate deflection profiles, while the 3D model accounted for corner effects. Error-domain model falsification retained soil parameter combinations that matched the selected readings within stated uncertainties.
 
-The [original excavation photograph (Fig. 6)](https://link.springer.com/article/10.1007/s13349-023-00711-7/figures/6), courtesy of Lian Soon Construction Pte Ltd, remains available in the source article.
+<div class="case-method-figures" markdown="0">
+{% include case_figure.html image="/assets/cases/details/bukit-fem.jpg" alt="The two plane-strain finite-element sections and the three-dimensional excavation model, annotated with the wall inclinometer locations." source="https://link.springer.com/article/10.1007/s13349-023-00711-7/figures/7" credit="Fig. 7 in Bertola et al. (2023)" license="CC BY 4.0" %}
+</div>
 
 ## Key findings
 

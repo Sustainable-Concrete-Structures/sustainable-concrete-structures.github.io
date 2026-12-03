@@ -5,15 +5,15 @@ description: "Ecublens, Vaud, Switzerland · 2021 (construction) · Existing rei
 permalink: /case-studies/galexis/
 case_result_year: 2021
 case_result_kind: "project"
-case_original: true
+case_existing_photo: true
 case_order: 6
 case_summary: "Strengthening an existing flat slab for an increase in imposed load from 5 to 9 kN/m²."
 case_groups: ["UHPFRC strengthening"]
 case_papers: []
 case_external: [["Galexis AG modernise son site d’Ecublens (VD) · project report by Groupe Grisoni","https://www.groupe-grisoni.ch/chantiers/galexis-ag-modernise-son-site-decublens-vd/"],["Related research on building interventions · UHPFRC for the preservation, strengthening, and transformation of existing buildings","https://orbilu.uni.lu/handle/10993/64819"]]
-case_image: "/assets/cases/illustrations/galexis.svg"
-case_alt: "Conceptual section showing a 60 mm reinforced UHPFRC overlay and the existing flat slab–column connection."
-case_credit: "Original explanatory schematic of the Galexis design; contractor photographs remain linked in the source record."
+case_image: "https://www.groupe-grisoni.ch/wp-content/uploads/2021/04/bfup_1-768x1024.jpg"
+case_alt: "Strengthening works at the Galexis distribution centre in Ecublens."
+case_credit: "Groupe Grisoni · project report and photographs"
 case_source: "https://www.groupe-grisoni.ch/chantiers/galexis-ag-modernise-son-site-decublens-vd/"
 ---
 
@@ -21,7 +21,7 @@ case_source: "https://www.groupe-grisoni.ch/chantiers/galexis-ag-modernise-son-s
 
 {% include case_context.html %}
 
-{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license original=page.case_original %}
+{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license previously_displayed=page.case_existing_photo %}
 
 ## Assessment
 
