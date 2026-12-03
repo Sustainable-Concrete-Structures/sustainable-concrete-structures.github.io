@@ -37,6 +37,14 @@
     };
   }
 
-  const api={evaluateMix,includeTransport};
+  function compareMixes(current,reference) {
+    // A zero-mass inventory is not a comparable cubic metre, even if all
+    // arithmetic is valid. Positive-mass mixes can legitimately have zero GWP.
+    const comparable=current.valid&&reference.valid&&current.mass>0&&reference.mass>0;
+    const difference=comparable?current.total-reference.total:null;
+    const relativeDifference=comparable&&reference.total!==0?difference/Math.abs(reference.total):null;
+    return {comparable,difference,relativeDifference};
+  }
+  const api={evaluateMix,includeTransport,compareMixes};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.UHPFRCMixCore=api;
 })(globalThis);

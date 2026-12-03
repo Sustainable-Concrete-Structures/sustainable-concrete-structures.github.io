@@ -42,6 +42,10 @@ h2 { margin: 0 0 .4rem; font-size: 1.4rem; line-height: 1.25; }
 .stacked-grid .zero { border-color: #65807b; }
 .stacked-track { justify-self: center; width: 62%; max-width: 7rem; }
 .stacked-track span { position: absolute; left: 0; width: 100%; forced-color-adjust: none; }
+.stacked-track .net-marker { left: -10%; width: 120%; border-top: 3px solid #172e35; box-shadow: 0 1px white, 0 -1px white; z-index: 1; }
+.stacked-legend .net-key { width: 1rem; border-top: 3px solid #172e35; box-shadow: 0 1px white; }
+.metric-density, .mix-basis { color: var(--muted); font-size: .9rem; }
+.mix-warning { border-left: .25rem solid var(--error); padding: .55rem .75rem; background: #fff3ef; color: var(--error); font-weight: 600; }
 .stacked-labels { grid-column: 2; font-size: .875rem; }
 .stacked-legend { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin: .8rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .875rem; }
 .stacked-legend li { display: inline-flex; gap: .4rem; align-items: center; overflow-wrap: anywhere; }
