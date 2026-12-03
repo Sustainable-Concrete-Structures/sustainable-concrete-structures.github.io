@@ -73,9 +73,19 @@ const pages = [
     assert.equal(await cards.count(),19);
     assert.equal(await page.locator('#featured .lab-case-card').count(),3);
     assert.equal(await page.locator('[data-case-id=ferpecle]').count(),1);
+    const resultYears=await page.locator('#other .lab-case-card').evaluateAll(cards=>cards.map(card=>Number(card.dataset.resultYear)));
+    assert.equal(resultYears.length,16);
+    assert.deepEqual(resultYears,[...resultYears].sort((a,b)=>b-a),'past studies are ordered by publication/result year');
+    assert.equal(await page.locator('.lab-case-placeholder').count(),0,'no missing lead images');
     for(let i=0;i<19;i++){
       const card=cards.nth(i);
       assert.ok(await card.locator('.lab-case-result').innerText());
+      const img=card.locator('img');
+      assert.equal(await img.count(),1);
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate(node=>node.decode());
+      assert.ok(await img.evaluate(node=>node.naturalWidth>0 && getComputedStyle(node).objectFit==='contain'),'case image loads uncropped');
+      const imagePath=await img.getAttribute('src');
       assert.equal(await card.locator('.lab-case-meta span').count(),3);
       const expected=(await card.getAttribute('data-case-methods')).split(' ').filter(Boolean).sort();
       const actual=await card.locator('.lab-case-methods a').evaluateAll(links=>links.map(a=>new URL(a.href).searchParams.get('method')).sort());
@@ -85,6 +95,7 @@ const pages = [
       const response=await page.request.get(new URL(href,page.url()).href);
       assert.ok(response.ok(),'case page loads: '+href);
       const body=await response.text();
+      assert.ok(body.includes('src="'+imagePath+'"'),'case detail displays its lead image: '+href);
       assert.match(body,/Headline result/); assert.match(body,/Limitations/); assert.match(body,/Numa Bertola/);
       assert.match(body,/og:image/); assert.match(body,/application\/ld\+json/);
     }
