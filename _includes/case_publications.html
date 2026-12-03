@@ -1,31 +1,31 @@
+{% assign case_id = page.permalink | split: '/' | last %}
+{% assign details = site.data.case_details[case_id] %}
+{% if details.limitation %}<p><strong>Limitations.</strong> {{ details.limitation | escape }}</p>{% endif %}
 {% if page.case_finding_figures %}
-
 <div class="case-finding-figures" markdown="0">
 {% for reference in page.case_finding_figures %}
-  {% assign figure_paper_slug = reference[0] %}
-  {% assign figure_asset = reference[1] %}
-  {% assign figure_paper = site.data.lab_research.papers | where: 'slug', figure_paper_slug | first %}
-  {% assign figure_evidence = site.data.paper_evidence[figure_paper_slug] %}
-  {% assign result_figure = figure_evidence.figures | where: 'asset', figure_asset | first %}
-  {% if figure_paper and result_figure %}
-    {% include lab_evidence_figure.html fig=result_figure doi=figure_paper.doi %}
-  {% endif %}
+  {% assign figure_paper = site.data.lab_research.papers | where: 'slug', reference[0] | first %}
+  {% assign figure_evidence = site.data.paper_evidence[reference[0]] %}
+  {% assign result_figure = figure_evidence.figures | where: 'asset', reference[1] | first %}
+  {% if figure_paper and result_figure %}{% include lab_evidence_figure.html fig=result_figure doi=figure_paper.doi paper=figure_paper case_review=true %}{% endif %}
 {% endfor %}
 </div>
-
 {% endif %}
 
-<h2 id="publications">Publications</h2>
+<h2 id="publications">Publications and data</h2>
 <ul>
 {% for slug in page.case_papers %}
   {% assign paper = site.data.lab_research.papers | where: 'slug', slug | first %}
-  <li><a href="https://doi.org/{{ paper.doi | escape }}">{{ paper.title | escape }}</a> · {{ paper.venue | escape }} ({{ paper.year }}) · <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/#study-findings">Study findings</a></li>
+  <li><a href="https://doi.org/{{ paper.doi | escape }}">{{ paper.title | escape }}</a> · {{ paper.venue | escape }} ({{ paper.year }}) · <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/#study-findings">Study findings</a> · <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/code-and-papers/">Code &amp; Papers</a>{% if paper.dataset %} · <a href="{{ paper.dataset | escape }}">Source data</a>{% endif %}{% if paper.original_code %} · <a href="{{ paper.original_code | escape }}">Original code</a>{% endif %}{% if paper.applet_source and paper.applet_source != paper.original_code %} · <a href="{{ paper.applet_source | escape }}">Implementation</a>{% endif %}</li>
 {% endfor %}
 {% for publication in page.case_external %}
-  <li><a href="{{ publication[1] | escape }}">{{ publication[0] | escape }}</a></li>
+  <li><a href="{{ publication[1] | escape }}">{{ publication[0] | escape }}</a>{% if publication[2] %} · {{ publication[2] | escape }}{% endif %}</li>
 {% endfor %}
 </ul>
-
+{% if details.resources %}
+<h3>Interactive results and code</h3>
+<ul>{% for resource in details.resources %}{% assign resource_url = resource[1] %}{% unless resource_url contains '://' %}{% assign resource_url = resource_url | relative_url %}{% endunless %}<li><a href="{{ resource_url | escape }}">{{ resource[0] | escape }}</a></li>{% endfor %}</ul>
+{% endif %}
+<p><strong>Data availability.</strong> {% if details.data_availability %}{{ details.data_availability | escape }}{% else %}Only verified public resources are linked here; for case-specific data not listed, contact the original authors or data owner.{% endif %}</p>
 {% include lab_case_projects.html %}
-
 {% include case_related.html %}

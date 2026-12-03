@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Chaumény Footbridge"
-description: "Montreux, Switzerland · 2021"
+description: "Montreux, Switzerland · 2021 (construction) · Post-tensioned UHPFRC pedestrian bridge"
 permalink: /case-studies/chaumeny/
 case_order: 4
 case_summary: "Joining precast UHPFRC elements into a 22.5 m pedestrian crossing with a 9 m cantilever staircase."
@@ -16,6 +16,8 @@ case_source: "https://doi.org/10.2749/prague.2022.0285"
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
+{% include case_context.html %}
+
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
 ## Structural design
@@ -24,7 +26,7 @@ The new crossing replaced the former two-span bridge with a 22.5 m single-span U
 
 <div class="case-method-figures" markdown="0">
 {% include case_figure.html image="/assets/cases/details/chaumeny-elevation.jpg" alt="Dimensioned elevation, transverse section and Y-shaped pier drawing for the Chaumény Footbridge." source="https://doi.org/10.2749/prague.2022.0285" credit="Géhin et al. (2022) · Fig. 6" %}
-{% include case_figure.html image="/assets/cases/details/chaumeny-pier.jpg" alt="Design comparison of the pier alternatives, including bending-moment diagrams and reinforcement and prestressing layouts." source="https://doi.org/10.2749/prague.2022.0285" credit="Chaumény project files · Pier design comparison" %}
+{% include case_figure.html image="/assets/cases/details/chaumeny-pier.jpg" alt="Design comparison of the pier alternatives, including bending-moment diagrams and reinforcement and prestressing layouts." source="https://doi.org/10.2749/prague.2022.0285" credit="Chaumény project files · Pier design comparison (2022)" %}
 </div>
 
 ## Prefabrication and installation
@@ -40,8 +42,6 @@ Five precast girder segments were assembled at the factory using straight post-t
 - A three-dimensional finite-element model provided sectional forces for the design checks. The calculated midspan deflection was below the serviceability limit, and the post-tensioning was designed to keep the girder section compressed under service loads.
 - The fixed connections eliminate mechanical bearings, and the textured UHPFRC walkway serves as the wearing surface.
 - The conference paper reports that UHPFRC material accounted for less than 20% of construction cost. Prefabrication labour, moulds and the crane lift were the main cost drivers. The municipality reported [CHF 1.5 million for the works](https://www.montreux.ch/fileadmin/documents/commune-de-montreux.ch/images/Vivre_a_Montreux/VAM51-fe__vrier2021.pdf#page=7) in its February 2021 project update.
-
-Numa Bertola analysed the pier and checked the structural design and installation stages.
 
 {% include case_publications.html %}
 

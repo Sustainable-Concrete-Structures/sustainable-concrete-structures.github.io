@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Bukit Panjang Hawker Centre excavation"
-description: "Singapore · Geotechnical monitoring"
+description: "Bukit Panjang, Singapore · 2021–2023 (studies) · 10 m excavation retaining walls"
 permalink: /case-studies/bukit-panjang/
 case_order: 11
 case_summary: "Selecting wall-deflection readings across four excavation stages."
@@ -9,7 +9,7 @@ case_groups: ["Monitoring"]
 case_papers: ["measurement-point-selection","excavation-back-analysis"]
 case_image: "/assets/cases/bukit-panjang.webp"
 case_alt: "The Bukit Panjang excavation, where inclinometers recorded the movement of the retaining wall."
-case_credit: "Bertola et al. Photograph courtesy of Lian Soon Construction Pte Ltd · Fig. 6"
+case_credit: "Fig. 6 in Bertola et al. Photograph courtesy of Lian Soon Construction Pte Ltd (2023)"
 case_source: "https://doi.org/10.1007/s13349-023-00711-7"
 case_finding_figures: [["excavation-back-analysis","/assets/papers/excavation-back-analysis-fig8.webp"],["measurement-point-selection","/assets/papers/measurement-point-selection-fig11.webp"]]
 case_origin: "Earlier research"
@@ -18,7 +18,7 @@ case_origin_detail: "Earlier published geotechnical-monitoring research conducte
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
-**Research provenance.** {{ page.case_origin_detail }}
+{% include case_context.html %}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 

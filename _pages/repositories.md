@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Tools & Data
+nav_title: Tools
 permalink: /tools/
 redirect_from: /repositories/
 nav: true

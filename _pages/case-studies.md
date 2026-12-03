@@ -1,10 +1,12 @@
 ---
 layout: page
 title: Case Studies
+nav_title: Cases
 permalink: /case-studies/
 nav: true
 nav_order: 4
-description: Explore laboratory research, earlier collaborative studies and engineering applications, with links to the publications behind each case.
+og_image: /assets/research/three-research-themes.jpg
+description: Results, assumptions and methods from current laboratory research, earlier collaborations and engineering applications.
 groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
 ---
 
@@ -12,7 +14,7 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
   .lab-case-catalogue [hidden] { display: none !important; }
   .lab-case-controls {
     display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) minmax(0, 1.35fr);
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
     gap: .75rem;
     padding: 1rem;
     border: 1px solid var(--global-divider-color, #849397);
@@ -20,135 +22,83 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
   }
   .lab-case-controls label { display: block; font-weight: 600; margin-bottom: .25rem; }
   .lab-case-controls :is(input, select) {
-    display: block;
-    width: 100%;
-    min-height: 2.65rem;
-    padding: .4rem .55rem;
-    border: 1px solid var(--global-text-color-light, #647477);
-    border-radius: .25rem;
-    background: var(--global-bg-color, white);
-    color: var(--global-text-color, #1d2729);
-    font: inherit;
+    display: block; width: 100%; min-height: 2.65rem; padding: .4rem .55rem;
+    border: 1px solid var(--global-text-color-light, #647477); border-radius: .25rem;
+    background: var(--global-bg-color, white); color: var(--global-text-color, #1d2729); font: inherit;
   }
-  .lab-case-controls :is(input, select):focus-visible,
-  .lab-case-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-  .lab-case-count {
-    display: flex;
-    grid-column: 1 / -1;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: .25rem 1rem;
-  }
+  .lab-case-controls :is(input, select):focus-visible, .lab-case-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .lab-case-count { display: flex; grid-column: 1 / -1; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem; }
   .lab-case-count p { margin: 0; }
-  .lab-case-count button {
-    border: 1px solid currentColor;
-    border-radius: .25rem;
-    background: none;
-    color: inherit;
-    padding: .3rem .6rem;
-  }
+  .lab-case-count button { border: 1px solid currentColor; border-radius: .25rem; background: none; color: inherit; padding: .3rem .6rem; }
   .lab-case-count button:disabled { opacity: .6; }
-  .lab-case-group { margin: 1.75rem 0 2rem; scroll-margin-top: 5rem; }
+  .lab-case-group { margin: 1.75rem 0 2rem; scroll-margin-top: 2rem; }
   .lab-case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
-  .lab-case-card {
-    display: flex;
-    flex-direction: column;
-    padding: 1rem;
-    border: 1px solid #84939788;
-    border-radius: .35rem;
-  }
-  .lab-case-card img { display: block; width: 100%; height: 10rem; object-fit: contain; background: #f7f7f7; margin-bottom: .75rem; }
-  .lab-case-card small { color: var(--global-text-color, #1d2729); }
-  .lab-case-card h3 { font-size: 1.3rem; margin: .35rem 0; }
-  .lab-case-card p { margin: 0 0 .55rem; }
-  .lab-case-card footer { margin-top: auto; font-size: .9rem; }
-  .lab-case-methods { padding-inline-start: 0; margin: 0 0 .65rem; list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .4rem; }
-  .lab-case-methods a {
-    display: inline-block;
-    padding: .1rem .45rem;
-    border: 1px solid #84939788;
-    border-radius: 1rem;
-    font-size: .82rem;
-    line-height: 1.45;
-  }
+  .lab-case-card { display: flex; flex-direction: column; min-width: 0; padding: 1rem; border: 1px solid var(--global-divider-color, #84939788); border-radius: .45rem; }
+  .lab-case-card img, .lab-case-placeholder { display: block; width:100%; height: 10rem; object-fit: contain; background: #f7f7f7; margin-bottom: .75rem; border-radius: .25rem; }
+  .lab-case-placeholder { display: grid; place-items: center; min-width: 0; padding: .9rem; background: #176b6311; color: var(--global-text-color); text-align: center; }
+  .lab-case-placeholder span { font-weight: 650; max-width: 18ch; }
+  .lab-case-card small { display: block; color: var(--global-text-color, #1d2729); line-height: 1.4; }
+  .lab-case-card h3 { font-size: 1.25rem; margin: .45rem 0; }
+  .lab-case-card p { margin: 0 0 .65rem; }
+  .lab-case-meta { margin-bottom: .45rem; }
+  .lab-case-meta span { display: block; }
+  .lab-case-result { font-weight: 650; border-left: 3px solid var(--global-theme-color, #176b63); padding: .45rem 0 .45rem .65rem; line-height: 1.45; }
+  .lab-case-card footer { margin-top: auto; font-size: .88rem; padding-top: .5rem; }
+  .lab-case-methods, .lab-case-areas { padding-inline-start: 0; margin: 0 0 .6rem; list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; }
+  .lab-case-methods a, .lab-case-areas a { display: inline-block; padding: .13rem .45rem; border: 1px solid #84939788; border-radius: .9rem; font-size: .8rem; line-height: 1.4; }
+  .lab-case-areas a { background: #176b6310; font-weight: 600; }
   .lab-case-empty { margin: 1.25rem 0; }
-  @media (max-width: 700px) {
-    .lab-case-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .lab-case-search { grid-column: 1 / -1; }
-  }
-  @media (max-width: 420px) {
-    .lab-case-controls { grid-template-columns: minmax(0, 1fr); }
-  }
+  @media (max-width: 800px) { .lab-case-controls { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media (max-width: 420px) { .lab-case-controls { grid-template-columns: minmax(0,1fr); } }
 </style>
 
 <div class="lab-case-catalogue" data-case-catalogue markdown="0">
-  <nav aria-label="Case study topics" data-case-jump>
-    {% for group in page.groups %}<a href="#{{ group | slugify }}">{{ group | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
-  </nav>
-
   <form class="lab-case-controls" aria-label="Filter case studies" data-case-controls hidden>
-    <div class="lab-case-search">
-      <label for="case-search">Search case studies</label>
-      <input id="case-search" name="q" type="search" placeholder="e.g. DFOS, concrete floors, Singapore">
-    </div>
-    <div>
-      <label for="case-topic">Research area</label>
-      <select id="case-topic" name="topic">
-        <option value="">All areas</option>
-        {% for group in page.groups %}<option value="{{ group | slugify }}">{{ group | escape }}</option>{% endfor %}
-      </select>
-    </div>
-    <div>
-      <label for="case-method">Method</label>
-      <select id="case-method" name="method">
-        <option value="">All methods</option>
-        {% for method in site.data.case_catalogue.methods %}<option value="{{ method[0] }}">{{ method[1] | escape }}</option>{% endfor %}
-      </select>
-    </div>
-    <div class="lab-case-count">
-      <p role="status" data-case-count></p>
-      <button type="reset" data-case-reset>Clear filters</button>
-    </div>
+    <div class="lab-case-search"><label for="case-search">Search case studies</label><input id="case-search" name="q" type="search" placeholder="e.g. DFOS, concrete floors, Singapore"></div>
+    <div><label for="case-topic">Research area</label><select id="case-topic" name="topic"><option value="">All areas</option>{% for group in page.groups %}<option value="{{ group | slugify }}">{{ group | escape }}</option>{% endfor %}</select></div>
+    <div><label for="case-method">Method</label><select id="case-method" name="method"><option value="">All methods</option>{% for method in site.data.case_catalogue.methods %}<option value="{{ method[0] }}">{{ method[1] | escape }}</option>{% endfor %}</select></div>
+    <div><label for="case-location">Location</label><select id="case-location" name="location"><option value="">All locations</option><option value="switzerland">Switzerland</option><option value="singapore">Singapore</option><option value="united-kingdom">United Kingdom</option><option value="united-states">United States</option><option value="australia">Australia</option><option value="design-study">Numerical study (no field site)</option></select></div>
+    <div class="lab-case-count"><p role="status" data-case-count></p><button type="reset" data-case-reset>Clear filters</button></div>
   </form>
-
   <p class="lab-case-empty" data-case-empty hidden>No cases match these filters. Try a broader search or clear the filters.</p>
-  {% assign cases = site.pages | where_exp: "item", "item.case_order != nil" | sort: "case_order" %}
-  {% for group in page.groups %}
-  {% assign group_id = group | slugify %}
-  <section id="{{ group_id }}" class="lab-case-group" aria-labelledby="heading-{{ group_id }}" data-case-group="{{ group_id }}">
-    <h2 id="heading-{{ group_id }}">{{ group | escape }}</h2>
-    <div class="lab-case-grid">
+  {% assign cases = site.pages | where_exp: 'item', 'item.case_order != nil' | sort: 'case_order' %}
+  {% assign sections = 'featured,other' | split: ',' %}
+  {% for section in sections %}
+    <section id="{{ section }}" class="lab-case-group" aria-labelledby="heading-{{ section }}" data-case-group="{{ section }}">
+      {% if section == 'featured' %}<h2 id="heading-{{ section }}">Featured research</h2><p>Current and recent research on bridge assessment, regeneration and structural reuse, including collaborative work.</p>
+      {% else %}<h2 id="heading-{{ section }}">Earlier collaborations and engineering applications</h2><p>Research conducted with colleagues at EPFL, the Singapore-ETH Centre and other institutions, as well as documented engineering projects.</p>{% endif %}
+      <div class="lab-case-grid">
       {% for item in cases %}
-        {% if item.case_groups contains group %}
-          {% assign slug = item.permalink | split: '/' | last %}
+        {% assign slug = item.permalink | split: '/' | last %}
+        {% assign details = site.data.case_details[slug] %}
+        {% assign render_section = 'other' %}
+        {% if details.featured %}{% assign render_section = 'featured' %}{% endif %}
+        {% if section == render_section %}
           {% assign record = site.data.case_catalogue.cases[slug] %}
           {% assign method_ids = record.methods | join: ' ' %}
-          {% assign thumbnail = item.case_image %}
-          {% unless thumbnail contains '://' %}{% assign thumbnail = thumbnail | relative_url %}{% endunless %}
+          {% assign topics = item.case_groups | join: '|' %}
+          {% assign thumbnail = item.case_image | relative_url %}
           {% assign card_url = item.url | relative_url %}
-          <article class="lab-case-card" data-case-id="{{ slug | escape }}" data-case-methods="{{ method_ids | escape }}" data-case-keywords="{{ record.keywords | escape }}">
+          {% assign count = item.case_papers.size | plus: item.case_external.size %}
+          {% assign first_paper = site.data.lab_research.papers | where: 'slug', item.case_papers.first | first %}
+          {% assign first_external = item.case_external | first %}
+          <article class="lab-case-card" data-case-id="{{ slug | escape }}" data-case-topics="{{ topics | escape }}" data-case-methods="{{ method_ids | escape }}" data-case-location="{{ details.location | escape }}" data-case-keywords="{{ record.keywords | escape }}">
             <a href="{{ card_url }}">
-              <img src="{{ thumbnail | escape }}" alt="" loading="lazy">
-              <small>{{ item.description | escape }}{% if item.case_origin %}<br>{{ item.case_origin | escape }}{% endif %}</small>
+              {% if details.image_policy == 'display' %}<img src="{{ thumbnail | escape }}" alt="" loading="lazy">
+              {% else %}<div class="lab-case-placeholder"><span>{{ details.type | escape }}</span></div>{% endif %}
               <h3>{{ item.title | escape }}</h3>
             </a>
-            <p>{{ item.case_summary | escape }}</p>
-            {% if record.methods %}
-            <ul class="lab-case-methods" aria-label="Methods">
-              {% for method_id in record.methods limit: 3 %}
-                {% assign method = site.data.case_catalogue.methods | where_exp: 'entry', 'entry[0] == method_id' | first %}
-                <li><a href="{{ '/case-studies/' | relative_url }}?method={{ method_id | url_encode }}">{{ method[1] | escape }}</a></li>
-              {% endfor %}
-            </ul>
-            {% endif %}
-            <footer><a href="{{ card_url }}#publications" aria-label="Publications for {{ item.title | escape }}">Publications</a></footer>
+            <small class="lab-case-meta"><span>{{ details.year | escape }}</span><span>{{ details.place | escape }}</span><span>{{ details.type | escape }}</span></small>
+            <p class="lab-case-result">{{ details.headline | escape }}</p>
+            <small>{{ details.provenance | escape }}</small>
+            <ul class="lab-case-areas" aria-label="Research areas">{% for topic in item.case_groups %}<li><a href="{{ '/case-studies/' | relative_url }}?topic={{ topic | slugify }}">{{ topic | escape }}</a></li>{% endfor %}</ul>
+            <ul class="lab-case-methods" aria-label="Methods">{% for method_id in record.methods %}{% assign method = site.data.case_catalogue.methods | where_exp: 'entry', 'entry[0] == method_id' | first %}<li><a href="{{ '/case-studies/' | relative_url }}?method={{ method_id | url_encode }}">{{ method[1] | escape }}</a></li>{% endfor %}</ul>
+            <footer>{% if first_paper %}<a href="https://doi.org/{{ first_paper.doi | escape }}">Source paper (DOI)</a>{% elsif first_external %}<a href="{{ first_external[1] | escape }}">Source record</a>{% endif %}{% if count > 1 %} · {{ count }} sources{% endif %}</footer>
           </article>
         {% endif %}
       {% endfor %}
-    </div>
-  </section>
+      </div>
+    </section>
   {% endfor %}
 </div>
-
-<script src="{{ '/assets/js/case-catalogue.js' | relative_url }}?v=2" defer></script>
+<script src="{{ '/assets/js/case-catalogue.js' | relative_url }}?v=3" defer></script>

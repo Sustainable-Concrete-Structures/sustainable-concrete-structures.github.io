@@ -1,7 +1,27 @@
 {% assign src = include.image %}
-{% unless src contains '://' %}{% assign src = src | relative_url %}{% endunless %}
+{% assign display_figure = false %}
+{% assign figure_license = include.license %}
+{% assign source_lower = include.source | downcase %}
+{% assign source_rule = nil %}
+{% for entry in site.data.case_figure_rights %}
+  {% if source_lower contains entry[0] %}{% assign source_rule = entry[1] %}{% break %}{% endif %}
+{% endfor %}
+{% if source_rule.license %}{% assign figure_license = source_rule.license %}{% endif %}
+{% if figure_license and source_rule.link_only != true %}{% assign display_figure = true %}{% endif %}
+{% if include.source == nil or include.source == '' %}
+  {% if include.credit contains 'Photograph supplied by Numa Bertola' %}{% assign display_figure = true %}{% endif %}
+{% endif %}
+{% if figure_license == 'CC BY-NC-ND 4.0' %}
+  {% unless source_rule.intact_assets contains include.image %}{% assign display_figure = false %}{% endunless %}
+{% endif %}
+{% if include.credit contains 'courtesy of' %}{% assign display_figure = false %}{% endif %}
+{% if src contains '://' %}{% assign display_figure = false %}{% else %}{% assign src = src | relative_url %}{% endif %}
 {% assign full = src %}{% if include.full %}{% assign full = include.full | relative_url %}{% endif %}
+{% if display_figure %}
 <figure style="margin:1rem 0 1.5rem">
   <a href="{{ full | escape }}"><img src="{{ src | escape }}" alt="{{ include.alt | escape }}" style="display:block;width:auto;max-width:100%;max-height:32rem;margin:auto" /></a>
-  <figcaption>{{ include.alt | escape }} {% if include.source %}<a href="{{ include.source | escape }}">{{ include.credit | escape }}</a>{% else %}{{ include.credit | escape }}{% endif %}{% if include.license == "CC BY 4.0" %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% elsif include.license == "CC BY-NC-ND 4.0" %} · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>{% endif %}</figcaption>
+  <figcaption>{{ include.alt | escape }} {% if include.source %}<a href="{{ include.source | escape }}">{{ include.credit | escape }}</a>{% else %}{{ include.credit | escape }}{% endif %}{% if figure_license == 'CC BY 4.0' %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% elsif figure_license == 'CC BY-NC-ND 4.0' %} · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> · full figure, no content modifications{% endif %}</figcaption>
 </figure>
+{% elsif include.source %}
+<p class="case-source-figure" style="border-left:2px solid var(--global-divider-color,#849397);padding:.35rem .65rem;margin:.75rem 0"><strong>Original figure / photograph:</strong> {{ include.alt | escape }} <a href="{{ include.source | escape }}">{{ include.credit | escape }}</a>. <small>Linked to the original source; reproduction permission has not been confirmed.</small></p>
+{% endif %}

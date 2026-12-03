@@ -39,3 +39,10 @@
 html[data-theme="dark"] {
   --global-hover-text-color: #172825;
 }
+
+/* Keep the short navigation labels on one line at normal laptop widths. */
+@media (min-width: 1024px) {
+  #navbar .container { max-width: 1120px; flex-wrap: nowrap; }
+  #navbar .navbar-brand, #navbar .navbar-menu-list .nav-link { white-space: nowrap; }
+  #navbar .navbar-brand { flex: none; }
+}

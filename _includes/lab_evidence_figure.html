@@ -1,12 +1,30 @@
+{% assign figure_paper = include.paper %}
+{% unless figure_paper %}{% assign figure_paper = site.data.lab_research.papers | where: 'doi', include.doi | first %}{% endunless %}
+{% assign doi_key = include.doi | downcase %}
+{% assign rights = site.data.case_figure_rights[doi_key] %}
+{% assign display_figure = true %}
+{% if rights.link_only %}{% assign display_figure = false %}{% endif %}
+{% if rights.license == 'CC BY-NC-ND 4.0' %}{% unless rights.intact_assets contains include.fig.asset %}{% assign display_figure = false %}{% endunless %}{% endif %}
+{% if include.fig.credit contains 'courtesy of' %}{% assign display_figure = false %}{% endif %}
+{% if include.case_review and rights == nil %}{% assign display_figure = false %}{% endif %}
+{% assign figure_label = include.fig.label | replace: 'Figure ', 'Fig. ' %}
+{% if figure_paper %}
+  {% assign author_list = figure_paper.authors | split: ',' %}
+  {% assign first_author = author_list.first | split: ' ' | last %}
+  {% assign attribution = first_author %}
+  {% if author_list.size == 2 %}{% assign last_author = author_list.last | split: ' ' | last %}{% assign attribution = attribution | append: ' and ' | append: last_author %}{% elsif author_list.size > 2 %}{% assign attribution = attribution | append: ' et al.' %}{% endif %}
+  {% capture figure_label %}{{ figure_label }} in {{ attribution }} ({{ figure_paper.year }}){% endcapture %}
+{% endif %}
 <figure style="margin:1.5rem 0 2rem">
-  {% if include.fig.asset %}
+  {% if include.fig.asset and display_figure %}
     {% assign figure_url = include.fig.asset | relative_url %}
-    <a href="{{ figure_url | escape }}" aria-label="Enlarge {{ include.fig.label | escape }}">
+    <a href="{{ figure_url | escape }}" aria-label="Enlarge {{ figure_label | escape }}">
       <img src="{{ figure_url | escape }}" alt="{{ include.fig.alt | escape }}" width="{{ include.fig.width }}" height="{{ include.fig.height }}" loading="lazy" style="display:block;max-width:100%;width:auto;height:auto;max-height:44rem;margin:0 auto">
     </a>
   {% endif %}
-  <figcaption style="margin-top:.6rem"><strong>{{ include.fig.label | escape }}.</strong> {{ include.fig.caption | escape }}
+  <figcaption style="margin-top:.6rem"><strong>{{ figure_label | escape }}.</strong> {{ include.fig.caption | escape }}
     {% if include.fig.credit %}{{ include.fig.credit | escape }}{% endif %}
-    {% if include.fig.source %}<a href="{{ include.fig.source | escape }}">View the original figure</a>{% else %}<a href="https://doi.org/{{ include.doi | escape }}">Source article</a>{% endif %}
+    {% if include.fig.source %}<a href="{{ include.fig.source | escape }}">View original figure</a>{% else %}<a href="https://doi.org/{{ include.doi | escape }}">View original article</a>{% endif %}
+    {% if display_figure == false %} · <small>Figure linked; reproduction permission has not been confirmed.</small>{% elsif rights.license == 'CC BY 4.0' %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% elsif rights.license == 'CC BY-NC-ND 4.0' %} · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> · full figure, no content modification{% endif %}
   </figcaption>
 </figure>

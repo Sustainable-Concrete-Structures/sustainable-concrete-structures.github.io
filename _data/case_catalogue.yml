@@ -8,6 +8,7 @@ methods:
   - [laboratory-testing, Prototype and laboratory testing]
   - [life-cycle-assessment, Life-cycle assessment]
   - [decision-analysis, Multi-criteria decision analysis]
+  - [structural-design, Structural design and construction]
 
 cases:
   aiguillon:
@@ -29,6 +30,7 @@ cases:
       - [rail-pad, "See how the same idea of selecting individual measurements applies to rail-pad force histories."]
       - [powder-mill, "See how measurement selection changes when more than one structural model is plausible."]
   chaumeny:
+    methods: [structural-design]
     keywords: footbridge UHPFRC precast post-tensioning Switzerland Montreux staircase prefabrication installation
     related:
       - [aiguillon, "Compare the fabrication and installation sequence for a precast UHPFRC railway deck."]
@@ -70,6 +72,7 @@ cases:
       - [swiss-overpasses, "Compare the life-cycle impacts of UHPFRC strengthening and replacement."]
       - [aiguillon, "See how UHPFRC was used in a railway trough with restricted clearance."]
   galexis:
+    methods: [structural-design]
     keywords: existing flat slab punching shear flexure factory building UHPFRC overlay Switzerland
     related:
       - [ferpecle, "Compare an intervention that also uses UHPFRC to change the load path of an existing structure."]
@@ -92,7 +95,7 @@ cases:
       - [bukit-panjang, "Compare the selection of informative data points in a different type of measurement record."]
       - [singapore, "See how dynamic data are used to identify bridge rather than track parameters."]
   reused-truss:
-    methods: [decision-analysis]
+    methods: [decision-analysis, life-cycle-assessment, structural-design]
     keywords: steel truss stock reuse MCDA environmental impact design optimisation optimization
     related:
       - [flore, "See how reclaimed steel sections were used in a built floor prototype."]

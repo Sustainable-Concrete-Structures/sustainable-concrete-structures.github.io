@@ -1,0 +1,10 @@
+{% assign case_id = page.permalink | split: '/' | last %}
+{% assign details = site.data.case_details[case_id] %}
+{% if details %}
+<aside aria-label="Case study context" style="border-left:3px solid var(--global-theme-color,#176b63);padding:.7rem 1rem;margin:1rem 0 1.5rem;background:#176b630c">
+  <p style="margin:.15rem 0 .45rem"><strong>{{ details.place | escape }}</strong> · {{ details.year | escape }} · {{ details.type | escape }}</p>
+  <p style="margin:.15rem 0 .45rem"><strong>Headline result.</strong> {{ details.headline | escape }}</p>
+  <p style="margin:.15rem 0 .45rem"><strong>Research provenance.</strong> {{ details.provenance | escape }}{% if page.case_origin_detail %}. {{ page.case_origin_detail | escape }}{% endif %}</p>
+  <p style="margin:.15rem 0"><strong>Numa Bertola’s role.</strong> {{ details.role | escape }}</p>
+</aside>
+{% endif %}

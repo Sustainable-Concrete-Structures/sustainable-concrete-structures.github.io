@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Powder Mill Bridge"
-description: "Barre, Massachusetts, USA · Field monitoring"
+description: "Barre, Massachusetts, United States · 2011 (campaign); 2021 (study) · Steel–concrete highway bridge"
 permalink: /case-studies/powder-mill/
 case_order: 8
 case_summary: "Choosing sensor locations when more than one structural model is plausible."
@@ -9,6 +9,7 @@ case_groups: ["Monitoring"]
 case_papers: ["multiple-model-classes"]
 case_external: [["Sanayei et al. (2012) — Instrumentation, nondestructive testing, and finite-element model updating for bridge evaluation using strain measurements","https://doi.org/10.1061/(ASCE)BE.1943-5592.0000228"],["Rahmatalla and Karimpour (2021) — Infrastructure inspection during and after unexpected events, Phase III","https://matc-data.unl.edu/storage/research/final_reports/577_Rahmatalla_Infrastrucutre%20Inspection%20Phase%20III_Nov%202021_FinalCombined.pdf#page=25"]]
 case_image: "/assets/cases/powder-mill-bridge.jpg"
+og_image: "/assets/cases/powder-mill-bridge.jpg"
 case_alt: "Underside of Powder Mill Bridge showing steel girders and concrete supports."
 case_credit: "Photograph supplied by Numa Bertola"
 case_origin: "Earlier research · Colleague field data"
@@ -17,7 +18,7 @@ case_origin_detail: "The Powder Mill field monitoring programme and 2011 truck-t
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
-**Research provenance.** {{ page.case_origin_detail }}
+{% include case_context.html %}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
@@ -26,7 +27,7 @@ case_origin_detail: "The Powder Mill field monitoring programme and 2011 truck-t
 The Powder Mill Bridge, formerly Vernon Avenue Bridge, was built in 2009 in Barre, Massachusetts. The 47 m, three-span steel–concrete bridge has six longitudinal I-section girders supporting a concrete deck. A 2011 truck load test provided 20 candidate strain-gauge readings. The study compared two plausible finite-element model classes, one of which treated the steel elastic modulus as an additional parameter. It ranked gauges jointly across the two classes and checked the resulting layout against the field data.
 
 <div class="case-method-figures" markdown="0">
-{% include case_figure.html image="/assets/cases/details/powder-bridge-views.jpg" alt="Views of the test truck and the underside of the steel–concrete bridge." source="https://doi.org/10.1007/s13349-020-00454-9" credit="Bertola, Pai and Smith · Fig. 11a–b" license="CC BY 4.0" %}
+{% include case_figure.html image="/assets/cases/details/powder-bridge-views.jpg" alt="Views of the test truck and the underside of the steel–concrete bridge." source="https://doi.org/10.1007/s13349-020-00454-9" credit="Fig. 11a–b in Bertola, Pai and Smith (2021)" license="CC BY 4.0" %}
 </div>
 
 ### Sensing system
@@ -63,7 +64,7 @@ The following separate University of Iowa benchmark study provides an additional
 ## Key findings
 
 <div class="case-method-figures" markdown="0">
-{% include case_figure.html image="/assets/cases/details/powder-model-class-comparison.jpg" alt="Comparison of separate model-class sensor rankings and the joint-entropy result and combined ranking." source="https://doi.org/10.1007/s13349-020-00454-9" credit="Bertola, Pai and Smith · Figs. 14–15" license="CC BY 4.0" %}
+{% include case_figure.html image="/assets/cases/details/powder-model-class-comparison.jpg" alt="Comparison of separate model-class sensor rankings and the joint-entropy result and combined ranking." source="https://doi.org/10.1007/s13349-020-00454-9" credit="Bertola, Pai and Smith · Figs. 14–15 (2021)" license="CC BY 4.0" %}
 </div>
 
 - The joint ranking met the study’s 80% information-gain target with eight sensors, compared with ten for the conventional strategy. The selected gauges included some near the truck and others spread along the bridge.
