@@ -1,8 +1,8 @@
-function fieldCharts(){try{require('../sensor-placement/field-validation-charts.js')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;require('../sensor-web-work/field-validation-charts.js')}return globalThis.SensorPlacementFieldCharts;}
+function fieldCharts(){require('../sensor-placement/field-validation-charts.js');return globalThis.SensorPlacementFieldCharts;}
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const C=require('./core'),I=require('./input'),X=require('./example');
-let T;try{T=require('../sensor-placement/templates')}catch(e){T=require('../sensor-web-work/templates')}
+const T=require('../sensor-placement/templates');
 const u=(role,a,b)=>({role,distribution:'uniform',a,b});
 function ch(sensor,predictions,value,components,use='fit'){return {sensor,caseName:'LT1',type:'deflection',unit:'mm',use,value,predictions,components}}
 test('asymmetric residual convention and inclusive threshold',()=>{
@@ -38,7 +38,7 @@ test('measured reference and input model ID alignment',()=>{
 test('archival summaries and Eq 7 reproduction',()=>{
  require('./benchmarks.js');const b=globalThis.EDMFBenchmarks;
  for(const c of b.cases){assert.equal(c.reduction.at(-1).survivors,c.cms);assert.equal(c.comparison.at(-1).falsified,c.n-c.cms);for(const p of c.parameters){assert.equal(p.hist.initial.reduce((a,x)=>a+x,0),c.n);assert.equal(p.hist.candidate.reduce((a,x)=>a+x,0),c.cms);}}
- try{require('../sensor-placement/field-validation-data.js')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;require('../sensor-web-work/field-validation-data.js')}const points=SensorPlacementFieldValidation.newInfo.flatMap(c=>c.channels.map(x=>[x.entropy,x.falsified])),n=points.length,mx=points.reduce((s,p)=>s+p[0],0)/n,my=points.reduce((s,p)=>s+p[1],0)/n,xx=points.reduce((s,p)=>s+(p[0]-mx)**2,0),yy=points.reduce((s,p)=>s+(p[1]-my)**2,0),xy=points.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0);
+ require('../sensor-placement/field-validation-data.js');const points=SensorPlacementFieldValidation.newInfo.flatMap(c=>c.channels.map(x=>[x.entropy,x.falsified])),n=points.length,mx=points.reduce((s,p)=>s+p[0],0)/n,my=points.reduce((s,p)=>s+p[1],0)/n,xx=points.reduce((s,p)=>s+(p[0]-mx)**2,0),yy=points.reduce((s,p)=>s+(p[1]-my)**2,0),xy=points.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0);
  assert.ok(Math.abs(xy**2/(xx*yy)-.984)<.001);
 });
 

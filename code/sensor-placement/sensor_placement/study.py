@@ -19,7 +19,9 @@ def _table(path, sheet, required):
     lookup = {v.lower(): c for (r, c), v in cells.items() if r == 1}
     rows = []
     for r in sorted({r for r, c in cells if r > 1}):
-        rows.append(dict(row=r, **{k: cells.get((r, col), "") for k, col in lookup.items()}))
+        record = {k: cells.get((r, col), "") for k, col in lookup.items()}
+        record["row"] = r
+        rows.append(record)
     return rows
 
 
@@ -107,7 +109,9 @@ def _components(sensor, typ, values, rules, chosen):
 def read_study_workbooks(paths, case_names=None, scenario=None):
     """Read one three-sheet workbook for each LT; return cases and selected scenario."""
     paths = [Path(x) for x in paths]
-    names = case_names or [p.stem for p in paths]
+    if not paths:
+        raise ValueError("At least one load-test workbook is required")
+    names = [p.stem for p in paths] if case_names is None else case_names
     if len(names) != len(paths) or len(set(names)) != len(names):
         raise ValueError("Use one unique case name per workbook")
     raw = []

@@ -37,37 +37,7 @@ const referenceChoice = byId("reference-choice");
 const materialKey = (name) => name.toLowerCase().replace(/\s+/g, " ");
 const referenceColors = new Map(ubMix.map(({ name }, index) => [materialKey(name), colors[index % colors.length]]));
 
-function evaluateMix(materials) {
-  let mass = 0;
-  let total = 0;
-  let positive = 0;
-  let credits = 0;
-  const contributions = materials.map(({ name, quantity, factor, color }) => {
-    const impact = quantity * factor;
-    mass += quantity;
-    total += impact;
-    positive += Math.max(0, impact);
-    credits += Math.min(0, impact);
-    return { name, quantity, factor, color, impact };
-  });
-  const valid = [total, positive, credits].every(Number.isFinite);
-  return { contributions, mass, massValid: Number.isFinite(mass), total, positive, credits, valid };
-}
-
-function includeTransport(production, rate) {
-  const transport = Math.max(0, production.total) * (rate / 100);
-  const total = production.total + transport;
-  const positive = production.positive + transport;
-  return {
-    ...production,
-    contributions: [...production.contributions, { name: "Transport allowance", impact: transport, color: "#52616d" }],
-    production: production.total,
-    transport,
-    total,
-    positive,
-    valid: production.valid && Number.isFinite(total) && Number.isFinite(positive) && rate >= 0,
-  };
-}
+const {evaluateMix,includeTransport}=UHPFRCMixCore;
 
 function displayImpact(value) {
   if (value !== 0 && (Math.abs(value) < 0.005 || Math.abs(value) >= 1e9)) return scientificFormat.format(value);
@@ -281,10 +251,8 @@ function update() {
   const rate = validRate ? (transportInput?.valueAsNumber ?? referenceTransportRate) : NaN;
   const current = includeTransport(production, rate);
   const error = byId("input-error");
-  if (error.hidden !== current.valid) {
-    error.hidden = current.valid;
-    error.textContent = current.valid ? "" : "Enter finite quantities, impact factors and transport allowance. Quantities and the allowance must be zero or greater.";
-  }
+  error.hidden=current.valid;
+  error.textContent=current.valid?"":"Enter finite quantities, impact factors and transport allowance. Quantities and the allowance must be zero or greater.";
   const difference = current.total - reference.total;
   const relativeDifference = reference.total === 0 ? NaN : difference / Math.abs(reference.total);
   byId("current-total").textContent = current.valid ? displayImpact(current.total) : "—";

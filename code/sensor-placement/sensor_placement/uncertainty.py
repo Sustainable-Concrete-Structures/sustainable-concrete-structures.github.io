@@ -33,7 +33,7 @@ class Component:
 
 def tail_probability(confidence: float, count: int) -> float:
     """One-sided Šidák-adjusted tail for a specified number of observations."""
-    if not 0 < confidence < 1 or count < 1:
+    if not 0 < confidence < 1 or not isinstance(count, int) or count < 1:
         raise ValueError("Confidence must be between 0 and 1 and observation count positive")
     return -math.expm1(math.log(confidence) / count) / 2
 
@@ -120,7 +120,7 @@ def interval(components: list[Component], p: float, *, method: str = "auto",
         return centre, centre, "constant"
     if method != "mc" and supported:
         half = (_exact_uniform_half_width(widths, p) if not stds else
-                NormalDist().inv_cdf(1 - p) * math.hypot(*stds))
+                (NormalDist().inv_cdf(1 - p) if 1 - p < 1 else -NormalDist().inv_cdf(p)) * math.hypot(*stds))
         return centre - half, centre + half, "exact"
     if method == "exact":
         raise ValueError("Exact method supports uniform-only (up to 12 well-scaled components) or normal-only; use auto or mc")

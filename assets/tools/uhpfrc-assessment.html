@@ -198,57 +198,34 @@ button:hover { background: var(--pale); }
 </head>
 <body>
 <div id="root"></div>
+<script src="uhpfrc-network-core.js?v=1"></script>
+<script src="uhpfrc-network-data.js?v=1"></script>
+<script src="uhpfrc-network-python.js?v=1"></script>
 <script type="text/babel">
 const{useState,useMemo,useCallback,useRef}=React;
 const{LineChart,Line,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer,BarChart,Bar,ReferenceLine}=Recharts;
 
-const PAPER = {
-  years: [2026,2027,2028,2029,2030,2031,2032,2033,2034,2035,2036,2037,2038,2039,2040,2041,2042,2043,2044,2045,2046,2047,2048,2049,2050,2051,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070,2071,2072,2073,2074,2075,2076,2077,2078,2079,2080,2081,2082,2083,2084,2085,2086,2087,2088,2089,2090,2091,2092,2093,2094,2095,2096,2097,2098,2099,2100,2101,2102,2103,2104,2105],
-  s1_repl: [1,0,0,0,0,1,2,2,3,3,2,4,7,7,24,15,14,22,50,116,139,119,152,120,151,192,212,139,188,147,136,119,139,130,121,122,112,38,112,111,97,88,33,34,28,45,41,26,37,33,29,24,34,30,34,40,33,21,28,16,22,15,15,11,10,10,11,11,6,11,5,3,2,2,1,10,1,0,0,1],
-  s2_repl: [17,3,4,4,4,5,7,7,7,8,9,11,13,14,15,16,18,18,19,21,22,22,24,24,25,27,28,28,29,30,32,34,35,36,37,38,39,41,42,44,45,47,48,50,51,51,53,52,54,53,54,55,56,56,56,58,57,57,58,58,57,59,58,57,58,57,58,59,57,56,56,57,56,55,55,53,54,53,51,50],
-  s3_repl: [10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10],
-  s1_carbon_mean: [0.0144463517,0.0144463517,0.0144463517,0.0144463517,0.0144463517,0.0148444967,0.0151203767,0.0153565467,0.0156841542,0.0163202039,0.0203267339,0.0271333623,0.0334262478,0.0358782985,0.0601397082,0.0772045791,0.0849304731,0.1061198754,0.2170208766,0.3473610096,0.5627242236,0.7400836927,1.0364197976,1.1856592363,1.3729579094,1.7508252069,2.1498395424,2.4476926529,2.861603338,3.2628343275,3.5170747392,3.8591221746,4.0842014642,4.3159552315,4.5438372947,4.8980673192,5.1896213369,5.3068334275,5.7687091528,6.1015898273,6.2957706823,6.4123378198,6.4663703599,6.5927832575,6.6578372036,6.7812939843,6.8297456601,6.876471393,6.9351846971,6.9839844206,7.0218872185,7.0778313562,7.1269513095,7.2014566327,7.2578756602,7.3026578812,7.3734249259,7.3928330421,7.4248540784,7.4515400762,7.5097692736,7.5321873033,7.5568141913,7.570921545,7.5860960527,7.6076541937,7.6260349286,7.6455182639,7.6476868479,7.6723859454,7.681690918,7.6877680946,7.6908027746,7.6950956346,7.6953648266,7.7168843026,7.7183431226,7.7183431226,7.7183431226,7.7211646226],
-  s2_carbon_mean: [0.0355772729,0.0417087907,0.0490521424,0.0576254151,0.0666870388,0.0769243222,0.0906885849,0.1048688502,0.1199896434,0.1368648827,0.1560190932,0.1786641088,0.2053606288,0.2347521227,0.2660789334,0.3002996759,0.3371068698,0.3744747629,0.4148812844,0.4587605239,0.5046655156,0.5515652963,0.6017026632,0.6528709932,0.7059565529,0.7619179573,0.8196338078,0.8776933127,0.9389723166,1.002367508,1.0687832407,1.1389610846,1.2110742454,1.2869856915,1.3651761088,1.4446687954,1.5252286193,1.610454908,1.6973994688,1.7899329351,1.884076151,1.9822527841,2.082563692,2.1863111437,2.2925003502,2.3998290424,2.5101963629,2.6198040263,2.7317810963,2.8433783378,2.9564948934,3.0707328476,3.1869061185,3.3038028724,3.4198133598,3.540508399,3.6592500344,3.7792215907,3.8997538463,4.0212085427,4.1410173154,4.2636838456,4.3857535024,4.5056346234,4.6278128027,4.7474407046,4.8683889629,4.9907480129,5.1098152156,5.2278876293,5.345471692,5.4636888022,5.5805312949,5.6950405551,5.8107435622,5.9225035873,6.0351137049,6.145878941,6.2517244932,6.356973172],
-  s3_carbon_mean: [0.0209,0.0418,0.0627,0.0836,0.1045,0.1254,0.1463,0.1672,0.1881,0.209,0.2299,0.2508,0.2717,0.2926,0.3135,0.3344,0.3553,0.3762,0.3971,0.418,0.4389,0.4598,0.4807,0.5016,0.5225,0.5434,0.5643,0.5852,0.6061,0.627,0.6479,0.6688,0.6897,0.7106,0.7315,0.7524,0.7733,0.7942,0.8151,0.836,0.8569,0.8778,0.8987,0.9196,0.9405,0.9614,0.9823,1.0032,1.0241,1.045,1.0659,1.0868,1.1077,1.1286,1.1495,1.1704,1.1913,1.2122,1.2331,1.254,1.2749,1.2958,1.3167,1.3376,1.3585,1.3794,1.4003,1.4212,1.4421,1.463,1.4839,1.5048,1.5257,1.5466,1.5675,1.5884,1.6093,1.6302,1.6511,1.672],
-  s1_carbon_best: [0.0058061892,0.0058061892,0.0058061892,0.0058061892,0.0058061892,0.0059662092,0.0060770892,0.0061720092,0.0063036792,0.0065593164,0.0081695964,0.0109052748,0.0134344728,0.014419986,0.0241709832,0.0310295916,0.0341347356,0.0426510504,0.0872237016,0.1396092096,0.2261666736,0.2974499052,0.4165514976,0.4765328988,0.5518108344,0.7036809444,0.8640503424,0.9837616404,1.150118088,1.31137839,1.4135611392,1.5510347496,1.6414972392,1.734642294,1.8262312572,1.9686012192,2.0857808244,2.13288999,2.3185242528,2.4523136148,2.5303575948,2.5772075448,2.5989239724,2.64973107,2.6758771536,2.7254961468,2.7449695476,2.763749268,2.7873469596,2.8069602456,2.822193906,2.8446786312,2.864420622,2.8943653452,2.9170409352,2.9350395312,2.9634817884,2.9712821796,2.9841518784,2.9948773512,3.0182804736,3.0272905908,3.0371884788,3.04285842,3.0489572652,3.0576217812,3.0650092536,3.0728398764,3.0737114604,3.0836383704,3.087378168,3.0898206696,3.0910403496,3.0927657096,3.0928739016,3.1015228776,3.1021091976,3.1021091976,3.1021091976,3.1032431976],
-  s2_carbon_best: [0.0142989996,0.0167633417,0.0197147367,0.0231604539,0.0268024462,0.0309169525,0.0364490006,0.042148246,0.0482255026,0.0550078954,0.0627062384,0.0718075844,0.0825372862,0.0943501354,0.1069408153,0.1206946066,0.1354879285,0.1505066033,0.1667465449,0.1843822201,0.2028320733,0.2216817459,0.2418326493,0.2623979111,0.2837337342,0.3062253991,0.3294222003,0.3527571209,0.3773860028,0.4028654099,0.4295588145,0.4577642637,0.4867475436,0.5172574071,0.5486832208,0.5806324345,0.6130105455,0.6472641736,0.6822083989,0.719398883,0.7572363478,0.7966948989,0.8370112446,0.878708785,0.9213877006,0.9645245912,1.0088827487,1.0529355895,1.0979407277,1.1427932075,1.1882563208,1.2341701397,1.2808617893,1.3278442167,1.3744704412,1.4229794522,1.4707033631,1.5189215963,1.5673651823,1.61617951,1.6643323181,1.7136336987,1.7626951876,1.8108770735,1.8599821791,1.9080622928,1.956673076,2.005850876,2.0537056369,2.1011605783,2.1484192446,2.1959323416,2.2428929606,2.2889158212,2.3354184652,2.38033637,2.4255959388,2.4701140241,2.5126548202,2.5549557246],
-  s3_carbon_best: [0.0084,0.0168,0.0252,0.0336,0.042,0.0504,0.0588,0.0672,0.0756,0.084,0.0924,0.1008,0.1092,0.1176,0.126,0.1344,0.1428,0.1512,0.1596,0.168,0.1764,0.1848,0.1932,0.2016,0.21,0.2184,0.2268,0.2352,0.2436,0.252,0.2604,0.2688,0.2772,0.2856,0.294,0.3024,0.3108,0.3192,0.3276,0.336,0.3444,0.3528,0.3612,0.3696,0.378,0.3864,0.3948,0.4032,0.4116,0.42,0.4284,0.4368,0.4452,0.4536,0.462,0.4704,0.4788,0.4872,0.4956,0.504,0.5124,0.5208,0.5292,0.5376,0.546,0.5544,0.5628,0.5712,0.5796,0.588,0.5964,0.6048,0.6132,0.6216,0.63,0.6384,0.6468,0.6552,0.6636,0.672],
-  s1_cost_mean: [0.051840975,0.051840975,0.051840975,0.051840975,0.0531609192,0.0540575927,0.0548101484,0.0558336007,0.0577816711,0.06981212,0.0898497014,0.1080116699,0.1149497988,0.1822519237,0.2286623523,0.2492620642,0.3046520094,0.5888673558,0.9163513249,1.4468486979,1.8751662997,2.5767765712,2.9231900688,3.3494217503,4.1924655964,5.0652343355,5.7039574769,6.5741532663,7.4011516044,7.9149048509,8.5925403715,9.0297051742,9.4710075682,9.8964290853,10.5447566795,11.0679088074,11.2741052679,12.0706932679,12.633548922,12.9554442605,13.1448897365,13.2309818401,13.4284509413,13.5280789011,13.7134416101,13.7847623846,13.8521939432,13.9352637931,14.0029537276,14.0544976935,14.1290843214,14.1932886284,14.2887644378,14.3596457045,14.4148040627,14.5002588878,14.5232356454,14.5604011959,14.5907672569,14.6557272018,14.6802461655,14.7066528597,14.7214831578,14.7371225103,14.75890539,14.7771135761,14.796035572,14.7981003803,14.8211564025,14.8296720607,14.8351246754,14.8377940879,14.8414961981,14.841723794,14.8595612929,14.8607467991,14.8607467991,14.8607467991,14.8629074352,14.8629074352],
-  s2_cost_mean: [0.1276696397,0.1492412616,0.1745697319,0.203560592,0.2336020019,0.2668755294,0.3107353549,0.3550347844,0.4013462127,0.4520176672,0.5084044759,0.5737605132,0.6492988763,0.7308320608,0.8160299344,0.9072734118,1.003488889,1.0992547395,1.2007774841,1.3088638228,1.41972295,1.5307636479,1.6471421384,1.7635848391,1.8820218004,2.004426837,2.1281940499,2.2502569453,2.3765623298,2.5046673986,2.6362446447,2.7725489814,2.9098658883,3.0515811339,3.194688724,3.3373270195,3.4790457659,3.6260338738,3.7730452246,3.9264387786,4.0794407886,4.2358693565,4.3925646399,4.5514504196,4.7108869357,4.8688745661,5.0281495519,5.1832267066,5.3385497288,5.4903106732,5.6411215142,5.790441051,5.9393127906,6.0861744143,6.2290647818,6.3748102134,6.5153853081,6.6546315489,6.7917854924,6.9272792091,7.0583160127,7.1898477574,7.3181729875,7.4417264588,7.5651783175,7.683683215,7.8011468022,7.9176504613,8.0287968735,8.1368535403,8.2423532867,8.3463412617,8.4471048034,8.5439198921,8.6398261428,8.7306476251,8.8203655738,8.9068833263,8.9879372779,9.0669538274],
-  s3_cost_mean: [0.075,0.1485294118,0.2206170704,0.2912912454,0.3605796524,0.4285094631,0.4951073168,0.5603993302,0.624411108,0.687167753,0.7486938755,0.8090136034,0.8681505916,0.9261280309,0.9829686578,1.0386947625,1.0933281986,1.1468903908,1.1994023439,1.2508846509,1.3013575008,1.3508406871,1.3993536148,1.4469153086,1.4935444202,1.5392592355,1.5840776819,1.6280173352,1.6710954266,1.7133288497,1.7547341663,1.795327614,1.8351251118,1.8741422665,1.9123943789,1.9498964499,1.9866631862,2.0227090061,2.0580480452,2.0926941619,2.1266609431,2.1599617089,2.1926095185,2.224617175,2.2559972304,2.2867619906,2.3169235202,2.3464936472,2.3754839679,2.4039058509,2.431770442,2.4590886687,2.4858712438,2.5121286704,2.5378712455,2.5631090642,2.5878520237,2.6121098272,2.6358919874,2.6592078308,2.6820665008,2.7044769615,2.7264480015,2.7479882368,2.7691061145,2.7898099162,2.8101077609,2.8300076088,2.8495172635,2.868644376,2.887396447,2.9057808304,2.9238047357,2.9414752311,2.9587992462,2.9757835747,2.9924348771,3.0087596835,3.0247643956,3.0404552898],
-  s1_cost_lower: [0.0402331045,0.0402331045,0.0402331045,0.0402331045,0.041257496,0.0419533926,0.0425374413,0.0433317292,0.0448436013,0.0541802757,0.0697311813,0.0838264482,0.0892110395,0.1414433408,0.1774618691,0.1934490368,0.2364364508,0.457012274,0.7111683109,1.1228804025,1.4552921065,1.9998026868,2.2686496838,2.5994425323,3.2537178651,3.9310622995,4.4267669984,5.1021146002,5.7439372234,6.1426544169,6.6685585057,7.0078364069,7.3503254388,7.6804895292,8.1836481187,8.5896596614,8.7496860449,9.3679076014,9.804732533,10.0545513065,10.2015774694,10.2683924281,10.4216456218,10.498965582,10.6428231626,10.6981742854,10.7505070385,10.8149764655,10.8675097408,10.9075123404,10.9653980495,11.0152261747,11.089323705,11.1443337315,11.1871414139,11.253461789,11.2712937509,11.3001374498,11.3237041538,11.3741187196,11.3931475676,11.4136414585,11.4251510595,11.4372885569,11.4541939657,11.4683251014,11.4830102157,11.4846126864,11.5025061645,11.5091150558,11.513346759,11.5154184552,11.5182916146,11.5184682489,11.5323116991,11.5332317549,11.5332317549,11.5332317549,11.5349085964,11.5349085964],
-  s2_cost_lower: [0.1410430493,0.1607969777,0.1850052234,0.2134855124,0.2274464384,0.2639455913,0.2952561392,0.3391084471,0.37780166,0.4199511293,0.4736710412,0.530388897,0.5939383151,0.6562416663,0.7402290269,0.800113063,0.8991859168,0.9819264992,1.0630447172,1.1356569328,1.2237950096,1.3135283458,1.4080187869,1.5326005043,1.6046311605,1.696741974,1.8020974796,1.9142405949,2.0126117486,2.1033809792,2.2007131812,2.3206744386,2.4249188467,2.532360293,2.6556790262,2.7816172749,2.8729842397,2.9988740693,3.1056810514,3.2220285265,3.3429386477,3.450295026,3.5862446882,3.7023307375,3.8435392579,3.9778464546,4.0750824342,4.2101324057,4.3386401642,4.4627192535,4.6030802144,4.7461933509,4.8811039246,5.0010244345,5.1306962662,5.2340947202,5.3437748546,5.4513043982,5.5439472016,5.647301242,5.7455582025,5.8464040412,5.9408455642,6.0493491522,6.1514701762,6.2307307749,6.3261597722,6.406352207,6.5006962479,6.5944750467,6.6599665528,6.7426952652,6.8250123919,6.8914737399,6.9554683852,7.0318969277,7.0900515109,7.1657050975,7.2269761183,7.2754533621],
-  s3_cost_lower: [0.0582065217,0.1152717391,0.1712180307,0.2260673361,0.279841165,0.3325606051,0.3842463306,0.4349186106,0.4845973165,0.53330193,0.5810515512,0.6278649052,0.6737603504,0.7187558849,0.762869154,0.806117457,0.8485177541,0.8900866728,0.9308405147,0.9707952616,1.0099665822,1.0483698376,1.086020088,1.1229320982,1.1591203435,1.1945990154,1.229382027,1.2634830188,1.2969153637,1.3296921724,1.3618262986,1.3933303439,1.4242166629,1.4544973677,1.4841843332,1.5132892013,1.5418233858,1.5697980764,1.5972242437,1.6241126431,1.6504738188,1.6763181088,1.7016556481,1.7264963728,1.7508500245,1.7747261536,1.7981341233,1.8210831132,1.8435821229,1.8656399756,1.8872653213,1.9084666407,1.9292522479,1.9496302942,1.9696087709,1.9891955128,2.008398201,2.0272243659,2.0456813902,2.0637765122,2.0815168278,2.0989092941,2.1159607316,2.1326778272,2.1490671367,2.1651350871,2.1808879797,2.196331992,2.2114731806,2.2263174831,2.2408707209,2.255138601,2.2691267188,2.2828405598,2.2962855019,2.3094668177,2.3223896764,2.3350591456,2.3474801939,2.3596576923],
-  s1_cost_upper: [0.0644631254,0.0644631254,0.0644631254,0.0644631254,0.0661044473,0.0672194413,0.068155228,0.0694278687,0.0718502519,0.0868098535,0.1117261505,0.1343101635,0.1429375759,0.2266263051,0.2843366642,0.3099519581,0.3788281509,0.7322437555,1.1394629519,1.7991249027,2.3317285292,3.2041656494,3.6349233029,4.164933133,5.2132398286,6.2985087823,7.0927471235,8.1748166703,9.2031711255,9.842012119,10.6846371576,11.2282420861,11.7769920196,12.3059944278,13.1121756972,13.7627039953,14.0191048114,15.0096446723,15.7095434422,16.1098132979,16.3453846289,16.4524382881,16.6979868226,16.8218720249,17.0523665238,17.1410523565,17.2249020337,17.3281975862,17.4123685482,17.4764623493,17.5692091997,17.6490458597,17.7677679531,17.8559072673,17.9244954866,18.030756704,18.0593278025,18.1055423566,18.1433018934,18.2240781726,18.254566971,18.2874031211,18.3058442745,18.3252914693,18.3523780066,18.3750194903,18.3985485809,18.401116125,18.4297857874,18.4403748233,18.4471550312,18.4504743876,18.4550778811,18.4553608917,18.4775414338,18.4790155849,18.4790155849,18.4790155849,18.481702289,18.481702289],
-  s2_cost_upper: [0.1129924708,0.1288177469,0.1598476999,0.1598476999,0.2120414885,0.2485917607,0.2844253609,0.3406349298,0.3957423503,0.4430158728,0.5224671711,0.5743961242,0.6507622318,0.7381090868,0.8420934381,0.9380420898,1.0615054283,1.1998397012,1.312857898,1.4347402671,1.5542327858,1.6820322711,1.7916641824,1.9093828548,2.0599182414,2.2025824967,2.3810333908,2.4566882478,2.6467525333,2.7331040738,2.8979651161,3.0858036115,3.2999377832,3.5224693733,3.687124638,3.8727653776,4.0626791776,4.2488691777,4.3933793902,4.5947094075,4.7336081123,4.9271202398,5.0957582593,5.302422499,5.5117882319,5.6740102578,5.8525258925,6.0402696081,6.2368108857,6.4478496058,6.6547503118,6.8252567191,7.0039483562,7.1734850139,7.3729399052,7.546756804,7.7331413461,7.8845461563,8.0534561879,8.2341086282,8.374320898,8.5479583838,8.7087338336,8.8501309276,9.020571012,9.1609334345,9.291990785,9.4290442235,9.5823055747,9.7099204522,9.8209074582,9.9435668945,10.0618816574,10.2083014059,10.3406645602,10.4411889111,10.5594528533,10.6666141794,10.7475621435,10.8657590039],
-  s3_cost_upper: [0.0932608696,0.1846930946,0.274332531,0.3622143313,0.4483729591,0.532842202,0.6156551852,0.6968443845,0.7764416387,0.8544781624,0.9309845582,1.0059908286,1.0795263878,1.1516200733,1.2223001571,1.2915943569,1.3595298469,1.4261332685,1.4914307406,1.5554478702,1.6182097619,1.6797410283,1.7400657993,1.7992077316,1.8571900182,1.9140353972,1.9697661609,2.0244041646,2.0779708349,2.1304871783,2.1819737894,2.2324508592,2.2819381825,2.3304551661,2.3780208364,2.4246538464,2.4703724837,2.5151946771,2.559138004,2.602219697,2.6444566509,2.6858654293,2.7264622708,2.7662630959,2.8052835126,2.8435388231,2.8810440294,2.9178138396,2.9538626731,2.9892046667,3.0238536801,3.057823301,3.091126851,3.1237773901,3.1557877226,3.1871704015,3.2179377338,3.2481017851,3.2776743843,3.3066671287,3.3350913879,3.3629583087,3.3902788193,3.4170636336,3.4433232554,3.4690679827,3.4943079114,3.5190529396,3.5433127711,3.5670969197,3.5904147124,3.6132752935,3.6356876279,3.6576605048,3.6792025409,3.7003221842,3.7210277168,3.7413272586,3.7612287701,3.780740056],
-  bmg_demolition_yearly: [7,7,6,6,6,5,3,3,3,2,1,-1,-3,-4,-5,-6,-8,-8,-9,-11,-12,-12,-14,-14,-15,-17,-18,-18,-19,-20,-22,-24,-25,-26,-27,-28,-29,-31,-32,-34,-35,-37,-38,-40,-41,-41,-43,-42,-44,-43,-44,-45,-46,-46,-46,-48,-47,-47,-48,-48,-47,-49,-48,-47,-48,-47,-48,-49,-47,-46,-46,-47,-46,-45,-45,-43,-44,-43,-41,-40],
-  bmg_uhpfrc_yearly: [37,37,36,36,36,35,33,33,33,32,31,29,27,26,25,24,22,22,21,19,18,18,16,16,15,13,12,12,11,10,8,6,5,4,3,2,1,-1,-2,-4,-5,-7,-8,-10,-11,-11,-13,-12,-14,-13,-14,-15,-16,-16,-16,-18,-17,-17,-18,-18,-17,-19,-18,-17,-18,-17,-18,-19,-17,-16,-16,-17,-16,-15,-15,-13,-14,-13,-11,-10],
-  cbmg_demolition: [7,14,20,26,32,37,40,43,46,48,49,48,45,41,36,30,22,14,5,-6,-18,-30,-44,-58,-73,-90,-108,-126,-145,-165,-187,-211,-236,-262,-289,-317,-346,-377,-409,-443,-478,-515,-553,-593,-634,-675,-718,-760,-804,-847,-891,-936,-982,-1028,-1074,-1122,-1169,-1216,-1264,-1312,-1359,-1408,-1456,-1503,-1551,-1598,-1646,-1695,-1742,-1788,-1834,-1881,-1927,-1972,-2017,-2060,-2104,-2147,-2188,-2228],
-  cbmg_uhpfrc: [37,74,110,146,182,217,250,283,316,348,379,408,435,461,486,510,532,554,575,594,612,630,646,662,677,690,702,714,725,735,743,749,754,758,761,763,764,763,761,757,752,745,737,727,716,705,692,680,666,653,639,624,608,592,576,558,541,524,506,488,471,452,434,417,399,382,364,345,328,312,296,279,263,248,233,220,206,193,182,172],
-  cbmg_uhpfrc_delay6: [9,16,22,28,34,39,72,105,138,170,201,230,257,283,308,332,354,376,397,416,434,452,468,484,499,512,524,536,547,557,565,571,576,580,583,585,586,585,583,579,574,567,559,549,538,527,514,502,488,475,461,446,430,414,398,380,363,346,328,310,293,274,256,239,221,204,186,167,150,134,118,101,85,70,55,42,28,15,4,-6],
-  cbmg_uhpfrc_delay20: [9,16,22,28,34,39,42,45,48,50,51,50,47,43,38,32,24,16,7,-4,14,32,48,64,79,92,104,116,127,137,145,151,156,160,163,165,166,165,163,159,154,147,139,129,118,107,94,82,68,55,41,26,10,-6,-22,-40,-57,-74,-92,-110,-127,-146,-164,-181,-199,-216,-234,-253,-270,-286,-302,-319,-335,-350,-365,-378,-392,-405,-416,-426],
-  cbmg_demolition_3x: [35,70,104,138,172,205,236,267,298,328,357,384,409,433,456,478,498,518,537,554,570,586,600,614,627,638,648,658,667,675,681,685,688,690,691,691,690,687,683,677,670,661,651,639,626,613,598,584,568,553,537,520,502,484,466,446,427,408,388,368,349,328,308,289,269,250,230,209,190,172,154,135,117,100,83,68,52,37,24,12],
-};
+const PAPER=UHPFRCNetworkData;
 
 
-const DEF={gwpUhpfrc:165,gwpReplacementMean:2250,gwpReplacementBest:1000,costUhpfrc:2500,costReplacement:10000,applicabilityRatio:0.9975,discountRate:2.0,totalBridges:3903,avgDeckArea:1005,replacementsPerYear:10,currency:"CHF"};
+const {DEF,calcCC,calcCCost,calcCBMG,validNumber,parseSchedule,customSchedule,swissScenarios}=UHPFRCNetwork;
 
-function calcCC(r,gR,gU,a,av,sY){let c=0;return r.map((n,i)=>{const s=(gR-gU)*a*n*av/1e9;c+=s;return{year:sY+i,cumulative:c,nRepl:n}})}
-function calcCCost(r,cR,cU,a,av,dr,sY){let c=0;return r.map((n,i)=>{const df=1/Math.pow(1+dr/100,i);const s=(cR-cU)*a*n*av*df/1e9;c+=s;return{year:sY+i,cumulative:c,nRepl:n}})}
-function calcCBMG(r,b,cr,sY){const uc=Math.round(b*cr);let cD=0,cU=0;return r.map((n,i)=>{cD+=(b-n);cU+=(uc-n);return{year:sY+i,cumDem:cD,cumUhp:cU}})}
-
-function PI({label, value, onChange, unit, tooltip, min, max, step=1, disabled}) {
-  const id = React.useId();
+function PI({label,value,onChange,unit,tooltip,min,max,step='any',integer=false,disabled}) {
+  const id=React.useId(),[draft,setDraft]=useState(null);
+  const limits={min,max,integer};
+  const invalid=draft!==null&&validNumber(draft,limits)===null;
   return <div className="field">
     <label htmlFor={id}>{label}</label>
     <div className="input-unit">
-      <input id={id} type="number" value={value} min={min} max={max} step={step} disabled={disabled}
-        aria-describedby={unit ? id+"-unit" : undefined}
-        onChange={e=>onChange(parseFloat(e.target.value)||0)}/>
-      {unit && <span id={id+"-unit"} className="field-unit">{unit}</span>}
+      <input id={id} type="number" value={disabled?value:(draft??value)} min={min} max={max} step={integer?1:step} disabled={disabled}
+        aria-describedby={[unit?id+"-unit":null,invalid?id+"-error":null].filter(Boolean).join(" ")||undefined}
+        aria-invalid={invalid}
+        onChange={e=>{const text=e.target.value;setDraft(text);const n=validNumber(text,limits);if(n!==null)onChange(n);}}
+        onBlur={()=>setDraft(null)} onKeyDown={e=>{if(e.key==="Enter")e.currentTarget.blur();}}/>
+      {unit&&<span id={id+"-unit"} className="field-unit">{unit}</span>}
     </div>
-    {tooltip && <details><summary aria-label={"Details for "+label}>Details</summary>{tooltip}</details>}
+    {invalid&&<p id={id+"-error"} className="help" role="status">Enter {integer?"an integer":"a number"} from {min} to {max}. Results retain the last valid value.</p>}
+    {tooltip&&<details><summary aria-label={"Details for "+label}>Details</summary>{tooltip}</details>}
   </div>;
 }
 
@@ -358,9 +335,11 @@ function App(){
   const[enableCustom,setEnableCustom]=useState(false);
   const[customRepl,setCustomRepl]=useState(null);
   const[customFileName,setCustomFileName]=useState("");
+  const[fileError,setFileError]=useState("");
+  const[fileLoading,setFileLoading]=useState(false);
+  const uploadRevision=useRef(0);
   const[customManualRPY,setCustomManualRPY]=useState(15);
   const[customMode,setCustomMode]=useState("constant");
-  const fileRef=useRef(null);
   const[gwpU,setGwpU]=useState(DEF.gwpUhpfrc);
   const[gwpRM,setGwpRM]=useState(DEF.gwpReplacementMean);
   const[gwpRB,setGwpRB]=useState(DEF.gwpReplacementBest);
@@ -376,97 +355,59 @@ function App(){
   const[useDefCost,setUseDefCost]=useState(true);
   const[useDefNet,setUseDefNet]=useState(true);
 
-  const handleFileUpload=useCallback((e)=>{
-    const file=e.target.files[0];if(!file)return;setCustomFileName(file.name);
-    const reader=new FileReader();reader.onload=(ev)=>{
-      const lines=ev.target.result.trim().split(/\r?\n/).filter(l=>l.trim()&&!l.trim().startsWith('#')&&!l.trim().startsWith('//'));
-      const values=[];for(const line of lines){const parts=line.trim().split(/[,\t;\s]+/);const num=parseInt(parts.length>1?parts[parts.length-1]:parts[0]);if(!isNaN(num)&&num>=0)values.push(num);}
-      if(values.length>0){setCustomRepl(values);setNYears(prev=>Math.min(80,Math.max(prev,values.length)));}
-    };reader.readAsText(file);
+  const handleFileUpload=useCallback(async(e)=>{
+    const file=e.target.files[0],version=++uploadRevision.current;
+    setCustomRepl(null);setCustomFileName("");setFileError("");setFileLoading(Boolean(file));
+    if(!file)return;
+    try{
+      if(file.size>1024*1024)throw Error("Choose a schedule smaller than 1 MB.");
+      const values=parseSchedule(await file.text());
+      if(version!==uploadRevision.current)return;
+      setCustomFileName(file.name);setCustomRepl(values);
+      setNYears(prev=>Math.min(80,Math.max(prev,values.length)));
+    }catch(error){if(version===uploadRevision.current)setFileError(error.message);}
+    finally{if(version===uploadRevision.current)setFileLoading(false);}
   },[]);
 
-  const ny=Math.min(nYears,80);
-  const pY=PAPER.years.slice(0,ny);
+  const ny=Math.min(nYears,80),L=ny-1;
+  const swiss=useMemo(()=>swissScenarios(PAPER,{gwpU,gwpRM,gwpRB,costU,costR,appR,dr,avgA,budgetRPY,totalBridges},ny),
+    [gwpU,gwpRM,gwpRB,costU,costR,appR,dr,avgA,budgetRPY,totalBridges,ny]);
+  const pY=swiss.years;
+  const cRA=enableCustom?customSchedule(customMode,customRepl,customManualRPY,ny):null;
+  const cCarb=cRA?{mean:calcCC(cRA,gwpRM,gwpU,appR,avgA),best:calcCC(cRA,gwpRB,gwpU,appR,avgA)}:null;
+  const cCost=cRA?calcCCost(cRA,costR,costU,appR,avgA,dr):null;
+  const cBmg=cRA?calcCBMG(cRA,budgetRPY,costR/costU):null;
 
-  const cRA=useMemo(()=>{if(!enableCustom)return null;if(customMode==="file"&&customRepl){const a=[...customRepl.slice(0,ny)];while(a.length<ny)a.push(0);return a;}return Array(ny).fill(customManualRPY);},[enableCustom,customMode,customRepl,customManualRPY,ny]);
-  const cCarb=useMemo(()=>cRA?{mean:calcCC(cRA,gwpRM,gwpU,appR,avgA,2026),best:calcCC(cRA,gwpRB,gwpU,appR,avgA,2026)}:null,[cRA,gwpRM,gwpRB,gwpU,appR,avgA]);
-  const cCost=useMemo(()=>cRA?calcCCost(cRA,costR,costU,appR,avgA,dr,2026):null,[cRA,costR,costU,appR,avgA,dr]);
-  const cBmg=useMemo(()=>cRA?calcCBMG(cRA,budgetRPY,costR/costU,2026):null,[cRA,budgetRPY,costR,costU]);
+  function chartRows(field,{custom=null,showReference=true,keys=['S1','S2','S3']}={}){
+    return pY.map((year,i)=>{
+      const row={year};
+      if(showReference)swiss.scenarios.forEach((scenario,j)=>{row[keys[j]]=scenario[field][i];});
+      if(custom)row.Custom=custom[i];
+      return row;
+    });
+  }
+  const cumulativeValues=rows=>rows?.map(row=>row.cumulative)??null;
+  const replacementKeys=replacementScenarios.map(s=>s.key);
+  const replCD=chartRows('replacements',{keys:replacementKeys});
+  const custReplCD=chartRows('replacements',{custom:cRA,showReference:showSwiss,keys:replacementKeys});
+  const cMD=chartRows('carbonMean'),cBD=chartRows('carbonBest'),coMD=chartRows('cost'),coMD0=chartRows('cost0');
+  const custCarbMD=chartRows('carbonMean',{custom:cumulativeValues(cCarb?.mean),showReference:showSwiss});
+  const custCarbBD=chartRows('carbonBest',{custom:cumulativeValues(cCarb?.best),showReference:showSwiss});
+  const custCostMD=chartRows('cost',{custom:cumulativeValues(cCost),showReference:showSwiss});
+  const bmgD=swiss.gap.map(({year,cumDem,cumUhp})=>({year,Demolition:cumDem,UHPFRC:cumUhp}));
+  const custBmgD=swiss.gap.map(({year,cumDem,cumUhp},i)=>({
+    year,...(showSwiss?{'Demolition (Swiss)':cumDem,'UHPFRC (Swiss)':cumUhp}:{}),
+    ...(cBmg?{'Custom Demolition':cBmg[i].cumDem,'Custom UHPFRC':cBmg[i].cumUhp}:{})
+  }));
+  const sums=swiss.scenarios.map(s=>({rp:s.replacements.reduce((a,b)=>a+b,0),cm:s.carbonMean[L],cb:s.carbonBest[L],co:s.cost[L]}));
 
-
-  // Check if parameters match paper defaults
-  const isDefaultParams = gwpU===165 && gwpRM===2250 && gwpRB===1000 && costU===2500 && costR===10000 && appR===0.9975 && dr===2.0 && avgA===1005 && totalBridges===3903;
-
-  // Scale replacement schedules when network size changes
-  const netScale = totalBridges / DEF.totalBridges;
-  const scaledRepl = useMemo(()=>[
-    PAPER.s1_repl.map(v=>Math.round(v*netScale)),
-    PAPER.s2_repl.map(v=>Math.round(v*netScale)),
-    PAPER.s3_repl.map(v=>Math.round(v*netScale)),
-  ],[netScale]);
-
-  // When parameters change, recalculate S1/S2/S3 using paper replacement schedules + user params
-  const recalcCarbon = useMemo(()=>{
-    if(isDefaultParams) return null;
-    return scaledRepl.map(repl => ({
-      mean: calcCC(repl.slice(0,ny), gwpRM, gwpU, appR, avgA, 2026),
-      best: calcCC(repl.slice(0,ny), gwpRB, gwpU, appR, avgA, 2026),
-    }));
-  },[isDefaultParams, scaledRepl, ny, gwpRM, gwpRB, gwpU, appR, avgA]);
-
-  const recalcCost = useMemo(()=>{
-    if(isDefaultParams) return null;
-    return scaledRepl.map(repl => calcCCost(repl.slice(0,ny), costR, costU, appR, avgA, dr, 2026));
-  },[isDefaultParams, scaledRepl, ny, costR, costU, appR, avgA, dr]);
-
-  // Helper: get carbon value for scenario idx at year index i
-  const getC = (idx, i, type) => {
-    if(recalcCarbon) return recalcCarbon[idx]?.[type]?.[i]?.cumulative || 0;
-    const keys = [["s1_carbon_mean","s1_carbon_best"],["s2_carbon_mean","s2_carbon_best"],["s3_carbon_mean","s3_carbon_best"]];
-    return PAPER[keys[idx][type==="mean"?0:1]][i];
-  };
-  const getCo = (idx, i) => {
-    if(recalcCost) return recalcCost[idx]?.[i]?.cumulative || 0;
-    const keys = ["s1_cost_mean","s2_cost_mean","s3_cost_mean"];
-    return PAPER[keys[idx]][i];
-  };
-
-  const replCD=useMemo(()=>pY.map((y,i)=>({year:y,"S1 – Design":isDefaultParams?PAPER.s1_repl[i]:scaledRepl[0][i],"S2 – Degradation":isDefaultParams?PAPER.s2_repl[i]:scaledRepl[1][i],"S3 – Budget":isDefaultParams?PAPER.s3_repl[i]:scaledRepl[2][i]})),[pY,isDefaultParams,scaledRepl]);
-  const custReplCD=useMemo(()=>pY.map((y,i)=>{const d={year:y};if(showSwiss){const r=isDefaultParams?[PAPER.s1_repl,PAPER.s2_repl,PAPER.s3_repl]:scaledRepl;d["S1 – Design"]=r[0][i];d["S2 – Degradation"]=r[1][i];d["S3 – Budget"]=r[2][i];}if(cRA)d["Custom"]=cRA[i]||0;return d;}),[pY,cRA,showSwiss,isDefaultParams,scaledRepl]);
-  const custCarbMD=useMemo(()=>pY.map((y,i)=>{const d={year:y};if(showSwiss){d.S1=getC(0,i,"mean");d.S2=getC(1,i,"mean");d.S3=getC(2,i,"mean");}if(cCarb)d.Custom=cCarb.mean[i]?.cumulative||0;return d;}),[pY,cCarb,showSwiss,recalcCarbon]);
-  const custCarbBD=useMemo(()=>pY.map((y,i)=>{const d={year:y};if(showSwiss){d.S1=getC(0,i,"best");d.S2=getC(1,i,"best");d.S3=getC(2,i,"best");}if(cCarb)d.Custom=cCarb.best[i]?.cumulative||0;return d;}),[pY,cCarb,showSwiss,recalcCarbon]);
-  const custCostMD=useMemo(()=>pY.map((y,i)=>{const d={year:y};if(showSwiss){d.S1=getCo(0,i);d.S2=getCo(1,i);d.S3=getCo(2,i);}if(cCost)d.Custom=cCost[i]?.cumulative||0;return d;}),[pY,cCost,showSwiss,recalcCost]);
-  const custBmgD=useMemo(()=>pY.map((y,i)=>{const d={year:y};if(showSwiss){d["Demolition (Swiss)"]=PAPER.cbmg_demolition[i];d["UHPFRC (Swiss)"]=PAPER.cbmg_uhpfrc[i];}if(cBmg){d["Custom UHPFRC"]=cBmg[i]?.cumUhp||0;d["Custom Demolition"]=cBmg[i]?.cumDem||0;}return d;}),[pY,cBmg,showSwiss]);
-  const cMD=useMemo(()=>pY.map((y,i)=>({year:y,S1:getC(0,i,"mean"),S2:getC(1,i,"mean"),S3:getC(2,i,"mean")})),[pY,recalcCarbon]);
-  const cBD=useMemo(()=>pY.map((y,i)=>({year:y,S1:getC(0,i,"best"),S2:getC(1,i,"best"),S3:getC(2,i,"best")})),[pY,recalcCarbon]);
-  const coMD=useMemo(()=>pY.map((y,i)=>({year:y,S1:getCo(0,i),S2:getCo(1,i),S3:getCo(2,i)})),[pY,recalcCost]);
-
-  // Cost at 0% discount
-  const getCo0 = (idx, i) => {
-    const scenRepl = isDefaultParams ? [PAPER.s1_repl, PAPER.s2_repl, PAPER.s3_repl] : scaledRepl;
-    const repl = scenRepl[idx].slice(0,ny);
-    let c=0; for(let j=0;j<=i;j++){c+=(costR-costU)*appR*repl[j]*avgA/1e9;} return c;
-  };
-  const coMD0=useMemo(()=>pY.map((y,i)=>({year:y,S1:getCo0(0,i),S2:getCo0(1,i),S3:getCo0(2,i)})),[pY,costR,costU,appR,avgA]);
-  const scaledBudget = Math.round(budgetRPY * netScale);
-  const usePaperGap = isDefaultParams && budgetRPY === DEF.replacementsPerYear;
-  const scaledBmgD=useMemo(()=>{
-    if(usePaperGap) return null;
-    const s2r=scaledRepl[1].slice(0,ny);
-    const ucCap=Math.round(scaledBudget*(costR/costU));
-    let cD=0,cU=0,cD3=0;
-    return pY.map((y,i)=>{cD+=(scaledBudget-s2r[i]);cU+=(ucCap-s2r[i]);cD3+=(scaledBudget*3-s2r[i]);return{cumDem:cD,cumUhp:cU,cumDem3:cD3};});
-  },[usePaperGap,scaledRepl,ny,pY,scaledBudget,costR,costU]);
-  const bmgD=useMemo(()=>pY.map((y,i)=>{const d={year:y};if(usePaperGap){d.Demolition=PAPER.cbmg_demolition[i];d.UHPFRC=PAPER.cbmg_uhpfrc[i];}else if(scaledBmgD){d.Demolition=scaledBmgD[i].cumDem;d.UHPFRC=scaledBmgD[i].cumUhp;}if(cBmg){d["Custom UHPFRC"]=cBmg[i]?.cumUhp||0;d["Custom Demolition"]=cBmg[i]?.cumDem||0;}return d;}),[pY,cBmg,usePaperGap,scaledBmgD]);
-
-  const L=ny-1;
-  const sums=useMemo(()=>{
-    const b=[
-      {nm:"S1 – Design-based",cl:scenarios[0].color,rp:(isDefaultParams?PAPER.s1_repl:scaledRepl[0]).slice(0,ny).reduce((a,b)=>a+b,0),cm:getC(0,L,"mean"),cb:getC(0,L,"best"),co:getCo(0,L)},
-      {nm:"S2 – Degradation",cl:scenarios[1].color,rp:(isDefaultParams?PAPER.s2_repl:scaledRepl[1]).slice(0,ny).reduce((a,b)=>a+b,0),cm:getC(1,L,"mean"),cb:getC(1,L,"best"),co:getCo(1,L)},
-      {nm:"S3 – Budget-based",cl:scenarios[2].color,rp:(isDefaultParams?PAPER.s3_repl:scaledRepl[2]).slice(0,ny).reduce((a,b)=>a+b,0),cm:getC(2,L,"mean"),cb:getC(2,L,"best"),co:getCo(2,L)},
-    ];return b;
-  },[ny,L,recalcCarbon,recalcCost]);
+  function resetEnvironmental(){setGwpU(DEF.gwpUhpfrc);setGwpRM(DEF.gwpReplacementMean);setGwpRB(DEF.gwpReplacementBest);}
+  function resetCosts(){setCostU(DEF.costUhpfrc);setCostR(DEF.costReplacement);setDr(DEF.discountRate);}
+  function resetNetwork(){setAvgA(DEF.avgDeckArea);setBudgetRPY(DEF.replacementsPerYear);setTotalBridges(DEF.totalBridges);setAppR(DEF.applicabilityRatio);}
+  function restoreDefaults(resetPeriod=false){
+    resetEnvironmental();resetCosts();resetNetwork();setUseDefGwp(true);setUseDefCost(true);setUseDefNet(true);
+    if(resetPeriod)setNYears(80);
+  }
 
   return(
     <main className="assessment-app">
@@ -485,7 +426,7 @@ function App(){
         {tab==="parameters"&&(<div className="panel-stack">
           <section className="card">
             <h2>Environmental assumptions</h2>
-            <Tog label="Use Swiss environmental defaults" checked={useDefGwp} onChange={v=>{setUseDefGwp(v);if(v){setGwpU(DEF.gwpUhpfrc);setGwpRM(DEF.gwpReplacementMean);setGwpRB(DEF.gwpReplacementBest);}}} tooltip="Default values from 17 Swiss case studies and international literature (Bertola et al. 2026)"/>
+            <Tog label="Use Swiss environmental defaults" checked={useDefGwp} onChange={v=>{setUseDefGwp(v);if(v)resetEnvironmental();}} tooltip="Default values from 17 Swiss case studies and international literature (Bertola et al. 2026)"/>
             <div className="inputs">
             <PI label="GWP of UHPFRC intervention" value={gwpU} onChange={setGwpU} unit="kg CO₂e/m²" tooltip="Mean: 165. Range: 120–226. Future target: <100 with PE fibers." min={50} max={500} disabled={useDefGwp}/>
             <PI label="GWP of replacement (mean)" value={gwpRM} onChange={setGwpRM} unit="kg CO₂e/m²" tooltip="Literature mean: 2250–2760. Varies with substructure, span, design." min={500} max={6000} disabled={useDefGwp}/>
@@ -495,7 +436,7 @@ function App(){
           </section>
           <section className="card">
             <h2>Economic assumptions</h2>
-            <Tog label="Use Swiss cost defaults" checked={useDefCost} onChange={v=>{setUseDefCost(v);if(v){setCostU(DEF.costUhpfrc);setCostR(DEF.costReplacement);setDr(DEF.discountRate);}}} tooltip="Costs from Swiss SIMAP procurement data"/>
+            <Tog label="Use Swiss cost defaults" checked={useDefCost} onChange={v=>{setUseDefCost(v);if(v)resetCosts();}} tooltip="Costs from Swiss SIMAP procurement data"/>
             <div className="inputs">
             <PI label="Cost of UHPFRC intervention" value={costU} onChange={setCostU} unit={currency+"/m²"} tooltip="Swiss: 2,500 CHF/m². Material 10–20% of total." min={500} max={20000} disabled={useDefCost}/>
             <PI label="Cost of demolition-reconstruction" value={costR} onChange={setCostR} unit={currency+"/m²"} tooltip="Swiss: ~10,000 CHF/m². Highly country-dependent." min={2000} max={50000} disabled={useDefCost}/>
@@ -505,31 +446,26 @@ function App(){
           </section>
           <section className="card">
             <h2>Bridge network</h2>
-            <Tog label="Use Swiss motorway network defaults" checked={useDefNet} onChange={v=>{setUseDefNet(v);if(v){setAvgA(DEF.avgDeckArea);setBudgetRPY(DEF.replacementsPerYear);setTotalBridges(DEF.totalBridges);setAppR(DEF.applicabilityRatio);}}} tooltip="Swiss Federal Road network: 3,903 bridges"/>
+            <Tog label="Use Swiss motorway network defaults" checked={useDefNet} onChange={v=>{setUseDefNet(v);if(v)resetNetwork();}} tooltip="Swiss Federal Road network: 3,903 bridges"/>
             <div className="inputs">
-            <PI label="Total bridges in network" value={totalBridges} onChange={setTotalBridges} unit="bridges" tooltip="Swiss: 3,903. Changing this scales all replacement schedules proportionally." min={10} max={50000} disabled={useDefNet}/>
+            <PI label="Total bridges in network" value={totalBridges} onChange={setTotalBridges} unit="bridges" tooltip="Swiss: 3,903. Changing this scales all replacement schedules proportionally." min={10} max={50000} integer disabled={useDefNet}/>
             <PI label="Average deck area per bridge" value={avgA} onChange={setAvgA} unit="m²" tooltip="Paper uses ~1005 m² functional (curb-to-curb) deck area." min={10} max={10000} disabled={useDefNet}/>
-            <PI label="Applicability ratio" value={appR} onChange={setAppR} unit="" tooltip="Fraction of deck area suitable for UHPFRC. Swiss: 0.9975. Lower for non-RC networks." min={0} max={1} step={0.01} disabled={useDefNet}/>
-            <PI label="Annual budget for the management gap" value={budgetRPY} onChange={setBudgetRPY} unit="bridges/yr" tooltip="The Swiss reference budget covers 10 replacements per year. This input sets the budget for the management-gap comparison." min={1} max={500} disabled={useDefNet}/>
+            <PI label="Applicability ratio" value={appR} onChange={setAppR} unit="" tooltip="Fraction of deck area suitable for UHPFRC. Swiss: 0.9975. Lower for non-RC networks." min={0} max={1} step={0.0001} disabled={useDefNet}/>
+            <PI label="Annual budget for the management gap" value={budgetRPY} onChange={setBudgetRPY} unit="bridges/yr" tooltip="The Swiss reference budget covers 10 replacements per year. Enter the actual annual budget in bridges; network-size changes scale replacement schedules, not this budget." min={1} max={500} integer disabled={useDefNet}/>
             </div>
             <p className="parameter-summary"><strong>Network area</strong> · {totalBridges.toLocaleString()} bridges cover {(totalBridges*avgA/1e6).toFixed(1)} million m² of deck.</p>
           </section>
           <div className="toolbar">
             <button type="button" className="btn-primary" onClick={()=>setTab("results")}>View results</button>
-            <button onClick={()=>{setGwpU(DEF.gwpUhpfrc);setGwpRM(DEF.gwpReplacementMean);setGwpRB(DEF.gwpReplacementBest);setCostU(DEF.costUhpfrc);setCostR(DEF.costReplacement);setDr(DEF.discountRate);setAppR(DEF.applicabilityRatio);setAvgA(DEF.avgDeckArea);setBudgetRPY(DEF.replacementsPerYear);setTotalBridges(DEF.totalBridges);setNYears(80);setUseDefGwp(true);setUseDefCost(true);setUseDefNet(true);}}>Reset all to Swiss defaults</button>
+            <button onClick={()=>restoreDefaults(true)}>Reset all to Swiss defaults</button>
           </div>
         </div>)}
 
         {tab==="results"&&(<div className="panel-stack">
-          {!usePaperGap && <section className="card">
+          {!swiss.allDefault && <section className="card">
             <h2>Modified parameters</h2>
             <p className="help">Results use your selected parameters.</p>
-            <button type="button" onClick={() => {
-              setGwpU(DEF.gwpUhpfrc); setGwpRM(DEF.gwpReplacementMean); setGwpRB(DEF.gwpReplacementBest);
-              setCostU(DEF.costUhpfrc); setCostR(DEF.costReplacement); setDr(DEF.discountRate);
-              setAppR(DEF.applicabilityRatio); setAvgA(DEF.avgDeckArea); setTotalBridges(DEF.totalBridges);
-              setBudgetRPY(DEF.replacementsPerYear); setUseDefGwp(true); setUseDefCost(true); setUseDefNet(true);
-            }}>Restore paper defaults</button>
+            <button type="button" onClick={()=>restoreDefaults()}>Restore paper defaults</button>
           </section>}
           <section aria-labelledby="swiss-summary-heading">
             <h2 id="swiss-summary-heading">Swiss scenarios through {pY[L]}</h2>
@@ -593,11 +529,13 @@ function App(){
                 <option value="constant">Constant yearly rate</option>
                 <option value="file">Upload a schedule</option>
               </select>
-              {customMode==="constant"&&<PI label="Replacements per year" value={customManualRPY} onChange={setCustomManualRPY} unit="bridges/yr" min={0} max={500}/>}
+              {customMode==="constant"&&<PI label="Replacements per year" value={customManualRPY} onChange={setCustomManualRPY} unit="bridges/yr" integer min={0} max={500}/>}
               {customMode==="file"&&<div className="secondary-upload">
                 <label htmlFor="schedule-file">Replacement schedule (.txt or .csv)</label>
-                <p className="help" id="schedule-format">Use one row per year from 2026. Enter a count or a <code>year,count</code> pair. Use zero for a year with no replacements.</p>
-                <input id="schedule-file" type="file" aria-describedby="schedule-format" accept=".txt,.csv" ref={fileRef} onChange={handleFileUpload}/>
+                <p className="help" id="schedule-format">Use up to 80 rows, one per year from 2026. Enter a count or a <code>year,count</code> pair (optional header). Include zero for a year with no replacements. Years after the last row are padded with zero up to the selected analysis period.</p>
+                <input id="schedule-file" type="file" aria-describedby="schedule-format" accept=".txt,.csv" onChange={handleFileUpload}/>
+                {fileLoading&&<p role="status">Reading schedule…</p>}
+                {fileError&&<p role="alert" className="secondary-file-status">{fileError}</p>}
                 {customRepl&&<p className="secondary-file-status" role="status"><strong>{customFileName}</strong><br/>{customRepl.length} years · {customRepl.reduce((a,b)=>a+b,0)} bridges · {(customRepl.reduce((a,b)=>a+b,0)/customRepl.length).toFixed(1)} bridges/year</p>}
               </div>}
               <div className="secondary-group">
@@ -607,14 +545,14 @@ function App(){
               <div className="secondary-group">
                 <h3>Carbon, costs and network assumptions</h3>
                 <p className="help">Changes here also update the Swiss comparison scenarios.</p>
-                <PI label="GWP of UHPFRC intervention" value={gwpU} onChange={setGwpU} unit="kg CO₂e/m²" min={50} max={500} tooltip="Swiss default of 165 kg CO₂e/m²"/>
-                <PI label="GWP of replacement (mean)" value={gwpRM} onChange={setGwpRM} unit="kg CO₂e/m²" min={500} max={6000}/>
-                <PI label="GWP of replacement (best practice)" value={gwpRB} onChange={setGwpRB} unit="kg CO₂e/m²" min={300} max={3000}/>
-                <PI label="Cost of UHPFRC intervention" value={costU} onChange={setCostU} unit={currency+"/m²"} min={500} max={20000}/>
-                <PI label="Cost of replacement" value={costR} onChange={setCostR} unit={currency+"/m²"} min={2000} max={50000}/>
-                <PI label="Discount rate" value={dr} onChange={setDr} unit="%" min={0} max={10} step={0.5}/>
-                <PI label="Average bridge deck area" value={avgA} onChange={setAvgA} unit="m²" min={10} max={10000} tooltip="The study used approximately 1,005 m² of deck area between curbs."/>
-                <PI label="Annual replacement budget" value={budgetRPY} onChange={setBudgetRPY} unit="bridges/yr" min={1} max={500} tooltip="Number of bridges the budget can replace per year, used to calculate the bridge management gap."/>
+                <PI label="GWP of UHPFRC intervention" value={gwpU} onChange={v=>{setUseDefGwp(false);setGwpU(v);}} unit="kg CO₂e/m²" min={50} max={500} tooltip="Swiss default of 165 kg CO₂e/m²"/>
+                <PI label="GWP of replacement (mean)" value={gwpRM} onChange={v=>{setUseDefGwp(false);setGwpRM(v);}} unit="kg CO₂e/m²" min={500} max={6000}/>
+                <PI label="GWP of replacement (best practice)" value={gwpRB} onChange={v=>{setUseDefGwp(false);setGwpRB(v);}} unit="kg CO₂e/m²" min={300} max={3000}/>
+                <PI label="Cost of UHPFRC intervention" value={costU} onChange={v=>{setUseDefCost(false);setCostU(v);}} unit={currency+"/m²"} min={500} max={20000}/>
+                <PI label="Cost of replacement" value={costR} onChange={v=>{setUseDefCost(false);setCostR(v);}} unit={currency+"/m²"} min={2000} max={50000}/>
+                <PI label="Discount rate" value={dr} onChange={v=>{setUseDefCost(false);setDr(v);}} unit="%" min={0} max={10} step={0.5}/>
+                <PI label="Average bridge deck area" value={avgA} onChange={v=>{setUseDefNet(false);setAvgA(v);}} unit="m²" min={10} max={10000} tooltip="The study used approximately 1,005 m² of deck area between curbs."/>
+                <PI label="Annual replacement budget" value={budgetRPY} onChange={v=>{setUseDefNet(false);setBudgetRPY(v);}} unit="bridges/yr" integer min={1} max={500} tooltip="Number of bridges the budget can replace per year, used to calculate the bridge management gap."/>
               </div>
             </>}
           </section>
@@ -658,7 +596,7 @@ function App(){
                   })}
                 </div>
               </section>
-            </div>):(<p className="card secondary-empty">Enable a custom scenario to compare its replacement schedule, carbon savings and costs with the Swiss scenarios.</p>)}
+            </div>):(<p className="card secondary-empty">{enableCustom&&customMode==="file"?"Choose a valid replacement schedule to see the custom results.":"Enable a custom scenario to compare its replacement schedule, carbon savings and costs with the Swiss scenarios."}</p>)}
           </div>
         </div>)}
 
@@ -674,261 +612,12 @@ function App(){
             </dl>
             <div className="toolbar secondary-download">
               <button className="btn-primary" type="button" onClick={()=>{
-              const code = `#!/usr/bin/env python3
-"""
-UHPFRC Bridge Network Assessment – Carbon & Cost Savings Calculator
-===================================================================
-Based on: Bertola, Kupfer & Bruhwiler (2026), Nature Communications
-"Environmental and economic benefits of UHPFRC intervention
- in bridge management for the Swiss Network"
-
-Generated with current parameters from the web tool.
-
-Usage:
-    python uhpfrc_savings.py
-    python uhpfrc_savings.py --repl-file custom_replacements.txt
-    python uhpfrc_savings.py --help
-
-Requirements:
-    pip install numpy matplotlib
-"""
-
-import argparse
-import numpy as np
-import matplotlib.pyplot as plt
-
-
-# ================================================================
-# PARAMETERS (from web tool)
-# ================================================================
-
-# Environmental (kgCO2eq/m2)
-GWP_UHPFRC = ${gwpU}              # GWP of UHPFRC intervention
-GWP_REPLACEMENT_MEAN = ${gwpRM}   # GWP of new bridge (mean)
-GWP_REPLACEMENT_BEST = ${gwpRB}   # GWP of new bridge (best practice)
-
-# Economic
-COST_UHPFRC = ${costU}            # Cost of UHPFRC intervention (${currency}/m2)
-COST_REPLACEMENT = ${costR}       # Cost of demolition-reconstruction (${currency}/m2)
-DISCOUNT_RATE = ${dr}             # Annual discount rate (%)
-CURRENCY = "${currency}"
-
-# Network
-TOTAL_BRIDGES = ${totalBridges}
-AVG_DECK_AREA = ${avgA}           # Average bridge deck area (m2)
-APPLICABILITY_RATIO = ${appR}     # Fraction suitable for UHPFRC
-BUDGET_REPL_PER_YEAR = ${budgetRPY}  # Current budget-based replacements/year
-
-# Time horizon
-START_YEAR = 2026
-N_YEARS = ${ny}
-
-
-# ================================================================
-# REPLACEMENT SCHEDULES (from paper, scaled to network size)
-# ================================================================
-
-# Scenario 1: Design-based (all bridges at 80yr service life)
-S1_REPL = [${(() => {
-  const r = isDefaultParams ? PAPER.s1_repl : scaledRepl[0];
-  return r.slice(0, ny).join(',');
-})()}]
-
-# Scenario 2: Degradation-based (Markov-chain prediction)
-S2_REPL = [${(() => {
-  const r = isDefaultParams ? PAPER.s2_repl : scaledRepl[1];
-  return r.slice(0, ny).join(',');
-})()}]
-
-# Scenario 3: Budget-based (constant rate)
-S3_REPL = [${(() => {
-  const r = isDefaultParams ? PAPER.s3_repl : scaledRepl[2];
-  return r.slice(0, ny).join(',');
-})()}]
-
-
-# ================================================================
-# CARBON SAVINGS CALCULATION
-# ================================================================
-
-def calculate_carbon_savings(n_repl, gwp_replacement,
-                              gwp_uhpfrc=GWP_UHPFRC,
-                              app_ratio=APPLICABILITY_RATIO,
-                              avg_area=AVG_DECK_AREA):
-    """
-    Calculate cumulative carbon savings (MtCO2eq).
-
-    For each year i:
-        savings[i] = (GWP_repl - GWP_uhpfrc) * app_ratio * n_repl[i] * avg_area / 1e9
-    """
-    n_repl = np.array(n_repl, dtype=float)
-    annual = (gwp_replacement - gwp_uhpfrc) * app_ratio * n_repl * avg_area / 1e9
-    cumulative = np.cumsum(annual)
-    return annual, cumulative
-
-
-# ================================================================
-# COST SAVINGS CALCULATION
-# ================================================================
-
-def calculate_cost_savings(n_repl, discount_rate=DISCOUNT_RATE,
-                            cost_repl=COST_REPLACEMENT,
-                            cost_uhpfrc=COST_UHPFRC,
-                            app_ratio=APPLICABILITY_RATIO,
-                            avg_area=AVG_DECK_AREA):
-    """
-    Calculate cumulative cost savings with discounting (Billion ${currency}).
-
-    For each year i:
-        df = 1 / (1 + rate)^i
-        savings[i] = (cost_repl - cost_uhpfrc) * app_ratio * n_repl[i] * avg_area * df / 1e9
-    """
-    n_repl = np.array(n_repl, dtype=float)
-    rate = discount_rate / 100.0
-    years_idx = np.arange(len(n_repl))
-    df = 1.0 / (1.0 + rate) ** years_idx
-    annual = (cost_repl - cost_uhpfrc) * app_ratio * n_repl * avg_area * df / 1e9
-    cumulative = np.cumsum(annual)
-    return annual, cumulative
-
-
-# ================================================================
-# BRIDGE MANAGEMENT GAP
-# ================================================================
-
-def calculate_bmg(n_repl, budget_per_year=BUDGET_REPL_PER_YEAR,
-                  cost_ratio=COST_REPLACEMENT/COST_UHPFRC):
-    """
-    Cumulative Bridge Management Gap.
-    Demolition: budget_per_year interventions/yr
-    UHPFRC: budget_per_year * cost_ratio interventions/yr
-    """
-    n_repl = np.array(n_repl, dtype=float)
-    uhpfrc_cap = round(budget_per_year * cost_ratio)
-    cum_dem = np.cumsum(budget_per_year - n_repl)
-    cum_uhp = np.cumsum(uhpfrc_cap - n_repl)
-    return cum_dem, cum_uhp
-
-
-# ================================================================
-# LOAD CUSTOM REPLACEMENT FILE
-# ================================================================
-
-def load_replacements(filepath):
-    """Load replacement schedule from .txt file.
-    One number per line, or year,count format. Lines starting with # ignored."""
-    values = []
-    with open(filepath) as f:
-        for line in f:
-            line = line.strip()
-            if not line or line.startswith('#') or line.startswith('//'):
-                continue
-            parts = line.split(',') if ',' in line else line.split()
-            num = int(parts[-1].strip())
-            values.append(max(0, num))
-    return values
-
-
-# ================================================================
-# MAIN
-# ================================================================
-
-def main():
-    parser = argparse.ArgumentParser(
-        description="UHPFRC Carbon & Cost Savings Calculator")
-    parser.add_argument('--repl-file', type=str,
-                        help='Custom replacement schedule (.txt file)')
-    parser.add_argument('--no-plots', action='store_true',
-                        help='Skip plot generation')
-    args = parser.parse_args()
-
-    years = np.arange(START_YEAR, START_YEAR + N_YEARS)
-    scenarios = {'S1 - Design': S1_REPL, 'S2 - Degradation': S2_REPL, 'S3 - Budget': S3_REPL}
-
-    if args.repl_file:
-        custom = load_replacements(args.repl_file)
-        # Pad or trim to N_YEARS
-        custom = (custom + [0] * N_YEARS)[:N_YEARS]
-        scenarios['Custom'] = custom
-
-    print("=" * 65)
-    print("UHPFRC Bridge Network Assessment - Results")
-    print("=" * 65)
-    print(f"  Network: {TOTAL_BRIDGES} bridges, {AVG_DECK_AREA} m2/bridge")
-    print(f"  GWP: UHPFRC={GWP_UHPFRC}, Replacement={GWP_REPLACEMENT_MEAN} (mean) / {GWP_REPLACEMENT_BEST} (best)")
-    print(f"  Cost: UHPFRC={COST_UHPFRC}, Replacement={COST_REPLACEMENT} {CURRENCY}/m2")
-    print(f"  Discount rate: {DISCOUNT_RATE}%, Applicability: {APPLICABILITY_RATIO}")
-    print(f"  Horizon: {START_YEAR}-{START_YEAR + N_YEARS - 1} ({N_YEARS} years)")
-    print()
-
-    colors = {'S1 - Design': '#2563eb', 'S2 - Degradation': '#d97706',
-              'S3 - Budget': '#dc2626', 'Custom': '#7c3aed'}
-    results = {}
-
-    for name, repl in scenarios.items():
-        repl = np.array(repl[:N_YEARS])
-        _, cum_mean = calculate_carbon_savings(repl, GWP_REPLACEMENT_MEAN)
-        _, cum_best = calculate_carbon_savings(repl, GWP_REPLACEMENT_BEST)
-        _, cum_cost = calculate_cost_savings(repl, DISCOUNT_RATE)
-        _, cum_cost0 = calculate_cost_savings(repl, 0.0)
-        cum_dem, cum_uhp = calculate_bmg(repl)
-        results[name] = {
-            'repl': repl, 'carbon_mean': cum_mean, 'carbon_best': cum_best,
-            'cost': cum_cost, 'cost0': cum_cost0, 'bmg_dem': cum_dem, 'bmg_uhp': cum_uhp
-        }
-        total = int(repl.sum())
-        print(f"  {name}:")
-        print(f"    Replacements:    {total:>6,} bridges ({total/TOTAL_BRIDGES*100:.1f}%)")
-        print(f"    CO2 saved mean:  {cum_mean[-1]:>8.2f} MtCO2eq")
-        print(f"    CO2 saved best:  {cum_best[-1]:>8.2f} MtCO2eq")
-        print(f"    Cost saved:      {cum_cost[-1]:>8.2f} B{CURRENCY} ({DISCOUNT_RATE}% disc.)")
-        print(f"    Cost saved:      {cum_cost0[-1]:>8.2f} B{CURRENCY} (undiscounted)")
-        print(f"    BMG demolition:  {int(cum_dem[-1]):>+6,} bridges")
-        print(f"    BMG UHPFRC:      {int(cum_uhp[-1]):>+6,} bridges")
-        print()
-
-    if not args.no_plots:
-        fig, axes = plt.subplots(2, 3, figsize=(18, 10))
-
-        for name, r in results.items():
-            c = colors.get(name, '#333')
-            lw = 2.5 if name == 'Custom' else 1.8
-            axes[0,0].bar(years[:len(r['repl'])], r['repl'], alpha=0.5, color=c, label=name)
-            axes[0,1].plot(years[:len(r['carbon_mean'])], r['carbon_mean'], color=c, lw=lw, label=name+' (mean)')
-            axes[0,1].plot(years[:len(r['carbon_best'])], r['carbon_best'], color=c, lw=lw, ls='--', label=name+' (best)')
-            axes[0,2].plot(years[:len(r['cost'])], r['cost'], color=c, lw=lw, label=name)
-            axes[1,0].plot(years[:len(r['cost0'])], r['cost0'], color=c, lw=lw, label=name)
-            axes[1,1].plot(years[:len(r['bmg_dem'])], r['bmg_dem'], color=c, lw=lw, ls='--', label=name+' (dem.)')
-            axes[1,1].plot(years[:len(r['bmg_uhp'])], r['bmg_uhp'], color=c, lw=lw, label=name+' (UHPFRC)')
-
-        axes[0,0].set_title('Replacements/year'); axes[0,0].set_ylabel('# bridges')
-        axes[0,1].set_title('Cumulative Carbon Savings'); axes[0,1].set_ylabel('MtCO2eq')
-        axes[0,2].set_title(f'Cost Savings ({DISCOUNT_RATE}% disc.)'); axes[0,2].set_ylabel(f'B{CURRENCY}')
-        axes[1,0].set_title('Cost Savings (undiscounted)'); axes[1,0].set_ylabel(f'B{CURRENCY}')
-        axes[1,1].set_title('Bridge Management Gap'); axes[1,1].set_ylabel('# bridges')
-        axes[1,1].axhline(0, color='k', lw=0.5)
-        axes[1,2].axis('off')
-
-        for ax in axes.flat:
-            if ax.get_visible() and ax.has_data():
-                ax.legend(fontsize=8); ax.grid(True, alpha=0.3); ax.set_xlabel('Year')
-
-        plt.tight_layout()
-        plt.savefig('uhpfrc_results.png', dpi=150, bbox_inches='tight')
-        print("Saved: uhpfrc_results.png")
-        plt.show()
-
-    print("Analysis complete.")
-
-
-if __name__ == "__main__":
-    main()
-`;
+              const code=UHPFRCNetworkPython.generatePython(PAPER,{gwpU,gwpRM,gwpRB,costU,costR,dr,appR,avgA,budgetRPY,totalBridges},ny,cRA);
               const blob = new Blob([code], {type: 'text/plain'});
               const url = URL.createObjectURL(blob);
               const a = document.createElement('a');
               a.href = url; a.download = 'uhpfrc_savings.py'; a.click();
-              URL.revokeObjectURL(url);
+              setTimeout(()=>URL.revokeObjectURL(url),1000);
               }}>Download Python script</button>
               <span className="help"><code>uhpfrc_savings.py</code> · Requires NumPy and Matplotlib</span>
             </div>

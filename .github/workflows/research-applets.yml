@@ -1,0 +1,33 @@
+name: Research applet regression tests
+
+on:
+  push:
+    branches: [main]
+    paths: ["assets/tools/**", "code/sensor-placement/**", "test/lab-applets.test.cjs", ".github/workflows/research-applets.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["assets/tools/**", "code/sensor-placement/**", "test/lab-applets.test.cjs", ".github/workflows/research-applets.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  applets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Browser-independent JavaScript regression tests
+        run: |
+          node --test test/lab-applets.test.cjs assets/tools/edmf/tests.cjs
+          node code/sensor-placement/tests/browser-engine.test.cjs
+          node code/sensor-placement/tests/browser-study.test.cjs
+          node code/sensor-placement/tests/browser-templates.test.cjs
+      - name: Python reference algorithm
+        working-directory: code/sensor-placement
+        run: python -m unittest discover -s tests -v

@@ -93,6 +93,7 @@
 <p>The analysis assumes equally likely models and measurements available at every chosen location in every imported test. A group split depends on the bin boundaries. The fraction of separated model pairs measures discrimination within the uploaded ensemble. It gives no estimate of measurement accuracy or structural safety.</p>
 <p><a href="https://doi.org/10.3390/s17122904">Bertola et al., multi-type sensor placement for bridge load testing</a> · <a href="/papers/multi-type-sensors/#methodology">Figures and methodology</a> · <a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/blob/main/assets/tools/sensor-placement-preview.html">Applet source</a></p></details>
 </main>
+<script src="sensor-placement/io.js?v=audit-1"></script>
 <script src="sensor-placement-map.js"></script>
 <script src="sensor-placement-gain.js"></script>
 <script src="sensor-placement/charts.js"></script>
@@ -124,31 +125,9 @@ const multiExample = ['load_case,' + singleLines[0], ...singleLines.slice(1).map
 const limitBytes = 1000000;
 function readCSV(text) {
   if (text.length > limitBytes) throw Error('Use files totalling at most 1 MB.');
-  const rows = [], input = text.replace(/^\uFEFF/, '');
-  let row = [], cell = '', quoted = false, closed = false;
-  function endCell() { row.push(cell.trim()); cell = ''; closed = false; }
-  function endRow() { endCell(); if (row.some(v => v.length)) rows.push(row); row = []; }
-  for (let i=0; i<input.length; i++) {
-    const c = input[i];
-    if (quoted) {
-      if (c !== '"') cell += c;
-      else if (input[i+1] === '"') { cell += '"'; i++; }
-      else { quoted = false; closed = true; }
-    } else if (c === ',') endCell();
-    else if (c === '\n' || c === '\r') { if (c === '\r' && input[i+1] === '\n') i++; endRow(); }
-    else if (c === '"' && !cell && !closed) quoted = true;
-    else if (c === '"' || (closed && c.trim())) throw Error('Check CSV quoting near row ' + (rows.length + 1) + '.');
-    else cell += c;
-  }
-  if (quoted) throw Error('A quoted CSV field is missing its closing quote.');
-  endRow(); return rows;
+  return SensorPlacementIO.parseCSV(text).filter(row=>row.some(Boolean));
 }
-function encodeCSV(rows) {
-  return rows.map(row => row.map(value => {
-    const text = String(value);
-    return /[,"\n\r]/.test(text) ? '"' + text.replaceAll('"','""') + '"' : text;
-  }).join(',')).join('\r\n');
-}
+const encodeCSV=SensorPlacementIO.csv;
 function numeric(cell) {
   return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(cell) ? Number(cell) : NaN;
 }

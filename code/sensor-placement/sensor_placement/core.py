@@ -91,9 +91,9 @@ def hierarchical(sensor_labels: Sequence[Sequence[int]], *, max_sensors: int | N
         raise ValueError("Sensor partitions must have an equal nonzero number of models")
     if max_sensors is None:
         max_sensors = s
-    if not 1 <= max_sensors <= s:
+    if not isinstance(max_sensors, int) or not 1 <= max_sensors <= s:
         raise ValueError("Sensor limit must lie between 1 and number of sensors")
-    if tie_break not in {"first", "last"} or tolerance < 0:
+    if tie_break not in {"first", "last"} or not math.isfinite(tolerance) or tolerance < 0:
         raise ValueError("Invalid tie-break or tolerance")
     n = len(sensor_labels[0])
     single = [entropy(Counter(v).values()) for v in sensor_labels]

@@ -32,6 +32,7 @@ def analyse(cases: list[tuple[str, Predictions, Uncertainties]], *,
         raise ValueError("Load-test names must be unique")
     reference = cases[0][1]
     all_sensors = reference.sensors
+    sensor_indices = {sensor: i for i, sensor in enumerate(all_sensors)}
     if not all_sensors or not reference.model_ids:
         raise ValueError("Prediction tables must contain sensors and model instances")
     if include_sensors is not None:
@@ -45,7 +46,6 @@ def analyse(cases: list[tuple[str, Predictions, Uncertainties]], *,
     n_sidak = sidak_count if sidak_count is not None else len(sensors) * len(cases)
     p = tail_probability(confidence, n_sidak)
     types = dict(sensor_types or {})
-    lower, upper, width = 0.0, 0.0, 0.0
     cache = {}
     bins = [[] for _ in sensors]
     channel_rows = []
@@ -54,7 +54,7 @@ def analyse(cases: list[tuple[str, Predictions, Uncertainties]], *,
     for case_name, prediction, uncertainty in cases:
         aligned = align_predictions(reference, prediction)
         for s_idx, s in enumerate(sensors):
-            values = aligned.values[all_sensors.index(s)]
+            values = aligned.values[sensor_indices[s]]
             if s in uncertainty.types:
                 sensor_type = uncertainty.types[s]
                 if s in types and types[s] != sensor_type:
@@ -97,7 +97,7 @@ def analyse(cases: list[tuple[str, Predictions, Uncertainties]], *,
     ranking_wall, ranking_cpu = perf_counter() - rank_start, process_time() - rank_cpu
     single_rows = []
     for j, s in enumerate(sensors):
-        single_rows.append({"sensor_index": all_sensors.index(s) + 1, "sensor": s,
+        single_rows.append({"sensor_index": sensor_indices[s] + 1, "sensor": s,
                             "sensor_type": types.get(s, ""), "entropy_bits": result.single_entropy[j],
                             "occupied_groups": len(set(labels[j])),
                             "entropy_fraction": result.single_entropy[j] / math.log2(n) if n > 1 else 0.0})
@@ -105,11 +105,11 @@ def analyse(cases: list[tuple[str, Predictions, Uncertainties]], *,
     for x in result.selected:
         s = sensors[x.sensor_index]
         row = asdict(x)
-        row.update(sensor_index=all_sensors.index(s) + 1, sensor=s, sensor_type=types.get(s, ""))
+        row.update(sensor_index=sensor_indices[s] + 1, sensor=s, sensor_type=types.get(s, ""))
         steps.append(row)
     for row in channel_rows:
         row["sensor_type"] = types.get(row["sensor"], "")
-    candidate_rows = [{"step": i + 1, "sensor_index": all_sensors.index(sensors[j]) + 1,
+    candidate_rows = [{"step": i + 1, "sensor_index": sensor_indices[sensors[j]] + 1,
                        "sensor": sensors[j], "joint_entropy_bits": h}
                       for i, scores in enumerate(result.candidate_entropies)
                       for j, h in scores.items()]
