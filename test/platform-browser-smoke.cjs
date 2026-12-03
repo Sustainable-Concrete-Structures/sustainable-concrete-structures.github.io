@@ -75,7 +75,18 @@ const pages = [
     await metric(page,'#result-count',5,0);
     await page.locator('#paper-search').fill('');
     await metric(page,'#result-count',30,0);
-  }],['people','/people/'],['contact','/reach-out/'],
+  }],['people','/people/',async page => {
+    const portraits=page.locator('.lab-member-photo');
+    assert.equal(await portraits.count(),6);
+    assert.equal(await page.locator('.lab-portrait-card').count(),7);
+    for(let i=0;i<await portraits.count();i++){
+      const portrait=portraits.nth(i);
+      await portrait.waitFor({state:'visible'});
+      await portrait.evaluate(img=>img.decode());
+      assert.ok(await portrait.evaluate(img=>img.naturalWidth>0 && getComputedStyle(img).objectFit==='contain'),'portraits load without cover cropping');
+    }
+    assert.equal(await page.locator('.lab-member-bios .lab-member-card').count(),7);
+  }],['contact','/reach-out/'],
   ['case-singapore','/case-studies/singapore/'],['case-ferpecle','/case-studies/ferpecle/'],
   ['network-wrapper','/tools/uhpfrc-assessment/'],
   ['paper-overview','/papers/static-dynamic-testing/'],
