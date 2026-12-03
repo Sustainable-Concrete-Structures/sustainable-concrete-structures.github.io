@@ -9,6 +9,8 @@ member_groups:
   - title: Current Members
     members:
       - name: Numa Bertola
+        portrait_name: Prof. Numa Bertola
+        portrait_role: PI
         photo: "/assets/people/numa-bertola.jpg"
         role: Assistant Professor and Group Head
         bio: >-
@@ -20,6 +22,8 @@ member_groups:
         github: NumaBertola
         orcid: 0000-0002-4151-3123
       - name: Marco Rampini
+        portrait_name: Dr. Marco Rampini
+        portrait_role: Postdoc
         photo: "/assets/people/marco-rampini.jpg"
         role: Postdoctoral Researcher
         bio: >-
@@ -29,6 +33,7 @@ member_groups:
         profile_label: BriCE project
       - name: Francesco Fabbricatore
         photo: "/assets/people/francesco-fabbricatore.jpg"
+        portrait_role: PhD
         role: Doctoral Researcher
         bio: >-
           Francesco develops methods to assess prestressed concrete bridges using distributed fibre-optic sensing and static load tests.
@@ -38,6 +43,7 @@ member_groups:
         orcid: 0009-0003-2198-6868
       - name: Raphael Saraiva
         photo: "/assets/people/raphael-saraiva.png"
+        portrait_role: PhD
         role: Doctoral Researcher
         bio: >-
           Raphael contributes to BRIDGEN, a collaboration with Université Laval that combines structural monitoring and strengthening to extend the service life of existing concrete bridges.
@@ -45,6 +51,7 @@ member_groups:
         profile_label: BRIDGEN project
       - name: Jacques Aoustin
         photo: "/assets/people/jacques-aoustin.png"
+        portrait_role: PhD
         role: Doctoral Researcher
         bio: >-
           Jacques has a background in concrete recycling and mineral carbonation.
@@ -52,6 +59,7 @@ member_groups:
         profile_url: https://repository.tudelft.nl/record/uuid%3A6e394791-799e-436d-aabb-c01cef597b80
         profile_label: TU Delft thesis
       - name: Joey Hucher
+        portrait_role: PhD
         role: Doctoral Researcher
         bio: >-
           Joey brings a background in geotechnical engineering to MATTERS.
@@ -62,6 +70,7 @@ member_groups:
     members:
       - name: Perla El Boueiz
         photo: "/assets/people/perla-el-boueiz.jpg"
+        portrait_role: Former research assistant
         role: Research Assistant
         bio: >-
           Perla contributed to BriCE and co-authored a study on using colour-changing coatings to detect and track cracks in concrete.
@@ -72,66 +81,123 @@ member_groups:
 
 <style>
   .lab-member-group { margin: 1.75rem 0 2rem; }
-  .lab-member-card {
+  .lab-portrait-grid {
     display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: 1.25rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.1rem .7rem;
     align-items: start;
-    padding: 1.15rem 0;
-    border-bottom: 1px solid var(--global-divider-color, #a9b6b8);
+    margin: 1.2rem 0;
   }
-  .lab-member-card h3 { margin: 0 0 .3rem; font-size: 1.25rem; }
-  .lab-member-role { font-weight: 600; margin: 0 0 .6rem; }
-  .lab-member-card p:last-child { margin-bottom: 0; }
-  .lab-member-photo, .lab-member-initials {
+  .lab-portrait-card {
+    display: grid;
+    grid-template-rows: minmax(2.9rem, auto) auto auto;
+    justify-items: center;
+    text-align: center;
+    gap: .6rem;
+    min-width: 0;
+  }
+  .lab-portrait-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .lab-member-avatar {
+    display: grid;
+    place-items: center;
+    width: min(100%, 8.5rem);
+    aspect-ratio: 1 / 1;
+  }
+  /* Keep the original image proportions; the circular presentation matches
+     the slide without enlarging or cropping the source photograph. */
+  .lab-member-photo {
     display: block;
     width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: .45rem;
-    object-fit: cover;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 50%;
   }
   .lab-member-initials {
     display: grid;
     place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
     font-size: 1.7rem;
     font-weight: 600;
     background: #84939722;
     color: var(--global-text-color);
     border: 1px solid #84939755;
+    box-sizing: border-box;
   }
   .lab-member-photo[hidden], .lab-member-initials[hidden] { display: none; }
+  .lab-portrait-role { font-weight: 550; font-size: .95rem; margin: 0; line-height: 1.35; }
+  .lab-member-bios { margin: 2.5rem 0 1.5rem; }
+  .lab-member-bio-group { margin: 1.25rem 0 1.8rem; }
+  .lab-member-card {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--global-divider-color, #a9b6b8);
+    scroll-margin-top: 1rem;
+  }
+  .lab-member-card h4 { margin: 0 0 .3rem; font-size: 1.2rem; }
+  .lab-member-role { font-weight: 600; margin: 0 0 .6rem; }
+  .lab-member-card p:last-child { margin-bottom: 0; }
   .lab-member-links { font-size: .93rem; }
-  @media (max-width: 480px) {
-    .lab-member-card { grid-template-columns: 4.5rem minmax(0, 1fr); gap: .8rem; }
-    .lab-member-initials { font-size: 1.25rem; }
+  @media (max-width: 760px) {
+    .lab-portrait-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem .9rem; }
+  }
+  @media (max-width: 430px) {
+    .lab-portrait-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lab-member-initials { font-size: 1.4rem; }
   }
 </style>
 
 {% for group in page.member_groups %}
 <section class="lab-member-group" markdown="0" aria-labelledby="member-group-{{ forloop.index }}">
   <h2 id="member-group-{{ forloop.index }}">{{ group.title | escape }}</h2>
-  {% for member in group.members %}
-    <article class="lab-member-card">
-      <div class="lab-member-avatar">
-        {% assign names = member.name | split: ' ' %}
-        {% assign last_name = names | last %}
-        {% if member.photo %}
-          <img class="lab-member-photo" src="{{ member.photo | escape }}" alt="Portrait of {{ member.name | escape }}" width="320" height="320" loading="lazy" decoding="async" style="object-position: {{ member.photo_position | default: '50% 50%' | escape }}" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-        {% endif %}
-        <div class="lab-member-initials" aria-hidden="true"{% if member.photo %} hidden{% endif %}>{{ names.first | slice: 0, 1 }}{{ last_name | slice: 0, 1 }}</div>
+  <div class="lab-portrait-grid">
+    {% for member in group.members %}
+      <div class="lab-portrait-card">
+        <a class="lab-portrait-name" href="#profile-{{ member.name | slugify }}">{{ member.portrait_name | default: member.name | escape }}</a>
+        <div class="lab-member-avatar">
+          {% assign names = member.name | split: ' ' %}
+          {% assign last_name = names | last %}
+          {% if member.photo %}
+            <img class="lab-member-photo" src="{{ member.photo | escape }}" alt="Portrait of {{ member.name | escape }}" width="320" height="320" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          {% endif %}
+          <div class="lab-member-initials" aria-hidden="true"{% if member.photo %} hidden{% endif %}>{{ names.first | slice: 0, 1 }}{{ last_name | slice: 0, 1 }}</div>
+        </div>
+        <p class="lab-portrait-role">{{ member.portrait_role | default: member.role | escape }}</p>
       </div>
-      <div>
-        <h3>{{ member.name | escape }}</h3>
-        <p class="lab-member-role">{{ member.role | escape }}</p>
-        <p>{{ member.bio | escape }}</p>
-        {% assign profile_url = member.profile_url %}
-        {% assign profile_prefix = profile_url | slice: 0, 1 %}
-        {% if profile_prefix == '/' %}{% assign profile_url = profile_url | relative_url %}{% endif %}
-        <p class="lab-member-links"><a href="{{ profile_url | escape }}">{{ member.profile_label | escape }}</a>{% if member.github %} · <a href="https://github.com/{{ member.github }}">GitHub</a>{% endif %}{% if member.orcid %} · <a href="https://orcid.org/{{ member.orcid }}">ORCID</a>{% endif %}{% if member.photo_source %} · <a href="{{ member.photo_source | escape }}">Photo credit</a>{% endif %}</p>
-      </div>
-    </article>
-  {% endfor %}
+    {% endfor %}
+  </div>
 </section>
 {% endfor %}
+
+<section class="lab-member-bios" markdown="0" aria-labelledby="member-profiles">
+  <h2 id="member-profiles">Member profiles</h2>
+  {% for group in page.member_groups %}
+    <section class="lab-member-bio-group" aria-labelledby="profile-group-{{ forloop.index }}">
+      <h3 id="profile-group-{{ forloop.index }}">{{ group.title | escape }}</h3>
+      {% for member in group.members %}
+        <article class="lab-member-card" id="profile-{{ member.name | slugify }}">
+          <h4>{{ member.name | escape }}</h4>
+          <p class="lab-member-role">{{ member.role | escape }}</p>
+          <p>{{ member.bio | escape }}</p>
+          {% assign profile_url = member.profile_url %}
+          {% assign profile_prefix = profile_url | slice: 0, 1 %}
+          {% if profile_prefix == '/' %}{% assign profile_url = profile_url | relative_url %}{% endif %}
+          <p class="lab-member-links"><a href="{{ profile_url | escape }}">{{ member.profile_label | escape }}</a>{% if member.github %} · <a href="https://github.com/{{ member.github }}">GitHub</a>{% endif %}{% if member.orcid %} · <a href="https://orcid.org/{{ member.orcid }}">ORCID</a>{% endif %}{% if member.photo_source %} · <a href="{{ member.photo_source | escape }}">Photo credit</a>{% endif %}</p>
+        </article>
+      {% endfor %}
+    </section>
+  {% endfor %}
+</section>
 
 [University group directory](https://www.uni.lu/fstm-en/research-groups/sustainable-concrete-structures/people/) · [Lab GitHub organization](https://github.com/Sustainable-Concrete-Structures)
