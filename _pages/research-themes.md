@@ -9,7 +9,7 @@ description: Regenerative infrastructure engineering for existing concrete struc
 
 <style>
   .lab-themes-overview { margin: 1.25rem 0 2rem; }
-  .lab-themes-overview img { display: block; width: 100%; height: auto; max-width: 850px; background: white; }
+  .lab-themes-overview img { display: block; width: 100%; height: auto; max-width: 100%; background: white; }
   .lab-themes-overview figcaption { margin-top: .5rem; }
   .lab-theme {
     display: grid;
@@ -32,8 +32,8 @@ description: Regenerative infrastructure engineering for existing concrete struc
 <p>Much of the infrastructure future generations will rely on is already in service. We study how to extend the life of concrete structures by identifying reserve capacity and the mechanisms that govern deterioration, then designing interventions that restore performance. When deconstruction becomes necessary, we study how recovered elements can serve in new structures.</p>
 
 <figure class="lab-themes-overview">
-  <img src="{{ '/assets/research/regenerative-engineering-framework.webp' | relative_url }}" width="914" height="400" alt="Structural performance over time. The regenerative scenario gains capacity after strengthening and continues into a second service life after deconstruction.">
-  <figcaption>Regenerative maintenance of civil infrastructure. Measurements inform when to intervene, and suitable elements can enter a second service life.</figcaption>
+  <a href="{{ '/assets/research/three-research-themes.jpg' | relative_url }}"><img src="{{ '/assets/research/three-research-themes.jpg' | relative_url }}" width="2000" height="927" alt="Three complementary priorities: increase service duration through structural monitoring, regenerate structural performance through UHPFRC intervention, and reuse instead of recycling through reused-concrete floor systems."></a>
+  <figcaption>Three complementary research priorities: extending service duration, regenerating structural performance and reusing concrete elements.</figcaption>
 </figure>
 
 <nav aria-label="Research themes">
