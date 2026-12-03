@@ -83,9 +83,17 @@ const pages = [
       const img=card.locator('img');
       assert.equal(await img.count(),1);
       await img.scrollIntoViewIfNeeded();
-      await img.evaluate(node=>node.decode());
-      assert.ok(await img.evaluate(node=>node.naturalWidth>0 && getComputedStyle(node).objectFit==='contain'),'case image loads uncropped');
       const imagePath=await img.getAttribute('src');
+      assert.ok(!imagePath.includes('/illustrations/'),'case cards use the original case images');
+      if(imagePath.startsWith('https://')){
+        // Galexis is the original credited contractor-hosted photograph; external availability is not controlled by this site.
+        assert.equal(await card.getAttribute('data-case-id'),'galexis');
+        assert.equal(imagePath,'https://www.groupe-grisoni.ch/wp-content/uploads/2021/04/bfup_1-768x1024.jpg');
+      }else{
+        await img.evaluate(node=>node.decode());
+        assert.ok(await img.evaluate(node=>node.naturalWidth>0),'local case image loads');
+      }
+      assert.equal(await img.evaluate(node=>getComputedStyle(node).objectFit),'contain','case image is not cropped');
       assert.equal(await card.locator('.lab-case-meta span').count(),3);
       const expected=(await card.getAttribute('data-case-methods')).split(' ').filter(Boolean).sort();
       const actual=await card.locator('.lab-case-methods a').evaluateAll(links=>links.map(a=>new URL(a.href).searchParams.get('method')).sort());
