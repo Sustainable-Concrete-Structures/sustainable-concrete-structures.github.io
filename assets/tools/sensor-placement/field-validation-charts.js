@@ -25,7 +25,7 @@
   }
   function bars(el,rows,{title,yTitle,max,color=C.teal,second=null}={}){
     if(!rows.length)return empty(el,'No measured channels.');
-    const dense=rows.length>50,w=dense?Math.max(1000,80+rows.length*4.3):Math.max(580,80+rows.length*56),h=340,l=58,r=17,t=24,b=dense?65:rows.length>7?100:72,s=svg(el,w,h,title),y=yAxis(s,w,h,l,r,t,b,yTitle,max);
+    const dense=rows.length>50,w=dense?Math.max(1000,80+rows.length*4.3):Math.max(580,80+rows.length*56),h=378,l=58,r=110,t=24,b=116,s=svg(el,w,h,title),y=yAxis(s,w,h,l,r,t,b,yTitle,max);
     s.style.minWidth=Math.max(500,w*.88)+'px';const cell=(w-l-r)/rows.length,bw=Math.min(cell*.64,31);
     rows.forEach((d,i)=>{
       const x=l+cell*(i+.5),rect=node('rect',{x:x-bw/2,y:y(d.value),width:bw,height:Math.max(0,y(0)-y(d.value)),rx:2,fill:color,opacity:.91,tabindex:0});

@@ -1,0 +1,299 @@
+/* Run against the production Jekyll output: node test/platform-browser-smoke.cjs [site-dir].
+ * Screenshots and a machine-readable report are retained by the deploy workflow.
+ * No external form submission or modification of published datasets is performed.
+ */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const { chromium } = require('playwright');
+
+const site = path.resolve(process.argv[2] || '_site');
+const artifacts = path.resolve('test-results/platform-smoke');
+const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.mjs':'text/javascript; charset=utf-8', '.json':'application/json', '.xml':'application/xml', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.gif':'image/gif', '.woff':'font/woff', '.woff2':'font/woff2', '.ttf':'font/ttf', '.csv':'text/csv', '.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.zip':'application/zip', '.pdf':'application/pdf' };
+function localFile(url) {
+  const pathname = decodeURIComponent(new URL(url, 'http://localhost').pathname);
+  let file = path.resolve(site, '.' + pathname);
+  if (file !== site && !file.startsWith(site + path.sep)) return null;
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file,'index.html');
+  return fs.existsSync(file) && fs.statSync(file).isFile() ? file : null;
+}
+function serve(request, response) {
+  let file;
+  try { file = localFile(request.url); } catch { /* Invalid URL. */ }
+  if (!file) return response.writeHead(404).end('Not found');
+  response.writeHead(200, { 'Content-Type': types[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+  if (request.method === 'HEAD') return response.end();
+  fs.createReadStream(file).pipe(response);
+}
+function numeric(text) {
+  const m = text.replace(/,/g,'').replace(/\u00a0|\u202f/g,' ').match(/[-−+]?\s*\d+(?:\.\d+)?/);
+  return m ? Number(m[0].replace('−','-').replace(/\s/g,'')) : NaN;
+}
+async function metric(page, selector, expected, tolerance = 0.01) {
+  const element = page.locator(selector);
+  await element.waitFor({state:'visible'});
+  let value, display;
+  const deadline = Date.now() + 20000;
+  do {
+    display = await element.innerText();
+    value = numeric(display);
+    if (Number.isFinite(value) && Math.abs(value-expected) <= tolerance) return display;
+    await new Promise(resolve => setTimeout(resolve,200));
+  } while (Date.now() < deadline);
+  assert.ok(false, selector + ': expected ' + expected + ' ± ' + tolerance + ', displayed ' + JSON.stringify(display));
+}
+async function chart(page, selector) {
+  await page.locator(selector).first().waitFor({state:'visible'});
+}
+async function download(page, selector) {
+  const pending = page.waitForEvent('download');
+  await page.locator(selector).click();
+  const file = await pending;
+  assert.ok(file.suggestedFilename(), 'download should have a filename');
+  assert.equal(await file.failure(), null, 'download should complete');
+}
+async function paperCarbon(page) {
+  const intensity=Number(await page.locator('#floor-case').inputValue());
+  assert.ok(Number.isFinite(intensity));
+  await page.locator('#floor-area').fill('10');
+  const expected=new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(10*intensity);
+  assert.ok((await page.locator('#floor-result').innerText()).includes('= '+expected+' kg CO₂e'));
+  await page.locator('#floor-area').fill('0');
+  assert.match(await page.locator('#floor-result').innerText(),/positive floor area/);
+  await page.locator('#floor-area').fill('10');
+}
+const pages = [
+  ['home','/'],['tools','/tools/',async page => {
+    assert.equal(await page.locator('.lab-tool-actions .lab-tool-launch').count(),7);
+    assert.equal(await page.locator('.lab-tool-actions a').count(),14);
+  }],['research-themes','/research-themes/'],
+  ['projects','/research/'],['case-studies','/case-studies/'],
+  ['publications','/publications/',async page => {
+    assert.equal(await page.locator('[data-member-orcid]').count(),2);
+    await page.locator('#paper-search').fill('Kupfer');
+    await metric(page,'#result-count',5,0);
+    await page.locator('#paper-search').fill('');
+    await metric(page,'#result-count',30,0);
+  }],['people','/people/'],['contact','/reach-out/'],
+  ['case-singapore','/case-studies/singapore/'],['case-ferpecle','/case-studies/ferpecle/'],
+  ['network-wrapper','/tools/uhpfrc-assessment/'],
+  ['paper-overview','/papers/static-dynamic-testing/'],
+  ['paper-findings','/papers/static-dynamic-testing/applet/'],
+  ['paper-resources','/papers/static-dynamic-testing/code-and-papers/'],
+  ['paper-interactive','/papers/flore-prototype/applet/',paperCarbon],
+  ['paper-cut-slabs-interactive','/papers/cut-slab-floors/applet/',paperCarbon],
+  ['paper-interactive-resources','/papers/flore-prototype/code-and-papers/']
+];
+const apps = [
+  ['sensor-placement','/assets/tools/sensor-placement/',async page => {
+    await metric(page,'#metric-models',961,0);
+    await metric(page,'#metric-entropy',5.132224,0.006);
+    await chart(page,'#entropy-chart svg'); await chart(page,'#joint-chart svg');
+    await page.locator('#entropy-limit').selectOption('10');
+    assert.match(await page.locator('#entropy-chart-note').innerText(),/Showing 9 of 9/);
+    await page.locator('#entropy-limit').selectOption('all');
+    await page.locator('#beam-scenario').selectOption('no');
+    await metric(page,'#metric-entropy',6.766518,0.006);
+    await download(page,'#download-example');
+    await page.locator('#beam-scenario').selectOption('normal');
+    await metric(page,'#metric-entropy',5.132224,0.006);
+    return '#results';
+  }],
+  ['edmf','/assets/tools/edmf/',async page => {
+    await metric(page,'#ims',625,0); await metric(page,'#cms',44,0);
+    await chart(page,'#parallel-plot svg'); await chart(page,'#own-response-overview svg');
+    assert.ok(await page.locator('#reject-bars svg').evaluate(svg=>{const box=svg.getBoundingClientRect();return [...svg.querySelectorAll('text[transform^="rotate(42"]')].every(t=>{const r=t.getBoundingClientRect();return r.right<=box.right+1&&r.bottom<=box.bottom+1;});}),'falsification bar labels fit inside the SVG');
+    await page.locator('#own-parallel-scope').selectOption('parameters');
+    await chart(page,'#parallel-plot svg');
+    await metric(page,'#cms',44,0);
+    await page.locator('#own-parallel-scope').selectOption('all');
+    await page.locator('#benchmark-select').selectOption('ferpecle');
+    await metric(page,'#bench-n',97,0); await metric(page,'#bench-cms',17,0);
+    await download(page,'#download-example');
+    await page.locator('#files').setInputFiles({name:'invalid.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:Buffer.from('not a workbook')});
+    await page.locator('#load').click();
+    await page.getByText(/Load failed:/).waitFor({state:'visible'});
+    assert.ok(await page.locator('#run').isDisabled());
+    assert.ok(await page.locator('#results').isHidden());
+    await page.locator('#example').click();
+    await metric(page,'#cms',44,0);
+    return '#results';
+  }],
+  ['sensor-preview','/assets/tools/sensor-placement-preview.html',async page => {
+    await chart(page,'#gain-curve svg');
+    assert.equal(await page.locator('#installed').innerText(),'2 / 3','stop at full discrimination rather than installing a redundant third sensor');
+    await page.getByText('Check sensitivity to uncertainty',{exact:true}).click();
+    await page.locator('#check-widths').click();
+    await page.locator('#widths-results').waitFor({state:'visible'});
+    assert.equal(await page.locator('#widths-rows tr').count(),3);
+    return '#results';
+  }],
+  ['monitoring-voi','/assets/tools/monitoring-value-of-information.html',async page => {
+    await metric(page,'#base',75000,0.01); await metric(page,'#net',23250,0.01);
+    await chart(page,'#cost-chart');
+    await page.locator('#compare').check();
+    await page.locator('#plan-rows tr').first().waitFor({state:'visible'});
+    assert.ok(await page.locator('#plan-rows tr').count() >= 2);
+    await download(page,'#layout-export');
+    return '#result-panel';
+  }],
+  ['reuse-carbon','/assets/tools/reuse-floor-carbon.html',async page => {
+    await metric(page,'#reuse-total',4.31246,0.011); await metric(page,'#reference-total',66.3521,0.011);
+    await metric(page,'#saving',62.03964,0.011);
+    await page.locator('#area').fill('200');
+    await metric(page,'#reuse-total',2.15623,0.011);
+    await page.locator('#area').fill('100');
+    await metric(page,'#reuse-total',4.31246,0.011);
+    await download(page,'#export');
+    return '#results';
+  }],
+  ['uhpfrc-mix','/assets/tools/uhpfrc-mix/',async page => {
+    await metric(page,'#current-total',1763.30,0.011);
+    await page.locator('[data-load-mix="UA"]').click();
+    await metric(page,'#current-total',1367.41,0.011);
+    await page.locator('#reference-choice').selectOption('UA');
+    await metric(page,'#difference-percent',0,0.01);
+    const quantities=page.locator('#inventory-rows [data-field=quantity]');
+    for(let i=0;i<await quantities.count();i++) await quantities.nth(i).fill('0');
+    await page.locator('#mass-warning').waitFor({state:'visible'});
+    assert.equal(await page.locator('#current-total').innerText(),'—');
+    assert.equal(await page.locator('#difference-percent').innerText(),'—');
+    await page.locator('[data-load-mix=UA]').click();
+    await metric(page,'#current-total',1367.41,0.011);
+    return '#comparison-title';
+  }],
+  ['uhpfrc-network','/assets/tools/uhpfrc-assessment.html',async page => {
+    await page.locator('#period-heading').waitFor({state:'visible',timeout:45000});
+    await page.getByRole('button',{name:'View results',exact:true}).click();
+    await page.locator('#swiss-summary-heading').waitFor({state:'visible'});
+    const summary = await page.locator('.scenario-card').first().innerText();
+    assert.match(summary,/7\.72/); assert.match(summary,/14\.86/);
+    await chart(page,'.recharts-surface');
+    await page.getByRole('button',{name:'Parameters',exact:true}).click();
+    await page.getByRole('checkbox',{name:'Use Swiss motorway network defaults',exact:true}).uncheck();
+    await page.getByRole('spinbutton',{name:'Total bridges in network',exact:true}).fill('10');
+    await page.getByRole('button',{name:'View results',exact:true}).click();
+    const counts=await page.locator('.scenario-card').evaluateAll(cards=>cards.map(card=>card.querySelector('.metric-value').textContent));
+    assert.deepEqual(counts.map(numeric),[10,8,2]);
+    await page.getByRole('button',{name:'Restore paper defaults',exact:true}).click();
+    assert.match(await page.locator('.scenario-card').first().innerText(),/7\.72/);
+    return '#swiss-summary-heading';
+  }]
+];
+async function main() {
+  assert.ok(fs.existsSync(path.join(site,'index.html')), 'Build the Jekyll site first');
+  fs.mkdirSync(artifacts,{recursive:true});
+  const server = http.createServer(serve);
+  await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch({headless:true});
+  const report = { pages:[], apps:[], sitemap:[], failures:[] };
+  async function check(name, route, test, group) {
+    const context = await browser.newContext({viewport:{width:1440,height:900}, acceptDownloads:true});
+    const page = await context.newPage();
+    page.setDefaultTimeout(20000);
+    const entry = { name, route, localHttpErrors:[], scriptErrors:[], brokenLinks:[], mobileOverflow:null, passed:false };
+    group.push(entry);
+    page.on('response',res => {
+      if (res.url().startsWith(origin+'/') && res.status() >= 400) entry.localHttpErrors.push({url:res.url().slice(origin.length),status:res.status()});
+    });
+    page.on('pageerror',error => entry.scriptErrors.push(error.message));
+    try {
+      const response = await page.goto(origin+route,{waitUntil:'domcontentloaded',timeout:45000});
+      assert.ok(response?.ok(), route + ' did not load: ' + response?.status());
+      await page.locator('h1').first().waitFor({state:'visible',timeout:45000});
+      let result;
+      if (test) result = await test(page);
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      // A fixed or wrapped navbar must not obscure a page heading.
+      entry.headerOverlap = await page.evaluate(()=>{
+        const header=document.querySelector('#navbar'); const h1=document.querySelector('h1');
+        if(!header||!h1) return 0;
+        const nav=header.getBoundingClientRect(), title=h1.getBoundingClientRect();
+        return Math.max(0,Math.min(nav.bottom,title.bottom)-Math.max(nav.top,title.top));
+      });
+      assert.ok(entry.headerOverlap<=1,'site navigation obscures the page heading');
+      await page.screenshot({path:path.join(artifacts,name+'-desktop.png'),animations:'disabled',timeout:20000});
+      if (result) {
+        await page.locator(result).evaluate(element=>element.scrollIntoView({block:'start',behavior:'instant'}));
+        await page.screenshot({path:path.join(artifacts,name+'-results.png'),animations:'disabled',timeout:20000});
+      }
+      /* Audit rendered local links, ignoring external sites and same-page fragment
+         links (dynamic sections may be populated after interaction). */
+      const links = await page.locator('a[href]').evaluateAll(anchors => [...new Set(anchors.map(a=>a.href))]);
+      for (const href of links) {
+        if (!href.startsWith(origin+'/')) continue;
+        try { if (!localFile(href)) entry.brokenLinks.push(href.slice(origin.length)); }
+        catch { entry.brokenLinks.push(href.slice(origin.length)); }
+      }
+      await page.setViewportSize({width:390,height:844});
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.waitForTimeout(200);
+      entry.mobileOverflow = await page.evaluate(()=>({
+        viewport:document.documentElement.clientWidth,
+        document:document.documentElement.scrollWidth,
+        extra:Math.max(0,document.documentElement.scrollWidth-document.documentElement.clientWidth)
+      }));
+      assert.ok(entry.mobileOverflow.extra<=1,'page must not scroll horizontally at 390 px');
+      if(name==='monitoring-voi'||name==='reuse-carbon'){
+        const table=name==='monitoring-voi'?'#comparison .compare-table':'.results-table';
+        assert.ok(await page.locator(table).evaluate(el=>el.scrollWidth<=el.parentElement.clientWidth+1),'comparison table should fit the mobile viewport');
+      }
+      await page.screenshot({path:path.join(artifacts,name+'-mobile.png'),animations:'disabled',timeout:20000});
+      if (result) {
+        await page.locator(result).evaluate(element=>element.scrollIntoView({block:'start',behavior:'instant'}));
+        await page.screenshot({path:path.join(artifacts,name+'-mobile-results.png'),animations:'disabled',timeout:20000});
+      }
+      if (group === report.apps) {
+        const resources = page.locator('nav.applet-tabs a').filter({hasText:/Code\s*&\s*Papers/i});
+        assert.equal(await resources.count(),1,'one Code & Papers tab expected');
+        const href = await resources.getAttribute('href');
+        const resourceUrl = new URL(href,page.url());
+        assert.ok(localFile(resourceUrl.href),'Code & Papers must resolve');
+        assert.ok((await page.goto(resourceUrl.href,{waitUntil:'domcontentloaded'}))?.ok(),'resource tab loads');
+        assert.ok(await page.locator('h1').count(),'resource page has a heading');
+        assert.deepEqual(entry.scriptErrors,[],'uncaught app script errors');
+      }
+      // All rendered missing local links are actionable; request errors and page
+      // script errors on informational pages are recorded for review (those
+      // pages can use optional third-party integrations).
+      assert.deepEqual(entry.brokenLinks,[],'rendered local links must resolve');
+      entry.passed = true;
+    } catch (error) {
+      entry.error = String(error.stack || error);
+      report.failures.push(name + ': ' + error.message);
+      await page.screenshot({path:path.join(artifacts,name+'-failure.png'),timeout:10000}).catch(()=>{});
+    } finally {
+      console.log((entry.passed?'PASS ':'FAIL ') + name + ' | mobile overflow: '+(entry.mobileOverflow?.extra??'unmeasured')+'px | broken local links: '+entry.brokenLinks.length+' | script errors: '+entry.scriptErrors.length);
+      await context.close();
+    }
+  }
+  try {
+    const sitemap = path.join(site,'sitemap.xml');
+    if (fs.existsSync(sitemap)) {
+      const locations = [...fs.readFileSync(sitemap,'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1].replace(/&amp;/g,'&'));
+      for (const url of locations) {
+        if (!url.startsWith('https://sustainable-concrete-structures.github.io/')) continue;
+        const found = !!localFile(url); report.sitemap.push({url,found});
+        if (new URL(url).pathname.startsWith('/papers/')) {
+          for (const segment of ['applet/','code-and-papers/']) {
+            const related=new URL(segment,url).href;
+            if (!localFile(related)) report.failures.push('Generated paper view missing: '+related);
+          }
+        }
+        if (!found) report.failures.push('Sitemap route missing: '+url);
+      }
+      console.log('Sitemap local routes checked: '+report.sitemap.length);
+    }
+    for (const [name,route,test] of pages) await check(name,route,test,report.pages);
+    for (const [name,route,test] of apps) await check(name,route,test,report.apps);
+  } finally {
+    fs.writeFileSync(path.join(artifacts,'report.json'),JSON.stringify(report,null,2)+'\n');
+    await browser.close(); await new Promise(resolve=>server.close(resolve));
+  }
+  if (report.failures.length) {
+    console.error(report.failures.join('\n')); process.exitCode=1;
+  }
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

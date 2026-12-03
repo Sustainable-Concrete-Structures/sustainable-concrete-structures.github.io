@@ -11,7 +11,7 @@ from time import perf_counter, process_time
 
 from .core import bin_predictions, entropy, hierarchical, sensor_partition
 from .inputs import Predictions, Uncertainties, align_predictions
-from .uncertainty import interval, tail_probability
+from .uncertainty import interval, interval_key, tail_probability
 from collections import Counter
 
 
@@ -69,7 +69,7 @@ def analyse(cases: list[tuple[str, Predictions, Uncertainties]], *,
                 if not components:
                     raise ValueError(f"{case_name}: no uncertainty for {s}")
                 # Identical distributions reuse the same deterministic/seeded interval.
-                key = tuple(components)
+                key = interval_key(components, method)
                 if key not in cache:
                     # Stable seed by component definition: input reordering does not change samples.
                     digest = hashlib.sha256(repr(key).encode()).digest()

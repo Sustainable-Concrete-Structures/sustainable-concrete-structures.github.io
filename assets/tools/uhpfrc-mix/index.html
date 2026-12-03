@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Compare the embodied carbon of a UHPFRC mix against a fixed reference per cubic metre." />
     <title>UHPFRC mix environmental impact · Sustainable Concrete Structures Laboratory</title>
-    <link rel="stylesheet" href="styles.css?v=6" />
-    <script defer src="core.js?v=1"></script>
-    <script defer src="calculator.js?v=audit-1"></script>
+    <link rel="stylesheet" href="styles.css?v=7" />
+    <script defer src="core.js?v=2"></script>
+    <script defer src="calculator.js?v=2"></script>
   <link rel="stylesheet" href="/assets/tools/applet-tabs.css?v=1">
 </head>
   <body>
@@ -39,19 +39,23 @@
               <dt>Your mix</dt>
               <dd><strong id="current-mass-value"></strong> <span>kg CO₂e/kg</span></dd>
               <dd><span id="current-total"></span> <span>kg CO₂e/m³</span></dd>
+              <dd id="current-density" class="metric-density"></dd>
               <dd><span id="current-breakdown"></span></dd>
             </div>
             <div class="metric">
               <dt data-reference-label>UB (SIA 2052) reference</dt>
               <dd><strong id="reference-mass-value"></strong> <span>kg CO₂e/kg</span></dd>
               <dd><span id="reference-total"></span> <span>kg CO₂e/m³</span></dd>
+              <dd id="reference-density" class="metric-density"></dd>
               <dd><span id="reference-breakdown"></span></dd>
             </div>
             <div class="metric">
-              <dt>Change vs. reference</dt>
+              <dt>Change per m³ vs. reference</dt>
               <dd><strong id="difference-percent"></strong> <span id="difference-absolute"></span></dd>
             </div>
           </dl>
+          <p class="mix-basis">Comparison assumes each inventory represents a full cubic metre of material. A smaller sum of material quantities reduces GWP per m³ even if GWP per kg is unchanged.</p>
+          <p id="mass-warning" class="mix-warning" role="status" hidden></p>
           <figure class="stacked-comparison" id="stacked-comparison" hidden>
             <figcaption>Embodied carbon by mix <span>kg CO₂e/m³</span></figcaption>
             <div class="stacked-chart" aria-hidden="true">
@@ -64,7 +68,7 @@
               <div class="stacked-labels"><span>Your mix</span><span data-reference-label>UB (SIA 2052) reference</span></div>
             </div>
             <ul id="stacked-legend" class="stacked-legend" aria-label="Materials in the stacked columns"></ul>
-            <p class="pie-note" id="stacked-credits" hidden>Credits extend below zero and are included in the net GWP above.</p>
+            <p class="pie-note" id="stacked-credits" hidden>Credits extend below zero. The horizontal net-total marker includes both positive contributions and credits.</p>
           </figure>
         </section>
 

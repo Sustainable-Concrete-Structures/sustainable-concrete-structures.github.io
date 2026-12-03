@@ -13,6 +13,7 @@ on:
       - "**.liquid"
       - "**/*.md"
       - "**.yml"
+      - "test/platform-browser-smoke.cjs"
       - "Gemfile"
       - "Gemfile.lock"
       - "!.github/workflows/axe.yml"
@@ -40,6 +41,7 @@ on:
       - "**.liquid"
       - "**/*.md"
       - "**.yml"
+      - "test/platform-browser-smoke.cjs"
       - "Gemfile"
       - "Gemfile.lock"
       - "!.github/workflows/axe.yml"
@@ -101,6 +103,17 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Install browser for platform smoke tests
+        run: npx playwright install --with-deps chromium
+      - name: Test built research platform
+        run: node test/platform-browser-smoke.cjs _site
+      - name: Retain browser test report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-platform-browser-smoke
+          path: test-results/platform-smoke/
+          if-no-files-found: ignore
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

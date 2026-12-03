@@ -37,7 +37,7 @@ const referenceChoice = byId("reference-choice");
 const materialKey = (name) => name.toLowerCase().replace(/\s+/g, " ");
 const referenceColors = new Map(ubMix.map(({ name }, index) => [materialKey(name), colors[index % colors.length]]));
 
-const {evaluateMix,includeTransport}=UHPFRCMixCore;
+const {evaluateMix,includeTransport,compareMixes}=UHPFRCMixCore;
 
 function displayImpact(value) {
   if (value !== 0 && (Math.abs(value) < 0.005 || Math.abs(value) >= 1e9)) return scientificFormat.format(value);
@@ -52,10 +52,14 @@ function renderIntensity(id, mix) {
   output.textContent = Number.isFinite(intensity) ? formatter.format(intensity) : "—";
 }
 
+function renderDensity(id, mix) {
+  byId(id).textContent = mix.massValid ? "Material mass: " + displayImpact(mix.mass) + " kg/m³" : "Material mass: —";
+}
+
 function renderBreakdown(id, mix) {
   const output = byId(id);
   if (!output) return;
-  output.textContent = mix.valid ? `Production ${displayImpact(mix.production)} + transport ${displayImpact(mix.transport)} kg\u00a0CO₂e/m³` : "";
+  output.textContent = mix.valid && mix.mass > 0 ? `Production ${displayImpact(mix.production)} + transport ${displayImpact(mix.transport)} kg\u00a0CO₂e/m³` : "";
 }
 
 function materialLabel(row) {
@@ -117,6 +121,11 @@ function renderStack(id, mix, position) {
     else negative = end;
     column.append(segment);
   }
+  const marker = document.createElement("span");
+  marker.className = "net-marker";
+  marker.style.bottom = `${position(mix.total)}%`;
+  marker.title = `Net GWP · ${displayImpact(mix.total)} kg CO₂e/m³`;
+  column.append(marker);
 }
 
 function materialSwatch(color) {
@@ -130,7 +139,7 @@ function materialSwatch(color) {
 function renderStacks(current, reference) {
   const chart = byId("stacked-comparison");
   if (!chart) return;
-  chart.hidden = !current.valid;
+  chart.hidden = !current.valid || current.mass === 0;
   if (chart.hidden) return;
 
   const min = Math.min(current.credits, reference.credits);
@@ -175,6 +184,12 @@ function renderStacks(current, reference) {
     item.append(materialSwatch(color), name);
     legend.append(item);
   }
+  const totalKey = document.createElement("li");
+  const totalLine = document.createElement("span");
+  totalLine.className = "net-key";
+  totalLine.setAttribute("aria-hidden", "true");
+  totalKey.append(totalLine, "Net GWP");
+  legend.append(totalKey);
   byId("stacked-credits").hidden = min === 0;
 }
 
@@ -253,13 +268,16 @@ function update() {
   const error = byId("input-error");
   error.hidden=current.valid;
   error.textContent=current.valid?"":"Enter finite quantities, impact factors and transport allowance. Quantities and the allowance must be zero or greater.";
-  const difference = current.total - reference.total;
-  const relativeDifference = reference.total === 0 ? NaN : difference / Math.abs(reference.total);
-  byId("current-total").textContent = current.valid ? displayImpact(current.total) : "—";
+  const {comparable:canCompare,difference,relativeDifference}=compareMixes(current,reference);
+  const warning = byId("mass-warning");
+  warning.hidden = !current.massValid || current.mass > 0;
+  warning.textContent = warning.hidden ? "" : "Add a nonzero material quantity to compare complete mixes. A zero-mass inventory does not represent a cubic metre.";
+  renderDensity("current-density", current);
+  byId("current-total").textContent = canCompare ? displayImpact(current.total) : "—";
   renderIntensity("current-mass-value", current);
   renderBreakdown("current-breakdown", current);
-  byId("difference-percent").textContent = current.valid && Number.isFinite(relativeDifference) ? signedPercent.format(relativeDifference) : "—";
-  byId("difference-absolute").textContent = current.valid && Number.isFinite(difference) ? `${signedFormat.format(difference)} kg CO₂e/m³` : "";
+  byId("difference-percent").textContent = canCompare && Number.isFinite(relativeDifference) ? signedPercent.format(relativeDifference) : "—";
+  byId("difference-absolute").textContent = canCompare && Number.isFinite(difference) ? `${signedFormat.format(difference)} kg CO₂e/m³` : "";
   renderStacks(current, reference);
   renderPie("current-pie", production);
   renderPie("current-mass-pie", production, "quantity");
@@ -314,6 +332,7 @@ function renderReference() {
   byId("reference-total").textContent = displayImpact(reference.total);
   renderIntensity("reference-mass-value", reference);
   renderBreakdown("reference-breakdown", reference);
+  renderDensity("reference-density", reference);
   const referenceRows = byId("reference-rows");
   referenceRows.replaceChildren();
   for (const [index, { name, quantity, factor, impact }] of production.contributions.entries()) {

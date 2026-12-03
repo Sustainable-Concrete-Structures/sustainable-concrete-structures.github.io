@@ -87,10 +87,16 @@
     }
     return {svg,drawn:{rejected:reject.length,candidate:keep.length},width,height};
   }
-  function render(host,data,result,label){
-    const spec=layout(data,result,{label}),p=makeSVG(document,spec);if(!p){host.textContent='No model axes are available.';return null;}
-    p.svg.style.maxWidth='none';host.replaceChildren(p.svg);return p.drawn;
+  function filterAxes(spec,scope='all'){
+    const axes=scope==='all'?spec.axes:scope==='parameters'?spec.axes.filter(a=>a.kind==='parameter'):spec.axes.filter(a=>a.kind==='response'&&a.use===scope);
+    return {...spec,axes};
   }
-  const api={layout,sample,makeSVG,render,colors:C};
+  function render(host,data,result,label,scope='all'){
+    const full=layout(data,result,{label}),spec=filterAxes(full,scope),p=makeSVG(document,spec);
+    if(!p){host.textContent='No model axes match this view.';return null;}
+    p.svg.style.maxWidth='none';host.replaceChildren(p.svg);
+    return {...p.drawn,shownAxes:spec.axes.length,totalAxes:full.axes.length};
+  }
+  const api={layout,filterAxes,sample,makeSVG,render,colors:C};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.EDMFParallel=api;
 })(globalThis);

@@ -1,5 +1,7 @@
 {% assign paper = page.record %}
 <p>{{ paper.authors | escape }}<br><i>{{ paper.venue | escape }}</i> · {{ paper.year }}</p>
+<link rel="stylesheet" href="{{ '/assets/tools/applet-tabs.css' | relative_url }}?v=1">
+{% include lab_paper_tabs.html active='overview' %}
 <p><a href="https://doi.org/{{ paper.doi }}">{% if paper.kind == "Editorial" %}Editorial{% else %}Journal article{% endif %}</a>
 {% if paper.pdf %} · <a href="{{ paper.pdf | escape }}">Open PDF</a>{% endif %}
 {% if paper.original_applet %} · <a href="{{ paper.original_applet }}">EPFL floor calculator</a>{% endif %}

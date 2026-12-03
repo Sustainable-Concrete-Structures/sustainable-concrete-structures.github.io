@@ -65,6 +65,7 @@ button:hover { background: var(--pale); }
 .parameter-summary, .metric { background: var(--pale); border-radius: .35rem; padding: .7rem .8rem; }
 .parameter-summary { margin: 1rem 0 0; max-width: none; }
 .metric-label { font-size: .88rem; }
+.metric-source { display: block; font-size: .76rem; color: var(--muted); margin-top: .2rem; line-height: 1.3; }
 .metric-value { font-size: 1.38rem; line-height: 1.35; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .metric-value small { font-size: .85rem; font-weight: 500; color: var(--muted); }
 .secondary-group > .field { margin-bottom: .65rem; }
@@ -180,11 +181,6 @@ button:hover { background: var(--pale); }
 }
 </style>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
-<script crossorigin src="https://unpkg.com/react@18.2.0/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/prop-types@15.8.1/prop-types.min.js"></script>
-<script crossorigin src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
-<script crossorigin src="https://unpkg.com/@babel/standalone@7.23.9/babel.min.js"></script>
 <style>
 .lab-assessment-plot {min-width:0;margin:0;color:#193438;background:#fff;font:14px/1.4 system-ui,sans-serif}
 .lab-assessment-plot .recharts-wrapper:focus-visible {outline:2px solid #00635a;outline-offset:2px}
@@ -197,10 +193,37 @@ button:hover { background: var(--pale); }
 <link rel="stylesheet" href="/assets/tools/applet-tabs.css?v=1">
 </head>
 <body>
+<main class="assessment-app" id="network-load-status" role="status">
+  <section class="card">
+    <h2>UHPFRC bridge network assessment</h2>
+    <p id="network-load-message">Loading the interactive calculator…</p>
+    <noscript><p>Enable JavaScript to calculate and display results.</p></noscript>
+    <p><a href="">Reload the calculator</a> · <a href="/assets/tools/uhpfrc-assessment-code-and-papers.html" target="_top">Code &amp; Papers</a></p>
+  </section>
+</main>
 <div id="root"></div>
-<script src="uhpfrc-network-core.js?v=1"></script>
+<script>
+(function(){
+  function notify(message){
+    const status=document.getElementById('network-load-message');
+    if(status)status.textContent=message;
+  }
+  window.addEventListener('error',event=>{
+    if(event.target instanceof HTMLScriptElement || event.target===window) {
+      notify('The calculator could not load its scripts. Check your connection, then reload the page.');
+    }
+  },true);
+  setTimeout(()=>notify('The calculator is taking longer than expected. If it does not appear, check your connection and reload the page.'),15000);
+})();
+</script>
+<script crossorigin src="https://unpkg.com/react@18.2.0/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/prop-types@15.8.1/prop-types.min.js"></script>
+<script crossorigin src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
+<script crossorigin src="https://unpkg.com/@babel/standalone@7.23.9/babel.min.js"></script>
+<script src="uhpfrc-network-core.js?v=2"></script>
 <script src="uhpfrc-network-data.js?v=1"></script>
-<script src="uhpfrc-network-python.js?v=1"></script>
+<script src="uhpfrc-network-python.js?v=2"></script>
 <script type="text/babel">
 const{useState,useMemo,useCallback,useRef}=React;
 const{LineChart,Line,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer,BarChart,Bar,ReferenceLine}=Recharts;
@@ -236,11 +259,13 @@ function Tog({label, checked, onChange, tooltip}) {
   </div>;
 }
 
-function SC({label, value, unit}) {
+function SC({label, value, unit, source}) {
   return <div className="metric"><div className="metric-label">{label}</div>
-    <div className="metric-value">{value} <small>{unit}</small></div></div>;
+    <div className="metric-value">{value} <small>{unit}</small></div>{source && <small className="metric-source">{source}</small>}</div>;
 }
 
+const curveSource = published => published ? "Published" : "Average-area estimate";
+const gapSource = published => published ? "Published" : "Budget/rate estimate";
 function Period({years, onChange}) {
   const end = 2025 + years;
   const [draft, setDraft] = useState(null);
@@ -330,6 +355,7 @@ function ResearchPlot({data, series, measure, unit, bars=false, zeroLine=false})
 
 function App(){
   const[tab,setTab]=useState("parameters");
+  React.useEffect(()=>{document.getElementById("network-load-status")?.remove();},[]);
   const[nYears,setNYears]=useState(80);
   const currency=DEF.currency;
   const[enableCustom,setEnableCustom]=useState(false);
@@ -448,7 +474,7 @@ function App(){
             <h2>Bridge network</h2>
             <Tog label="Use Swiss motorway network defaults" checked={useDefNet} onChange={v=>{setUseDefNet(v);if(v)resetNetwork();}} tooltip="Swiss Federal Road network: 3,903 bridges"/>
             <div className="inputs">
-            <PI label="Total bridges in network" value={totalBridges} onChange={setTotalBridges} unit="bridges" tooltip="Swiss: 3,903. Changing this scales all replacement schedules proportionally." min={10} max={50000} integer disabled={useDefNet}/>
+            <PI label="Total bridges in network" value={totalBridges} onChange={setTotalBridges} unit="bridges" tooltip="Swiss: 3,903. Changing this scales cumulative replacements proportionally, with whole-bridge annual counts." min={10} max={50000} integer disabled={useDefNet}/>
             <PI label="Average deck area per bridge" value={avgA} onChange={setAvgA} unit="m²" tooltip="Paper uses ~1005 m² functional (curb-to-curb) deck area." min={10} max={10000} disabled={useDefNet}/>
             <PI label="Applicability ratio" value={appR} onChange={setAppR} unit="" tooltip="Fraction of deck area suitable for UHPFRC. Swiss: 0.9975. Lower for non-RC networks." min={0} max={1} step={0.0001} disabled={useDefNet}/>
             <PI label="Annual budget for the management gap" value={budgetRPY} onChange={setBudgetRPY} unit="bridges/yr" tooltip="The Swiss reference budget covers 10 replacements per year. Enter the actual annual budget in bridges; network-size changes scale replacement schedules, not this budget." min={1} max={500} integer disabled={useDefNet}/>
@@ -462,51 +488,51 @@ function App(){
         </div>)}
 
         {tab==="results"&&(<div className="panel-stack">
-          {!swiss.allDefault && <section className="card">
-            <h2>Modified parameters</h2>
-            <p className="help">Results use your selected parameters.</p>
-            <button type="button" onClick={()=>restoreDefaults()}>Restore paper defaults</button>
-          </section>}
+          <section className="card">
+            <h2>Calculation basis</h2>
+            <p className="help">Published results use the study’s bridge-specific areas and schedules. When a relevant input changes, the affected carbon or discounted cost curve switches to an average-area estimate; a small input change may therefore produce a jump in the result. The undiscounted chart always uses the average-area estimate. Unaffected curves retain the published values.</p>
+            {!swiss.allDefault && <button type="button" onClick={()=>restoreDefaults()}>Restore paper defaults</button>}
+          </section>
           <section aria-labelledby="swiss-summary-heading">
             <h2 id="swiss-summary-heading">Swiss scenarios through {pY[L]}</h2>
             <div className="assessment-grid scenario-grid">
               {sums.map((s,i) => <section className="card scenario-card" key={scenarios[i].key} style={{"--scenario-color":scenarios[i].color}}>
                 <h3>{scenarios[i].label}</h3>
                 <div className="metrics">
-                  <SC label="Replacements" value={s.rp.toLocaleString()} unit="bridges"/>
-                  <SC label="Carbon saved · mean GWP" value={s.cm.toFixed(2)} unit="Mt CO₂e"/>
-                  <SC label="Carbon saved · best-practice GWP" value={s.cb.toFixed(2)} unit="Mt CO₂e"/>
-                  <SC label="Cost savings" value={s.co.toFixed(2)} unit={"billion " + currency}/>
+                  <SC label="Replacements" value={s.rp.toLocaleString()} unit="bridges" source={totalBridges===DEF.totalBridges?"Published schedule":"Scaled schedule"}/>
+                  <SC label="Carbon saved · mean GWP" value={s.cm.toFixed(2)} unit="Mt CO₂e" source={curveSource(swiss.publishedMean)}/>
+                  <SC label="Carbon saved · best-practice GWP" value={s.cb.toFixed(2)} unit="Mt CO₂e" source={curveSource(swiss.publishedBest)}/>
+                  <SC label="Cost savings" value={s.co.toFixed(2)} unit={"billion " + currency} source={curveSource(swiss.publishedCost)}/>
                 </div>
               </section>)}
             </div>
           </section>
           <section className="card">
-            <h2>Bridge replacements per year (Fig. 5a)</h2>
+            <h2>Bridge replacements per year (Fig. 5a)</h2><p className="help">{totalBridges===DEF.totalBridges?"Published schedule":"Scaled schedule · cumulative counts rounded to whole bridges"}</p>
             <ResearchPlot data={replCD} series={replacementScenarios} measure="Bridge replacements per year" unit="bridges" bars/>
           </section>
           <div className="assessment-grid chart-grid">
-            {[["Mean GWP",cMD],["Best-practice GWP",cBD]].map(([label,data]) => <section className="card" key={label}>
+            {[["Mean GWP",cMD,swiss.publishedMean],["Best-practice GWP",cBD,swiss.publishedBest]].map(([label,data,published]) => <section className="card" key={label}>
               <h2>Cumulative carbon savings</h2>
-              <p className="help">{label} (Fig. 5b)</p>
+              <p className="help">{label} (Fig. 5b) · {curveSource(published)}</p>
               <ResearchPlot data={data} series={scenarios} measure="Carbon savings (Mt CO₂e)" unit="Mt CO₂e"/>
             </section>)}
           </div>
           <div className="assessment-grid chart-grid">
             <section className="card">
               <h2>Discounted cost savings</h2>
-              <p className="help">{dr}% annual discount rate (Fig. 5c)</p>
+              <p className="help">{dr}% annual discount rate (Fig. 5c) · {curveSource(swiss.publishedCost)}</p>
               <ResearchPlot data={coMD} series={scenarios} measure={"Cost savings (billion " + currency + ")"} unit={"billion " + currency}/>
             </section>
             <section className="card">
               <h2>Undiscounted cost savings</h2>
-              <p className="help">0% annual discount rate</p>
+              <p className="help">0% annual discount rate · Average-area estimate</p>
               <ResearchPlot data={coMD0} series={scenarios} measure={"Cost savings (billion " + currency + ")"} unit={"billion " + currency}/>
             </section>
           </div>
           <section className="card">
             <h2>Bridge management gap (Fig. 6b)</h2>
-            <p className="help">Scenario 2 compares the bridges due for replacement with the number the budget can cover. A positive gap shows surplus capacity. A negative gap shows a backlog.</p>
+            <p className="help">{gapSource(swiss.publishedGap)} · Scenario 2 compares the bridges due for replacement with the number the budget can cover. These are theoretical budget capacities, not a check of intervention applicability. A positive gap shows surplus capacity. A negative gap shows a backlog.</p>
             <ResearchPlot data={bmgD} series={strategies} measure="Management gap (bridges)" unit="bridges" zeroLine/>
             <div className="metrics" aria-label={"Management gap in " + pY[L]} role="group">
               {[["Demolition and replacement", bmgD[L]?.Demolition], ["UHPFRC strengthening", bmgD[L]?.UHPFRC]].map(([label, value]) => {
@@ -540,7 +566,7 @@ function App(){
               </div>}
               <div className="secondary-group">
                 <h3>Chart comparison</h3>
-                <Tog label="Show Swiss reference scenarios" checked={showSwiss} onChange={setShowSwiss} tooltip="Overlay the design, degradation and budget scenarios on each comparison chart."/>
+                <Tog label="Show Swiss reference scenarios" checked={showSwiss} onChange={setShowSwiss} tooltip="Overlay the Swiss degradation-based replacement schedule, all three savings scenarios, and Swiss management-gap references."/>
               </div>
               <div className="secondary-group">
                 <h3>Carbon, costs and network assumptions</h3>
@@ -560,6 +586,8 @@ function App(){
             {enableCustom&&cRA?(<div className="panel-stack">
               <section className="card scenario-card" style={{"--scenario-color":customScenario.color}}>
                 <h2>Custom scenario through {pY[L]}</h2>
+                <p className="help">Savings use the average deck area. When shown, Swiss reference curves retain the published values only for their unchanged study inputs; otherwise they use the same approximate model.</p>
+                {cRA.reduce((sum,n)=>sum+n,0)>totalBridges && <p className="parameter-summary" role="status"><strong>Schedule exceeds network size.</strong> Custom counts represent replacement events, not necessarily unique bridges. Check that repeated replacements are intended.</p>}
                 <div className="metrics">
                   <SC label="Replacements" value={cRA.reduce((a,b)=>a+b,0).toLocaleString()} unit="bridges"/>
                   <SC label="Carbon saved · mean GWP" value={(cCarb?.mean[L]?.cumulative||0).toFixed(2)} unit="Mt CO₂e"/>
@@ -572,20 +600,20 @@ function App(){
                 <ResearchPlot data={custReplCD} series={showSwiss ? [replacementScenarios[1],customScenario] : [customScenario]} measure="Bridge replacements per year" unit="bridges" bars/>
               </section>
               <div className="assessment-grid chart-grid">
-                {[["Mean GWP",custCarbMD],["Best-practice GWP",custCarbBD]].map(([label,data]) => <section className="card" key={label}>
+                {[["Mean GWP",custCarbMD,swiss.publishedMean],["Best-practice GWP",custCarbBD,swiss.publishedBest]].map(([label,data,published]) => <section className="card" key={label}>
                   <h2>Cumulative carbon savings</h2>
-                  <p className="help">{label}</p>
+                  <p className="help">{label} · Custom: average-area estimate{showSwiss ? " · Swiss: "+curveSource(published) : ""}</p>
                   <ResearchPlot data={data} series={showSwiss ? [...scenarios,customScenario] : [customScenario]} measure="Carbon savings (Mt CO₂e)" unit="Mt CO₂e"/>
                 </section>)}
               </div>
               <section className="card">
                 <h2>Cumulative cost savings</h2>
-                <p className="help">{dr}% annual discount rate</p>
+                <p className="help">{dr}% annual discount rate · Custom: average-area estimate{showSwiss ? " · Swiss: "+curveSource(swiss.publishedCost) : ""}</p>
                 <ResearchPlot data={custCostMD} series={showSwiss ? [...scenarios,customScenario] : [customScenario]} measure={"Cost savings (billion " + currency + ")"} unit={"billion " + currency}/>
               </section>
               <section className="card">
                 <h2>Bridge management gap</h2>
-                <p className="help">The annual budget covers {budgetRPY} replacements or about {Math.round(budgetRPY*costR/costU)} UHPFRC interventions. A positive gap shows surplus capacity. A negative gap shows a backlog.</p>
+                <p className="help">{showSwiss && "Swiss gap: "+gapSource(swiss.publishedGap)+" · "}The annual budget covers {budgetRPY} replacements or about {Math.round(budgetRPY*costR/costU)} UHPFRC interventions. These are theoretical budget capacities, not a check of intervention applicability. A positive gap shows surplus capacity. A negative gap shows a backlog.</p>
                 <ResearchPlot data={custBmgD} series={showSwiss ? [...swissStrategies,...customStrategies] : customStrategies} measure="Management gap (bridges)" unit="bridges" zeroLine/>
                 <div className="metrics" aria-label={"Management gap in " + pY[L]} role="group">
                   {[["Demolition and replacement", cBmg?.[L]?.cumDem], ["UHPFRC strengthening", cBmg?.[L]?.cumUhp]].map(([label, value]) => {
@@ -639,7 +667,7 @@ function App(){
         {tab==="about"&&(
           <section className="card secondary-doc" aria-labelledby="method-heading">
             <h2 id="method-heading">Method and source data</h2>
-            <p>With Swiss default inputs, the three scenarios show the paper’s results, which use bridge-specific deck areas. With modified inputs or a custom replacement schedule, the calculator estimates savings using the average deck area entered under Parameters.</p>
+            <p>With Swiss default inputs, the three scenarios show the paper’s results, which use bridge-specific deck areas. With modified inputs or a custom replacement schedule, the calculator estimates savings using the average deck area entered under Parameters. Each affected curve switches independently, so a small change can cause a discontinuity because the calculation basis changes. Scaled replacement schedules round the cumulative total each year, then recover annual counts, preserving whole bridge counts without accumulating yearly rounding errors.</p>
             <p><a href="https://doi.org/10.1038/s41467-026-69103-x">Environmental and economic benefits of UHPFRC intervention in bridge management for the Swiss network</a>. N. Bertola, C. Küpfer and E. Brühwiler, <em>Nature Communications</em> (2026).</p>
             <h3>Replacement scenarios</h3>
             <dl className="secondary-definitions">
@@ -679,7 +707,7 @@ function App(){
     </main>
   );
 }
-ReactDOM.render(<App/>,document.getElementById("root"));
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
 </script>
 </body>
 </html>

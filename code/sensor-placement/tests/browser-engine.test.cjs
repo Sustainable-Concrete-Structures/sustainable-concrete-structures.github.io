@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const dir=process.argv[2]||path.resolve(__dirname,'../../../assets/tools/sensor-placement'),IO=require(path.resolve(dir,'io.js')),E=require(path.resolve(dir,'engine.js'));
+require(path.resolve(dir,'charts.js'));const Charts=globalThis.SensorPlacementCharts;
 const close=(a,b,tol=1e-10)=>assert.ok(Math.abs(a-b)<=tol,a+' != '+b);
 const component=(role,distribution,a,b)=>({role,distribution,a,b});
 function direct(channels,selected,n){
@@ -20,6 +21,10 @@ function checkOracle(channels){
   }
 }
 async function main(){
+  const entropyRows=[{sensorIndex:0,entropy:1},{sensorIndex:1,entropy:3},{sensorIndex:2,entropy:2},{sensorIndex:3,entropy:3}];
+  assert.deepEqual(Charts.selectEntropyRows(entropyRows,3).map(r=>r.sensorIndex),[1,3,2]);
+  assert.deepEqual(Charts.selectEntropyRows(entropyRows,3,false).map(r=>r.sensorIndex),[1,2,3]);
+  assert.deepEqual(Charts.selectEntropyRows(entropyRows,Infinity,false),entropyRows);
   close(E.tail(.95,13),(1-.95**(1/13))/2);
   const tri=E.interval([component('measurement','uniform',0,1),component('measurement','uniform',0,1)],.025);
   close(tri.lower,Math.sqrt(.05));close(tri.upper,2-Math.sqrt(.05));
@@ -30,9 +35,19 @@ async function main(){
   const tiny=E.interval([component('measurement','uniform',-1,1),component('measurement','uniform',-1e-6,1e-6)],.025);
   assert.equal(tiny.method,'exact');close(tiny.lower,-.95,1e-10);close(tiny.upper,.95,1e-10);
   const mc=[component('model','uniform',-1,1),component('measurement','normal',0,.2)];
-  assert.deepEqual(E.interval(mc,.025,{samples:10000,seed:2026}),E.interval(mc,.025,{samples:10000,seed:2026}));
+  const mcOptions={samples:10000,seed:2026};
+  assert.deepEqual(E.interval(mc,.025,mcOptions),E.interval([...mc].reverse(),.025,mcOptions));
+  assert.equal(E.intervalKey(mc),E.intervalKey([...mc].reverse()));
+  const allUniform=[component('model','uniform',-1,1),component('measurement','uniform',-.2,.5)];
+  assert.deepEqual(E.interval(allUniform,.025,{...mcOptions,method:'mc'}),E.interval([...allUniform].reverse(),.025,{...mcOptions,method:'mc'}));
+  assert.notEqual(E.intervalKey(allUniform,'exact'),E.intervalKey([...allUniform].reverse(),'exact'));
   assert.throws(()=>E.interval(mc,.025,{method:'exact'}));
   assert.equal(E.bins([-2,-1,1,4],1).counts.length,4);
+  assert.deepEqual([...E.bins([.1,.3,.5],.2).labels],[0,1,2]);
+  assert.deepEqual([...E.bins([.1,.3-1e-12,.3,.3+1e-12,.5],.2).labels],[0,0,1,1,2]);
+  assert.deepEqual([...E.bins([-.5,-.3,-.1],.2).labels],[0,1,2]);
+  assert.deepEqual([...E.bins([0,1.4e-12,2e-12],1e-12).labels],[0,1,2]);
+  assert.deepEqual([...E.bins([0,2**50+.25,2**50+.75],1).labels],[0,1,1]);
   assert.equal(E.bins([1,2,1,3],0).counts.length,3);
   assert.deepEqual(E.rank([[0,0,1,1],[0,0,1,1],[0,1,0,1]],3).steps.map(x=>x.sensorIndex),[2,1,0]);
   const rand=E.generator(17);

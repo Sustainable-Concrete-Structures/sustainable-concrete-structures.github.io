@@ -20,10 +20,17 @@
     return new Map(keys.map((t,i)=>[t,PALETTE[i%PALETTE.length]]));
   }
   function niceMax(v){if(v<=0)return 1;const b=10**Math.floor(Math.log10(v/4)),q=v/4/b;const tick=(q<=1?1:q<=2?2:q<=2.5?2.5:q<=5?5:10)*b;return Math.ceil(v/tick)*tick;}
+  // Top-N is chosen by descending entropy, independently of display order.
+  function selectEntropyRows(rows,limit=Infinity,sort=true){
+    const ranked=[...rows].sort((a,b)=>b.entropy-a.entropy||a.sensorIndex-b.sensorIndex).slice(0,limit);
+    if(sort)return ranked;
+    const shown=new Set(ranked);
+    return rows.filter(row=>shown.has(row));
+  }
   function barChart(container,rows,{colors,title='Information entropy by sensor',sort=true}={}){
     const r=sort?[...rows].sort((a,b)=>b.entropy-a.entropy||a.sensorIndex-b.sensorIndex):rows;
     const w=1110,top=22,left=235,right=80,bottom=54,rowH=30,h=top+rowH*Math.max(1,r.length)+bottom;
-    const s=svg(container,w,h,title,'Horizontal bars show Shannon entropy in bits for every candidate sensor.');
+    const s=svg(container,w,h,title,'Horizontal bars show Shannon entropy in bits for the displayed candidate sensors.');
     const maximum=niceMax(Math.max(0,...r.map(x=>x.entropy))),plot=w-left-right,x=v=>left+(w-left-right)*v/maximum;
     const tickCount=5;
     for(let i=0;i<=tickCount;i++){const v=maximum*i/tickCount,xx=x(v);line(s,xx,top,xx,h-bottom,{stroke:i===0?C.grey:C.grid});txt(s,xx,h-bottom+22,Number(v.toPrecision(3)).toString(),{'text-anchor':'middle','font-size':12});}
@@ -139,5 +146,5 @@
     }
     return {shown:k,total:ranked.length};
   }
-  root.SensorPlacementCharts={barChart,verticalBarChart,jointChart,radarChart,typeColors};
+  root.SensorPlacementCharts={selectEntropyRows,barChart,verticalBarChart,jointChart,radarChart,typeColors};
 })(globalThis);

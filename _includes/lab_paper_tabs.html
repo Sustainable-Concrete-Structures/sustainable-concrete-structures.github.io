@@ -1,0 +1,6 @@
+{% capture paper_path %}{{ '/papers/' | relative_url }}{{ paper.slug }}/{% endcapture %}
+<nav class="applet-tabs" aria-label="Study sections">
+  <a href="{{ paper_path | escape }}"{% if include.active == 'overview' %} aria-current="page"{% endif %}>Study overview</a>
+  <a href="{{ paper_path | append: 'applet/' | escape }}"{% if include.active == 'applet' %} aria-current="page"{% endif %}>{% if paper.mode == 'findings' %}Study findings{% else %}Interactive app{% endif %}</a>
+  <a href="{{ paper_path | append: 'code-and-papers/' | escape }}"{% if include.active == 'resources' %} aria-current="page"{% endif %}>Code &amp; Papers</a>
+</nav>
