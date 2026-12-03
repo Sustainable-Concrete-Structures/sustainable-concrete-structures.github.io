@@ -1,12 +1,15 @@
 {% assign project = include.project %}
-{% assign card_heading = 'h3' %}
-{% if include.status %}{% assign card_heading = 'h4' %}{% endif %}
+{% assign card_title = project.research_title | default: project.name | escape %}
 {% assign thumbnail = site.data.project_thumbnails[project.slug] %}
 <li id="{{ project.slug | escape }}"{% if include.status %} data-status="{{ include.status }}" data-order="{{ include.order }}" data-start="{{ include.start }}" data-end="{{ include.end }}"{% endif %}>
   <a class="lab-project-link" href="{{ '/projects/' | relative_url }}{{ project.slug }}/" aria-labelledby="{{ project.slug | escape }}-title"{% if project.period.start %} aria-describedby="{{ project.slug | escape }}-period"{% endif %}>
     <div class="lab-project-heading">
       {% if thumbnail %}<img src="{{ '/assets/projects/thumbnails/' | relative_url }}{{ project.slug }}.webp" width="360" height="240" loading="lazy" decoding="async" alt="{{ thumbnail.alt | escape }}">{% endif %}
-      <{{ card_heading }} id="{{ project.slug | escape }}-title">{{ project.research_title | default: project.name | escape }} <span aria-hidden="true">→</span></{{ card_heading }}>
+      {% if include.status %}
+        <h4 id="{{ project.slug | escape }}-title">{{ card_title }} <span aria-hidden="true">→</span></h4>
+      {% else %}
+        <h3 id="{{ project.slug | escape }}-title">{{ card_title }} <span aria-hidden="true">→</span></h3>
+      {% endif %}
     </div>
     {% if project.period.start %}
       {% assign period = project.period %}

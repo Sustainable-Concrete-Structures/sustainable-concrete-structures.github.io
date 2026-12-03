@@ -28,7 +28,7 @@ tool_groups:
         references:
           - [Code & Papers, /assets/tools/edmf/code-and-papers.html]
           - [Excel input template, /assets/tools/edmf/EDMF-template.xlsx]
-          - [Archived EDMF results, "/assets/tools/edmf/#case-studies"]
+          - [Bridge case-study results, "/assets/tools/edmf/#case-studies"]
           - [Field validation (sensor placement), "/assets/tools/sensor-placement/#validation-2020"]
           - [Validation of sensor placement, /papers/validate-sensor-placement/]
           - [Source code and verification notes, "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/assets/tools/edmf"]
