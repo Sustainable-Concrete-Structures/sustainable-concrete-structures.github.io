@@ -1,15 +1,8 @@
 /* Study workbook: Predictions, Sensors and Uncertainties sheets per load test. */
 (function(root){
   'use strict';
-  const trim=v=>String(v??'').trim();
-  function table(rows,required,title){
-    const headings=(rows[0]||[]).map(v=>trim(v).toLowerCase()),h=new Map(headings.map((v,i)=>[v,i]));
-    if(required.some(x=>!h.has(x)))throw Error(title+' sheet requires these headers: '+required.join(', ')+'.');
-    if(new Set(headings.filter(Boolean)).size!==headings.filter(Boolean).length)throw Error(title+' sheet has duplicate headers.');
-    const out=[];
-    for(let i=1;i<rows.length;i++){const row=rows[i];if(!row||!row.some(x=>trim(x)))continue;const item={row:i+1};for(const [name,j] of h)if(name)item[name]=trim(row[j]);out.push(item);}
-    return out;
-  }
+  const IO=typeof module==='object'&&module.exports?require('./io.js'):root.SensorPlacementIO;
+  const {table,num:numeric}=IO;
   const required=['scenario','target','source','role','distribution','basis','a','b','reference'];
   function scenariosFromRows(rows){
     const all=table(rows,required,'Uncertainties').map(x=>x.scenario||'*');return [...new Set(all.filter(x=>x!=='*'))];
@@ -22,10 +15,6 @@
     if(!common.includes(selected))throw Error('Scenario "'+selected+'" is not available in every selected workbook.');
     return {selected,options:common};
   }
-  function numeric(value,where){
-    if(!value||!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?$/.test(value)||!Number.isFinite(Number(value)))throw Error(where+': enter a finite numeric value.');
-    return Number(value);
-  }
   function catalogue(rows,sensors){
     const items=table(rows,['sensor','sensor_type','unit'],'Sensors'),map=new Map();
     for(const v of items){
@@ -36,7 +25,7 @@
     if(map.size!==sensors.length||sensors.some(s=>!map.has(s)))throw Error('Sensors sheet must list exactly the prediction sensor names, once each.');
     return map;
   }
-  function rules(rows,catalog){
+  function rules(rows,catalog,{allowMeasured=false}={}){
     const types=new Set([...catalog.values()].map(v=>v.type)),out=[];
     for(const v of table(rows,required,'Uncertainties')){
       const where='Uncertainties row '+v.row,scenario=v.scenario||'*',target=v.target,source=v.source,role=v.role.toLowerCase(),
@@ -47,7 +36,7 @@
       const a=numeric(v.a,where+' a'),b=numeric(v.b,where+' b');
       if(distribution==='uniform'?a>b:b<0)throw Error(where+': invalid uniform bounds or normal standard deviation.');
       let reference=v.reference||'mean_abs';
-      if(basis==='percent'&&!['mean_abs','max_abs'].includes(reference)){
+      if(basis==='percent'&&!['mean_abs','max_abs',...(allowMeasured?['measured_abs']:[])].includes(reference)){
         reference=numeric(reference,where+' reference');if(reference<0)throw Error(where+': reference magnitude must be nonnegative.');
       }
       if(basis==='absolute'&&v.reference&&v.reference!=='—'&&v.reference!=='none')throw Error(where+': leave reference blank for absolute uncertainties.');
@@ -56,7 +45,7 @@
     return out;
   }
   function targetLevel(rule,sensor,type){return rule.target===sensor?2:rule.target==='type:'+type?1:rule.target==='*'?0:-1;}
-  function selectComponents(sensor,type,predictions,all,scenario){
+  function selectRules(sensor,type,all,scenario){
     const bySource=new Map();
     for(const v of all){
       const tl=targetLevel(v,sensor,type);if(tl<0||(v.scenario!=='*'&&v.scenario!==scenario))continue;
@@ -70,18 +59,34 @@
       selected.push(maximal[0].rule);
     }
     if(!selected.length)throw Error('No uncertainty source applies to '+sensor+' in scenario '+scenario+'.');
-    return selected.sort((a,b)=>a.row-b.row).map(v=>{
-      let factor=1;
-      if(v.basis==='percent'){
-        const ref=v.reference==='mean_abs'?predictions.reduce((sum,x)=>sum+Math.abs(x),0)/predictions.length:
-          v.reference==='max_abs'?predictions.reduce((m,x)=>Math.max(m,Math.abs(x)),0):v.reference;
-        if(!Number.isFinite(ref))throw Error('Invalid reference for '+sensor+'.');
-        factor=ref/100;
+    return selected.sort((a,b)=>a.row-b.row);
+  }
+  function componentsFor(sensor,predictions,selected,{measurement=null,preTest=true}={}){
+    const references=new Map();
+    function reference(key){
+      if(preTest&&key==='measured_abs')key='mean_abs';
+      if(typeof key==='number')return key;
+      if(!references.has(key)){
+        const val=key==='mean_abs'?predictions.reduce((sum,x)=>sum+Math.abs(x),0)/predictions.length:
+          key==='max_abs'?predictions.reduce((m,x)=>Math.max(m,Math.abs(x)),0):
+          key==='measured_abs'&&Number.isFinite(measurement)?Math.abs(measurement):NaN;
+        if(!Number.isFinite(val))throw Error('Invalid '+key+' reference for '+sensor+'.');
+        references.set(key,val);
       }
-      return {role:v.role,distribution:v.distribution,a:v.a*factor,b:v.b*factor};
+      return references.get(key);
+    }
+    return selected.map(v=>{
+      const factor=v.basis==='percent'?reference(v.reference)/100:1;
+      const a=v.a*factor,b=v.b*factor;
+      if(!Number.isFinite(a)||!Number.isFinite(b))throw Error('Uncertainty magnitude overflows for '+sensor+'.');
+      return {role:v.role,distribution:v.distribution,a,b};
     });
   }
+  function selectComponents(sensor,type,predictions,all,scenario){
+    return componentsFor(sensor,predictions,selectRules(sensor,type,all,scenario));
+  }
   function resolve(inputs,requested='auto'){
+    if(!inputs.length)throw Error('Select at least one load-test workbook.');
     const {selected,options}=chooseScenario(inputs.map(x=>scenariosFromRows(x.uncertaintyRows)),requested);
     const uncertainties=inputs.map(x=>{
       const p=x.prediction,c=catalogue(x.sensorRows,p.sensors),all=rules(x.uncertaintyRows,c);
@@ -94,6 +99,6 @@
     }
     return {selected,options,uncertainties};
   }
-  const api={scenariosFromRows,chooseScenario,catalogue,rules,resolve};
+  const api={scenariosFromRows,chooseScenario,catalogue,rules,selectRules,componentsFor,resolve};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.SensorPlacementStudy=api;
 })(globalThis);

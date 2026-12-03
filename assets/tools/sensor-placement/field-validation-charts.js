@@ -113,5 +113,5 @@
     points.forEach(p=>{const c=marker(x(p.x),y(p.y),p,p.dense?3.6:6);c.setAttribute('tabindex','0');c.setAttribute('data-marker-shape',p.shape);c.append(node('title',{},p.name+' · Ĥ '+fmt(p.x,3)+' · F̂ '+fmt(p.y,3)));s.append(c);});
     txt(s,l+(w-l-r)/2,h-12,xLabel,{'text-anchor':'middle','font-weight':650,fill:C.ink});txt(s,17,t+(h-t-b)/2,yLabel,{transform:'rotate(-90 17 '+(t+(h-t-b)/2)+')','text-anchor':'middle','font-weight':650,fill:C.ink});return {...fit,legend:groups.map((g,i)=>({name:g.name,...validationMarkerStyle(i)}))};
   }
-  root.SensorPlacementFieldCharts={C,fmt,bars,lineChart,compare,fitThroughOrigin,newInfoForCase,scatter,legendMarker};
+  root.SensorPlacementFieldCharts={C,fmt,bars,lineChart,compare,fitThroughOrigin,newInfoForCase,scatter,legendMarker,empty,node,svg,line,txt,yAxis,short};
 })(globalThis);

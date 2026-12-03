@@ -64,9 +64,9 @@ def read_predictions(path: str | Path, *, sheet: str | None = None,
 
 def align_predictions(reference: Predictions, other: Predictions) -> Predictions:
     """Use sensor names and model IDs; order-only workbooks use implicit row IDs."""
-    if set(reference.sensors) != set(other.sensors):
+    if len(set(reference.sensors)) != len(reference.sensors) or len(other.sensors) != len(reference.sensors) or set(reference.sensors) != set(other.sensors):
         raise ValueError("Prediction files must contain the same sensor names")
-    if set(reference.model_ids) != set(other.model_ids):
+    if len(set(reference.model_ids)) != len(reference.model_ids) or len(other.model_ids) != len(reference.model_ids) or set(reference.model_ids) != set(other.model_ids):
         raise ValueError("Prediction files must contain the same model IDs")
     s_index = {v: i for i, v in enumerate(other.sensors)}
     m_index = {v: i for i, v in enumerate(other.model_ids)}
@@ -88,7 +88,8 @@ def read_uncertainties(path: str | Path, sensors: list[str], *, sheet: str | Non
                        model_normal_rows: str | None = None,
                        measurement_normal_rows: str | None = None) -> Uncertainties:
     cells = read_cells(path, sheet)
-    header = {v.lower(): c for (r, c), v in cells.items() if r == 1}
+    headings = [(v.lower(), c) for (r, c), v in cells.items() if r == 1]
+    header = dict(headings)
     if format == "auto":
         format = ("components" if {"sensor", "role", "distribution", "a", "b"} <= header.keys()
                   else "widths" if {"sensor", "width"} <= header.keys() else "legacy")
@@ -96,6 +97,8 @@ def read_uncertainties(path: str | Path, sensors: list[str], *, sheet: str | Non
     widths: dict[str, float] = {}
     types: dict[str, str] = {}
     if format in ("components", "widths"):
+        if len(header) != len(headings):
+            raise ValueError(f"{path}: duplicate uncertainty header")
         needed = {"sensor", "role", "distribution", "a", "b"} if format == "components" else {"sensor", "width"}
         if not needed <= header.keys():
             raise ValueError(f"{path}: missing uncertainty headers {sorted(needed - header.keys())}")
@@ -158,8 +161,8 @@ def read_legacy_parameters(path: str | Path, sensors: list[str], n_cases: int) -
     for row in rows:
         name = cells[row, 1]
         count = _number(cells.get((row, 2)), f"Parameter row {row}")
-        if not count.is_integer() or count < 0:
-            raise ValueError("Sensor type count must be a nonnegative integer")
+        if not count.is_integer() or count < 0 or count > len(sensors) - len(types):
+            raise ValueError("Sensor type count must be a nonnegative integer within the sensor total")
         types.extend([name] * int(count))
         if (row, 3) in cells:
             n = _number(cells[row, 3], f"Parameter row {row} load count")

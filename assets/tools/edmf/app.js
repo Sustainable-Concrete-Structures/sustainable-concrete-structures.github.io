@@ -45,11 +45,12 @@
     const progress=p=>{if(token===runToken)setText('run-status',p.phase+' · '+p.done+'/'+p.total);};
     if('Worker' in globalThis){
       try{
-        worker=new Worker('worker.js?v=1');
-        worker.onmessage=e=>{if(e.data.progress)progress(e.data.progress);else{worker?.terminate();worker=null;if(e.data.error)fail(e.data.error);else done(e.data.result);}};
-        worker.onerror=e=>{worker?.terminate();worker=null;fail(e.message||'Worker failed.');};
-        worker.postMessage({data,options});return;
-      }catch(e){worker=null;}
+        const active=new Worker('worker.js?v=audit-1');worker=active;
+        function finish(){active.terminate();if(worker===active)worker=null;}
+        active.onmessage=e=>{if(token!==runToken){finish();return;}if(e.data.progress)progress(e.data.progress);else{finish();if(e.data.error)fail(e.data.error);else done(e.data.result);}};
+        active.onerror=e=>{finish();if(token===runToken)fail(e.message||'Worker failed.');};
+        active.postMessage({data,options});return;
+      }catch(e){worker?.terminate();worker=null;}
     }
     setTimeout(()=>{if(token!==runToken)return;try{done(C.analyse(data,options,progress));}catch(e){fail(e.message);}},25);
   }

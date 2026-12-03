@@ -46,11 +46,12 @@
 <p>The difference is the reference total less the reuse total. Break-even distance for one route equals (reference emissions minus all reuse emissions except that route) divided by the route’s mass and freight factor.</p></details></section>
 <div class="toolbar"><button class="primary" id="export" type="button">Download comparison CSV</button><button id="reset" type="button">Restore worked example</button></div>
 </main>
+<script src="reuse-floor-core.js?v=1"></script>
 <script>
 'use strict';
 const units = ['kg','t','m²','m³','m','item'];
 const groups = {supply:'Material supply',site:'Site and preparation',freight:'Freight'};
-const options = {reuse:'Reuse floor',reference:'Reference floor'};
+const {options,compare,breakEven,convertUnit}=ReuseFloorCore;
 const catalogue = [
  ['Custom activity','site','item',0],['Concrete production','supply','kg',0.089],['Reinforcement production','supply','kg',1.125],
  ['Steel plates, bolts or girders','supply','kg',0.731],['Mortar production','supply','kg',0.393],['Fire-protective coating','supply','m²',4.390],
@@ -78,48 +79,6 @@ function example() {
    routes:[route('New concrete delivery',48,25),route('New reinforcement delivery',1.5,70),route('Donor concrete, reinforcement and girders to recycler',36,15)]
   }
  };
-}
-function numberOf(value, name, positive=false) {
- const result = Number(value);
- if (String(value).trim()==='' || !Number.isFinite(result) || result<0 || (positive && result===0)) throw Error('Enter a '+(positive?'positive':'non-negative')+' number for '+name+'.');
- return result;
-}
-function optionTotals(option) {
- const result={supply:0,site:0,freight:0,total:0};
- for (const row of option.processes) {
-  if (!row.name.trim()) throw Error('Give each inventory activity a name.');
-  const line=numberOf(row.qty,row.name+' quantity')*numberOf(row.factor,row.name+' factor');
-  result[row.group]+=line;
- }
- for (const row of option.routes) {
-  if (!row.name.trim()) throw Error('Give each freight route a name.');
-  result.freight+=numberOf(row.tonnes,row.name+' mass')*numberOf(row.km,row.name+' distance')*numberOf(row.factor,row.name+' freight factor');
- }
- result.total=result.supply+result.site+result.freight;
- if (!Number.isFinite(result.total)) throw Error('An input is too large to calculate.');
- return result;
-}
-function compare(project) {
- const area=numberOf(project.area,'floor area',true);
- const totals={};
- for(const [key,label] of Object.entries(options)) {
-  try {totals[key]=optionTotals(project[key]);} catch(e) {throw Error(label+' inventory. '+e.message);}
- }
- const {reuse,reference}=totals;
- if (![reuse.total/area,reference.total/area].every(Number.isFinite)) throw Error('The area is too small for the entered quantities.');
- return {area,reuse,reference,saving:reference.total-reuse.total};
-}
-function breakEven(project, reference, leg) {
- // Removing the variable leg before summing avoids cancellation for very long current routes.
- const fixed=optionTotals({...project.reuse,routes:project.reuse.routes.filter(r=>r.id!==leg.id)}).total;
- const slope=numberOf(leg.tonnes,'route mass')*numberOf(leg.factor,'freight factor');
- const headroom=reference.total-fixed;
- const equal=Math.abs(headroom)<=8*Number.EPSILON*Math.max(1,reference.total,fixed);
- if (slope===0) return {kind:equal?'alwaysEqual':headroom>0?'alwaysLower':'alwaysHigher'};
- if (equal) return {kind:'distance',km:0};
- if (headroom<0) return {kind:'higherAtZero'};
- const km=headroom/slope;
- return Number.isFinite(km)?{kind:'distance',km}:{kind:'outsideRange'};
 }
 const byId=id=>document.getElementById(id);
 let project=example(), editing='reuse', calculation=null, selectedLeg=null;
@@ -156,12 +115,8 @@ function drawInventory() {
   selectField('Stage',Object.entries(groups).filter(([k])=>k!=='freight'),row.group,item,v=>{row.group=v;update();});
   field(row,'qty','Quantity',entry);
   selectField('Unit',units.map(u=>[u,u]),row.unit,entry,value=>{
-   if ([row.unit,value].every(u=>u==='t'||u==='kg')) {
-    const factor=value==='t'?0.001:1000;
-    if(String(row.qty).trim()!=='')row.qty=Number(row.qty)*factor;
-    if(String(row.factor).trim()!=='')row.factor=Number(row.factor)/factor;
-   } else {row.qty='';row.factor='';}
-   row.unit=value;drawInventory();update();
+   Object.assign(row,convertUnit(row,value));
+   drawInventory();update();
   });
   field(row,'factor','kg CO₂e/'+row.unit,entry);appendLineOutput(entry,row.id);removeButton(row,opt.processes,entry);
   processes.append(entry);
@@ -200,7 +155,7 @@ function update() {
  byId('reuse-total').textContent=format(reuse.total/area);byId('reference-total').textContent=format(reference.total/area);
  byId('difference-label').textContent=(saving<0?'Additional emissions':'Saving')+' · kg CO₂e/m²';
  byId('saving').textContent=format(Math.abs(saving/area));
- byId('saving-percent').textContent=reference.total>0?format(100*Math.abs(saving)/reference.total,1)+'% '+(saving<0?'above':'below')+' reference':'Reference total is zero';
+ byId('saving-percent').textContent=reference.total>0?format(Math.abs(saving)/reference.total*100,1)+'% '+(saving<0?'above':'below')+' reference':'Reference total is zero';
  if(saving===0)byId('saving-percent').textContent='Equal totals';
  const tbody=byId('summary-rows'),bars=byId('bars');tbody.replaceChildren();bars.replaceChildren();
  const max=Math.max(reuse.total,reference.total);

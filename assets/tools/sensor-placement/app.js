@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   const IO=SensorPlacementIO,Charts=SensorPlacementCharts,Study=SensorPlacementStudy,Beam=SensorPlacementBeam,el=id=>document.getElementById(id);
-  let mode='example',activeExample='beam',activeBeamScenario='normal',result=null,worker=null,revision=0,busy=false;
+  let mode='example',activeExample='beam',activeBeamScenario='normal',result=null,worker=null,revision=0;
   const number=x=>new Intl.NumberFormat('en-US').format(x);
   const fmt=(x,d=3)=>Number(x).toFixed(d);
   const small=x=>Math.abs(x)>0&&(Math.abs(x)<.001||Math.abs(x)>=100000)?x.toExponential(3):Number(x.toPrecision(6)).toString();
@@ -91,7 +91,7 @@
   }
   function stopRun(){
     revision++;if(worker){worker.terminate();worker=null;}
-    busy=false;el('run').disabled=false;el('cancel').hidden=true;el('progress-box').hidden=true;
+    el('run').disabled=false;el('cancel').hidden=true;el('progress-box').hidden=true;
   }
   function fail(message){
     stopRun();el('error').textContent=message;el('error').hidden=false;
@@ -105,7 +105,7 @@
     return {budget:integer('budget',true),confidence,method:el('method').value,
       sidakCount:integer('sidak',true),samples,seed,tieBreak:el('tie').value,stopNoGain:el('stop').checked};
   }
-  async function readInput(){
+  async function readInput(version){
     if(mode==='example'&&activeExample==='beam'){
       const w=Beam.study(),pred=IO.readPrediction(w.predictionRows,{name:w.name});
       const resolved=Study.resolve([{prediction:pred,sensorRows:w.sensorRows,uncertaintyRows:w.uncertaintyRows}],activeBeamScenario);
@@ -119,15 +119,15 @@
     const p=[...el('prediction').files],u=[...el('uncertainty').files];
     if(el('input-mode').value==='combined'){
       if(!p.length)throw Error('Select at least one load-test XLSX workbook.');
-      const inputs=[];
+      const inputs=[],scenario=el('study-scenario').value;
       for(const f of p){
         if(!/\.xlsx$/i.test(f.name))throw Error('The combined format requires one XLSX workbook per load test.');
-        const rows=await IO.readFile(f,'Predictions');
-        const prediction=IO.readPrediction(rows,{name:f.name.replace(/\.xlsx$/i,'')});
-        inputs.push({prediction,sensorRows:await IO.readFile(f,'Sensors'),uncertaintyRows:await IO.readFile(f,'Uncertainties')});
+        const sheets=await IO.readWorkbook(f,['Predictions','Sensors','Uncertainties']);
+        const prediction=IO.readPrediction(sheets.Predictions,{name:f.name.replace(/\.xlsx$/i,'')});
+        inputs.push({prediction,sensorRows:sheets.Sensors,uncertaintyRows:sheets.Uncertainties});
       }
-      const resolved=Study.resolve(inputs,el('study-scenario').value);
-      setStudyOptions(resolved.options);
+      const resolved=Study.resolve(inputs,scenario);
+      if(version===revision)setStudyOptions(resolved.options);
       return {...IO.align(inputs.map(x=>x.prediction),resolved.uncertainties),uncertaintyScenario:resolved.selected};
     }
     if(!p.length||!(u.length===1||u.length===p.length))throw Error('Select prediction files and one shared uncertainty file (or one uncertainty file per test).');
@@ -136,8 +136,8 @@
     const headerRow=Number(el('header-row').value);
     if(!Number.isInteger(headerRow)||headerRow<1)throw Error('Prediction header row must be a positive integer.');
     const options={format:el('format').value,modelRows:el('model-rows').value,measurementRows:el('measurement-rows').value,modelNormalRows:el('model-normal-rows').value,measurementNormalRows:el('measurement-normal-rows').value};
-    const pSheet=el('prediction-sheet').value.trim(),uSheet=el('uncertainty-sheet').value.trim(),preds=[];
-    for(const f of p)preds.push(IO.readPrediction(await IO.readFile(f,pSheet),{headerRow,modelColumn:el('model-id').value.trim(),name:f.name.replace(/\.(xlsx|csv|tsv)$/i,'')}));
+    const pSheet=el('prediction-sheet').value.trim(),uSheet=el('uncertainty-sheet').value.trim(),modelColumn=el('model-id').value.trim(),para=el('parameters').files[0],preds=[];
+    for(const f of p)preds.push(IO.readPrediction(await IO.readFile(f,pSheet),{headerRow,modelColumn,name:f.name.replace(/\.(xlsx|csv|tsv)$/i,'')}));
     const us=[];
     const cache=new Map();
     for(let i=0;i<p.length;i++){
@@ -147,7 +147,7 @@
       try{us.push(IO.readUncertainty(cache.get(file),order,{...options,block:blocks[i]}));}
       catch(error){throw Error(file.name+' / '+preds[i].name+': '+error.message);}
     }
-    const para=el('parameters').files[0],types=para?IO.readTypes(await IO.readFile(para),preds[0].sensors,p.length):undefined;
+    const types=para?IO.readTypes(await IO.readFile(para),preds[0].sensors,p.length):undefined;
     return IO.align(preds,us,types);
   }
   function progress(text,done,total){
@@ -158,9 +158,9 @@
     stopRun();clearResult();const v=revision;
     const start=performance.now();let opts;
     try{opts=settings();}catch(error){fail(error.message);return;}
-    busy=true;el('run').disabled=true;el('cancel').hidden=false;progress('Reading input files…',0,1);
+    el('run').disabled=true;el('cancel').hidden=false;progress('Reading input files…',0,1);
     try{
-      const data=await readInput();
+      const data=await readInput(v);
       if(v!==revision)return;
       const inputSeconds=(performance.now()-start)/1000;
       if(data.uncertaintyScenario)opts.uncertaintyScenario=data.uncertaintyScenario;
@@ -172,7 +172,7 @@
         r.timing.inputSeconds=inputSeconds;r.timing.totalSeconds=(performance.now()-start)/1000;
         result=r;stopRun();render();
       }
-      try{worker=new Worker('worker.js?v=validation-1');}
+      try{worker=new Worker('worker.js?v=audit-1');}
       catch(error){
         // Standalone local file opening may block Worker creation. Computation
         // remains local; the ordinary GitHub Pages path uses the worker.
@@ -251,20 +251,8 @@
     const blob=content instanceof Blob?content:new Blob([content],{type}),href=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=href;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),30000);
   }
-  // Store-only ZIP export. Each entry has CRC-32 and a central directory record.
-  function zipFiles(files){
-    const encoder=new TextEncoder(),pieces=[],central=[];let offset=0,size=0;
-    const crc32=data=>{let crc=~0;for(const byte of data){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}return (~crc)>>>0;};
-    const header=(len,write)=>{const b=new Uint8Array(len),v=new DataView(b.buffer);write(v);return b;};
-    for(const [name,content] of Object.entries(files)){
-      const filename=encoder.encode(name),data=encoder.encode(content),crc=crc32(data);
-      const local=header(30,v=>{v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,filename.length,true);});
-      const ch=header(46,v=>{v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0x800,true);v.setUint32(16,crc,true);v.setUint32(20,data.length,true);v.setUint32(24,data.length,true);v.setUint16(28,filename.length,true);v.setUint32(42,offset,true);});
-      pieces.push(local,filename,data);central.push(ch,filename);offset+=local.length+filename.length+data.length;size+=ch.length+filename.length;
-    }
-    const end=header(22,v=>{v.setUint32(0,0x06054b50,true);v.setUint16(8,Object.keys(files).length,true);v.setUint16(10,Object.keys(files).length,true);v.setUint32(12,size,true);v.setUint32(16,offset,true);});
-    return new Blob([...pieces,...central,end],{type:'application/zip'});
-  }
+  // The same ZIP writer is used for Excel templates and all result exports.
+  const zipFiles=files=>SensorPlacementTemplates.archive(files);
   el('download-templates').onclick=()=>download('sensor-placement-excel-templates.zip',SensorPlacementTemplates.studyTemplatePack(),'application/zip');
   el('download-legacy-templates').onclick=()=>download('sensor-placement-legacy-templates.zip',SensorPlacementTemplates.templatePack(),'application/zip');
   el('download-template').onclick=()=>{const name=el('template-file').value;download(name,(SensorPlacementTemplates.studyTemplateFiles()[name]||SensorPlacementTemplates.templateFiles()[name]),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');};

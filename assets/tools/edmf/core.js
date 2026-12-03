@@ -1,7 +1,7 @@
 /* EDMF: original residual convention, fixed simultaneous confidence, no network. */
 (function(root){
   'use strict';
-  const E=typeof module==='object'&&module.exports?(()=>{try{return require('../sensor-placement/engine.js')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;return require('../sensor-web-work/engine.js')}})():root.SensorPlacementEngine;
+  const E=typeof module==='object'&&module.exports?require('../sensor-placement/engine.js'):root.SensorPlacementEngine;
   const clock=()=>performance.now();
   function range(vals,indices=null){
     let min=Infinity,max=-Infinity,sum=0,n=0;
@@ -21,7 +21,7 @@
     if(!n||!fit)throw Error('At least one model and one fit measurement are required.');
     const confidence=opts.confidence??.95,sidak=opts.sidakCount??fit;
     if(!Number.isInteger(sidak)||sidak<fit)throw Error('Šidák count must be at least the number of fit measurements ('+fit+').');
-    const p=E.tail(confidence,sidak),failCount=new Uint16Array(n),failed=[],channels=[],cumulative=[],cache=new Map(),fitLabels=[],fitIndices=[];
+    const p=E.tail(confidence,sidak),failCount=new Uint32Array(n),failed=[],channels=[],cumulative=[],cache=new Map(),fitLabels=[],fitIndices=[];
     let survivors=n;
     function bound(components){
       const key=JSON.stringify(components);

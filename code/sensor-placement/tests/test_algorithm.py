@@ -11,7 +11,8 @@ from zipfile import ZipFile
 
 from sensor_placement.core import bin_predictions, entropy, hierarchical, sensor_partition
 from sensor_placement.uncertainty import Component, interval, tail_probability
-from sensor_placement.inputs import read_predictions, read_uncertainties, align_predictions
+from sensor_placement.inputs import read_predictions, read_uncertainties, align_predictions, read_legacy_parameters
+from sensor_placement.study import read_study_workbooks
 from sensor_placement.run import analyse, write_outputs
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,6 +59,11 @@ class EntropyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             bin_predictions([1, float("nan")], 1)
 
+    def test_invalid_ranking_options(self):
+        for options in ({"max_sensors": 1.5}, {"tolerance": float("nan")}, {"tie_break": "invalid"}):
+            with self.assertRaises(ValueError):
+                hierarchical([[0, 1]], **options)
+
     def test_mutual_information_and_redundancy(self):
         # Three 1-bit channels: 1 and 2 are identical; 3 is independent.
         x = hierarchical([[0, 0, 1, 1], [0, 0, 1, 1], [0, 1, 0, 1]])
@@ -93,6 +99,14 @@ class EntropyTests(unittest.TestCase):
 
 
 class UncertaintyTests(unittest.TestCase):
+    def test_extra_small_normal_tail(self):
+        lo, hi, method = interval([Component("measurement", "normal", 0, 1)], 1e-20)
+        self.assertEqual(method, "exact")
+        self.assertTrue(math.isfinite(hi))
+        self.assertEqual(lo, -hi)
+        with self.assertRaises(ValueError):
+            tail_probability(.95, 1.5)
+
     def test_uniform_sign_and_sidak(self):
         p = tail_probability(.95, 13)
         self.assertAlmostEqual((1 - 2*p)**13, .95)
@@ -143,6 +157,18 @@ class UncertaintyTests(unittest.TestCase):
 
 
 class InputTests(unittest.TestCase):
+    def test_duplicate_headers_and_parameter_limits(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "uncertainties.csv"
+            path.write_text("sensor,width,width\nS1,1,2\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "duplicate"):
+                read_uncertainties(path, ["S1"])
+            path.write_text("type,count,load_tests\nstrain,2,1\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                read_legacy_parameters(path, ["S1"], 1)
+        with self.assertRaises(ValueError):
+            read_study_workbooks([])
+
     def test_file_examples_and_outputs(self):
         p1, p2 = [read_predictions(ROOT / "examples" / f"lt{i}.csv") for i in (1, 2)]
         u = read_uncertainties(ROOT / "examples" / "uncertainties.csv", p1.sensors)

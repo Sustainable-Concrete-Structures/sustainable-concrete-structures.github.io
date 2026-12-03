@@ -1,50 +1,9 @@
 /* Accessible SVG plots, with labels and tooltips written as text only. */
 (function(root){
   'use strict';
-  const C={ink:'#183c3d',muted:'#587371',teal:'#087b6c',blue:'#39718f',amber:'#bc7237',gray:'#afc1bc',light:'#dce8e4',paper:'#fff'};
-  const N='http://www.w3.org/2000/svg',fmt=(n,d=3)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d}),short=(v,n=18)=>v.length>n?v.slice(0,n-1)+'…':v;
-  function node(tag,attrs={},text){const e=document.createElementNS(N,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=String(text);return e;}
-  function svg(el,w,h,title){const s=node('svg',{viewBox:'0 0 '+w+' '+h,width:w,height:h,role:'img','aria-label':title,style:'font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif'});s.append(node('title',{},title),node('rect',{width:w,height:h,fill:C.paper}));el.replaceChildren(s);return s;}
-  function line(s,x1,y1,x2,y2,extra={}){s.append(node('line',{x1,y1,x2,y2,stroke:C.light,'stroke-width':1,...extra}));}
-  function txt(s,x,y,text,extra={}){s.append(node('text',{x,y,fill:C.muted,'font-size':12,...extra},text));}
-  function empty(el,message){const p=document.createElement('p');p.className='empty';p.textContent=message;el.replaceChildren(p);}
-  function yAxis(s,w,h,l,r,t,b,title,max,ticks=5){
-    const y=v=>h-b-(h-t-b)*v/max;
-    for(let i=0;i<=ticks;i++){const z=max*i/ticks,yy=y(z);line(s,l,yy,w-r,yy);txt(s,l-8,yy+4,fmt(z,2),{'text-anchor':'end'});}
-    line(s,l,t,l,h-b,{stroke:C.gray});line(s,l,h-b,w-r,h-b,{stroke:C.gray});
-    txt(s,14,t+(h-t-b)/2,title,{transform:'rotate(-90 14 '+(t+(h-t-b)/2)+')','text-anchor':'middle','font-weight':650,fill:C.ink});return y;
-  }
-  function lineChart(el,points,{title='',yTitle='',max=1,color=C.teal,labels=[],xTitle='Number of measurements'}={}){
-    if(!points.length)return empty(el,'No data available.');
-    const w=570,h=315,l=55,r=22,t=25,b=54,s=svg(el,w,h,title),y=yAxis(s,w,h,l,r,t,b,yTitle,max),n=points.length-1,x=i=>l+(w-l-r)*i/Math.max(1,n);
-    for(let i=0;i<points.length;i++){if(i===0||i===n||i%Math.max(1,Math.ceil(n/10))===0){line(s,x(i),t,x(i),h-b,{stroke:'#eff4f1'});txt(s,x(i),h-b+19,i,{'text-anchor':'middle'});}}
-    const pts=points.map((v,i)=>[x(i),y(v)]);s.append(node('polygon',{points:[...pts,[x(n),y(0)],[x(0),y(0)]].map(v=>v.join(',')).join(' '),fill:color,opacity:.08}));
-    s.append(node('polyline',{points:pts.map(v=>v.join(',')).join(' '),stroke:color,'stroke-width':2.8,fill:'none','stroke-linejoin':'round'}));
-    pts.forEach(([cx,cy],i)=>{const v=node('circle',{cx,cy,r:i===n?4.6:3.4,fill:i===n?color:'#fff',stroke:color,'stroke-width':1.7,tabindex:0});v.append(node('title',{},(labels[i-1]?labels[i-1]+' · ':'')+i+' '+(i===1?'measurement':'measurements')+' · '+fmt(points[i],4)));s.append(v);});
-    txt(s,l+(w-l-r)/2,h-12,xTitle,{'text-anchor':'middle','font-weight':650,fill:C.ink});
-  }
-  function bars(el,rows,{title,yTitle,max,color=C.teal,second=null}={}){
-    if(!rows.length)return empty(el,'No measured channels.');
-    const w=Math.max(580,80+rows.length*56),h=340,l=58,r=17,t=24,b=rows.length>7?100:72,s=svg(el,w,h,title),y=yAxis(s,w,h,l,r,t,b,yTitle,max);
-    s.style.minWidth=Math.max(500,w*.88)+'px';const cell=(w-l-r)/rows.length,bw=Math.min(cell*.64,31);
-    rows.forEach((d,i)=>{
-      const x=l+cell*(i+.5),rect=node('rect',{x:x-bw/2,y:y(d.value),width:bw,height:Math.max(0,y(0)-y(d.value)),rx:2,fill:color,opacity:.91,tabindex:0});
-      rect.append(node('title',{},d.name+': '+fmt(d.value,4)));s.append(rect);
-      if(second&&d.second!==null&&d.second!==undefined){const yy=y(d.second);s.append(node('rect',{x:x-bw*.25,y:yy,width:bw*.5,height:Math.max(0,y(0)-yy),fill:second,opacity:.95,rx:1}));}
-      if(rows.length<=15)txt(s,x,y(d.value)-5,fmt(d.value,2),{'font-size':10,'text-anchor':'middle',fill:C.ink});
-      const lab=node('text',{x,y:h-b+12,transform:'rotate(42 '+x+' '+(h-b+12)+')','text-anchor':'start','font-size':11,fill:C.ink},short(d.name,22));lab.append(node('title',{},d.name));s.append(lab);
-    });
-  }
-  function compare(host,caseData){
-    // Place the two quantities on separate axes to avoid visually equating bits with percentages.
-    const channels=caseData.channels,steps=caseData.comparison,n=caseData.n;
-    bars(host.indH,channels.map(c=>({name:c.label,value:c.entropy})),{title:'Predicted information entropy',yTitle:'Entropy [bits]',max:Math.max(1,Math.ceil(Math.max(...channels.map(c=>c.entropy)))),color:C.teal});
-    bars(host.indF,channels.map(c=>({name:c.label,value:100*c.falsified/n})),{title:'Observed individual falsification',yTitle:'Falsified [%]',max:100,color:C.amber});
-    if(!steps.length){empty(host.joint,'Hierarchical comparison not calculated for this large input.');empty(host.fals,'Hierarchical comparison not calculated for this large input.');return;}
-    const labels=steps.map(c=>c.label);
-    lineChart(host.joint,[0,...steps.map(c=>c.entropy)],{title:'Predicted joint entropy',yTitle:'Joint entropy [bits]',max:Math.log2(n)||1,labels,color:C.teal});
-    lineChart(host.fals,[0,...steps.map(c=>100*c.falsified/n)],{title:'Observed cumulative falsification',yTitle:'Falsified [%]',max:100,labels:steps.map(c=>c.obsLabel||c.label),color:C.amber});
-  }
+  // The validation and EDMF plots share the same SVG primitives and scales.
+  if(typeof module==='object'&&module.exports)require('../sensor-placement/field-validation-charts.js');
+  const {C,fmt,short,node,svg,line,txt,empty,yAxis,lineChart,bars,compare}=root.SensorPlacementFieldCharts;
   /** Five-number prediction summaries on a relative residual axis.
    * Only dimensionless aggregates are needed for archived studies. */
   function responseSummary(predictions,candidates,channel){

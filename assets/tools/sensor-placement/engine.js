@@ -42,6 +42,7 @@
   }
   function uniformHalf(widths, p) {
     const span=widths.reduce((a,b)=>a+b,0), n=widths.length;
+    if(!Number.isFinite(span))throw Error('Combined uncertainty magnitude overflows.');
     if(!n)return 0;
     if(n===1)return span*(.5-p);
     // BigInt fixed-point CDF for many or very unequal terms avoids subtraction
@@ -111,7 +112,9 @@
     if(!widths.length&&!variance)return {lower:center,upper:center,width:0,method:'constant'};
     const exact=(!variance&&widths.length<=12&&(!widths.length||Math.min(...widths)/Math.max(...widths)>=1e-12))||!widths.length;
     if(method!=='mc'&&exact){
-      const half=widths.length?uniformHalf(widths,p):inverseNormal(1-p)*Math.sqrt(variance);
+      const normalQuantile=()=>1-p===1?-inverseNormal(p):inverseNormal(1-p);
+      const half=widths.length?uniformHalf(widths,p):normalQuantile()*Math.sqrt(variance);
+      if(![center-half,center+half,2*half].every(finite))throw Error('Uncertainty interval overflows.');
       return {lower:center-half,upper:center+half,width:2*half,method:'exact'};
     }
     if(method==='exact')throw Error('Exact uncertainty requires normal-only or up to 12 well-scaled uniform components. Use Auto or Monte Carlo for mixtures.');
@@ -124,9 +127,10 @@
       spare=r*Math.sin(theta);return r*Math.cos(theta);}
     for(let i=0;i<samples;i++){
       let value=center;for(const w of widths)value+=(rand()-.5)*w;
-      if(sd)value+=sd*gaussian();values[i]=value;
+      if(sd)value+=sd*gaussian();if(!finite(value))throw Error('Uncertainty sample overflows.');values[i]=value;
     }
     values.sort();const lower=quantile(values,p),upper=quantile(values,1-p);
+    if(!finite(upper-lower))throw Error('Uncertainty interval overflows.');
     return {lower,upper,width:upper-lower,method:'mc'};
   }
   function bins(values,width){
@@ -159,7 +163,9 @@
     return result;
   }
   function rank(labels,budget,{tieBreak='last',stopNoGain=false,progress=()=>{}}={}) {
+    if(!labels.length||!labels[0].length)throw Error('Sensor partitions must be nonempty.');
     const n=labels[0].length,s=labels.length;
+    if(!['first','last'].includes(tieBreak))throw Error('Invalid tie-break setting.');
     if(!Number.isInteger(budget)||budget<1||budget>s)throw Error('Sensor limit must be 1–'+s+'.');
     if(labels.some(x=>x.length!==n))throw Error('Model-count mismatch.');
     let current={labels:new Int32Array(n),counts:[n],entropy:0};
@@ -189,7 +195,8 @@
   function analyse(data,options={},progress=()=>{}){
     const start=now(), n=data.ids.length, s=data.sensors.length, l=data.cases.length;
     if(n<1||s<1||l<1)throw Error('Missing models, sensors or load cases.');
-    const requested=options.budget==null?s:options.budget, sidak=options.sidakCount==null?s*l:options.sidakCount;
+    const requested=options.budget==null?s:options.budget, sidak=options.sidakCount==null?s*l:options.sidakCount,scale=options.scale??1;
+    if(!finite(scale)||scale<0)throw Error('Invalid uncertainty multiplier.');
     const p=tail(options.confidence??.95,sidak),cache=new Map(),perSensor=Array.from({length:s},()=>[]),channel=[];
     let uncMs=0,finished=0;
     for(let c=0;c<l;c++)for(let j=0;j<s;j++){
@@ -205,10 +212,13 @@
         cache.set(key,bound);
       }
       uncMs+=now()-t0;
-      const part=bins(test.values[j],bound.width*(options.scale??1));
+      if(test.values[j]?.length!==n)throw Error('Model-count mismatch for '+data.sensors[j]+' in '+test.name+'.');
+      const width=bound.width*scale,half=width/2,center=bound.lower/2+bound.upper/2;
+      if(scale!==1&&![center-half,center+half].every(finite))throw Error('Scaled uncertainty bounds overflow.');
+      const part=bins(test.values[j],width);
       perSensor[j].push(part.labels);
       channel.push({sensorIndex:j,sensor:data.sensors[j],caseIndex:c,loadCase:test.name,
-        lower:bound.lower,upper:bound.upper,width:bound.width*(options.scale??1),method:bound.method,
+        lower:scale===1?bound.lower:center-half,upper:scale===1?bound.upper:center+half,width,method:bound.method,
         min:part.min,max:part.max,entropy:entropy(part.counts,n),bins:part.counts.length});
       progress({phase:'Uncertainty and binning',done:++finished,total:s*l});
     }

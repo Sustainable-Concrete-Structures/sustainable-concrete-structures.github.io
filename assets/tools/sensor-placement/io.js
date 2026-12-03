@@ -30,6 +30,30 @@
       throw Error(where+': expected a finite number; found '+JSON.stringify(v??'')+'.');
     return n;
   }
+  // Ignore physically empty columns, but reject duplicate nonempty headers.
+  // XLSX rows are sparse arrays, unlike CSV rows.
+  function headerMap(row,title='Input table',strict=true){
+    const headers=new Map();
+    (row??[]).forEach((value,i)=>{
+      const name=trim(value).toLowerCase();
+      if(!name)return;
+      if(strict&&headers.has(name))throw Error(title+': duplicate header '+name+'.');
+      headers.set(name,i);
+    });
+    return headers;
+  }
+  function table(rows,required,title='Input table'){
+    if(!Array.isArray(rows))throw Error(title+': sheet not found.');
+    const headers=headerMap(rows[0],title);
+    if(required.some(key=>!headers.has(key)))throw Error(title+' requires these headers: '+required.join(', ')+'.');
+    const out=[];
+    for(let i=1;i<rows.length;i++){
+      const row=rows[i];if(!row||!row.some(v=>trim(v)))continue;
+      const item=Object.fromEntries([...headers].map(([key,j])=>[key,trim(row[j])]));
+      out.push({...item,row:i+1});
+    }
+    return out;
+  }
   function colIndex(label){if(!/^[A-Z]+$/i.test(label))throw Error('Invalid column label: '+label);
     let n=0;for(const c of label.toUpperCase())n=n*26+c.charCodeAt(0)-64;return n-1;}
   function columnRange(spec){const m=/^([A-Z]+):([A-Z]+)$/i.exec(trim(spec));
@@ -98,29 +122,49 @@
     for(const p of path.split('/')){if(p==='..')parts.pop();else if(p&&p!=='.')parts.push(p);}
     const out=parts.join('/');if(!out.startsWith('xl/'))throw Error('Unsupported sheet relationship.');return out;
   }
-  async function readXLSX(buffer,sheetName=''){
+  async function openXLSX(buffer){
     const unzip=await zipEntries(buffer),[workbook,rels,sharedXml]=await Promise.all([unzip('xl/workbook.xml'),unzip('xl/_rels/workbook.xml.rels'),unzip('xl/sharedStrings.xml',true)]);
-    const sheets=tags(workbook,'sheet'),sheet=sheetName?sheets.find(x=>x.attrs.name===sheetName):sheets[0];
-    if(!sheet)throw Error('Excel sheet not found: '+sheetName);
-    const relId=sheet.attrs['r:id']??Object.entries(sheet.attrs).find(([k])=>k.endsWith(':id'))?.[1];
-    const r=tags(rels,'Relationship').find(t=>t.attrs.Id===relId);
-    if(!r||!r.attrs.Target||r.attrs.TargetMode==='External')throw Error('Worksheet relationship not found.');
+    const sheets=tags(workbook,'sheet'),names=sheets.map(x=>x.attrs.name),relationships=tags(rels,'Relationship');
     const strings=tags(sharedXml,'si').map(v=>textTags(v.body,'t'));
-    const xml=await unzip(normalizeTarget(r.attrs.Target)),rows=[];let cellCount=0;
-    // Stream the regular expression matches rather than keeping all cells in memory.
-    const cellRE=/<(?:[\w.-]+:)?c(?=[\s/>])([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:[\w.-]+:)?c\s*>)/g;
-    for(const m of xml.matchAll(cellRE)){
-      const a=attrs(m[1]),addr=/^([A-Z]+)(\d+)$/.exec(a.r||'');if(!addr)continue;
-      const row=Number(addr[2])-1,col=colIndex(addr[1]),body=m[2]??'';
-      if(row>=1_048_576||col>=16384)throw Error('Excel cell address exceeds worksheet limits.');
-      let value=textTags(body,'v');
-      if(a.t==='s'){if(!/^\d+$/.test(value)||strings[Number(value)]===undefined)throw Error('Invalid shared string '+a.r);value=strings[Number(value)];}
-      else if(a.t==='inlineStr')value=textTags(body,'t');
-      else if(a.t==='e')value='#EXCEL_ERROR:'+value;
-      else if(!value&&/<(?:[\w.-]+:)?f(?=[\s/>])/.test(body))value='#FORMULA_NOT_CACHED';
-      if(trim(value)){if(++cellCount>MAX_CELLS)throw Error('A workbook exceeds the 2 million populated-cell limit.');(rows[row]??=[])[col]=value;}
+    async function readSheet(sheetName=''){
+      const sheet=sheetName?sheets.find(x=>x.attrs.name===sheetName):sheets[0];
+      if(!sheet)throw Error('Excel sheet not found: '+sheetName);
+      const relId=sheet.attrs['r:id']??Object.entries(sheet.attrs).find(([k])=>k.endsWith(':id'))?.[1];
+      const r=relationships.find(t=>t.attrs.Id===relId);
+      if(!r||!r.attrs.Target||r.attrs.TargetMode==='External')throw Error('Worksheet relationship not found.');
+      const xml=await unzip(normalizeTarget(r.attrs.Target)),rows=[];let cellCount=0;
+      // Stream the regular expression matches rather than keeping all cells in memory.
+      const cellRE=/<(?:[\w.-]+:)?c(?=[\s/>])([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:[\w.-]+:)?c\s*>)/g;
+      for(const m of xml.matchAll(cellRE)){
+        const a=attrs(m[1]),addr=/^([A-Z]+)(\d+)$/.exec(a.r||'');if(!addr)continue;
+        const row=Number(addr[2])-1,col=colIndex(addr[1]),body=m[2]??'';
+        if(row<0||row>=1_048_576||col>=16384)throw Error('Excel cell address exceeds worksheet limits.');
+        let value=textTags(body,'v');
+        if(a.t==='s'){if(!/^\d+$/.test(value)||strings[Number(value)]===undefined)throw Error('Invalid shared string '+a.r);value=strings[Number(value)];}
+        else if(a.t==='inlineStr')value=textTags(body,'t');
+        else if(a.t==='e')value='#EXCEL_ERROR:'+value;
+        else if(!value&&/<(?:[\w.-]+:)?f(?=[\s/>])/.test(body))value='#FORMULA_NOT_CACHED';
+        if(trim(value)){if(++cellCount>MAX_CELLS)throw Error('A workbook exceeds the 2 million populated-cell limit.');(rows[row]??=[])[col]=value;}
+      }
+      return {rows,sheet:sheet.attrs.name,sheets:names};
     }
-    return {rows,sheet:sheet.attrs.name,sheets:sheets.map(x=>x.attrs.name)};
+    return {sheets:names,readSheet};
+  }
+  async function readXLSX(buffer,sheetName=''){
+    return (await openXLSX(buffer)).readSheet(sheetName);
+  }
+  // Read multiple sheets without repeatedly opening the same ZIP or decoding
+  // its shared-string table. Keep only the required sheets in memory.
+  async function readWorkbook(file,required,optional=[]){
+    const name=file?.name||'input';
+    try{
+      if(!file||file.size>MAX_FILE||!/\.xlsx$/i.test(name))throw Error('Choose an XLSX file no larger than 30 MB.');
+      const book=await openXLSX(await file.arrayBuffer()),out={};
+      for(const sheet of [...required,...optional.filter(s=>book.sheets.includes(s))]){
+        out[sheet]=(await book.readSheet(sheet)).rows;
+      }
+      return out;
+    }catch(error){throw Error(name+': '+error.message);}
   }
   async function readFile(file,sheet=''){
     if(!file||file.size>MAX_FILE)throw Error('Choose a file no larger than 30 MB.');
@@ -155,12 +199,13 @@
     return {sensors:sensors.map(x=>x[1]),ids,values,name};
   }
   function readUncertainty(rows,sensors,options={}){
-    const header=rows[0]||[],keys=new Map(header.map((v,i)=>[trim(v).toLowerCase(),i]));
+    let keys=headerMap(rows[0],'Uncertainty table',false);
     let format=options.format||'auto';
     const has=(...x)=>x.every(k=>keys.has(k));
     if(format==='auto')format=has('sensor','role','distribution','a','b')?'components':has('sensor','width')?'widths':'legacy';
     const byName=new Map(sensors.map(s=>[s,{components:[]} ])),types=new Map();
     if(format==='components'||format==='widths'){
+      keys=headerMap(rows[0],'Uncertainty table');
       const required=format==='components'?['sensor','role','distribution','a','b']:['sensor','width'];
       if(!has(...required))throw Error('Uncertainty table requires '+required.join(', ')+'.');
       for(let i=1;i<rows.length;i++){
@@ -178,7 +223,7 @@
           u.components.push({role,distribution:dist==='gaussian'?'normal':dist,a,b});
         }
       }
-    }else{
+    }else if(format==='legacy'){
       const columnIds=options.block?columnRange(options.block):sensors.map((_,i)=>i);
       if(columnIds.length!==sensors.length)throw Error('Legacy uncertainty column block must have '+sensors.length+' columns.');
       const regimes=[['model','uniform',options.modelRows??'6:13'],['measurement','uniform',options.measurementRows??'14:17'],
@@ -195,6 +240,7 @@
         }
       }
     }
+    if(!['components','widths','legacy'].includes(format))throw Error('Unknown uncertainty format: '+format+'.');
     for(const [s,u] of byName)if(u.width===undefined&&!u.components.length)throw Error('Missing uncertainty for '+s+'. Check table format and row ranges.');
     return {byName,types};
   }
@@ -204,6 +250,7 @@
       if(!trim(rows[r]?.[0]))continue;
       const type=trim(rows[r][0]),n=num(rows[r][1],'Parameter count row '+(r+1));
       if(!Number.isInteger(n)||n<0||n>sensors.length)throw Error('Invalid sensor-type count.');
+      if(out.length+n>sensors.length)throw Error('Parameter file specifies too many sensors.');
       out.push(...Array(n).fill(type));
       if(trim(rows[r][2])){const l=num(rows[r][2],'Parameter load-test count');if(!Number.isInteger(l)||l<1)throw Error('Invalid load-test count.');maxCases=Math.max(maxCases,l);}
     }
@@ -225,6 +272,6 @@
     });
     return {sensors,ids,types,cases};
   }
-  const api={parseCSV,csv,readFile,readXLSX,readPrediction,readUncertainty,readTypes,align,columnRange,rowRange};
+  const api={parseCSV,csv,num,table,readFile,readXLSX,readWorkbook,readPrediction,readUncertainty,readTypes,align,columnRange,rowRange};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.SensorPlacementIO=api;
 })(globalThis);
