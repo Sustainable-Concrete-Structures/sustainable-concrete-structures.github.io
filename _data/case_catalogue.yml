@@ -123,3 +123,34 @@ cases:
     keywords: early age UHPFRC ultrasonic acoustic emission AE stiffness curing shrinkage embedded transducer
     related:
       - [aiguillon, "Compare material monitoring with an instrumented test of a full-scale structural joint."]
+
+
+lab_activities:
+  - id: aiguillon-joint-test
+    title: Aiguillon · Full-scale UHPFRC joint test
+    year: 2022
+    place: EPFL, Lausanne, Switzerland
+    location: switzerland
+    url: "/case-studies/aiguillon/#structural-analysis-and-joint-test"
+    image: "/assets/papers/uhpfrc-keying-joint-fig5.webp"
+    alt: "Laboratory loading and instrumentation for the full-scale UHPFRC joint specimen."
+    summary: "Experimental investigation of a cast-in-place UHPFRC key between precast bridge elements, with load cycles and crack measurements."
+    topics: ["Lab activity", "UHPFRC new design"]
+    methods: [laboratory-testing]
+    keywords: full scale bending DIC keying joint precast experimental UHPFRC bridge Aiguillon
+    credit: "Bertola et al. (2022), Fig. 5 · CC BY 4.0"
+    doi: "https://doi.org/10.1617/s11527-022-01931-x"
+  - id: brice-beam-tests
+    title: BriCE · Crack-sensing beam tests
+    year: 2026
+    place: EPFL, Lausanne, Switzerland
+    location: switzerland
+    url: "/projects/brice/#beam-tests-and-bridge-exposure"
+    image: "/assets/projects/brice/epfl-beam-clce-patches.jpg"
+    alt: "Colour-changing coating patches across cracks on the EPFL reinforced-concrete test beam."
+    summary: "Measuring crack opening with mechanochromic coatings under laboratory loading, using complementary sensing observations."
+    topics: ["Lab activity", "Monitoring"]
+    methods: [laboratory-testing, fibre-optic-sensing]
+    keywords: BriCE CLCE cholesteric liquid crystal elastomer concrete cracking coating digital image correlation beam
+    credit: "BriCE project research highlight, 2025–26"
+    doi: "https://doi.org/10.58286/33770"

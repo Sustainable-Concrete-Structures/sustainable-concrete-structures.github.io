@@ -13,29 +13,36 @@
   const methodLabels = new Map(Array.from(method.options, option => [option.value, option.textContent]));
   const groups = Array.from(root.querySelectorAll('[data-case-group]'), section => ({
     section,
-    cards: Array.from(section.querySelectorAll('[data-case-id]'), card => {
+    cards: Array.from(section.querySelectorAll('[data-case-id], [data-case-activity]'), card => {
       const methods = card.dataset.caseMethods.split(' ').filter(Boolean);
-      return {card, methods, topics: card.dataset.caseTopics.split('|').map(slug), location: card.dataset.caseLocation,
+      return {card, isActivity: card.hasAttribute('data-case-activity'), methods, topics: card.dataset.caseTopics.split('|').map(slug), location: card.dataset.caseLocation,
         text: normalise([card.textContent, card.dataset.caseKeywords, ...methods.map(id => methodLabels.get(id)||'')].join(' '))};
     })
   }));
   function render() {
     const terms = normalise(query.value).split(' ').filter(Boolean);
-    let total = 0;
+    let total = 0, activityTotal = 0;
     for (const {section,cards} of groups) {
       let matches = 0;
       for (const item of cards) {
-        const visible = (!topic.value || item.topics.includes(topic.value))
+        const topicMatches = !topic.value || item.topics.includes(topic.value) || (topic.value === 'uhpfrc' && item.topics.some(value => value.startsWith('uhpfrc-')));
+        const visible = topicMatches
           && (!method.value || item.methods.includes(method.value))
           && (!locationFilter.value || item.location === locationFilter.value)
           && terms.every(term => item.text.includes(term));
         item.card.hidden = !visible;
-        if (visible) matches++;
+        if (visible) {
+          matches++;
+          if (item.isActivity) activityTotal++; else total++;
+        }
       }
-      total += matches; section.hidden = matches===0;
+      section.hidden = matches === 0;
     }
-    count.textContent = total + (total === 1 ? ' case study' : ' case studies');
-    empty.hidden = total !== 0;
+    for (const collection of root.querySelectorAll('[data-case-collection]')) {
+      collection.hidden = !Array.from(collection.querySelectorAll('[data-case-group]')).some(section => !section.hidden);
+    }
+    count.textContent = total + (total === 1 ? ' case study' : ' case studies') + (activityTotal ? ' · ' + activityTotal + (activityTotal === 1 ? ' lab test link' : ' lab test links') : '');
+    empty.hidden = total + activityTotal !== 0;
     reset.disabled = !fields.some(field => field.value);
   }
   function restoreFilters() {

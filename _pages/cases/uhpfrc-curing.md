@@ -7,7 +7,7 @@ case_result_year: 2025
 case_existing_photo: true
 case_order: 14
 case_summary: "Following the hardening of a 4.2 m UHPFRC T-beam with embedded sensors."
-case_groups: ["Monitoring"]
+case_groups: ["Monitoring","UHPFRC","Lab activity"]
 case_papers: ["early-age-uhpfrc"]
 case_image: "/assets/cases/uhpfrc-curing.webp"
 case_alt: "Instrumented formwork ready for casting the UHPFRC beam."

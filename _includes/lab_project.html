@@ -31,7 +31,7 @@
 {% endif %}{% endfor %}
 <h2>Research programme</h2>
 {% for section in project.profile.sections %}
-  <h3>{{ section[0] | escape }}</h3><p>{{ section[1] | escape }}</p>
+  <h3 id="{{ section[0] | slugify }}">{{ section[0] | escape }}</h3><p>{{ section[1] | escape }}</p>
   {% assign section_title = section[0] %}
   {% for link in project.profile.section_links[section_title] %}
     {% assign destination = link[1] %}

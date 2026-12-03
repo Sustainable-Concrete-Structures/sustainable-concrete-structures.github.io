@@ -7,7 +7,7 @@ nav: true
 nav_order: 4
 og_image: /assets/research/three-research-themes.jpg
 description: Results, assumptions and methods from current laboratory research, earlier collaborations and engineering applications.
-groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
+groups: ["Monitoring","UHPFRC","UHPFRC strengthening","UHPFRC new design","Reuse","Lab activity"]
 ---
 
 <style>
@@ -31,6 +31,7 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
   .lab-case-count p { margin: 0; }
   .lab-case-count button { border: 1px solid currentColor; border-radius: .25rem; background: none; color: inherit; padding: .3rem .6rem; }
   .lab-case-count button:disabled { opacity: .6; }
+  .lab-case-collection { margin: 2rem 0; }
   .lab-case-group { margin: 1.75rem 0 2rem; scroll-margin-top: 2rem; }
   .lab-case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
   .lab-case-card { display: flex; flex-direction: column; min-width: 0; padding: 1rem; border: 1px solid var(--global-divider-color, #84939788); border-radius: .45rem; }
@@ -38,7 +39,7 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
   .lab-case-placeholder { display: grid; place-items: center; min-width: 0; padding: .9rem; background: #176b6311; color: var(--global-text-color); text-align: center; }
   .lab-case-placeholder span { font-weight: 650; max-width: 18ch; }
   .lab-case-card small { display: block; color: var(--global-text-color, #1d2729); line-height: 1.4; }
-  .lab-case-card h3 { font-size: 1.25rem; margin: .45rem 0; }
+  .lab-case-card h3, .lab-case-card h4 { font-size: 1.25rem; margin: .45rem 0; }
   .lab-case-card p { margin: 0 0 .65rem; }
   .lab-case-meta { margin-bottom: .45rem; }
   .lab-case-meta span { display: block; }
@@ -48,6 +49,7 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
   .lab-case-methods a, .lab-case-areas a { display: inline-block; padding: .13rem .45rem; border: 1px solid #84939788; border-radius: .9rem; font-size: .8rem; line-height: 1.4; }
   .lab-case-areas a { background: #176b6310; font-weight: 600; }
   .lab-case-empty { margin: 1.25rem 0; }
+  .lab-activity-label { color: var(--global-theme-color, #176b63); font-weight: 700; font-size: .8rem; }
   @media (max-width: 800px) { .lab-case-controls { grid-template-columns: repeat(2,minmax(0,1fr)); } }
   @media (max-width: 420px) { .lab-case-controls { grid-template-columns: minmax(0,1fr); } }
 </style>
@@ -60,21 +62,41 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
     <div><label for="case-location">Location</label><select id="case-location" name="location"><option value="">All locations</option><option value="switzerland">Switzerland</option><option value="singapore">Singapore</option><option value="united-kingdom">United Kingdom</option><option value="united-states">United States</option><option value="australia">Australia</option><option value="design-study">Numerical study (no field site)</option></select></div>
     <div class="lab-case-count"><p role="status" data-case-count></p><button type="reset" data-case-reset>Clear filters</button></div>
   </form>
-  <p class="lab-case-empty" data-case-empty hidden>No cases match these filters. Try a broader search or clear the filters.</p>
+  <p class="lab-case-empty" data-case-empty hidden>No case studies or lab activities match these filters. Try a broader search or clear the filters.</p>
   {% assign cases = site.pages | where_exp: 'item', 'item.case_order != nil' | sort: 'case_order' %}
-  {% assign sections = 'featured,other' | split: ',' %}
+  {% assign sections = 'featured,monitoring,uhpfrc,reuse,lab-activity' | split: ',' %}
   {% for section in sections %}
+    {% if section == 'monitoring' %}
+    <div id="other" class="lab-case-collection" data-case-collection>
+      <h2>Earlier collaborations and engineering applications</h2>
+      <p>Research with colleagues at EPFL, the Singapore-ETH Centre and other institutions, along with documented engineering projects. Cases are grouped by research area and ordered by the latest published results, newest first.</p>
+    {% endif %}
     <section id="{{ section }}" class="lab-case-group" aria-labelledby="heading-{{ section }}" data-case-group="{{ section }}">
-      {% if section == 'featured' %}<h2 id="heading-{{ section }}">Featured research</h2><p>Current and recent research on bridge assessment, regeneration and structural reuse, including collaborative work.</p>
-      {% else %}<h2 id="heading-{{ section }}">Earlier collaborations and engineering applications</h2><p>Research conducted with colleagues at EPFL, the Singapore-ETH Centre and other institutions, as well as documented engineering projects. Ordered by the latest published study results (newest first), not by the field campaign date.</p>{% endif %}
+      {% case section %}
+        {% when 'featured' %}<h2 id="heading-{{ section }}">Featured research</h2><p>Current and recent research on bridge assessment, regeneration and structural reuse, including collaborative work.</p>
+        {% when 'monitoring' %}<h3 id="heading-{{ section }}">Monitoring</h3>
+        {% when 'uhpfrc' %}<h3 id="heading-{{ section }}">UHPFRC</h3>
+        {% when 'reuse' %}<h3 id="heading-{{ section }}">Reuse</h3>
+        {% when 'lab-activity' %}<h2 id="heading-{{ section }}">Lab activity</h2><p>Laboratory experiments, materials investigations and related testing programmes from current research and earlier collaborations.</p>
+      {% endcase %}
       <div class="lab-case-grid">
       {% assign section_cases = cases %}
-      {% if section == 'other' %}{% assign section_cases = cases | sort: 'case_result_year' | reverse %}{% endif %}
+      {% unless section == 'featured' %}{% assign section_cases = cases | sort: 'case_result_year' | reverse %}{% endunless %}
       {% for item in section_cases %}
         {% assign slug = item.permalink | split: '/' | last %}
         {% assign details = site.data.case_details[slug] %}
-        {% assign render_section = 'other' %}
-        {% if details.featured %}{% assign render_section = 'featured' %}{% endif %}
+        {% assign render_section = nil %}
+        {% if details.featured %}
+          {% assign render_section = 'featured' %}
+        {% elsif item.case_groups contains 'Lab activity' %}
+          {% assign render_section = 'lab-activity' %}
+        {% elsif item.case_groups contains 'Monitoring' %}
+          {% assign render_section = 'monitoring' %}
+        {% elsif item.case_groups contains 'UHPFRC strengthening' or item.case_groups contains 'UHPFRC new design' %}
+          {% assign render_section = 'uhpfrc' %}
+        {% elsif item.case_groups contains 'Reuse' %}
+          {% assign render_section = 'reuse' %}
+        {% endif %}
         {% if section == render_section %}
           {% assign record = site.data.case_catalogue.cases[slug] %}
           {% assign method_ids = record.methods | join: ' ' %}
@@ -89,7 +111,7 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
             <a href="{{ card_url }}">
               {% if details.image_policy == 'display' %}<img src="{{ thumbnail | escape }}" alt="{{ item.case_alt | escape }}" loading="lazy">
               {% else %}<div class="lab-case-placeholder"><span>{{ details.type | escape }}</span></div>{% endif %}
-              <h3>{{ item.title | escape }}</h3>
+              {% if section == 'featured' or section == 'lab-activity' %}<h3>{{ item.title | escape }}</h3>{% else %}<h4>{{ item.title | escape }}</h4>{% endif %}
             </a>
             <small class="lab-case-meta"><span>{% if item.case_result_kind == "project" %}Project results{% else %}Study results{% endif %}: {{ item.case_result_year }}</span><span>{{ details.place | escape }}</span><span>{{ details.type | escape }}</span></small>
             <p class="lab-case-result">{{ details.headline | escape }}</p>
@@ -100,8 +122,27 @@ groups: ["Monitoring","Reuse","UHPFRC strengthening","UHPFRC new design"]
           </article>
         {% endif %}
       {% endfor %}
+      {% if section == 'lab-activity' %}
+        {% for activity in site.data.case_catalogue.lab_activities %}
+          {% assign activity_topics = activity.topics | join: '|' %}
+          {% assign activity_methods = activity.methods | join: ' ' %}
+          <article class="lab-case-card lab-laboratory-link" data-case-activity="{{ activity.id | escape }}" data-case-topics="{{ activity_topics | escape }}" data-case-methods="{{ activity_methods | escape }}" data-case-location="{{ activity.location | escape }}" data-case-keywords="{{ activity.keywords | escape }}">
+            <a href="{{ activity.url | relative_url }}">
+              <img src="{{ activity.image | relative_url }}" alt="{{ activity.alt | escape }}" loading="lazy">
+              <h3>{{ activity.title | escape }}</h3>
+            </a>
+            <small class="lab-activity-label">Related laboratory test · {{ activity.year }}</small>
+            <small class="lab-case-meta">{{ activity.place | escape }}</small>
+            <p>{{ activity.summary | escape }}</p>
+            <ul class="lab-case-areas" aria-label="Research areas">{% for topic in activity.topics %}<li><a href="{{ '/case-studies/' | relative_url }}?topic={{ topic | slugify }}">{{ topic | escape }}</a></li>{% endfor %}</ul>
+            <ul class="lab-case-methods" aria-label="Methods">{% for method_id in activity.methods %}{% assign method = site.data.case_catalogue.methods | where_exp: 'entry', 'entry[0] == method_id' | first %}<li><a href="{{ '/case-studies/' | relative_url }}?method={{ method_id | url_encode }}">{{ method[1] | escape }}</a></li>{% endfor %}</ul>
+            <footer>{{ activity.credit | escape }} · <a href="{{ activity.doi | escape }}">Source publication</a></footer>
+          </article>
+        {% endfor %}
+      {% endif %}
       </div>
     </section>
+    {% if section == 'reuse' %}</div>{% endif %}
   {% endfor %}
 </div>
-<script src="{{ '/assets/js/case-catalogue.js' | relative_url }}?v=3" defer></script>
+<script src="{{ '/assets/js/case-catalogue.js' | relative_url }}?v=4" defer></script>
