@@ -53,10 +53,13 @@ This list looks up the latest journal articles indexed under the ORCID IDs on th
 
 {% assign people_page = site.pages | where: 'permalink', '/people/' | first %}
 <div id="member-works">
-{% for member in people_page.members %}{% if member.orcid %}
+{% for group in people_page.member_groups %}
+{% for member in group.members %}{% if member.orcid %}
 <a data-member-orcid="{{ member.orcid | escape }}" href="https://orcid.org/{{ member.orcid | escape }}">{{ member.name | escape }}</a><br>
 {% endif %}{% endfor %}
-<button id="refresh-works" type="button">Load recent publications</button>
+{% endfor %}
+<button id="refresh-works" type="button" hidden>Load recent publications</button>
+<noscript><p>Enable JavaScript to look up recent publications, or open an ORCID profile above.</p></noscript>
 <p role="status" id="works-status"></p>
 <div id="recent-works"></div>
 </div>
@@ -67,11 +70,22 @@ This list looks up the latest journal articles indexed under the ORCID IDs on th
   const list = document.getElementById('recent-works');
   const status = document.getElementById('works-status');
   const members = Array.from(document.querySelectorAll('[data-member-orcid]'));
+  if (!members.length) {
+    status.textContent = 'No ORCID profiles are currently configured for this list.';
+    return;
+  }
+  button.hidden = false;
   async function loadMember(member) {
     const query = new URLSearchParams({filter: 'orcid:' + member.dataset.memberOrcid + ',type:journal-article', sort: 'published', order: 'desc', rows: '10', select: 'DOI,title,container-title,published'});
-    const response = await fetch('https://api.crossref.org/works?' + query, {signal: AbortSignal.timeout(20000)});
-    if (!response.ok) throw new Error('Crossref request failed');
-    return (await response.json()).message.items;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch('https://api.crossref.org/works?' + query, {signal: controller.signal});
+      if (!response.ok) throw new Error('Crossref request failed');
+      const items = (await response.json()).message?.items;
+      if (!Array.isArray(items)) throw new Error('Invalid Crossref response');
+      return items;
+    } finally { clearTimeout(timer); }
   }
   button.addEventListener('click', async () => {
     button.disabled = true;
@@ -79,10 +93,11 @@ This list looks up the latest journal articles indexed under the ORCID IDs on th
     try {
       const results = await Promise.allSettled(members.map(loadMember));
       const available = results.filter(result => result.status === 'fulfilled');
+      if (!available.length) throw new Error('No member requests succeeded');
       const unique = new Map();
       for (const result of available) {
         for (const work of result.value) {
-          if (work.DOI && work.title?.[0]) unique.set(work.DOI.toLowerCase(), work);
+          if (typeof work?.DOI === 'string' && typeof work.title?.[0] === 'string') unique.set(work.DOI.toLowerCase(), work);
         }
       }
       function dateKey(work) { return (work.published?.['date-parts']?.[0] || []).map(n => String(n).padStart(2, '0')).join('-'); }
@@ -103,11 +118,13 @@ This list looks up the latest journal articles indexed under the ORCID IDs on th
         const link = document.createElement('a');
         link.href = 'https://doi.org/' + work.DOI;
         link.textContent = work.title[0].replace(/<[^>]+>/g, '');
-        item.append(link, ' · ' + (work['container-title']?.[0] || 'Journal article') + ' (' + dateKey(work).slice(0,4) + ')');
+        item.append(link, ' · ' + (work['container-title']?.[0] || 'Journal article') + (year === 'Year unavailable' ? '' : ' (' + year + ')'));
         yearList.appendChild(item);
       }
-      status.textContent = works.length + ' recent articles found.' + (available.length < members.length ? ' Some records are unavailable. The ORCID links above provide another way to view them.' : '');
-    } catch { status.textContent = 'Publication lookup is unavailable. Open a member’s ORCID profile above.'; }
+      status.textContent = works.length + (works.length === 1 ? ' recent article found.' : ' recent articles found.') + (available.length < members.length ? ' Some records are unavailable. The ORCID links above provide another way to view them.' : '');
+    } catch {
+      status.textContent = 'Publication lookup is unavailable. Open a member’s ORCID profile above.' + (list.childElementCount ? ' Previous results remain below.' : '');
+    }
     finally { button.disabled = false; }
   });
 })();
