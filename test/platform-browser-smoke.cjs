@@ -75,7 +75,7 @@ const apps = [
     await metric(page,'#metric-entropy',5.132224,0.006);
     await chart(page,'#entropy-chart svg'); await chart(page,'#joint-chart svg');
     await page.locator('#entropy-limit').selectOption('10');
-    assert.match(await page.locator('#entropy-chart-note').innerText(),/Showing 10 of/);
+    assert.match(await page.locator('#entropy-chart-note').innerText(),/Showing 9 of 9/);
     await page.locator('#entropy-limit').selectOption('all');
     await page.locator('#beam-scenario').selectOption('no');
     await metric(page,'#metric-entropy',6.766518,0.006);
@@ -145,7 +145,9 @@ async function main() {
   const server = http.createServer(serve);
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   const origin = 'http://127.0.0.1:' + server.address().port;
-  const browser = await chromium.launch({headless:true});
+  let browser;
+  try { browser = await chromium.launch({headless:true}); }
+  catch (error) { await new Promise(resolve=>server.close(resolve)); throw error; }
   const report = { pages:[], apps:[], sitemap:[], failures:[] };
   async function check(name, route, test, group) {
     const context = await browser.newContext({viewport:{width:1440,height:900}, acceptDownloads:true});

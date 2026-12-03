@@ -44,7 +44,7 @@ These checks are not a new validation of the engineering assumptions, calibratio
 
 The deployment workflow builds the Jekyll site and runs a Playwright smoke test against the actual output before publishing. It exercises main routes and selected case pages, checks generated sitemap targets and rendered local links, opens app resource tabs, and tests default benchmarks, real interactive controls, charts and downloads. It records page errors, local HTTP failures, desktop and 390 px mobile screenshots, and measured document overflow. The results are uploaded as a GitHub Actions artifact; failure blocks production deploy. The dedicated numerical workflow continues to run JavaScript and Python regression tests.
 
-The initial local browser session became unavailable during stress testing. Browser evidence must therefore be taken from the new workflow run, not from unobserved screenshots. This report distinguishes source-based observations from measured numerical checks.
+The combined review commit was fetched into the local workspace and verified: 30 Node tests passed (including generated Python schedule parity), all three standalone sensor browser-engine/study/template suites passed, and all 19 Python unit tests passed. Local browser launch was blocked by the managed execution environment, and the available local Ruby 2.6 cannot build the current Bundler 4 project. Browser evidence must therefore be taken from the new workflow run, not from unobserved screenshots. This report distinguishes source-based observations from measured numerical checks.
 
 ### Follow-up opportunities
 
