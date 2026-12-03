@@ -68,7 +68,49 @@ const pages = [
     assert.equal(await page.locator('.lab-tool-actions .lab-tool-launch').count(),7);
     assert.equal(await page.locator('.lab-tool-actions a').count(),14);
   }],['research-themes','/research-themes/'],
-  ['projects','/research/'],['case-studies','/case-studies/'],
+  ['projects','/research/'],['case-studies','/case-studies/',async page => {
+    const cards=page.locator('.lab-case-card');
+    assert.equal(await cards.count(),19);
+    assert.equal(await page.locator('#featured .lab-case-card').count(),3);
+    assert.equal(await page.locator('[data-case-id=ferpecle]').count(),1);
+    for(let i=0;i<19;i++){
+      const card=cards.nth(i);
+      assert.ok(await card.locator('.lab-case-result').innerText());
+      assert.equal(await card.locator('.lab-case-meta span').count(),3);
+      const expected=(await card.getAttribute('data-case-methods')).split(' ').filter(Boolean).sort();
+      const actual=await card.locator('.lab-case-methods a').evaluateAll(links=>links.map(a=>new URL(a.href).searchParams.get('method')).sort());
+      assert.deepEqual(actual,expected,'display every filterable method');
+      assert.ok(actual.length>0);
+      const href=await card.locator('a').first().getAttribute('href');
+      const response=await page.request.get(new URL(href,page.url()).href);
+      assert.ok(response.ok(),'case page loads: '+href);
+      const body=await response.text();
+      assert.match(body,/Headline result/); assert.match(body,/Limitations/); assert.match(body,/Numa Bertola/);
+      assert.match(body,/og:image/); assert.match(body,/application\/ld\+json/);
+    }
+    await page.locator('#case-topic').selectOption('uhpfrc-strengthening');
+    assert.ok(await page.locator('[data-case-id=ferpecle]').isVisible());
+    await page.locator('#case-topic').selectOption('');
+    await page.locator('#case-method').selectOption('life-cycle-assessment');
+    assert.ok(await page.locator('[data-case-id=ferpecle]').isVisible());
+    assert.ok(await page.locator('[data-case-id=reused-truss]').isVisible());
+    await page.locator('#case-method').selectOption('');
+    await page.locator('#case-location').selectOption('singapore');
+    assert.equal(await cards.filter({visible:true}).count(),3);
+    await page.locator('[data-case-reset]').click();
+    assert.equal(await cards.filter({visible:true}).count(),19);
+    await page.locator('#case-search').fill('no matching case xyz');
+    assert.ok(await page.locator('[data-case-empty]').isVisible());
+    await page.locator('[data-case-reset]').click();
+    assert.equal(await cards.filter({visible:true}).count(),19);
+    await page.setViewportSize({width:1280,height:900});
+    assert.ok(await page.locator('#navbar').evaluate(nav=>{
+      const brand=nav.querySelector('.navbar-brand'); const menu=nav.querySelector('.navbar-menu-list');
+      const a=brand.getBoundingClientRect(),b=menu.getBoundingClientRect();return Math.abs((a.top+a.bottom-b.top-b.bottom)/2)<18;
+    }),'brand and menu must occupy the same row at 1280 px');
+    assert.ok((await page.locator('meta[property="og:image"]').getAttribute('content')).startsWith('https://'));
+    assert.ok(await page.locator('script[type="application/ld+json"]').first().evaluate(node=>Boolean(JSON.parse(node.textContent)['@context'])));
+  }],
   ['publications','/publications/',async page => {
     assert.equal(await page.locator('[data-member-orcid]').count(),2);
     await page.locator('#paper-search').fill('Kupfer');

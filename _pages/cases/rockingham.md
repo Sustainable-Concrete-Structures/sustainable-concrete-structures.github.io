@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Rockingham Bridge"
-description: "Australia · Field monitoring"
+description: "Near Perth, Western Australia · 2014 (campaign) · Prestressed concrete bridge over railway"
 permalink: /case-studies/rockingham/
 case_order: 7
 case_summary: "Checking a sensor-placement prediction against what the instruments actually revealed."
@@ -9,6 +9,7 @@ case_groups: ["Monitoring"]
 case_papers: ["validate-sensor-placement"]
 case_external: [["A comparison of greedy and global searches for measurement-system design in bridge load testing","https://sbenrc.com.au/wp-content/uploads/2021/11/A-comparison-of-greedy-and-global-serches-for-measurement-system-design-in-bridge-load-testing.pdf"]]
 case_image: "/assets/cases/rockingham-load-test.jpg"
+og_image: "/assets/cases/rockingham-load-test.jpg"
 case_alt: "Truck on Rockingham Bridge above the railway tracks."
 case_credit: "Photograph supplied by Numa Bertola"
 case_finding_figures: [["validate-sensor-placement","/assets/papers/validate-sensor-placement-fig6.webp"]]
@@ -18,7 +19,7 @@ case_origin_detail: "The 2014 field campaign was carried out by colleagues in We
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
-**Research provenance.** {{ page.case_origin_detail }}
+{% include case_context.html %}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
@@ -31,7 +32,7 @@ The three-span bridge near Perth was built in the early 1970s with eight precast
 The field engineers installed strain gauges on the main beams and additional displacement and strain sensors across the half-joints. The 2020 validation study used five midspan strain-gauge readings. The separate 2019 optimisation comparison reported six installed gauges and evaluated additional candidate positions along the beams.
 
 <div class="case-method-figures" markdown="0">
-{% include case_figure.html image="/assets/cases/details/rockingham-sensors.jpg" alt="Half-joint instrumentation and field detail, followed by a plan and cross-section locating sensors and trucks for the bridge-span test." source="https://doi.org/10.5075/epfl-thesis-8040" credit="Bertola’s EPFL doctoral thesis · Figs. 6.48–6.49" %}
+{% include case_figure.html image="/assets/cases/details/rockingham-sensors.jpg" alt="Half-joint instrumentation and field detail, followed by a plan and cross-section locating sensors and trucks for the bridge-span test." source="https://doi.org/10.5075/epfl-thesis-8040" credit="Bertola’s EPFL doctoral thesis · Figs. 6.48–6.49 (2020)" %}
 </div>
 
 ### Type of monitoring

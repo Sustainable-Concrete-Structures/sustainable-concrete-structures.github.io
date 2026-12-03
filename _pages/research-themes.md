@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Research Themes
+nav_title: Themes
 permalink: /research-themes/
 nav: true
 nav_order: 0.5

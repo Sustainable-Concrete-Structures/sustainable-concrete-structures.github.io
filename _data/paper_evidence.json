@@ -336,7 +336,7 @@
       {
         "asset": "/assets/papers/ferpecle-static-system-fig13.webp",
         "label": "Figure 13",
-        "caption": "At Ferpècle, strengthening instead of replacing the bridge reduced the estimated carbon footprint by 55% and life-cycle costs by 42%.",
+        "caption": "Over an assumed 80 years, the intervention has 55% lower GWP (kg CO₂e) and 42% lower discounted life-cycle cost than the hypothetical replacement scenario. See the paper for maintenance assumptions and 2% discounting.",
         "alt": "Paired stacked bars comparing global warming potential and cost for a replacement bridge and the UHPFRC intervention.",
         "width": 1333,
         "height": 593
@@ -823,7 +823,7 @@
       {
         "asset": "/assets/papers/swiss-bridge-network-fig5.webp",
         "label": "Figure 5",
-        "caption": "Replacement timing changes when savings accrue, with the modelled UHPFRC scenarios saving up to 7.7 Mt CO₂e and CHF 18.5 billion by 2105.",
+        "caption": "The three replacement schedules lead to mean savings of 1.7–7.7 Mt CO₂e and CHF 3.0–14.9 billion by 2105; the degradation-based baseline gives 6.4 Mt and CHF 9.1 billion. CHF 18.5 billion is an upper cost-variability estimate, not a baseline.",
         "alt": "Annual bridge replacements and cumulative carbon and cost savings by 2105 under alternative network management scenarios.",
         "width": 1327,
         "height": 1267

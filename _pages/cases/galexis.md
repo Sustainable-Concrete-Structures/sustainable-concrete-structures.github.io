@@ -1,20 +1,22 @@
 ---
 layout: page
 title: "Galexis Factory"
-description: "Switzerland · 2021"
+description: "Ecublens, Vaud, Switzerland · 2021 (construction) · Existing reinforced-concrete industrial flat slab"
 permalink: /case-studies/galexis/
 case_order: 6
 case_summary: "Strengthening an existing flat slab for an increase in imposed load from 5 to 9 kN/m²."
 case_groups: ["UHPFRC strengthening"]
 case_papers: []
 case_external: [["Galexis AG modernise son site d’Ecublens (VD) · project report by Groupe Grisoni","https://www.groupe-grisoni.ch/chantiers/galexis-ag-modernise-son-site-decublens-vd/"],["Related research on building interventions · UHPFRC for the preservation, strengthening, and transformation of existing buildings","https://orbilu.uni.lu/handle/10993/64819"]]
-case_image: "https://www.groupe-grisoni.ch/wp-content/uploads/2021/04/bfup_1-768x1024.jpg"
+case_image: ""
 case_alt: "Strengthening works at the Galexis distribution centre in Ecublens."
 case_credit: "Groupe Grisoni · project report and photographs"
 case_source: "https://www.groupe-grisoni.ch/chantiers/galexis-ag-modernise-son-site-decublens-vd/"
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
+
+{% include case_context.html %}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
@@ -26,8 +28,6 @@ A planned change in loading at the 1970s distribution building made punching she
 
 - The overlay strengthened the existing slab without requiring punching-shear heads to be installed in it.
 - The contractor reports strengthening more than 3,000 m² of slab over 14 days. The production and placement of the UHPFRC were carried out on site.
-
-Numa Bertola contributed to the intervention design.
 
 {% include case_publications.html %}
 

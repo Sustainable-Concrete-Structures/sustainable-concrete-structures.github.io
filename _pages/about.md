@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Sustainable Concrete Structures Laboratory
+nav_title: Home
 permalink: /
 description: Department of Engineering · University of Luxembourg
 ---

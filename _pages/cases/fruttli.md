@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Fruttli Bridge"
-description: "Rigi, Switzerland · Timber–UHPFRC road bridge"
+description: "Rigi, Switzerland · 2020 (construction); 2021–2023 (studies) · Timber–UHPFRC composite road bridge"
 permalink: /case-studies/fruttli/
 case_order: 28
 case_summary: "Using a UHPFRC deck to carry traffic loads and protect four timber girders."
@@ -9,13 +9,16 @@ case_groups: ["UHPFRC new design"]
 case_papers: ["bridge-design-impacts","swiss-uhpfrc-review"]
 case_external: [["Environmental and Life-Cycle Cost Evaluation of a Composite Timber-UHPFRC Bridge","https://doi.org/10.21838/uhpc.16641"]]
 case_image: "/assets/cases/fruttli.webp"
+og_image: "/assets/cases/fruttli.webp"
 case_alt: "Side view of the Fruttli Bridge on the Rigi, showing the timber girders beneath the UHPFRC deck."
-case_credit: "Bertola et al. · Fig. 5a"
+case_credit: "Fig. 5a in Bertola et al. (2021)"
 case_source: "https://doi.org/10.3390/su132212399"
 case_license: "CC BY 4.0"
 ---
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
+
+{% include case_context.html %}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
