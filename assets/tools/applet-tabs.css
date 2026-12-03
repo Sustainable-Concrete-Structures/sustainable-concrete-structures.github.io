@@ -1,0 +1,8 @@
+/* Shared applet navigation; works with each tool's existing colour scheme. */
+.applet-tabs{display:flex!important;align-items:flex-end!important;flex-wrap:wrap;gap:.55rem!important;margin:1.35rem 0 1.2rem;border-bottom:1px solid var(--line,var(--global-divider-color,#ccdcd8))}
+.applet-tabs>a{display:inline-flex;align-items:center;color:var(--muted,var(--global-text-color,#536e6c));font-size:.95rem;font-weight:700;text-decoration:none!important;padding:.65rem 1.1rem .7rem;border:1px solid transparent;border-bottom:3px solid transparent;border-radius:7px 7px 0 0;transition:background .15s}
+.applet-tabs>a:hover{background:var(--soft,var(--pale,#eaf4f0));color:var(--teal-dark,var(--accent,var(--teal,#086357)))}
+.applet-tabs>a[aria-current="page"]{background:var(--white,var(--global-bg-color,#fff));color:var(--teal-dark,var(--accent,var(--teal,#086357)));border-color:var(--line,var(--global-divider-color,#ccdcd8));border-bottom-color:var(--teal,var(--accent,#087b6c))}
+.applet-tabs>a:focus-visible{outline:3px solid #1681a5;outline-offset:3px}
+@media(max-width:420px){.applet-tabs>a{padding:.65rem .8rem .7rem}}
+@media(min-width:851px){.resource-grid:has(>.resource-card:only-child){grid-template-columns:1fr}.resource-grid:has(>.resource-card:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
