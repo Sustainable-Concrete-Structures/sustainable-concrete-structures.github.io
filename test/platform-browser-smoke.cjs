@@ -69,13 +69,36 @@ const pages = [
     assert.equal(await page.locator('.lab-tool-actions a').count(),14);
   }],['research-themes','/research-themes/'],
   ['projects','/research/'],['case-studies','/case-studies/',async page => {
-    const cards=page.locator('.lab-case-card');
+    const cards=page.locator('[data-case-id]');
     assert.equal(await cards.count(),19);
-    assert.equal(await page.locator('#featured .lab-case-card').count(),3);
+    assert.equal(await page.locator('#featured [data-case-id]').count(),3);
     assert.equal(await page.locator('[data-case-id=ferpecle]').count(),1);
-    const resultYears=await page.locator('#other .lab-case-card').evaluateAll(cards=>cards.map(card=>Number(card.dataset.resultYear)));
-    assert.equal(resultYears.length,16);
-    assert.deepEqual(resultYears,[...resultYears].sort((a,b)=>b-a),'past studies are ordered by publication/result year');
+    assert.deepEqual(await page.locator('[data-case-group]').evaluateAll(groups=>groups.map(group=>group.id)),['featured','monitoring','uhpfrc','reuse','lab-activity']);
+    const expectedGroups={
+      monitoring:['alpine-pass','bukit-panjang','cret-de-lanneau','exeter','girarde','powder-mill','rail-pad','rockingham','singapore'],
+      uhpfrc:['aiguillon','chaumeny','fruttli','galexis'],
+      reuse:['cut-slab-floors','reused-truss']
+    };
+    for(const [group,ids] of Object.entries(expectedGroups)){
+      const grouped=page.locator('#'+group+' [data-case-id]');
+      assert.deepEqual((await grouped.evaluateAll(nodes=>nodes.map(node=>node.dataset.caseId))).sort(),ids.sort(),'correct research-area grouping');
+      const years=await grouped.evaluateAll(nodes=>nodes.map(node=>Number(node.dataset.resultYear)));
+      assert.deepEqual(years,[...years].sort((a,b)=>b-a),'past studies ordered newest first within each area');
+    }
+    assert.equal(await page.locator('#lab-activity [data-case-id=uhpfrc-curing]').count(),1);
+    const activities=page.locator('#lab-activity [data-case-activity]');
+    assert.equal(await activities.count(),2);
+    assert.equal(await page.locator('[data-case-id=aiguillon]').count(),1,'lab test cross-reference is not a duplicate case');
+    for(const activity of await activities.all()){
+      const img=activity.locator('img');
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate(node=>node.decode());
+      const href=await activity.locator('a').first().getAttribute('href');
+      const url=new URL(href,page.url());
+      const response=await page.request.get(url.href);
+      assert.ok(response.ok(),'lab activity target exists: '+href);
+      assert.ok((await response.text()).includes('id="'+url.hash.slice(1)+'"'),'lab activity links directly to the relevant test section');
+    }
     assert.equal(await page.locator('.lab-case-placeholder').count(),0,'no missing lead images');
     for(let i=0;i<19;i++){
       const card=cards.nth(i);
@@ -107,6 +130,15 @@ const pages = [
       assert.match(body,/Headline result/); assert.match(body,/Limitations/); assert.match(body,/Numa Bertola/);
       assert.match(body,/og:image/); assert.match(body,/application\/ld\+json/);
     }
+    await page.locator('#case-topic').selectOption('lab-activity');
+    assert.equal(await cards.filter({visible:true}).count(),1);
+    assert.equal(await activities.filter({visible:true}).count(),2);
+    assert.ok(await page.locator('#other').isHidden(),'hide the empty earlier-case collection');
+    assert.match(await page.locator('[data-case-count]').innerText(),/1 case study · 2 lab test links/);
+    await page.locator('#case-topic').selectOption('uhpfrc');
+    assert.ok(await page.locator('[data-case-id=ferpecle]').isVisible());
+    assert.ok(await page.locator('[data-case-id=chaumeny]').isVisible());
+    assert.ok(await page.locator('[data-case-id=uhpfrc-curing]').isVisible());
     await page.locator('#case-topic').selectOption('uhpfrc-strengthening');
     assert.ok(await page.locator('[data-case-id=ferpecle]').isVisible());
     await page.locator('#case-topic').selectOption('');
