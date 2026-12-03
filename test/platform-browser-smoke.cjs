@@ -53,6 +53,16 @@ async function download(page, selector) {
   assert.ok(file.suggestedFilename(), 'download should have a filename');
   assert.equal(await file.failure(), null, 'download should complete');
 }
+async function paperCarbon(page) {
+  const intensity=Number(await page.locator('#floor-case').inputValue());
+  assert.ok(Number.isFinite(intensity));
+  await page.locator('#floor-area').fill('10');
+  const expected=new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(10*intensity);
+  assert.ok((await page.locator('#floor-result').innerText()).includes('= '+expected+' kg CO₂e'));
+  await page.locator('#floor-area').fill('0');
+  assert.match(await page.locator('#floor-result').innerText(),/positive floor area/);
+  await page.locator('#floor-area').fill('10');
+}
 const pages = [
   ['home','/'],['tools','/tools/',async page => {
     assert.equal(await page.locator('.lab-tool-actions .lab-tool-launch').count(),7);
@@ -71,7 +81,8 @@ const pages = [
   ['paper-overview','/papers/static-dynamic-testing/'],
   ['paper-findings','/papers/static-dynamic-testing/applet/'],
   ['paper-resources','/papers/static-dynamic-testing/code-and-papers/'],
-  ['paper-interactive','/papers/flore-prototype/applet/'],
+  ['paper-interactive','/papers/flore-prototype/applet/',paperCarbon],
+  ['paper-cut-slabs-interactive','/papers/cut-slab-floors/applet/',paperCarbon],
   ['paper-interactive-resources','/papers/flore-prototype/code-and-papers/']
 ];
 const apps = [
@@ -92,6 +103,7 @@ const apps = [
   ['edmf','/assets/tools/edmf/',async page => {
     await metric(page,'#ims',625,0); await metric(page,'#cms',44,0);
     await chart(page,'#parallel-plot svg'); await chart(page,'#own-response-overview svg');
+    assert.ok(await page.locator('#reject-bars svg').evaluate(svg=>{const box=svg.getBoundingClientRect();return [...svg.querySelectorAll('text[transform^="rotate(42"]')].every(t=>{const r=t.getBoundingClientRect();return r.right<=box.right+1&&r.bottom<=box.bottom+1;});}),'falsification bar labels fit inside the SVG');
     await page.locator('#own-parallel-scope').selectOption('parameters');
     await chart(page,'#parallel-plot svg');
     await metric(page,'#cms',44,0);
@@ -99,14 +111,22 @@ const apps = [
     await page.locator('#benchmark-select').selectOption('ferpecle');
     await metric(page,'#bench-n',97,0); await metric(page,'#bench-cms',17,0);
     await download(page,'#download-example');
+    await page.locator('#files').setInputFiles({name:'invalid.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:Buffer.from('not a workbook')});
+    await page.locator('#load').click();
+    await page.getByText(/Load failed:/).waitFor({state:'visible'});
+    assert.ok(await page.locator('#run').isDisabled());
+    assert.ok(await page.locator('#results').isHidden());
+    await page.locator('#example').click();
+    await metric(page,'#cms',44,0);
     return '#results';
   }],
   ['sensor-preview','/assets/tools/sensor-placement-preview.html',async page => {
     await chart(page,'#gain-curve svg');
     assert.equal(await page.locator('#installed').innerText(),'2 / 3','stop at full discrimination rather than installing a redundant third sensor');
+    await page.getByText('Check sensitivity to uncertainty',{exact:true}).click();
     await page.locator('#check-widths').click();
     await page.locator('#widths-results').waitFor({state:'visible'});
-    assert.ok(await page.locator('#widths-rows tr').count() > 0);
+    assert.equal(await page.locator('#widths-rows tr').count(),3);
     return '#results';
   }],
   ['monitoring-voi','/assets/tools/monitoring-value-of-information.html',async page => {
@@ -115,6 +135,7 @@ const apps = [
     await page.locator('#compare').check();
     await page.locator('#plan-rows tr').first().waitFor({state:'visible'});
     assert.ok(await page.locator('#plan-rows tr').count() >= 2);
+    await download(page,'#layout-export');
     return '#result-panel';
   }],
   ['reuse-carbon','/assets/tools/reuse-floor-carbon.html',async page => {
@@ -124,6 +145,7 @@ const apps = [
     await metric(page,'#reuse-total',2.15623,0.011);
     await page.locator('#area').fill('100');
     await metric(page,'#reuse-total',4.31246,0.011);
+    await download(page,'#export');
     return '#results';
   }],
   ['uhpfrc-mix','/assets/tools/uhpfrc-mix/',async page => {
@@ -132,6 +154,13 @@ const apps = [
     await metric(page,'#current-total',1367.41,0.011);
     await page.locator('#reference-choice').selectOption('UA');
     await metric(page,'#difference-percent',0,0.01);
+    const quantities=page.locator('#inventory-rows [data-field=quantity]');
+    for(let i=0;i<await quantities.count();i++) await quantities.nth(i).fill('0');
+    await page.locator('#mass-warning').waitFor({state:'visible'});
+    assert.equal(await page.locator('#current-total').innerText(),'—');
+    assert.equal(await page.locator('#difference-percent').innerText(),'—');
+    await page.locator('[data-load-mix=UA]').click();
+    await metric(page,'#current-total',1367.41,0.011);
     return '#comparison-title';
   }],
   ['uhpfrc-network','/assets/tools/uhpfrc-assessment.html',async page => {
@@ -141,6 +170,14 @@ const apps = [
     const summary = await page.locator('.scenario-card').first().innerText();
     assert.match(summary,/7\.72/); assert.match(summary,/14\.86/);
     await chart(page,'.recharts-surface');
+    await page.getByRole('button',{name:'Parameters',exact:true}).click();
+    await page.getByLabel('Use Swiss motorway network defaults').uncheck();
+    await page.getByLabel('Total bridges in network').fill('10');
+    await page.getByRole('button',{name:'View results',exact:true}).click();
+    const counts=await page.locator('.scenario-card').evaluateAll(cards=>cards.map(card=>card.querySelector('.metric-value').textContent));
+    assert.deepEqual(counts.map(numeric),[10,8,2]);
+    await page.getByRole('button',{name:'Restore paper defaults',exact:true}).click();
+    assert.match(await page.locator('.scenario-card').first().innerText(),/7\.72/);
     return '#swiss-summary-heading';
   }]
 ];
