@@ -192,6 +192,17 @@ const pages = [
 ];
 const apps = [
   ['sensor-placement','/assets/tools/sensor-placement/',async page => {
+    const beamFigure=page.locator('#beam-configuration img');
+    await beamFigure.scrollIntoViewIfNeeded();await beamFigure.evaluate(img=>img.decode());
+    assert.ok(await beamFigure.evaluate(img=>img.naturalWidth===1055));
+    assert.deepEqual(await page.locator('#verified-case-select option').evaluateAll(options=>options.map(o=>o.value)),['zag','girarde','cret','singapore-2019-combined','rockingham','exeter-2019-or','excavation-s4s10','ferpecle']);
+    for(const [id,count,entropy] of [['singapore-2019-combined',14,7.023107],['exeter-2019-or',96,7.099885],['excavation-s4s10',119,3.157533]]){
+      await page.locator('#verified-case-select').selectOption(id);
+      await metric(page,'#verified-count',count,0);
+      await metric(page,'#verified-recomputed',entropy,0.001);
+      await chart(page,'#verified-joint svg');
+    }
+    await page.locator('#verified-case-select').selectOption('zag');
     await metric(page,'#metric-models',961,0);
     await metric(page,'#metric-entropy',5.132224,0.006);
     await chart(page,'#entropy-chart svg'); await chart(page,'#joint-chart svg');
@@ -215,6 +226,14 @@ const apps = [
     await page.locator('#own-parallel-scope').selectOption('all');
     await page.locator('#benchmark-select').selectOption('ferpecle');
     await metric(page,'#bench-n',97,0); await metric(page,'#bench-cms',17,0);
+    for(const [id,n,cms,fit,excluded] of [['rockingham',300,82,5,'SR16'],['cret',806,34,9,'S_1_2']]){
+      await page.locator('#benchmark-select').selectOption(id);
+      await metric(page,'#bench-n',n,0);await metric(page,'#bench-cms',cms,0);await metric(page,'#bench-fit',fit,0);
+      const img=page.locator('#bench-parallel-image');await img.scrollIntoViewIfNeeded();await img.evaluate(node=>node.decode());
+      assert.match(await img.getAttribute('src'),/fit-2$/);
+      assert.match(await page.locator('#bench-parallel-note').innerText(),new RegExp(fit+' fitted channels'));
+      assert.ok(!(await page.locator('#bench-response-overview').innerText()).includes(excluded),'held-out sensor not displayed');
+    }
     await download(page,'#download-example');
     await page.locator('#files').setInputFiles({name:'invalid.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:Buffer.from('not a workbook')});
     await page.locator('#load').click();
