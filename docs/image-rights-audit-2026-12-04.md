@@ -8,7 +8,7 @@ Scope: displayed images in home/research overview, people, project and case cata
 - 35 article/DOI rules. The bio-cementation review is **CC BY-NC-ND 4.0**, not CC BY; its third-party Figure 5 cannot be treated as an openly reusable image. ND material is restricted to listed intact figures.
 - Author's original early-age UHPFRC experimental photograph (Fig. 1B) remains displayed with its cited paper and [Elsevier author reuse policy](https://www.elsevier.com/about/policies-and-standards/copyright), not a CC licence.
 - Preserve laboratory-created diagrams and calculated plots with original data/method attribution.
-- Remove unchecked legacy case bypass. Keep the original sources as links; no generated replacement photographs. Exclude 80 unverified standalone assets from the GitHub Pages build; historical files are not deleted from the source repository.
+- Remove unchecked legacy case bypass. Keep the original sources as links; no generated replacement photographs. Exclude 78 unverified standalone assets from the GitHub Pages build; historical files are not deleted from the source repository.
 
 ## Items requiring confirmation before restoration
 
@@ -33,3 +33,7 @@ Policy references:
 - [Sage author reuse terms](https://www.sagepub.com/journals/permissions/sages-author-archiving-and-re-use-guidelines)
 
 The audit does not assert ownership of the supplied photographs or imply that credit alone grants permission. Public Git history is not a licence; obtaining written permission or replacing with an independently supplied original may be necessary before restoring a specific figure.
+
+## Follow-up: bridge-network paper figures
+
+Review of the complete original Fig. 2 and Fig. 8 against the publication verifies that their existing web images preserve the whole figures. They are added to the intact-figure allowlist and published with Figs. 4–6; the other figures have direct original-paper links. All are attributed to Bertola, Küpfer and Brühwiler (2026) under the article's CC BY-NC-ND 4.0 terms. Fig. 1 includes redrawn source graphics identified in the paper and is linked only.

@@ -35,7 +35,7 @@
   "uhpfrc": [
     {
       "heading": "Strengthening existing structures",
-      "cases": ["ferpecle", "swiss-overpasses"]
+      "cases": ["ferpecle", "regenerative-strengthening-of-bridge-network"]
     },
     {
       "heading": "New bridges and material behaviour",
@@ -70,7 +70,7 @@
     {
       "heading": "Earlier assessment and life-cycle studies",
       "note": "These Swiss applications provide background for MATTERS work on assessing repairs and comparing their environmental impacts. The MATTERS demonstrators are described in the research programme above.",
-      "cases": ["girarde", "swiss-overpasses", "fruttli"]
+      "cases": ["girarde", "regenerative-strengthening-of-bridge-network", "fruttli"]
     }
   ],
   "rescue": [

@@ -266,8 +266,6 @@ exclude:
   - assets/papers/static-dynamic-testing-fig1.webp
   - assets/papers/static-dynamic-testing-fig20.webp
   - assets/papers/static-dynamic-testing-fig5.webp
-  - assets/papers/swiss-bridge-network-fig2.webp
-  - assets/papers/swiss-bridge-network-fig8.webp
   - assets/papers/swiss-uhpfrc-review-fig15.webp
   - assets/papers/swiss-uhpfrc-review-fig3.webp
   - assets/papers/validate-sensor-placement-fig1.webp

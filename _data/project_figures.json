@@ -243,6 +243,36 @@
       "source_url": "/papers/swiss-bridge-network/"
     },
     {
+      "asset": "/assets/cases/swiss-overpasses.webp",
+      "width": 1135,
+      "height": 1450,
+      "alt": "All five panels of the published bridge-scale comparison: separate strengthening and replacement cases, inventory comparison and seventeen case studies.",
+      "caption": "The complete bridge-scale comparison contrasts two built overpasses, evaluates seventeen actual UHPFRC interventions, and places their results alongside new-bridge benchmarks.",
+      "credit": "Bertola, Küpfer and Brühwiler (2026), Fig. 4",
+      "section": "Which existing bridges can be strengthened?",
+      "source_url": "/papers/swiss-bridge-network/"
+    },
+    {
+      "asset": "/assets/papers/swiss-bridge-network-fig5.webp",
+      "width": 1327,
+      "height": 1267,
+      "alt": "Annual bridge replacements and cumulative carbon and cost savings by 2105 under alternative network management scenarios.",
+      "caption": "The three replacement schedules lead to mean savings of 1.7–7.7 Mt CO₂e and CHF 3.0–14.9 billion by 2105; the degradation-based baseline gives 6.4 Mt and CHF 9.1 billion. CHF 18.5 billion is an upper cost-variability estimate, not a baseline.",
+      "credit": "Bertola, Küpfer and Brühwiler (2026), Fig. 5",
+      "section": "Which existing bridges can be strengthened?",
+      "source_url": "/papers/swiss-bridge-network/"
+    },
+    {
+      "asset": "/assets/papers/swiss-bridge-network-fig6.png",
+      "width": 1310,
+      "height": 708,
+      "alt": "Two panels showing yearly and cumulative bridge management gap under alternative strategies.",
+      "caption": "The yearly and cumulative management gap contrasts available intervention capacity with the degradation-based replacement schedule, including delayed adoption and increased-budget scenarios.",
+      "credit": "Bertola, Küpfer and Brühwiler (2026), Fig. 6",
+      "section": "Which existing bridges can be strengthened?",
+      "source_url": "/papers/swiss-bridge-network/"
+    },
+    {
       "asset": "/assets/papers/bridge-design-impacts-fig9.webp",
       "width": 1238,
       "height": 589,

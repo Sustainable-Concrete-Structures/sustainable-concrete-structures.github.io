@@ -122,7 +122,7 @@ const pages = [
       }else{
         assert.match(await card.locator('.lab-image-credit').innerText(),/reuse permission not confirmed/);
       }
-      assert.equal(await card.locator('.lab-case-meta span').count(),(await card.getAttribute('data-case-id'))==='swiss-overpasses'?2:3);
+      assert.equal(await card.locator('.lab-case-meta span').count(),(await card.getAttribute('data-case-id'))==='regenerative-strengthening-of-bridge-network'?2:3);
       const expected=(await card.getAttribute('data-case-methods')).split(' ').filter(Boolean).sort();
       const actual=await card.locator('.lab-case-methods a').evaluateAll(links=>links.map(a=>new URL(a.href).searchParams.get('method')).sort());
       assert.deepEqual(actual,expected,'display every filterable method');
@@ -135,6 +135,15 @@ const pages = [
       else assert.match(body,/reproduction permission has not been confirmed|reuse permission not documented|independent reuse permission not documented/,'source-only image preserves the original attribution');
       assert.match(body,/Headline result/); assert.match(body,/Limitations/); assert.match(body,/Numa Bertola/);
       assert.match(body,/og:image/); assert.match(body,/application\/ld\+json/);
+      if((await card.getAttribute('data-case-id'))=== 'regenerative-strengthening-of-bridge-network'){
+        assert.equal(new URL(href,page.url()).pathname,'/case-studies/regenerative-strengthening-of-bridge-network/');
+        for(const name of ['swiss-bridge-network-fig2.webp','swiss-overpasses.webp','swiss-bridge-network-fig5.webp','swiss-bridge-network-fig6.png','swiss-bridge-network-fig8.webp']){
+          assert.ok(body.includes(name),'network case includes the complete published figure '+name);
+        }
+        assert.ok(body.includes('https://creativecommons.org/licenses/by-nc-nd/4.0/'),'network figures carry correct licence');
+        const prior=await page.request.get(new URL('/case-studies/swiss-overpasses/',page.url()).href);
+        assert.ok(prior.ok()&&(await prior.text()).includes('/case-studies/regenerative-strengthening-of-bridge-network/'),'old case URL redirects to canonical route');
+      }
     }
     await page.locator('#case-topic').selectOption('lab-activity');
     assert.equal(await cards.filter({visible:true}).count(),1);

@@ -22,7 +22,7 @@ cases:
     keywords: road inspection inventory risk ranking structural safety Switzerland bridge network
     related:
       - [girarde, "See how a single bridge was examined when the original drawings were unavailable."]
-      - [swiss-overpasses, "Compare how a project-level intervention study informs a bridge network."]
+      - [regenerative-strengthening-of-bridge-network, "Compare how a project-level intervention study informs a bridge network."]
   bukit-panjang:
     methods: [sensor-placement, model-updating]
     keywords: excavation soil retaining wall inclinometer Singapore geotechnical information gain EDMF
@@ -58,7 +58,7 @@ cases:
     keywords: DFOS distributed fiber optic strain crack detection strengthening Valais Switzerland truck LVDT carbon LCA
     related:
       - [cret-de-lanneau, "Compare what load tests and longer monitoring campaigns can reveal about a bridge."]
-      - [swiss-overpasses, "See how the carbon and cost consequences of strengthening were assessed across a network."]
+      - [regenerative-strengthening-of-bridge-network, "See how the carbon and cost consequences of strengthening were assessed across a network."]
   flore:
     methods: [laboratory-testing, life-cycle-assessment]
     keywords: concrete reuse saw cut concrete reused steel structural reuse circular economy LCA carbon proof load test
@@ -69,7 +69,7 @@ cases:
     methods: [life-cycle-assessment]
     keywords: Rigi Switzerland timber glulam composite UHPFRC road bridge deck carbon LCA life cycle cost LCC
     related:
-      - [swiss-overpasses, "Compare the life-cycle impacts of UHPFRC strengthening and replacement."]
+      - [regenerative-strengthening-of-bridge-network, "Compare the life-cycle impacts of UHPFRC strengthening and replacement."]
       - [aiguillon, "See how UHPFRC was used in a railway trough with restricted clearance."]
   galexis:
     methods: [structural-design]
@@ -112,7 +112,7 @@ cases:
     related:
       - [girarde, "Compare static and dynamic tests on a bridge whose structural details had to be inferred."]
       - [rockingham, "See how greedy and global searches compare when selecting gauges for a static test."]
-  swiss-overpasses:
+  regenerative-strengthening-of-bridge-network:
     methods: [life-cycle-assessment]
     keywords: motorway Switzerland bridge network UHPFRC intervention replacement LCA carbon life cycle cost LCC
     related:

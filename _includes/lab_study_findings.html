@@ -11,7 +11,7 @@
   {% assign method_figures = evidence.figures | where: 'placement', 'methodology' %}
   {% for fig in method_figures limit:1 %}{% include lab_evidence_figure.html fig=fig doi=paper.doi %}{% endfor %}
   {% if method_figures.size > 1 %}
-    <details><summary>More methodology figures ({{ method_figures.size | minus: 1 }})</summary>
+    <details{% if paper.slug == 'swiss-bridge-network' %} open{% endif %}><summary>More methodology figures ({{ method_figures.size | minus: 1 }})</summary>
       {% for fig in method_figures offset:1 %}{% include lab_evidence_figure.html fig=fig doi=paper.doi %}{% endfor %}
     </details>
   {% endif %}
@@ -24,4 +24,7 @@
   {% for fig in evidence.figures %}
     {% unless fig.placement == 'methodology' %}{% include lab_evidence_figure.html fig=fig doi=paper.doi %}{% endunless %}
   {% endfor %}
+  {% if paper.slug == 'swiss-bridge-network' %}
+  <p>Additional complete figures in the original open-access paper: <a href="https://orbilu.uni.lu/bitstream/10993/67881/1/s41467-026-69103-x.pdf#page=2">Fig. 1 (intervention illustration, with the original credit)</a> · <a href="https://orbilu.uni.lu/bitstream/10993/67881/1/s41467-026-69103-x.pdf#page=4">Fig. 3 (network characteristics)</a> · <a href="https://orbilu.uni.lu/bitstream/10993/67881/1/s41467-026-69103-x.pdf#page=8">Fig. 7 (sensitivity analysis)</a>.</p>
+  {% endif %}
 </section>
