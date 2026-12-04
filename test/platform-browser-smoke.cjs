@@ -69,17 +69,7 @@ const pages = [
   ['home','/'],['tools','/tools/',async page => {
     assert.equal(await page.locator('.lab-tool-actions .lab-tool-launch').count(),7);
     assert.equal(await page.locator('.lab-tool-actions a').count(),14);
-  }],['code-and-papers','/code-and-papers/',async page => {
-    assert.equal(await page.locator('.lab-code-card').count(),7,'resources listed for all tools');
-    assert.equal(await page.locator('.lab-code-primary').count(),7);
-    assert.equal(await page.locator('#navbar a[href="/code-and-papers/"]').count(),1,'visible main navigation entry');
-    for(const link of await page.locator('.lab-code-primary').all()){
-      const target = new URL(await link.getAttribute('href'),page.url());
-      assert.ok(localFile(target.href),'resource page exists: '+target.pathname);
-      assert.ok((await page.request.get(target.href)).ok(),'resource page loads: '+target.pathname);
-    }
-    const network = await page.request.get(new URL('/case-studies/regenerative-strengthening-of-bridge-network/',page.url()).href);
-    assert.ok((await network.text()).includes('aria-label="Bridge network study resources"'),'case has direct resource navigation');
+    assert.equal(await page.locator('#navbar a[href="/code-and-papers/"]').count(),0,'no separate main navigation entry');
   }],['research-themes','/research-themes/'],
   ['projects','/research/'],['case-studies','/case-studies/',async page => {
     const cards=page.locator('[data-case-id]');
