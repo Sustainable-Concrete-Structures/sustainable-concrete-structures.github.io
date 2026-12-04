@@ -174,7 +174,6 @@ member_groups:
           <div class="lab-member-initials" aria-hidden="true"{% if member.photo %} hidden{% endif %}>{{ names.first | slice: 0, 1 }}{{ last_name | slice: 0, 1 }}</div>
         </div>
         <p class="lab-portrait-role">{{ member.portrait_role | default: member.role | escape }}</p>
-        {% if member.photo %}<small class="lab-image-credit">{% if member.photo_source %}<a href="{{ member.photo_source | escape }}">Portrait source</a>{% else %}Portrait supplied by the research group{% endif %}</small>{% endif %}
       </div>
     {% endfor %}
   </div>
