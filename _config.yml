@@ -111,7 +111,7 @@ max_width: 930px
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
-og_image: /assets/research/three-research-themes.jpg # Site-wide preview; case pages can override this
+og_image: /assets/research/regenerative-engineering-framework.webp # Site-wide preview; case pages can override this
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -227,6 +227,87 @@ exclude:
   - docker-compose.yml
   - docker-compose-slim.yml
   - docs/
+  # Images whose standalone republication is not currently cleared; originals retained in source history.
+  - assets/cases/alpine-pass.webp
+  - assets/cases/bukit-panjang.webp
+  - assets/cases/girarde.webp
+  - assets/cases/rail-pad.webp
+  - assets/papers/air-bubble-entrainment-fig6.webp
+  - assets/papers/bio-cementation-fig2.webp
+  - assets/papers/bio-cementation-fig5.webp
+  - assets/papers/bio-cementation-fig7.webp
+  - assets/papers/bridge-load-testing-review-fig15.webp
+  - assets/papers/bridge-load-testing-review-fig19.webp
+  - assets/papers/bridge-load-testing-review-fig20.webp
+  - assets/papers/data-informed-examination-fig1.webp
+  - assets/papers/data-informed-examination-fig13.webp
+  - assets/papers/data-informed-examination-fig2.webp
+  - assets/papers/data-informed-examination-fig3.webp
+  - assets/papers/data-informed-examination-fig4.webp
+  - assets/papers/data-informed-examination-fig5.webp
+  - assets/papers/data-informed-examination-fig6.webp
+  - assets/papers/data-informed-examination-fig7.webp
+  - assets/papers/early-age-uhpfrc-fig1.webp
+  - assets/papers/early-age-uhpfrc-fig13.webp
+  - assets/papers/early-age-uhpfrc-fig3.webp
+  - assets/papers/excavation-back-analysis-fig1.webp
+  - assets/papers/excavation-back-analysis-fig3.webp
+  - assets/papers/excavation-back-analysis-fig8.webp
+  - assets/papers/ferpecle-dfos-fig1.webp
+  - assets/papers/ferpecle-dfos-fig13.webp
+  - assets/papers/ferpecle-dfos-fig5.webp
+  - assets/papers/ferpecle-static-system-fig13.webp
+  - assets/papers/ferpecle-static-system-fig3.webp
+  - assets/papers/ferpecle-static-system-fig6.webp
+  - assets/papers/multi-criteria-load-testing-fig1.webp
+  - assets/papers/multi-criteria-load-testing-fig4.webp
+  - assets/papers/multi-criteria-load-testing-fig9.webp
+  - assets/papers/plunging-water-jets-fig14.webp
+  - assets/papers/static-dynamic-testing-fig1.webp
+  - assets/papers/static-dynamic-testing-fig20.webp
+  - assets/papers/static-dynamic-testing-fig5.webp
+  - assets/papers/swiss-bridge-network-fig2.webp
+  - assets/papers/swiss-bridge-network-fig8.webp
+  - assets/papers/swiss-uhpfrc-review-fig15.webp
+  - assets/papers/swiss-uhpfrc-review-fig3.webp
+  - assets/papers/validate-sensor-placement-fig1.webp
+  - assets/papers/validate-sensor-placement-fig2.webp
+  - assets/papers/validate-sensor-placement-fig6.webp
+  - assets/papers/visual-inspection-risk-fig1.webp
+  - assets/papers/visual-inspection-risk-fig4.webp
+  - assets/papers/visual-inspection-risk-fig8.webp
+  - assets/papers/wheel-flat-identification-fig11.webp
+  - assets/papers/wheel-flat-identification-fig17.webp
+  - assets/papers/wheel-flat-identification-fig5.webp
+  - assets/papers/wheel-flat-identification-fig6.webp
+  - assets/projects/matters/bridge-deck-overlay.webp
+  - assets/projects/matters/reclaimed-sleepers.webp
+  - assets/projects/thumbnails/matters.webp
+  - assets/projects/thumbnails/nexus.webp
+  - assets/cases/details/aiguillon-casting.jpg
+  - assets/cases/details/aiguillon-drawings.jpg
+  - assets/cases/details/chaumeny-elevation.jpg
+  - assets/cases/details/chaumeny-lift.jpg
+  - assets/cases/details/chaumeny-pier.jpg
+  - assets/cases/details/exeter-mcda-tradeoff.jpg
+  - assets/cases/details/exeter-sensors.jpg
+  - assets/cases/details/exeter-trucks.jpg
+  - assets/cases/details/ferpecle-trucks.jpg
+  - assets/cases/details/fruttli-alternatives.jpg
+  - assets/cases/details/fruttli-casting.jpg
+  - assets/cases/details/fruttli-lcc.jpg
+  - assets/cases/details/girarde-fem.jpg
+  - assets/cases/details/girarde-trucks.jpg
+  - assets/cases/details/rail-layout.jpg
+  - assets/cases/details/rail-model.jpg
+  - assets/cases/details/rockingham-sensors.jpg
+  - assets/cases/details/singapore-bridge-views.jpg
+  - assets/cases/details/singapore-dynamic-layout.jpg
+  - assets/cases/details/singapore-fem.jpg
+  - assets/cases/details/singapore-information-comparison.jpg
+  - assets/cases/details/singapore-solid-mesh.jpg
+  - assets/cases/details/singapore-static-dynamic-comparison.jpg
+  - assets/cases/details/bukit-fem.jpg
   - code/
   - Gemfile
   - Gemfile.lock

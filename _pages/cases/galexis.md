@@ -5,7 +5,6 @@ description: "Ecublens, Vaud, Switzerland · 2021 (construction) · Existing rei
 permalink: /case-studies/galexis/
 case_result_year: 2021
 case_result_kind: "project"
-case_existing_photo: true
 case_order: 6
 case_summary: "Strengthening an existing flat slab for an increase in imposed load from 5 to 9 kN/m²."
 case_groups: ["UHPFRC strengthening"]
@@ -21,7 +20,7 @@ case_source: "https://www.groupe-grisoni.ch/chantiers/galexis-ag-modernise-son-s
 
 {% include case_context.html %}
 
-{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license previously_displayed=page.case_existing_photo %}
+{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
 ## Assessment
 

@@ -4,7 +4,7 @@
 <li id="{{ project.slug | escape }}"{% if include.status %} data-status="{{ include.status }}" data-order="{{ include.order }}" data-start="{{ include.start }}" data-end="{{ include.end }}"{% endif %}>
   <a class="lab-project-link" href="{{ '/projects/' | relative_url }}{{ project.slug }}/" aria-labelledby="{{ project.slug | escape }}-title"{% if project.period.start %} aria-describedby="{{ project.slug | escape }}-period"{% endif %}>
     <div class="lab-project-heading">
-      {% if thumbnail %}<img src="{{ '/assets/projects/thumbnails/' | relative_url }}{{ project.slug }}.webp" width="360" height="240" loading="lazy" decoding="async" alt="{{ thumbnail.alt | escape }}">{% endif %}
+      {% if thumbnail and thumbnail.link_only != true %}<img src="{{ '/assets/projects/thumbnails/' | relative_url }}{{ project.slug }}.webp" width="360" height="240" loading="lazy" decoding="async" alt="{{ thumbnail.alt | escape }}">{% endif %}
       {% if include.status %}
         <h4 id="{{ project.slug | escape }}-title">{{ card_title }} <span aria-hidden="true">→</span></h4>
       {% else %}
@@ -26,6 +26,7 @@
     {% endif %}
     <p>{{ project.description | escape }}</p>
   </a>
+  {% if thumbnail %}<p class="lab-image-credit"><small>Image source: <a href="{{ thumbnail.source | escape }}">{{ thumbnail.credit | escape }}</a>{% if thumbnail.license_url %} · <a href="{{ thumbnail.license_url | escape }}">{{ thumbnail.license | escape }}</a>{% elsif thumbnail.link_only %} · {{ thumbnail.license | default: 'Reproduction permission not confirmed' | escape }}{% else %} · supplied project material{% endif %}</small></p>{% endif %}
   {% if project.funding %}
   <p class="lab-project-funding">{{ project.funding.funder | escape }}<br><strong>{{ project.funding.amount | escape }}</strong> {{ project.funding.scope | escape }}</p>
   {% elsif project.research_type == 'unfunded' %}

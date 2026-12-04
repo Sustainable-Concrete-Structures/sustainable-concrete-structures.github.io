@@ -4,7 +4,6 @@ title: "Early-age UHPFRC beam"
 description: "EPFL, Lausanne, Switzerland · 2025 (study) · Instrumented UHPFRC laboratory T-beam"
 permalink: /case-studies/uhpfrc-curing/
 case_result_year: 2025
-case_existing_photo: true
 case_order: 14
 case_summary: "Following the hardening of a 4.2 m UHPFRC T-beam with embedded sensors."
 case_groups: ["Monitoring","UHPFRC","Lab activity"]
@@ -20,7 +19,7 @@ case_finding_figures: [["early-age-uhpfrc","/assets/papers/early-age-uhpfrc-fig1
 
 {% include case_context.html %}
 
-{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license previously_displayed=page.case_existing_photo %}
+{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
 ## Assessment
 

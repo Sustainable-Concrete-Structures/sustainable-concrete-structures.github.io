@@ -4,7 +4,6 @@ title: "Girarde Bridge"
 description: "Near Lausanne, Switzerland · 2020 (campaign); 2024 (online paper) · Existing concrete slab bridge"
 permalink: /case-studies/girarde/
 case_result_year: 2024
-case_existing_photo: true
 case_order: 9
 case_summary: "Examining a 1963 concrete slab bridge whose structural drawings were missing."
 case_groups: ["Monitoring"]
@@ -22,7 +21,7 @@ case_origin_detail: "The case study originated in earlier EPFL work by Numa Bert
 
 {% include case_context.html %}
 
-{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license previously_displayed=page.case_existing_photo %}
+{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
 ## Assessment
 

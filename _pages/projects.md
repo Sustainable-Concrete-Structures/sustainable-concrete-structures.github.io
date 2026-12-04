@@ -88,7 +88,7 @@ description: Research projects in concrete assessment, strengthening and reuse.
 
 <details class="lab-project-credits">
   <summary>Image credits</summary>
-  <p>The thumbnails are cropped from the following photographs and figures.</p>
+  <p>Displayed thumbnails are details of the credited photographs and figures; source-only items are listed for reference.</p>
   <ul>
     {% for project in projects %}
       {% assign thumbnail = site.data.project_thumbnails[project.slug] %}
@@ -96,7 +96,7 @@ description: Research projects in concrete assessment, strengthening and reuse.
         {% assign source = thumbnail.source %}
         {% assign first_char = source | slice: 0 %}
         {% if first_char == '/' %}{% assign source = source | relative_url %}{% endif %}
-        <li><strong>{{ project.name | escape }}</strong> · <a href="{{ source | escape }}">{{ thumbnail.credit | escape }}</a>{% if thumbnail.cc_by %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% endif %}</li>
+        <li><strong>{{ project.name | escape }}</strong> · <a href="{{ source | escape }}">{{ thumbnail.credit | escape }}</a>{% if thumbnail.license_url %} · <a href="{{ thumbnail.license_url | escape }}">{{ thumbnail.license | escape }}</a>{% elsif thumbnail.link_only %} · {{ thumbnail.license | default: 'Reproduction permission not confirmed' | escape }}{% endif %}</li>
       {% endif %}
     {% endfor %}
   </ul>

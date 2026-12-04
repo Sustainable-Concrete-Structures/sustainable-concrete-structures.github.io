@@ -5,7 +5,7 @@ nav_title: Cases
 permalink: /case-studies/
 nav: true
 nav_order: 4
-og_image: /assets/research/three-research-themes.jpg
+og_image: /assets/research/regenerative-engineering-framework.webp
 description: Results, assumptions and methods from current laboratory research, earlier collaborations and engineering applications.
 groups: ["Monitoring","UHPFRC","UHPFRC strengthening","UHPFRC new design","Reuse","Lab activity"]
 ---
@@ -35,6 +35,7 @@ groups: ["Monitoring","UHPFRC","UHPFRC strengthening","UHPFRC new design","Reuse
   .lab-case-group { margin: 1.75rem 0 2rem; scroll-margin-top: 2rem; }
   .lab-case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
   .lab-case-card { display: flex; flex-direction: column; min-width: 0; padding: 1rem; border: 1px solid var(--global-divider-color, #84939788); border-radius: .45rem; }
+  .lab-image-credit { display:block; font-size:.75rem; line-height:1.35; margin:.15rem 0 .5rem; overflow-wrap:anywhere; }
   .lab-case-card img, .lab-case-placeholder { display: block; width:100%; height: 10rem; object-fit: contain; background: #f7f7f7; margin-bottom: .75rem; border-radius: .25rem; }
   .lab-case-placeholder { display: grid; place-items: center; min-width: 0; padding: .9rem; background: #176b6311; color: var(--global-text-color); text-align: center; }
   .lab-case-placeholder span { font-weight: 650; max-width: 18ch; }
@@ -113,6 +114,7 @@ groups: ["Monitoring","UHPFRC","UHPFRC strengthening","UHPFRC new design","Reuse
               {% else %}<div class="lab-case-placeholder"><span>{{ details.type | escape }}</span></div>{% endif %}
               {% if section == 'featured' or section == 'lab-activity' %}<h3>{{ item.title | escape }}</h3>{% else %}<h4>{{ item.title | escape }}</h4>{% endif %}
             </a>
+            <small class="lab-image-credit">Image source: {% if item.case_source %}<a href="{{ item.case_source | escape }}">{{ item.case_credit | escape }}</a>{% else %}{{ item.case_credit | escape }}{% endif %}{% if details.image_policy != "display" %} · linked; reuse permission not confirmed{% elsif item.case_license == "CC BY 4.0" %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% elsif item.case_license == "CC BY-NC-ND 4.0" %} · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> (full figure){% elsif slug == "uhpfrc-curing" %} · <a href="https://www.elsevier.com/about/policies-and-standards/copyright">Author reuse rights</a>{% else %} · supplied project photograph{% endif %}</small>
             <small class="lab-case-meta"><span>{% if item.case_result_kind == "project" %}Project results{% else %}Study results{% endif %}: {{ item.case_result_year }}</span><span>{{ details.place | escape }}</span>{% if details.type %}<span>{{ details.type | escape }}</span>{% endif %}</small>
             <p class="lab-case-result">{{ details.headline | escape }}</p>
             <small>{{ details.provenance | escape }}</small>
@@ -136,7 +138,7 @@ groups: ["Monitoring","UHPFRC","UHPFRC strengthening","UHPFRC new design","Reuse
             <p>{{ activity.summary | escape }}</p>
             <ul class="lab-case-areas" aria-label="Research areas">{% for topic in activity.topics %}<li><a href="{{ '/case-studies/' | relative_url }}?topic={{ topic | slugify }}">{{ topic | escape }}</a></li>{% endfor %}</ul>
             <ul class="lab-case-methods" aria-label="Methods">{% for method_id in activity.methods %}{% assign method = site.data.case_catalogue.methods | where_exp: 'entry', 'entry[0] == method_id' | first %}<li><a href="{{ '/case-studies/' | relative_url }}?method={{ method_id | url_encode }}">{{ method[1] | escape }}</a></li>{% endfor %}</ul>
-            <footer>{{ activity.credit | escape }} · <a href="{{ activity.doi | escape }}">Source publication</a></footer>
+            <footer>Image source: {{ activity.credit | escape }}{% if activity.id == "aiguillon-joint-test" %} · <a href="https://creativecommons.org/licenses/by/4.0/">Licence</a>{% endif %} · <a href="{{ activity.doi | escape }}">Source publication</a></footer>
           </article>
         {% endfor %}
       {% endif %}

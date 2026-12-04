@@ -22,7 +22,12 @@
   "10.1016/j.conbuildmat.2025.140319": {
     "link_only": true,
     "year": 2025,
-    "authors": "N Bertola, T Schumacher, E Niederleithinger, E Brühwiler"
+    "authors": "N Bertola, T Schumacher, E Niederleithinger, E Brühwiler",
+    "author_reuse_assets": [
+      "/assets/cases/uhpfrc-curing.webp"
+    ],
+    "author_reuse_url": "https://www.elsevier.com/about/policies-and-standards/copyright",
+    "author_reuse_note": "Author reuse of the original experimental photograph (Fig. 1B), credited to the publication; not a Creative Commons licence."
   },
   "10.1007/s44150-025-00138-2": {
     "license": "CC BY 4.0",
@@ -163,5 +168,21 @@
     "link_only": true,
     "authors": "Bertola",
     "year": 2020
+  },
+  "10.1016/j.cscm.2026.e06100": {
+    "license": "CC BY-NC-ND 4.0",
+    "year": 2026,
+    "authors": "AZ Nobari, M Jabbarzadeh, N Bertola, A Sengupta, AA Lavasan",
+    "intact_assets": []
+  },
+  "10.1016/j.ijmultiphaseflow.2017.12.015": {
+    "link_only": true,
+    "year": 2018,
+    "authors": "N Bertola, H Wang, H Chanson"
+  },
+  "10.1115/1.4039715": {
+    "link_only": true,
+    "year": 2018,
+    "authors": "N Bertola, H Wang, H Chanson"
   }
 }

@@ -4,7 +4,6 @@ title: "Swiss Alpine pass road"
 description: "Swiss Alps, Switzerland (road anonymised) · 2020 (reinspection); 2021 (online paper) · Portfolio of 60 road bridges"
 permalink: /case-studies/alpine-pass/
 case_result_year: 2021
-case_existing_photo: true
 case_order: 13
 case_summary: "Reassessing inspection records for 60 bridges along a 40 km road."
 case_groups: ["Monitoring"]
@@ -22,7 +21,7 @@ case_origin_detail: "Earlier published research by Numa Bertola and Eugen Brühw
 
 {% include case_context.html %}
 
-{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license previously_displayed=page.case_existing_photo %}
+{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
 ## Assessment
 

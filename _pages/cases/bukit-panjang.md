@@ -4,12 +4,11 @@ title: "Bukit Panjang Hawker Centre excavation"
 description: "Bukit Panjang, Singapore · 2021–2023 (studies) · 10 m excavation retaining walls"
 permalink: /case-studies/bukit-panjang/
 case_result_year: 2023
-og_image: "/assets/cases/details/bukit-fem.jpg"
+og_image: /assets/research/regenerative-engineering-framework.webp
 case_order: 11
 case_summary: "Selecting wall-deflection readings across four excavation stages."
 case_groups: ["Monitoring"]
 case_papers: ["measurement-point-selection","excavation-back-analysis"]
-case_existing_photo: true
 case_image: "/assets/cases/bukit-panjang.webp"
 case_alt: "The Bukit Panjang excavation, where inclinometers recorded the movement of the retaining wall."
 case_credit: "Fig. 6 in Bertola et al. (2023) · Photograph courtesy of Lian Soon Construction Pte Ltd"
@@ -23,7 +22,7 @@ case_origin_detail: "Earlier published geotechnical-monitoring research conducte
 
 {% include case_context.html %}
 
-{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license previously_displayed=page.case_existing_photo %}
+{% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
 ## Assessment
 
@@ -42,7 +41,7 @@ This was stage-by-stage geotechnical monitoring during construction. Readings we
 Two- and three-dimensional PLAXIS models simulated the excavation sequence, groundwater flow and consolidation. The soils were represented by the Hardening Soil model with small-strain stiffness, and the rock by Hoek–Brown. The 2D model generated candidate deflection profiles, while the 3D model accounted for corner effects. Error-domain model falsification retained soil parameter combinations that matched the selected readings within stated uncertainties.
 
 <div class="case-method-figures" markdown="0">
-{% include case_figure.html image="/assets/cases/details/bukit-fem.jpg" alt="The two plane-strain finite-element sections and the three-dimensional excavation model, annotated with the wall inclinometer locations." source="https://link.springer.com/article/10.1007/s13349-023-00711-7/figures/7" credit="Fig. 7 in Bertola et al. (2023)" license="CC BY 4.0" %}
+{% include case_figure.html image="/assets/cases/details/bukit-fem.jpg" alt="The two plane-strain finite-element sections and the three-dimensional excavation model, annotated with the wall inclinometer locations." source="https://link.springer.com/article/10.1007/s13349-023-00711-7/figures/7" credit="Fig. 7 in Bertola et al. (2023), adapted in the article from Wang et al., reference 60" license="CC BY 4.0" %}
 </div>
 
 ## Key findings

@@ -1,0 +1,39 @@
+{
+  "blocked_assets": {
+    "/assets/cases/bukit-panjang.webp": "Photograph courtesy of Lian Soon Construction Pte Ltd; independent reuse permission not documented.",
+    "https://www.groupe-grisoni.ch/wp-content/uploads/2021/04/bfup_1-768x1024.jpg": "Groupe Grisoni project photograph; reuse permission not documented.",
+    "/assets/papers/bio-cementation-fig5.webp": "Based in the paper on the framework of Lee and Park (2018). Separate figure reuse permission not established.",
+    "/assets/papers/bio-cementation-fig7.webp": "The review attributes this diagram to Meng et al., reference 108. Separate figure reuse permission not established.",
+    "/assets/projects/matters/bridge-deck-overlay.webp": "© Eugen Brühwiler; supplied in MATTERS project material; separate reuse consent not documented.",
+    "/assets/projects/matters/reclaimed-sleepers.webp": "© Wit Derkowski; supplied in MATTERS project material; separate reuse consent not documented.",
+    "/assets/projects/thumbnails/matters.webp": "© Eugen Brühwiler; separate reuse consent not documented.",
+    "/assets/projects/thumbnails/nexus.webp": "Figure 5 in Zendehdel Nobari et al. (2026), after Lee and Park; the article is CC BY-NC-ND 4.0, not CC BY.",
+    "/assets/papers/bridge-load-testing-review-fig20.webp": "Reproduced in the paper from Lantsoght et al. (2024). Separate figure reuse permission not established.",
+    "/assets/papers/early-age-uhpfrc-fig3.webp": "Adapted in the paper from Bertola et al., reference 31. Separate figure reuse permission not established.",
+    "/assets/papers/swiss-uhpfrc-review-fig3.webp": "Adapted in the paper from Denarié and Brühwiler (2006). Separate figure reuse permission not established.",
+    "/assets/papers/swiss-uhpfrc-review-fig15.webp": "Photographs by E. Kälin. Separate figure reuse permission not established.",
+    "/assets/cases/details/bukit-fem.jpg": "Adapted from ref. 60 in the source article; separate figure reuse rights not established."
+  },
+  "original_visualizations": {
+    "/assets/papers/air-bubble-entrainment-imaging-method.webp": {
+      "credit": "Diagram prepared for this page from the experimental description.",
+      "kind": "original_visualization"
+    },
+    "/assets/papers/air-bubble-entrainment-onset-data.webp": {
+      "credit": "Chart prepared for this page from values reported in the article.",
+      "kind": "original_visualization"
+    },
+    "/assets/papers/plunging-water-jets-probe-method.webp": {
+      "credit": "Diagram prepared for this page from the experimental description.",
+      "kind": "original_visualization"
+    },
+    "/assets/papers/plunging-water-jets-air-flux.webp": {
+      "credit": "Chart prepared for this page from values reported in the article.",
+      "kind": "original_visualization"
+    },
+    "/assets/papers/sensing-asset-management-collection-synthesis.webp": {
+      "credit": "Summary prepared for this page from the editorial.",
+      "kind": "original_visualization"
+    }
+  }
+}
