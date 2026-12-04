@@ -1,0 +1,172 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Code &amp; Papers | Sustainable Concrete Structures </title> <meta name="author" content="Numa Bertola"> <meta name="description" content="Source code, published papers, validation and research resources behind the laboratory's applets."> <meta name="keywords" content="concrete structures, bridge monitoring, UHPFRC, structural reuse"> <meta property="og:site_name" content="Sustainable Concrete Structures"> <meta property="og:type" content="website"> <meta property="og:title" content="Sustainable Concrete Structures | Code &amp; Papers"> <meta property="og:url" content="https://sustainable-concrete-structures.github.io/code-and-papers/"> <meta property="og:description" content="Source code, published papers, validation and research resources behind the laboratory's applets."> <meta property="og:image" content="https://sustainable-concrete-structures.github.io/assets/research/regenerative-engineering-framework.webp"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Code &amp; Papers"> <meta name="twitter:description" content="Source code, published papers, validation and research resources behind the laboratory's applets."> <meta name="twitter:image" content="https://sustainable-concrete-structures.github.io/assets/research/regenerative-engineering-framework.webp"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Numa Bertola"
+        },
+        "url": "https://sustainable-concrete-structures.github.io/code-and-papers/",
+        "@type": "WebSite",
+        "description": "Source code, published papers, validation and research resources behind the laboratory's applets.",
+        "headline": "Code & Papers",
+        
+        "sameAs": ["https://github.com/NumaBertola","https://orcid.org/0000-0002-4151-3123","https://scholar.google.com/citations?user=tbWJkVsAAAAJ","https://www.uni.lu/fstm-en/people/numa-joy-bertola/"],
+        
+        "name": "Numa Bertola",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%8F%97%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://sustainable-concrete-structures.github.io/code-and-papers/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class=" sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm sticky-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Sustainable Concrete Structures </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item "> <a class="nav-link" href="/research-themes/">Themes </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">Projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/tools/">Tools </a> </li> <li class="nav-item active"> <a class="nav-link" href="/code-and-papers/">Code &amp; Papers <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/case-studies/">Cases </a> </li> <li class="nav-item "> <a class="nav-link" href="/people/">People </a> </li> <li class="nav-item "> <a class="nav-link" href="/reach-out/">Contact </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Code &amp; Papers</h1> <p class="post-description">Source code, published papers, validation and research resources behind the laboratory's applets.</p> </header> <article> <link rel="stylesheet" href="/assets/tools/applet-tabs.css?v=1"> <nav class="applet-tabs" aria-label="Research tools and resources"><a href="/tools/">Interactive apps</a><a href="/code-and-papers/" aria-current="page">Code &amp; Papers</a></nav> <p>Access the implementation, original research papers and available supplementary material for each interactive applet.</p> <p><a href="https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io" rel="external nofollow noopener" target="_blank">Lab GitHub repository</a> · <a href="/publications/">All publications</a></p> <style>
+.lab-code-group { margin:2rem 0; }
+.lab-code-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem; }
+.lab-code-card { min-width:0;display:flex;flex-direction:column;padding:1rem;border:1px solid var(--global-divider-color,#9eaaaa);border-radius:.5rem; }
+.lab-code-card h3 { font-size:1.15rem;line-height:1.35;margin:0 0 .6rem; }
+.lab-code-card p { font-size:.92rem;margin:0 0 .85rem; }
+.lab-code-actions { display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:auto; }
+.lab-code-actions a { display:inline-block;padding:.5rem .65rem;font-weight:600;border:1px solid var(--global-theme-color,#11675c);border-radius:.35rem;text-decoration:none; }
+.lab-code-actions .lab-code-primary { background:var(--global-theme-color,#11675c);color:var(--global-bg-color,#fff); }
+.lab-code-actions a:hover { text-decoration:underline; }
+.lab-code-actions a:focus-visible { outline:2px solid var(--global-theme-color,#11675c);outline-offset:3px; }
+</style> <section class="lab-code-group" id="monitoring" aria-labelledby="code-heading-monitoring"> <h2 id="code-heading-monitoring">Data-informed examination of existing structures</h2> <div class="lab-code-grid"> <article class="lab-code-card"> <h3>Sensor placement and information gain</h3> <p>Download editable Excel input templates or load your own Excel or CSV prediction and uncertainty files. Explore individual sensor entropy bars, cumulative joint entropy and sensor rankings in a polar bar chart across multiple load tests. Export the results and computational time.</p> <div class="lab-code-actions"> <a class="lab-code-primary" href="/assets/tools/sensor-placement/code-and-papers.html" aria-label="Code &amp; Papers: Sensor placement and information gain">Code &amp; Papers</a> <a href="/assets/tools/sensor-placement/" aria-label="Open app: Sensor placement and information gain">Open app</a> </div> </article> <article class="lab-code-card"> <h3>Error-domain model falsification (EDMF)</h3> <p>Identify model instances compatible with field measurements, uncertainty thresholds and multiple load tests. Explore bridge case studies and parameter identification. The predicted-information versus observed-falsification figures are available in the sensor-placement applet.</p> <div class="lab-code-actions"> <a class="lab-code-primary" href="/assets/tools/edmf/code-and-papers.html" aria-label="Code &amp; Papers: Error-domain model falsification (EDMF)">Code &amp; Papers</a> <a href="/assets/tools/edmf/" aria-label="Open app: Error-domain model falsification (EDMF)">Open app</a> </div> </article> <article class="lab-code-card"> <h3>Compare the value of monitoring plans</h3> <p>Compare retaining or strengthening a bridge with and without monitoring. Use two layouts from the sensor-placement applet or enter test assumptions directly. The cost plot shows each plan’s break-even price.</p> <div class="lab-code-actions"> <a class="lab-code-primary" href="/assets/tools/monitoring-value-of-information-code-and-papers.html" aria-label="Code &amp; Papers: Compare the value of monitoring plans">Code &amp; Papers</a> <a href="/assets/tools/monitoring-value-of-information.html" aria-label="Open app: Compare the value of monitoring plans">Open app</a> </div> </article> </div> </section> <section class="lab-code-group" id="bridge-strengthening" aria-labelledby="code-heading-bridge-strengthening"> <h2 id="code-heading-bridge-strengthening">Regenerative strengthening of concrete bridges with UHPFRC</h2> <div class="lab-code-grid"> <article class="lab-code-card"> <h3>Assess UHPFRC intervention across a bridge network</h3> <p>Compare strengthening and replacement over time. Explore the Swiss network scenarios or enter a replacement schedule to estimate carbon and cost savings.</p> <div class="lab-code-actions"> <a class="lab-code-primary" href="/assets/tools/uhpfrc-assessment-code-and-papers.html" aria-label="Code &amp; Papers: Assess UHPFRC intervention across a bridge network">Code &amp; Papers</a> <a href="/tools/uhpfrc-assessment/" aria-label="Open app: Assess UHPFRC intervention across a bridge network">Open app</a> </div> </article> <article class="lab-code-card"> <h3>Calculate the environmental impact of a UHPFRC mix</h3> <p>Edit material quantities and impact factors, or add constituents, to compare the global warming potential per cubic metre with a fixed reference mix.</p> <div class="lab-code-actions"> <a class="lab-code-primary" href="/assets/tools/uhpfrc-mix/code-and-papers.html" aria-label="Code &amp; Papers: Calculate the environmental impact of a UHPFRC mix">Code &amp; Papers</a> <a href="/assets/tools/uhpfrc-mix/" aria-label="Open app: Calculate the environmental impact of a UHPFRC mix">Open app</a> </div> </article> </div> </section> <section class="lab-code-group" id="floor-reuse" aria-labelledby="code-heading-floor-reuse"> <h2 id="code-heading-floor-reuse">Concrete reuse</h2> <div class="lab-code-grid"> <article class="lab-code-card"> <h3>Explore reclaimed-slab floor designs at EPFL</h3> <p>Use the original FLO:RE calculator to explore floor configurations made with reclaimed concrete elements and compare their embodied carbon.</p> <div class="lab-code-actions"> <a class="lab-code-primary" href="/assets/tools/flore-code-and-papers.html" aria-label="Code &amp; Papers: Explore reclaimed-slab floor designs at EPFL">Code &amp; Papers</a> <a href="https://flore.epfl.ch/" aria-label="Open app: Explore reclaimed-slab floor designs at EPFL" rel="external nofollow noopener" target="_blank">Open app <span aria-hidden="true">↗</span></a> </div> </article> <article class="lab-code-card"> <h3>Calculate floor carbon from project quantities</h3> <p>Compare a floor made with reclaimed components against a reference design. Enter component quantities, emission factors and haul distances to see the estimated emissions per square metre.</p> <div class="lab-code-actions"> <a class="lab-code-primary" href="/assets/tools/reuse-floor-carbon-code-and-papers.html" aria-label="Code &amp; Papers: Calculate floor carbon from project quantities">Code &amp; Papers</a> <a href="/assets/tools/reuse-floor-carbon.html" aria-label="Open app: Calculate floor carbon from project quantities">Open app</a> </div> </article> </div> </section> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Numa Bertola. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-sustainable-concrete-structures-laboratory",
+    title: "Sustainable Concrete Structures Laboratory",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research-themes",
+          title: "Research Themes",
+          description: "Regenerative infrastructure engineering for existing concrete structures.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research-themes/";
+          },
+        },{id: "nav-projects",
+          title: "Projects",
+          description: "Research projects in concrete assessment, strengthening and reuse.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-tools-amp-data",
+          title: "Tools &amp; Data",
+          description: "Plan bridge measurements, compare strengthening scenarios and estimate the embodied carbon of UHPFRC mixes and reclaimed floors.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/tools/";
+          },
+        },{id: "nav-code-amp-papers",
+          title: "Code &amp; Papers",
+          description: "Source code, published papers, validation and research resources behind the laboratory&#39;s applets.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/code-and-papers/";
+          },
+        },{id: "nav-publications",
+          title: "Publications",
+          description: "Journal articles by Numa Bertola, including work from earlier appointments.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-case-studies",
+          title: "Case Studies",
+          description: "Results, assumptions and methods from current laboratory research, earlier collaborations and engineering applications.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/case-studies/";
+          },
+        },{id: "nav-people",
+          title: "People",
+          description: "Sustainable Concrete Structures Laboratory, University of Luxembourg.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/people/";
+          },
+        },{id: "nav-reach-out",
+          title: "Reach Out",
+          description: "Contact the Sustainable Concrete Structures Laboratory about research collaborations and enquiries.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/reach-out/";
+          },
+        },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6E%75%6D%61.%62%65%72%74%6F%6C%61@%75%6E%69.%6C%75", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/NumaBertola", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0000-0002-4151-3123", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=tbWJkVsAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-work',
+        title: 'Work',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.uni.lu/fstm-en/people/numa-joy-bertola/", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
