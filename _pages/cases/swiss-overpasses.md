@@ -17,6 +17,9 @@ case_license: "CC BY-NC-ND 4.0"
 
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
+<link rel="stylesheet" href="{{ '/assets/tools/applet-tabs.css' | relative_url }}?v=1">
+<nav class="applet-tabs" aria-label="Bridge network study resources"><a href="{{ page.permalink | relative_url }}" aria-current="page">Case study</a><a href="{{ '/tools/uhpfrc-assessment/' | relative_url }}">Interactive app</a><a href="{{ '/assets/tools/uhpfrc-assessment-code-and-papers.html' | relative_url }}">Code &amp; Papers</a></nav>
+
 {% include case_context.html %}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}

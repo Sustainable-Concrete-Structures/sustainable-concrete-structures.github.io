@@ -42,7 +42,8 @@ html[data-theme="dark"] {
 
 /* Keep the short navigation labels on one line at normal laptop widths. */
 @media (min-width: 1024px) {
-  #navbar .container { max-width: 1120px; flex-wrap: nowrap; }
+  #navbar .container { max-width: 1220px; flex-wrap: nowrap; }
   #navbar .navbar-brand, #navbar .navbar-menu-list .nav-link { white-space: nowrap; }
   #navbar .navbar-brand { flex: none; }
+  #navbar .navbar-menu-list .nav-link { padding-inline: .5rem; }
 }
