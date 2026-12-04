@@ -4,6 +4,7 @@
  */
 const assert = require('node:assert/strict');
 const caseDetails = require('../_data/case_details.json');
+const openAccessPDFs = require('../_data/open_access_pdfs.json');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
@@ -184,6 +185,21 @@ const pages = [
   ['case-singapore','/case-studies/singapore/'],['case-ferpecle','/case-studies/ferpecle/'],
   ['network-wrapper','/tools/uhpfrc-assessment/'],
   ['paper-overview','/papers/static-dynamic-testing/'],
+  ['open-access-papers','/papers/swiss-bridge-network/',async page => {
+    const frame=page.locator('#paper-pdf iframe');
+    assert.equal(await frame.count(),1,'PDF viewer is embedded for the network study');
+    for(const [slug,pdf] of Object.entries(openAccessPDFs)){
+      const response=await page.request.get(new URL('/papers/'+slug+'/',page.url()).href);
+      assert.ok(response.ok());const html=await response.text();
+      assert.ok(html.includes('id="paper-pdf"'),'licensed paper has PDF viewer: '+slug);
+      assert.ok(html.includes(pdf.license_url),'license credited: '+slug);
+      const local='/assets/papers/open-access/'+slug+'.pdf';
+      if(html.includes('src="'+local+'"')){
+        const f=await page.request.get(new URL(local,page.url()).href);
+        assert.ok(f.ok());assert.ok((await f.body()).subarray(0,1024).includes(Buffer.from('%PDF-')),'valid PDF: '+slug);
+      }else assert.ok(pdf.sources.some(url=>html.includes(url.replace(/&/g,'&amp;'))),'public fallback supplied: '+slug);
+    }
+  }],
   ['paper-findings','/papers/static-dynamic-testing/applet/'],
   ['paper-resources','/papers/static-dynamic-testing/code-and-papers/'],
   ['paper-interactive','/papers/flore-prototype/applet/',paperCarbon],
