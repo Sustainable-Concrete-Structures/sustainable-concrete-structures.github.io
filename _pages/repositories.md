@@ -100,9 +100,6 @@ tool_groups:
 .lab-tools-grid :is(a,summary):focus-visible, .lab-tools-topics a:focus-visible { outline:2px solid var(--global-theme-color,#11675c); outline-offset:3px; }
 </style>
 
-<link rel="stylesheet" href="{{ '/assets/tools/applet-tabs.css' | relative_url }}?v=1">
-<nav class="applet-tabs" aria-label="Research tools and resources"><a href="{{ '/tools/' | relative_url }}" aria-current="page">Interactive apps</a><a href="{{ '/code-and-papers/' | relative_url }}">Code &amp; Papers</a></nav>
-
 <nav class="lab-tools-topics" aria-label="Tool categories">
 {% for group in page.tool_groups %}<a href="#{{ group.id }}">{{ group.title | escape }}</a>{% endfor %}
 </nav>
