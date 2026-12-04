@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "Swiss motorway overpasses"
+title: "Regenerative strengthening of bridge network"
 description: "Swiss national motorway network · 2020 and 2024 (works); 2026 (study) · Prestressed concrete motorway overpasses"
 permalink: /case-studies/swiss-overpasses/
 case_result_year: 2026
@@ -24,7 +24,7 @@ case_finding_figures: [["swiss-bridge-network","/assets/papers/swiss-bridge-netw
 
 ## Assessment
 
-The study compared quantities from two built motorway overpasses of similar dimensions and function. One underwent a UHPFRC intervention in 2020. A separate bridge was replaced in 2024. The pair illustrates the difference at project scale; the network analysis also used the LCA of 17 realized UHPFRC interventions (mean 165, range 120–226 kg CO₂e/m²) and independent new-bridge GWP benchmarks, rather than simply multiplying the two-bridge comparison by 3,903.
+The study compared quantities from two built motorway overpasses of similar dimensions and function. One underwent a UHPFRC intervention in 2020. A separate bridge was replaced in 2024. The pair illustrates the difference at project scale; the network analysis also used the LCA of 17 realized UHPFRC interventions (mean 165, range 120–226 kg CO₂e/m²) and independent new-bridge GWP benchmarks, including a best-practice value of 1,000 kg CO₂e/m², rather than simply multiplying the two-bridge comparison by 3,903.
 
 ## Key findings
 
