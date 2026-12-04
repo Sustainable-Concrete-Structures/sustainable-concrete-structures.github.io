@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="{{ '/assets/tools/applet-tabs.css' | relative_url }}?v=1">
 {% include lab_paper_tabs.html active='overview' %}
 <p><a href="https://doi.org/{{ paper.doi }}">{% if paper.kind == "Editorial" %}Editorial{% else %}Journal article{% endif %}</a>
-{% if paper.pdf %} · <a href="{{ paper.pdf | escape }}">Open PDF</a>{% endif %}
+{% if site.data.open_access_pdfs[paper.slug] %} · <a href="#paper-pdf">Read PDF</a>{% elsif paper.pdf %} · <a href="{{ paper.pdf | escape }}">Open PDF</a>{% endif %}
 {% if paper.original_applet %} · <a href="{{ paper.original_applet }}">EPFL floor calculator</a>{% endif %}
 {% if paper.slug == 'cut-slab-floors' or paper.slug == 'flore-prototype' %} · <a href="{{ '/assets/tools/reuse-floor-carbon.html' | relative_url }}">Calculate floor carbon from project quantities</a>{% endif %}
 {% if paper.applet_source %} · <a href="{{ paper.applet_source | escape }}">Applet source</a>{% endif %}
@@ -24,4 +24,5 @@
 <h2 id="applet">{{ paper.applet | escape }}</h2>
 {% include lab_applet.html %}
 {% endunless %}
+{% include lab_paper_pdf.html %}
 <p><a href="{{ '/publications/' | relative_url }}">All journal papers</a></p>

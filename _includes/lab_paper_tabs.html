@@ -2,5 +2,6 @@
 <nav class="applet-tabs" aria-label="Study sections">
   <a href="{{ paper_path | escape }}"{% if include.active == 'overview' %} aria-current="page"{% endif %}>Study overview</a>
   <a href="{{ paper_path | append: 'applet/' | escape }}"{% if include.active == 'applet' %} aria-current="page"{% endif %}>{% if paper.mode == 'findings' %}Study findings{% else %}Interactive app{% endif %}</a>
+  {% if site.data.open_access_pdfs[paper.slug] %}<a href="{{ paper_path | append: '#paper-pdf' | escape }}">Read PDF</a>{% endif %}
   <a href="{{ paper_path | append: 'code-and-papers/' | escape }}"{% if include.active == 'resources' %} aria-current="page"{% endif %}>Code &amp; Papers</a>
 </nav>

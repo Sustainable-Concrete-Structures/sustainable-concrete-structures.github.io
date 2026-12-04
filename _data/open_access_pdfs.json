@@ -1,0 +1,144 @@
+{
+  "swiss-bridge-network": {
+    "doi": "10.1038/s41467-026-69103-x",
+    "license": "CC BY-NC-ND 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "sources": [
+      "https://orbilu.uni.lu/bitstream/10993/67881/1/s41467-026-69103-x.pdf",
+      "https://www.nature.com/articles/s41467-026-69103-x.pdf"
+    ]
+  },
+  "bio-cementation": {
+    "doi": "10.1016/j.cscm.2026.e06100",
+    "license": "CC BY-NC-ND 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S2214509526003517/pdfft?md5=b05cde98e412bebab536aa84e5fffaa3&pid=1-s2.0-S2214509526003517-main.pdf"
+    ]
+  },
+  "flore-prototype": {
+    "doi": "10.1007/s44150-025-00138-2",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://orbilu.uni.lu/bitstream/10993/64636/1/2025_CK_FlorePavillon.pdf",
+      "https://link.springer.com/content/pdf/10.1007/s44150-025-00138-2.pdf"
+    ]
+  },
+  "monitoring-information-value": {
+    "doi": "10.1080/15732479.2023.2280727",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://infoscience.epfl.ch/record/306490/files/2023_NB_SIE_Framework%20to%20evaluate%20the%20value%20of%20monitoring-technique%20information%20for%20structural%20performance%20monitoring.pdf",
+      "https://www.tandfonline.com/doi/pdf/10.1080/15732479.2023.2280727"
+    ]
+  },
+  "cut-slab-floors": {
+    "doi": "10.1016/j.jclepro.2024.141566",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://orbilu.uni.lu/bitstream/10993/60697/1/2024_CK_JCP_Reuse-concrete-Slab.pdf"
+    ]
+  },
+  "monitoring-information-gain": {
+    "doi": "10.1007/s13349-023-00685-6",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://link.springer.com/content/pdf/10.1007/s13349-023-00685-6.pdf"
+    ]
+  },
+  "sensing-asset-management": {
+    "doi": "10.3389/fbuil.2023.1164719",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2023.1164719/pdf"
+    ]
+  },
+  "measurement-point-selection": {
+    "doi": "10.1007/s13349-023-00711-7",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://infoscience.epfl.ch/bitstreams/b24250e9-9e91-465d-bb63-dc48c86fa965/download",
+      "https://link.springer.com/content/pdf/10.1007/s13349-023-00711-7.pdf"
+    ]
+  },
+  "sensing-bridge-behaviour": {
+    "doi": "10.3389/fbuil.2022.1045134",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2022.1045134/pdf"
+    ]
+  },
+  "uhpfrc-keying-joint": {
+    "doi": "10.1617/s11527-022-01931-x",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://link.springer.com/content/pdf/10.1617/s11527-022-01931-x.pdf"
+    ]
+  },
+  "multiple-model-classes": {
+    "doi": "10.1007/s13349-020-00454-9",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al_CSHM_OpenAccess-MultModelClass-2021.pdf",
+      "https://link.springer.com/content/pdf/10.1007/s13349-020-00454-9.pdf"
+    ]
+  },
+  "swiss-uhpfrc-review": {
+    "doi": "10.3389/fbuil.2021.769686",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://public-pages-files-2025.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2021.769686/pdf"
+    ]
+  },
+  "bridge-design-impacts": {
+    "doi": "10.3390/su132212399",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://www.mdpi.com/2071-1050/13/22/12399/pdf"
+    ]
+  },
+  "reused-component-decisions": {
+    "doi": "10.3389/frsus.2021.689877",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://www.frontiersin.org/journals/sustainability/articles/10.3389/frsus.2021.689877/pdf"
+    ]
+  },
+  "load-test-value": {
+    "doi": "10.3389/fbuil.2020.00065",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://infoscience.epfl.ch/server/api/core/bitstreams/4d65c7e0-ab37-407f-b841-3fbefc333e3f/content"
+    ]
+  },
+  "sparse-measurement-outliers": {
+    "doi": "10.3390/s18061702",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://www.mdpi.com/1424-8220/18/6/1702/pdf?version=1527166496"
+    ]
+  },
+  "multi-type-sensors": {
+    "doi": "10.3390/s17122904",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      "https://www.mdpi.com/1424-8220/17/12/2904/pdf",
+      "https://www.epfl.ch/schools/enac/honorary-professors/wp-content/uploads/2021/07/Bertola-et-al-Postprint-2017-Sensors.pdf"
+    ]
+  }
+}

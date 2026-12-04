@@ -22,9 +22,19 @@ case_finding_figures: [["swiss-bridge-network","/assets/papers/swiss-bridge-netw
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
-## Assessment
+## Regenerative intervention and applicability
 
-The study compared quantities from two built motorway overpasses of similar dimensions and function. One underwent a UHPFRC intervention in 2020. A separate bridge was replaced in 2024. The pair illustrates the difference at project scale; the network analysis also used the LCA of 17 realized UHPFRC interventions (mean 165, range 120–226 kg CO₂e/m²) and independent new-bridge GWP benchmarks, including a best-practice value of 1,000 kg CO₂e/m², rather than simply multiplying the two-bridge comparison by 3,903.
+A UHPFRC intervention can simultaneously restore or increase structural performance and protect an existing bridge against further deterioration. The method typically uses a continuous 30 mm layer for durability, or a 50–100 mm reinforced layer when additional resistance is required. The existing concrete is prepared to provide composite action. Depending on the structural system, the intervention can also strengthen webs, replace damaged concrete and lock joints. By September 2026, Swiss experience included more than 500 UHPFRC applications across structure types, with over 120 bridge-strengthening applications, as reported at the ACI–fib–RILEM workshop.
+
+The network analysis screens **3,903 federal motorway bridges** against six attributes: deck area, construction year, structural type, number of spans, visual-inspection condition grade and structural material. Grades range from 1 (good) to 5 (alarming). The resulting technical applicability exceeds 99.7% of the network deck area under the study’s screening assumptions; detailed assessment remains necessary for individual bridges.
+
+{% include case_figure.html image="/assets/cases/details/swiss-network-construction-years.png" alt="Map of the Swiss federal motorway bridge network, coloured by year of construction." credit="Source: Numa Bertola, Célia Küpfer and Eugen Brühwiler, ACI–fib–RILEM FRC-UHPFRC Workshop, Budapest, September 2026, slide 11." original=true %}
+
+## Assessment at bridge scale
+
+The study compared quantities from two built motorway overpasses of similar dimensions and function. One underwent a UHPFRC intervention in 2020. A separate bridge was replaced in 2024. The presentation identifies the Gamsenbrücke intervention (CHF 2,500/m²) and the Ps des Iles replacement in Saint-Prex (CHF 10,000/m²), illustrating a fourfold difference in direct project costs. These are separate bridges, not a before-and-after comparison. The pair illustrates the difference at project scale; the network analysis also used the LCA of 17 realized UHPFRC interventions (mean 165, range 120–226 kg CO₂e/m²) and independent new-bridge GWP benchmarks, including a best-practice value of 1,000 kg CO₂e/m², rather than simply multiplying the two-bridge comparison by 3,903.
+
+{% include case_figure.html image="/assets/cases/details/swiss-network-lca-framework.png" alt="Life-cycle comparison framework showing the two bridge decisions, demolition and reconstruction versus UHPFRC intervention, followed by impact quantification and cost/carbon savings per square metre of deck." credit="Source: ACI–fib–RILEM workshop presentation, September 2026, slide 6. The diagram is schematic; exact inventory boundaries are described below." original=true %}
 
 ## Key findings
 
@@ -38,6 +48,21 @@ The study compared quantities from two built motorway overpasses of similar dime
 | Budget-based (3) | 800 | 1.7 | 3.0 |
 
 Source: [Bertola, Küpfer and Brühwiler (2026), Fig. 5](https://doi.org/10.1038/s41467-026-69103-x). These are scenario comparisons, not statistical confidence intervals.
+
+The workshop highlighted the conservative comparison with **best-practice reconstruction (1,000 kg CO₂e/m²)** rather than the literature mean of 2,250 kg CO₂e/m². For the degradation-based scenario, systematic strengthening saves approximately **2.55 Mt CO₂e and CHF 9.06 billion** over 2025–2105, assuming a 1:4 intervention-to-replacement cost ratio and a 2% discount rate. Replacement schedules use inspection records, degradation models and simulated future condition evolution to estimate when bridges reach condition grade 5.
+
+## Bridge management gap
+
+The management gap compares the number of interventions that can be financed each year with the estimated need for replacement. The study assumes a current replacement budget of CHF 100 million/year, equivalent to about **10 replacements per year**, or **40 UHPFRC interventions per year** at the 1:4 cost ratio.
+
+| Strategy under the baseline replacement schedule | Cumulative management gap in 2105 |
+| --- | ---: |
+| Demolition–reconstruction | 2,228 bridges backlog |
+| Systematic UHPFRC intervention from 2025 | 178 bridges surplus |
+
+Under these assumptions, the current budget can cover the modelled intervention needs with systematic preventive strengthening. Starting the strategy by 2031 avoids a cumulative backlog by 2105. A replacement-only strategy would require about 3.8 times the annual budget to achieve the same objective. These are modelled outcomes, not guarantees of future bridge condition.
+
+{% include case_figure.html image="/assets/papers/swiss-bridge-network-fig6.png" alt="Yearly and cumulative bridge management gaps from 2025 to 2105 for the replacement-only strategy, immediate UHPFRC intervention, delayed UHPFRC intervention, and increased replacement budget." credit="Fig. 6 in Bertola, Küpfer and Brühwiler (2026), panels a–b, reproduced without alteration" source="https://doi.org/10.1038/s41467-026-69103-x" license="CC BY-NC-ND 4.0" %}
 
 ## Basis and sensitivity
 

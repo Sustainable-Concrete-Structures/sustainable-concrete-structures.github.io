@@ -83,7 +83,7 @@
     "place": "EPFL, Lausanne, Switzerland",
     "location": "switzerland",
     "type": "Instrumented UHPFRC laboratory T-beam",
-    "headline": "Dynamic stiffness increased unevenly between approximately 2 and 17 days.",
+    "headline": "Non-destructive evaluation of UHPFRC elastic modulus between 1 and 20 days.",
     "provenance": "EPFL laboratory collaboration · published 2025",
     "role": "Co-conceived the study and contributed to sensing methodology, experimental investigation, analysis and interpretation.",
     "limitation": "One beam and one mix under laboratory curing conditions; wave-derived dynamic modulus depends on the assumed density and Poisson’s ratio and is not a direct static-modulus measurement.",

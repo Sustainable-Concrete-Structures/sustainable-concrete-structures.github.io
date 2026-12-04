@@ -54,7 +54,7 @@
   </div>
 </section>
 <section class="panel" aria-labelledby="paper-title"><div class="kicker">02 / SCIENTIFIC FOUNDATIONS</div><h2 id="paper-title">Research paper</h2>
-  <article class="paper-row"><span class="paper-year">{{ paper.year }}</span><div><h3>{{ paper.title | escape }}</h3><p class="paper-citation">{{ paper.authors | escape }} · <i>{{ paper.venue | escape }}</i></p><p><a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/">Study page</a>{% if paper.pdf %} · <a href="{{ paper.pdf | escape }}">Open PDF ↗</a>{% endif %}</p></div><a class="resource-action" href="https://doi.org/{{ paper.doi | escape }}">Read paper ↗</a></article>
+  <article class="paper-row"><span class="paper-year">{{ paper.year }}</span><div><h3>{{ paper.title | escape }}</h3><p class="paper-citation">{{ paper.authors | escape }} · <i>{{ paper.venue | escape }}</i></p><p><a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/">Study page</a>{% if site.data.open_access_pdfs[paper.slug] %} · <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/#paper-pdf">Read PDF ↗</a>{% elsif paper.pdf %} · <a href="{{ paper.pdf | escape }}">Open PDF ↗</a>{% endif %}</p></div><a class="resource-action" href="https://doi.org/{{ paper.doi | escape }}">Read paper ↗</a></article>
 </section>
 <p><a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/applet/">← Back to {% if paper.mode == 'findings' %}study findings{% else %}the interactive app{% endif %}</a></p>
 </main>

@@ -15,6 +15,7 @@ on:
       - "**/*.md"
       - "**.yml"
       - "test/platform-browser-smoke.cjs"
+      - "bin/fetch_open_access_pdfs.py"
       - "Gemfile"
       - "Gemfile.lock"
       - "!.github/workflows/axe.yml"
@@ -44,6 +45,7 @@ on:
       - "**/*.md"
       - "**.yml"
       - "test/platform-browser-smoke.cjs"
+      - "bin/fetch_open_access_pdfs.py"
       - "Gemfile"
       - "Gemfile.lock"
       - "!.github/workflows/axe.yml"
@@ -85,6 +87,13 @@ jobs:
         with:
           python-version: "3.13"
           cache: "pip" # caching pip dependencies
+      - name: Cache verified open-access PDFs
+        uses: actions/cache@v4
+        with:
+          path: assets/papers/open-access
+          key: open-access-pdfs-v1-${{ hashFiles('_data/open_access_pdfs.json') }}
+      - name: Fetch licensed public PDF documents
+        run: python bin/fetch_open_access_pdfs.py
       - name: Setup Node 🧰
         uses: actions/setup-node@v4
         with:

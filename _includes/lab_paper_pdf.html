@@ -1,0 +1,13 @@
+{% assign oa_pdf = site.data.open_access_pdfs[paper.slug] %}
+{% if oa_pdf %}
+<details open id="paper-pdf" class="lab-paper-pdf" style="margin:2rem 0;border:1px solid var(--global-divider-color,#9da9a9);border-radius:.5rem;padding:1rem">
+  <summary style="font-size:1.25rem;font-weight:650;cursor:pointer">Read the open-access paper (PDF)</summary>
+  {% assign published_pdf = site.data.paper_pdf_availability[paper.slug] %}
+  {% assign pdf_url = published_pdf.local | default: published_pdf.source | default: oa_pdf.sources.first %}
+  {% assign pdf_prefix = pdf_url | slice: 0 %}
+  {% if pdf_prefix == '/' %}{% assign pdf_url = pdf_url | relative_url %}{% endif %}
+  <p style="margin:.8rem 0">Original article · <a href="{{ oa_pdf.license_url | escape }}">{{ oa_pdf.license | escape }}</a> · <a href="https://doi.org/{{ oa_pdf.doi | escape }}">Article record</a> · <a href="{{ pdf_url | escape }}" target="_blank" rel="noopener">Open PDF in a new tab ↗</a>{% if published_pdf.local %} · <a href="{{ published_pdf.source | default: oa_pdf.sources.first | escape }}">Original public source</a>{% endif %}</p>
+  <iframe title="PDF: {{ paper.title | escape }}" src="{{ pdf_url | escape }}" loading="lazy" style="display:block;width:100%;height:clamp(440px,75vh,820px);border:1px solid var(--global-divider-color,#9da9a9);background:white;border-radius:.25rem"></iframe>
+  <p style="font-size:.85rem;margin:.6rem 0 0">If your browser does not show the embedded document, use the full PDF link above. The article is provided without modification.</p>
+</details>
+{% endif %}
