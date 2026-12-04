@@ -108,8 +108,9 @@ const pages = [
       assert.equal(await card.locator('.lab-case-result').innerText(),caseDetails[await card.getAttribute('data-case-id')].headline,'card displays the current published case highlight');
       const img=card.locator('img');
       const expectedImage=caseDetails[await card.getAttribute('data-case-id')].image_policy==='display';
-      assert.equal(await card.locator('.lab-image-credit').count(),1,'visible source credit for every case');
-      assert.ok((await card.locator('.lab-image-credit').innerText()).length>20);
+      const suppliedGroupPhoto=['ferpecle','exeter','singapore','rockingham','powder-mill','chaumeny'].includes(await card.getAttribute('data-case-id'));
+      assert.equal(await card.locator('.lab-image-credit').count(),suppliedGroupPhoto?0:1,'credit visible on external or published photos only');
+      if(!suppliedGroupPhoto)assert.ok((await card.locator('.lab-image-credit').innerText()).length>20);
       assert.equal(await img.count(),expectedImage?1:0);
       let imagePath=null;
       if(expectedImage){
