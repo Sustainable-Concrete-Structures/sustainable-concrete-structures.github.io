@@ -101,24 +101,27 @@ const pages = [
       assert.ok(response.ok(),'lab activity target exists: '+href);
       assert.ok((await response.text()).includes('id="'+url.hash.slice(1)+'"'),'lab activity links directly to the relevant test section');
     }
-    assert.equal(await page.locator('.lab-case-placeholder').count(),0,'no missing lead images');
+    assert.equal(await page.locator('.lab-case-placeholder').count(),Object.values(caseDetails).filter(c=>c.image_policy!=='display').length,'show source-only placeholders only for uncleared images');
     for(let i=0;i<19;i++){
       const card=cards.nth(i);
       assert.equal(await card.locator('.lab-case-result').innerText(),caseDetails[await card.getAttribute('data-case-id')].headline,'card displays the current published case highlight');
       const img=card.locator('img');
-      assert.equal(await img.count(),1);
-      await img.scrollIntoViewIfNeeded();
-      const imagePath=await img.getAttribute('src');
-      assert.ok(!imagePath.includes('/illustrations/'),'case cards use the original case images');
-      if(imagePath.startsWith('https://')){
-        // Galexis is the original credited contractor-hosted photograph; external availability is not controlled by this site.
-        assert.equal(await card.getAttribute('data-case-id'),'galexis');
-        assert.equal(imagePath,'https://www.groupe-grisoni.ch/wp-content/uploads/2021/04/bfup_1-768x1024.jpg');
-      }else{
+      const expectedImage=caseDetails[await card.getAttribute('data-case-id')].image_policy==='display';
+      assert.equal(await card.locator('.lab-image-credit').count(),1,'visible source credit for every case');
+      assert.ok((await card.locator('.lab-image-credit').innerText()).length>20);
+      assert.equal(await img.count(),expectedImage?1:0);
+      let imagePath=null;
+      if(expectedImage){
+        await img.scrollIntoViewIfNeeded();
+        imagePath=await img.getAttribute('src');
+        assert.ok(!imagePath.includes('/illustrations/'),'case cards use original case images');
+        assert.ok(!imagePath.startsWith('https://'),'do not hotlink an unverified third-party photograph');
         await img.evaluate(node=>node.decode());
         assert.ok(await img.evaluate(node=>node.naturalWidth>0),'local case image loads');
+        assert.equal(await img.evaluate(node=>getComputedStyle(node).objectFit),'contain','case image is not cropped');
+      }else{
+        assert.match(await card.locator('.lab-image-credit').innerText(),/reuse permission not confirmed/);
       }
-      assert.equal(await img.evaluate(node=>getComputedStyle(node).objectFit),'contain','case image is not cropped');
       assert.equal(await card.locator('.lab-case-meta span').count(),(await card.getAttribute('data-case-id'))==='swiss-overpasses'?2:3);
       const expected=(await card.getAttribute('data-case-methods')).split(' ').filter(Boolean).sort();
       const actual=await card.locator('.lab-case-methods a').evaluateAll(links=>links.map(a=>new URL(a.href).searchParams.get('method')).sort());
@@ -128,7 +131,8 @@ const pages = [
       const response=await page.request.get(new URL(href,page.url()).href);
       assert.ok(response.ok(),'case page loads: '+href);
       const body=await response.text();
-      assert.ok(body.includes('src="'+imagePath+'"'),'case detail displays its lead image: '+href);
+      if(expectedImage)assert.ok(body.includes('src="'+imagePath+'"'),'case detail displays its licensed or supplied lead image: '+href);
+      else assert.match(body,/reproduction permission has not been confirmed|reuse permission not documented|independent reuse permission not documented/,'source-only image preserves the original attribution');
       assert.match(body,/Headline result/); assert.match(body,/Limitations/); assert.match(body,/Numa Bertola/);
       assert.match(body,/og:image/); assert.match(body,/application\/ld\+json/);
     }
@@ -328,6 +332,11 @@ async function main() {
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   const origin = 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch({headless:true});
+  // Verify that rights-gated figures are neither deployed nor surfaced as image URLs.
+  const imageRights=require('../_data/image_rights.json');
+  for(const asset of Object.keys(imageRights.blocked_assets)){
+    if(asset.startsWith('/'))assert.ok(!fs.existsSync(path.join(site,asset.slice(1))),'uncleared standalone image not deployed: '+asset);
+  }
   const report = { pages:[], apps:[], sitemap:[], failures:[] };
   async function check(name, route, test, group) {
     const context = await browser.newContext({viewport:{width:1440,height:900}, acceptDownloads:true});
