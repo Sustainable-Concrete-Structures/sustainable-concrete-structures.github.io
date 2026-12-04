@@ -3,7 +3,8 @@
     "alt": "Two trucks on Ferpècle Bridge during a load test.",
     "credit": "Numa Bertola, Ferpècle monitoring project",
     "source": "https://sites.google.com/view/numabertola/monitoring",
-    "source_type": "Supplied project/research material"
+    "source_type": "Supplied project/research material",
+    "omit_credit": true
   },
   "uhpfrc": {
     "alt": "The precast UHPFRC span being lifted into place at the Aiguillon railway crossing.",
@@ -30,7 +31,8 @@
     "alt": "Colour-changing patches bonded to a concrete test beam.",
     "credit": "BriCE project research highlight, 2025–26",
     "source": "/projects/brice/",
-    "source_type": "Supplied project/research material"
+    "source_type": "Supplied project/research material",
+    "omit_credit": true
   },
   "matters": {
     "alt": "A paving crew applying an overlay to an existing bridge deck.",
@@ -48,7 +50,8 @@
     "alt": "A worker guiding a recovered concrete slab.",
     "credit": "Numa Bertola, ERC RESCUE presentation",
     "source": "/projects/rescue/",
-    "source_type": "Supplied project/research material"
+    "source_type": "Supplied project/research material",
+    "omit_credit": true
   },
   "nexus": {
     "alt": "Research illustration of carbonate precipitating in a concrete crack.",

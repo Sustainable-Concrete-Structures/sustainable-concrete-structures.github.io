@@ -53,7 +53,8 @@
       "height": 585,
       "alt": "Three panels show a sensing cable, a stress distribution with a capacity threshold, and a finite-element bridge model.",
       "caption": "In the laboratory’s approach to bridge examination, sensing records the response to a load. Data analysis connects those observations to a structural model for estimating reserve capacity.",
-      "credit": "Sustainable Concrete Structures Laboratory, University of Luxembourg, research overview"
+      "credit": "Sustainable Concrete Structures Laboratory, University of Luxembourg, research overview",
+      "omit_credit": true
     }
   ],
   "matters": [
@@ -111,7 +112,8 @@
       "alt": "Five numbered patches on the side of a concrete beam, with narrow blue-green lines visible across several patches.",
       "width": 1024,
       "height": 576,
-      "credit": "Source: BriCE project research highlight, 2025–26"
+      "credit": "Source: BriCE project research highlight, 2025–26",
+      "omit_credit": true
     },
     {
       "section": "Coatings for concrete",
@@ -120,7 +122,8 @@
       "height": 452,
       "caption": "The project connects four tasks. A coating suitable for outdoor exposure must produce a signal that a camera can read before researchers can use the images for structural assessment and bridge trials.",
       "alt": "Four panels show a coated specimen, a camera recording its colour, a structural assessment model and a bridge.",
-      "credit": "BriCE project team, University of Luxembourg"
+      "credit": "BriCE project team, University of Luxembourg",
+      "omit_credit": true
     },
     {
       "section": "Measuring crack opening",
@@ -129,7 +132,8 @@
       "height": 771,
       "caption": "The EPFL beam experiment placed coating patches over existing cracks. The drawing locates the loading points, fibre and extensometers. The photographs show coloured bands where cracks opened across the patches.",
       "alt": "Two-point beam loading diagram above photographs of coloured crack traces on circular coating patches.",
-      "credit": "BriCE project team, University of Luxembourg, Fig. 1"
+      "credit": "BriCE project team, University of Luxembourg, Fig. 1",
+      "omit_credit": true
     },
     {
       "section": "Outdoor bridge trials",
@@ -138,7 +142,8 @@
       "height": 710,
       "caption": "Outdoor installations at Ferpècle Bridge in Switzerland (August 2026) and Guillemins Viaduct in Belgium (November 2026). The Ferpècle photograph marks the 15 cm patch diameter.",
       "alt": "Two field photographs show pink circular coatings bonded to concrete at Ferpècle Bridge and Guillemins Viaduct.",
-      "credit": "BriCE project team, University of Luxembourg, Fig. 2"
+      "credit": "BriCE project team, University of Luxembourg, Fig. 2",
+      "omit_credit": true
     }
   ],
   "rescue": [
@@ -150,7 +155,8 @@
       "height": 530,
       "caption": "A crane lifts a concrete slab at a deconstruction site. Recovering the slab intact preserves its geometry and reinforcement for possible use in another building.",
       "alt": "A worker guides a suspended concrete slab above two timber spacers beside a pile of crushed concrete.",
-      "credit": "Numa Bertola, RESCUE project presentation, University of Luxembourg"
+      "credit": "Numa Bertola, RESCUE project presentation, University of Luxembourg",
+      "omit_credit": true
     },
     {
       "number": 2,
@@ -160,7 +166,8 @@
       "height": 796,
       "caption": "Mechanical testing, durability experiments and sensing feed the performance model. The final work package uses its reliability estimates to develop design checks and testing requirements.",
       "alt": "Five-work-package diagram linking bond and shear tests, carbonation and corrosion tests, and sensor selection to performance modelling and reliability-based design guidelines.",
-      "credit": "Numa Bertola, RESCUE project presentation, University of Luxembourg"
+      "credit": "Numa Bertola, RESCUE project presentation, University of Luxembourg",
+      "omit_credit": true
     }
   ],
   "ferpecle": [
@@ -201,7 +208,8 @@
       "alt": "Overlaid 2023, 2024 and 2025 truck-mass-normalised strain profiles for the same LT1 load case on girder CH2.",
       "caption": "LT1 repeated on girder CH2. The normalised strain traces follow a similar spanwise shape across the three campaigns, with several recurring local peaks.",
       "credit": "Bertola and Fabbricatore, Dresden presentation (2026)",
-      "section": "Three years of monitoring (2023–2025)"
+      "section": "Three years of monitoring (2023–2025)",
+      "omit_credit": true
     },
     {
       "asset": "/assets/projects/ferpecle/deflection-prediction.png",
@@ -210,7 +218,8 @@
       "alt": "Predicted deflection along the right girder, with upper and lower envelopes, a best-fit curve and three LVDT observations.",
       "caption": "Representative right-girder comparison. The dashed curve shows the best-fit deflection inferred from DFOS, black curves show the prediction envelopes, and crosses mark the independent LVDT readings.",
       "credit": "Bertola and Fabbricatore, Dresden presentation (2026)",
-      "section": "Predicting deflection from DFOS"
+      "section": "Predicting deflection from DFOS",
+      "omit_credit": true
     },
     {
       "asset": "/assets/projects/ferpecle/crack-detection.png",
@@ -219,7 +228,8 @@
       "alt": "DFOS strain profile from the 2024 LT5 test on girder CH2, with a smooth baseline and 16 numbered local peaks.",
       "caption": "Load test LT5 on girder CH2 in 2024. The dashed baseline captures global bending. The 16 marked peaks flag local strain concentrations for crack assessment.",
       "credit": "Bertola and Fabbricatore, Dresden presentation (2026)",
-      "section": "Detecting cracks from strain peaks"
+      "section": "Detecting cracks from strain peaks",
+      "omit_credit": true
     },
     {
       "asset": "/assets/projects/ferpecle/crack-corroboration.jpg",
@@ -289,7 +299,8 @@
       "height": 582,
       "alt": "A four-column diagram follows UHPFRC from material casting and fibre orientation through element testing, a widened bridge cross-section and a Swiss bridge-network map.",
       "caption": "The laboratory studies strengthening at four scales, from fibre distribution and load tests to the behaviour of Ferpècle Bridge and carbon estimates across a bridge network.",
-      "credit": "Sustainable Concrete Structures Laboratory, University of Luxembourg, research overview"
+      "credit": "Sustainable Concrete Structures Laboratory, University of Luxembourg, research overview",
+      "omit_credit": true
     }
   ],
   "flore": [
@@ -357,7 +368,8 @@
       "alt": "Two descending lines cross zero at monitoring costs of €35,250 and €46,500. Filled circles mark the prices entered for the two plans.",
       "caption": "In the hypothetical bridge example, Plan A breaks even at €35,250 and Plan B at €46,500. At their quoted prices of €12,000 and €25,000, Plan A yields the larger expected saving (€23,250 versus €21,500).",
       "credit": "Laboratory VoI applet, two-plan example",
-      "source_url": "/assets/tools/monitoring-value-of-information.html#cost-sensitivity"
+      "source_url": "/assets/tools/monitoring-value-of-information.html#cost-sensitivity",
+      "omit_credit": true
     }
   ],
   "cyber-civil-infrastructure": [

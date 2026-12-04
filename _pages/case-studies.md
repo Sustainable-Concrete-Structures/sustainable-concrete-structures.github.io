@@ -114,7 +114,9 @@ groups: ["Monitoring","UHPFRC","UHPFRC strengthening","UHPFRC new design","Reuse
               {% else %}<div class="lab-case-placeholder"><span>{{ details.type | escape }}</span></div>{% endif %}
               {% if section == 'featured' or section == 'lab-activity' %}<h3>{{ item.title | escape }}</h3>{% else %}<h4>{{ item.title | escape }}</h4>{% endif %}
             </a>
-            <small class="lab-image-credit">Image source: {% if item.case_source %}<a href="{{ item.case_source | escape }}">{{ item.case_credit | escape }}</a>{% else %}{{ item.case_credit | escape }}{% endif %}{% if details.image_policy != "display" %} · linked; reuse permission not confirmed{% elsif item.case_license == "CC BY 4.0" %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% elsif item.case_license == "CC BY-NC-ND 4.0" %} · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> (full figure){% elsif slug == "uhpfrc-curing" %} · <a href="https://www.elsevier.com/about/policies-and-standards/copyright">Author reuse rights</a>{% else %} · supplied project photograph{% endif %}</small>
+            {% assign omit_image_credit = false %}
+            {% if details.image_policy == "display" and item.case_credit contains "Photograph supplied by Numa Bertola" and item.case_source == nil %}{% assign omit_image_credit = true %}{% endif %}
+            {% unless omit_image_credit %}<small class="lab-image-credit">Image source: {% if item.case_source %}<a href="{{ item.case_source | escape }}">{{ item.case_credit | escape }}</a>{% else %}{{ item.case_credit | escape }}{% endif %}{% if details.image_policy != "display" %} · linked; reuse permission not confirmed{% elsif item.case_license == "CC BY 4.0" %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% elsif item.case_license == "CC BY-NC-ND 4.0" %} · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> (full figure){% elsif slug == "uhpfrc-curing" %} · <a href="https://www.elsevier.com/about/policies-and-standards/copyright">Author reuse rights</a>{% endif %}</small>{% endunless %}
             <small class="lab-case-meta"><span>{% if item.case_result_kind == "project" %}Project results{% else %}Study results{% endif %}: {{ item.case_result_year }}</span><span>{{ details.place | escape }}</span>{% if details.type %}<span>{{ details.type | escape }}</span>{% endif %}</small>
             <p class="lab-case-result">{{ details.headline | escape }}</p>
             <small>{{ details.provenance | escape }}</small>
@@ -138,7 +140,7 @@ groups: ["Monitoring","UHPFRC","UHPFRC strengthening","UHPFRC new design","Reuse
             <p>{{ activity.summary | escape }}</p>
             <ul class="lab-case-areas" aria-label="Research areas">{% for topic in activity.topics %}<li><a href="{{ '/case-studies/' | relative_url }}?topic={{ topic | slugify }}">{{ topic | escape }}</a></li>{% endfor %}</ul>
             <ul class="lab-case-methods" aria-label="Methods">{% for method_id in activity.methods %}{% assign method = site.data.case_catalogue.methods | where_exp: 'entry', 'entry[0] == method_id' | first %}<li><a href="{{ '/case-studies/' | relative_url }}?method={{ method_id | url_encode }}">{{ method[1] | escape }}</a></li>{% endfor %}</ul>
-            <footer>Image source: {{ activity.credit | escape }}{% if activity.id == "aiguillon-joint-test" %} · <a href="https://creativecommons.org/licenses/by/4.0/">Licence</a>{% endif %} · <a href="{{ activity.doi | escape }}">Source publication</a></footer>
+            <footer>{% if activity.id != "brice-beam-tests" %}Image source: {{ activity.credit | escape }}{% if activity.id == "aiguillon-joint-test" %} · <a href="https://creativecommons.org/licenses/by/4.0/">Licence</a>{% endif %} · {% endif %}<a href="{{ activity.doi | escape }}">Source publication</a></footer>
           </article>
         {% endfor %}
       {% endif %}

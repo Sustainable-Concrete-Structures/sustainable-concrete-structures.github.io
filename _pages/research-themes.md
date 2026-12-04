@@ -34,7 +34,7 @@ description: Regenerative infrastructure engineering for existing concrete struc
 
 <figure class="lab-themes-overview">
   <a href="{{ '/assets/research/three-research-themes.jpg' | relative_url }}"><img src="{{ '/assets/research/three-research-themes.jpg' | relative_url }}" width="2000" height="927" alt="Three complementary priorities: increase service duration through structural monitoring, regenerate structural performance through UHPFRC intervention, and reuse instead of recycling through reused-concrete floor systems."></a>
-  <figcaption>Three complementary research priorities: extending service duration, regenerating structural performance and reusing concrete elements. <small>Source: research overview supplied by Numa Bertola; underlying quarry photograph creator not identified.</small></figcaption>
+  <figcaption>Three complementary research priorities: extending service duration, regenerating structural performance and reusing concrete elements.</figcaption>
 </figure>
 
 <nav aria-label="Research themes">
@@ -54,7 +54,7 @@ description: Regenerative infrastructure engineering for existing concrete struc
       <li><a href="{{ '/case-studies/' | relative_url }}?topic=monitoring">Explore monitoring case studies</a></li>
     </ul>
   </div>
-  <figure style="margin:0"><img src="{{ '/assets/research/load-test-bridge.webp' | relative_url }}" width="620" height="348" loading="lazy" alt="Two trucks on a bridge during a load test, with survey equipment below the deck."><figcaption class="lab-image-credit"><small>Source: laboratory research overview / Ferpècle monitoring project.</small></figcaption></figure>
+  <figure style="margin:0"><img src="{{ '/assets/research/load-test-bridge.webp' | relative_url }}" width="620" height="348" loading="lazy" alt="Two trucks on a bridge during a load test, with survey equipment below the deck."></figure>
 </section>
 
 <section id="regenerative-strengthening" class="lab-theme" aria-labelledby="strengthening-title">
@@ -68,7 +68,7 @@ description: Regenerative infrastructure engineering for existing concrete struc
       <li><a href="{{ '/case-studies/' | relative_url }}?topic=uhpfrc-strengthening">Explore UHPFRC strengthening case studies</a></li>
     </ul>
   </div>
-  <figure style="margin:0"><img src="{{ '/assets/research/ferpecle-sensing-strengthening.webp' | relative_url }}" width="620" height="352" loading="lazy" alt="Underside of the Ferpècle Bridge with its strengthening layer and sensing line labelled."><figcaption class="lab-image-credit"><small>Source: laboratory research overview / Ferpècle strengthening project (annotated photograph).</small></figcaption></figure>
+  <figure style="margin:0"><img src="{{ '/assets/research/ferpecle-sensing-strengthening.webp' | relative_url }}" width="620" height="352" loading="lazy" alt="Underside of the Ferpècle Bridge with its strengthening layer and sensing line labelled."></figure>
 </section>
 
 <section id="concrete-reuse" class="lab-theme" aria-labelledby="reuse-title">

@@ -88,11 +88,11 @@ description: Research projects in concrete assessment, strengthening and reuse.
 
 <details class="lab-project-credits">
   <summary>Image credits</summary>
-  <p>Displayed thumbnails are details of the credited photographs and figures; source-only items are listed for reference.</p>
+  <p>External photographs and published figures are credited below.</p>
   <ul>
     {% for project in projects %}
       {% assign thumbnail = site.data.project_thumbnails[project.slug] %}
-      {% if thumbnail %}
+      {% if thumbnail and thumbnail.omit_credit != true %}
         {% assign source = thumbnail.source %}
         {% assign first_char = source | slice: 0 %}
         {% if first_char == '/' %}{% assign source = source | relative_url %}{% endif %}
