@@ -117,7 +117,7 @@ const pages = [
         assert.ok(await img.evaluate(node=>node.naturalWidth>0),'local case image loads');
       }
       assert.equal(await img.evaluate(node=>getComputedStyle(node).objectFit),'contain','case image is not cropped');
-      assert.equal(await card.locator('.lab-case-meta span').count(),3);
+      assert.equal(await card.locator('.lab-case-meta span').count(),(await card.getAttribute('data-case-id'))==='swiss-overpasses'?2:3);
       const expected=(await card.getAttribute('data-case-methods')).split(' ').filter(Boolean).sort();
       const actual=await card.locator('.lab-case-methods a').evaluateAll(links=>links.map(a=>new URL(a.href).searchParams.get('method')).sort());
       assert.deepEqual(actual,expected,'display every filterable method');

@@ -113,7 +113,7 @@ groups: ["Monitoring","UHPFRC","UHPFRC strengthening","UHPFRC new design","Reuse
               {% else %}<div class="lab-case-placeholder"><span>{{ details.type | escape }}</span></div>{% endif %}
               {% if section == 'featured' or section == 'lab-activity' %}<h3>{{ item.title | escape }}</h3>{% else %}<h4>{{ item.title | escape }}</h4>{% endif %}
             </a>
-            <small class="lab-case-meta"><span>{% if item.case_result_kind == "project" %}Project results{% else %}Study results{% endif %}: {{ item.case_result_year }}</span><span>{{ details.place | escape }}</span><span>{{ details.type | escape }}</span></small>
+            <small class="lab-case-meta"><span>{% if item.case_result_kind == "project" %}Project results{% else %}Study results{% endif %}: {{ item.case_result_year }}</span><span>{{ details.place | escape }}</span>{% if details.type %}<span>{{ details.type | escape }}</span>{% endif %}</small>
             <p class="lab-case-result">{{ details.headline | escape }}</p>
             <small>{{ details.provenance | escape }}</small>
             <ul class="lab-case-areas" aria-label="Research areas">{% for topic in item.case_groups %}<li><a href="{{ '/case-studies/' | relative_url }}?topic={{ topic | slugify }}">{{ topic | escape }}</a></li>{% endfor %}</ul>

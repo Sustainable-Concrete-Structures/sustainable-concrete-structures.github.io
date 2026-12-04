@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Regenerative strengthening of bridge network"
-description: "Swiss national motorway network · 2020 and 2024 (works); 2026 (study) · Prestressed concrete motorway overpasses"
+description: "Swiss national motorway network · 2020 and 2024 (works); 2026 (study)"
 permalink: /case-studies/swiss-overpasses/
 case_result_year: 2026
 case_order: 23

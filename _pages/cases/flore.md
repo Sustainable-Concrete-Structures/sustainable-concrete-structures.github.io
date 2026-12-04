@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "FLO:RE floor prototype"
-description: "Fribourg, Switzerland (prototype) · 2025 (study) · Full-scale reclaimed-concrete and steel floor"
+description: "Fribourg, Switzerland (prototype) · 2025 (study) · Full-scale reused concrete and steel floor system"
 permalink: /case-studies/flore/
 case_result_year: 2025
 case_order: 15
