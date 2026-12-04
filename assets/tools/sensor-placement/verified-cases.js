@@ -2328,10 +2328,15 @@
 ];
   const el=id=>document.getElementById(id),select=el('verified-case-select'),C=SensorPlacementCharts;
   if(!select)return;
-  select.replaceChildren(...cases.map(c=>new Option(c.name,c.id)));
-  const requestedCase=new URLSearchParams(location.search).get('case');if(cases.some(c=>c.id===requestedCase))select.value=requestedCase;
+  // The research benchmark catalogue keeps one published configuration per selected structure.
+  const preferred={singapore:'singapore-2019-combined',exeter:'exeter-2019-or',excavation:'excavation-s4s10'};
+  const visibleCases=cases.filter(c=>Object.entries(preferred).every(([prefix,id])=>!c.id.startsWith(prefix)||c.id===id));
+  select.replaceChildren(...visibleCases.map(c=>new Option(c.name,c.id)));
+  const requestedCase=new URLSearchParams(location.search).get('case');
+  const selected=visibleCases.find(c=>c.id===requestedCase)?.id||Object.entries(preferred).find(([prefix])=>requestedCase?.startsWith(prefix))?.[1];
+  if(selected)select.value=selected;
   function render(){
-    const c=cases.find(x=>x.id===select.value)||cases[0];
+    const c=visibleCases.find(x=>x.id===select.value)||visibleCases[0];
     const steps=c.order.map((sensorIndex,i)=>({sensorIndex,step:i+1,entropy:c.curve[i],gain:Math.max(0,c.curve[i]-(c.curve[i-1]||0))}));
     const r={sensors:c.sensors,types:c.types,steps,maxEntropy:Math.log2(c.models),settings:{budget:Math.max(c.curve.length,...(c.comparisons||[]).map(d=>d.curve.length))}};
     el('verified-models').textContent=c.models.toLocaleString('en-US');

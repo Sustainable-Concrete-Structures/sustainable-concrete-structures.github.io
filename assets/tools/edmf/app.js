@@ -125,15 +125,16 @@
     H.bars(el('bench-bars'),b.channels.map(ch=>({name:ch.label,value:100*ch.falsified/b.n})),{title:'Individual observed falsification',yTitle:'Falsified [%]',max:100,color:H.C.amber});
     H.lineChart(el('bench-reduction'),[b.n,...b.reduction.map(s=>s.survivors)],{title:'Cumulative candidate model count',yTitle:'Surviving models',max:b.n,labels:b.reduction.map(s=>s.label)});
     renderBenchmarkOverview(b);
-    const image=el('bench-parallel-image'),src='parallel-plots/'+b.id+'.webp?v=1';
+    const image=el('bench-parallel-image'),src='parallel-plots/'+b.id+'.webp?v=fit-2';
     image.src=src;image.alt=b.name+' · '+(b.n-b.cms)+' falsified models (gray), '+b.cms+' candidate models (blue), measured responses and EDMF thresholds';
     el('bench-parallel-open').href=src;
-    setText('bench-parallel-note','All '+fmt(b.n,0)+' model instances shown: '+fmt(b.n-b.cms,0)+' falsified and '+fmt(b.cms,0)+' candidate models.');
+    setText('bench-parallel-note','All '+fmt(b.n,0)+' model instances shown: '+fmt(b.n-b.cms,0)+' falsified and '+fmt(b.cms,0)+' candidate models.'+(['rockingham','cret'].includes(b.id)?' The '+b.fit+' fitted channels are shown; holdout channels are excluded.':''));
     opts(el('bench-param-select'),b.parameters.map((p,i)=>({label:p.name,value:String(i)})));renderBenchmarkParam();
     rows('bench-param-table',b.parameters.map(p=>[p.name,p.reduction===null?'—':pct(p.reduction)]));
   }
   function renderBenchmarkOverview(b=bench.find(c=>c.id===el('benchmark-select').value)){
-    H.responseOverview(el('bench-response-overview'),globalThis.EDMFResponseOverviews?.[b?.id]||[],{focus:el('bench-response-focus').checked});
+    const overview=globalThis.EDMFResponseOverviews?.[b?.id]||[];
+    H.responseOverview(el('bench-response-overview'),['rockingham','cret'].includes(b?.id)?overview.filter(ch=>ch.use==='fit'):overview,{focus:el('bench-response-focus').checked});
   }
   function renderBenchmarkParam(){
     const b=bench.find(c=>c.id===el('benchmark-select').value),p=b?.parameters[Number(el('bench-param-select').value)];

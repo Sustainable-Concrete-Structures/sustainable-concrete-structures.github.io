@@ -153,7 +153,7 @@
     "resources": [
       [
         "View published sensor-placement results",
-        "/assets/tools/sensor-placement/?case=exeter#verified-cases"
+        "/assets/tools/sensor-placement/?case=exeter-2019-or#verified-cases"
       ],
       [
         "Compare predicted and observed information",
