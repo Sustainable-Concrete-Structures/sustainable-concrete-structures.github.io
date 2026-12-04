@@ -3,6 +3,7 @@
  * No external form submission or modification of published datasets is performed.
  */
 const assert = require('node:assert/strict');
+const caseDetails = require('../_data/case_details.json');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
@@ -102,7 +103,7 @@ const pages = [
     assert.equal(await page.locator('.lab-case-placeholder').count(),0,'no missing lead images');
     for(let i=0;i<19;i++){
       const card=cards.nth(i);
-      assert.ok(await card.locator('.lab-case-result').innerText());
+      assert.equal(await card.locator('.lab-case-result').innerText(),caseDetails[await card.getAttribute('data-case-id')].headline,'card displays the current published case highlight');
       const img=card.locator('img');
       assert.equal(await img.count(),1);
       await img.scrollIntoViewIfNeeded();

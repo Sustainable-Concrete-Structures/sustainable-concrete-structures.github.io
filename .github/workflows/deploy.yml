@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "assets/**"
+      - "_data/**"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -35,6 +36,7 @@ on:
       - main
     paths:
       - "assets/**"
+      - "_data/**"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -58,6 +60,10 @@ on:
       - "!docs/INSTALL.md"
       - "!README.md"
   workflow_dispatch:
+
+concurrency:
+  group: site-deploy-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
