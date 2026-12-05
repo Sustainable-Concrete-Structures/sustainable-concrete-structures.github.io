@@ -329,6 +329,14 @@ const apps = [
       const labels=await page.locator('#'+id+' text').allTextContents();
       assert.ok(labels.includes('2003')&&labels.includes('2026'),'full year labels in '+id);
     }
+    await page.locator('#group-by').selectOption('intervention');
+    assert.ok((await page.locator('#chart-legend').innerText()).includes('Strengthening + protection'));
+    await page.locator('#intervention').selectOption('both');
+    await metric(page,'#total-count',29);
+    assert.ok((await page.locator('#project-table').innerText()).includes('Strengthening + protection'));
+    await page.locator('#search').fill('Chillon');
+    await metric(page,'#total-count',2);
+    await page.locator('#reset').click();
     await page.locator('#search').fill('Schulhausbrücke');
     await metric(page,'#total-count',1);
     await page.locator('#reset').click();
@@ -490,3 +498,4 @@ async function main() {
   }
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
+
