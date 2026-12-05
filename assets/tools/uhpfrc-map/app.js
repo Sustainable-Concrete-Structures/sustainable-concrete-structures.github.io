@@ -62,27 +62,28 @@ function renderSelection(){const box=$('selection');box.replaceChildren(el('h3',
  box.append(dl);
  if(p.place)box.append(el('p','small',p.place));
  box.append(el('p','small','Category: '+p.categorySource+'.'));
+ if(hasVolume(p)&&p.volumeSource)box.append(el('p','small','Volume source: '+p.volumeSource+'.'));
  if(p.note)box.append(el('p','small',p.note));
- if(p.reference){const a=el('a','source-link','Project reference ↗');a.href=p.reference;a.target='_blank';a.rel='noopener';box.append(a)}
+ for(const [href,label] of [[p.reference,'Project reference ↗'],[p.locationReference,'Location reference ↗']])if(href){const a=el('a','source-link',label);a.href=href;a.target='_blank';a.rel='noopener';const line=el('p','small');line.append(a);box.append(line)}
  if(hasLocation(p)){const b=el('button','','Zoom to project');b.style.marginTop='10px';b.onclick=()=>focusProject(p);box.append(b)}
 }
 function renderMap(rows){const g=$('dots');g.replaceChildren();$('map-tip').hidden=true;
  for(const path of $('boundaries').children)path.classList.toggle('active',path.dataset.canton===$('canton').value);
  for(const p of rows.filter(hasLocation)){const [x,y]=projectPoint(p.lat,p.lon),t=byType[p.type];
-  const c=svgEl('circle',{cx:x,cy:y,r:5.3*view.w/1120,fill:t.color,class:'marker'+(selected?.id===p.id?' selected':''),tabindex:0,role:'button','aria-label':p.name+', '+(p.year??'unknown year')+', '+t.name,'data-id':p.id});
-  c.append(svgEl('title',{},p.name+' · '+(p.year??'Unknown year')+' · '+(hasVolume(p)?fmt(p.volume)+' m³':'Volume not reported')));
+  const c=svgEl('circle',{cx:x,cy:y,r:5.3*view.w/1120,fill:t.color,'fill-opacity':p.approximate ? 0.5 : 1,class:'marker'+(selected?.id===p.id?' selected':''),tabindex:0,role:'button','aria-label':p.name+', '+(p.year??'unknown year')+', '+t.name,'data-id':p.id});
+  c.append(svgEl('title',{},p.name+' · '+(p.year??'Unknown year')+' · '+(hasVolume(p)?fmt(p.volume)+' m³':'Volume not reported')+(p.approximate?' · Approximate location':'')));
   c.addEventListener('click',()=>selectProject(p));
   c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectProject(p)}});
-  c.addEventListener('pointerenter',()=>{$('map-tip').textContent=p.name+' · '+(p.year??'Unknown year')+' · '+(hasVolume(p)?fmt(p.volume)+' m³':'Volume not reported');$('map-tip').hidden=false});
+  c.addEventListener('pointerenter',()=>{$('map-tip').textContent=p.name+' · '+(p.year??'Unknown year')+' · '+(hasVolume(p)?fmt(p.volume)+' m³':'Volume not reported')+(p.approximate?' · Approximate location':'');$('map-tip').hidden=false});
   c.addEventListener('pointerleave',()=>{$('map-tip').hidden=true});
   g.append(c)
  }
- const n=rows.filter(hasLocation).length;$('map-caption').textContent=n+' dots · '+(rows.length-n)+' without coordinates';
+ const n=rows.filter(hasLocation).length;$('map-caption').textContent=n+' dots · '+rows.filter(p=>hasLocation(p)&&p.approximate).length+' approximate · '+(rows.length-n)+' without coordinates';
 }
 function renderSummary(rows){const n=rows.length,v=rows.filter(hasVolume).length,m=rows.filter(hasLocation).length,types=new Set(rows.map(p=>p.type)).size,dated=rows.filter(p=>p.year!==null).map(p=>p.year);
  $('total-count').textContent=fmt(n);$('total-volume').textContent=v?fmt(sumVolume(rows))+' m³':'—';$('mapped-count').textContent=fmt(m);$('type-count').textContent=types;
  $('period').textContent=dated.length?Math.min(...dated)+'–'+Math.max(...dated)+(n-dated.length?' · '+(n-dated.length)+' undated':''):'No dated records';
- $('volume-coverage').textContent=v+' / '+n+' reported'+(n?' ('+(100*v/n).toFixed(0)+'%)':'');$('map-coverage').textContent=(n-m)+' projects without coordinates';
+ $('volume-coverage').textContent=v+' / '+n+' reported'+(n?' ('+(100*v/n).toFixed(0)+'%)':'');$('map-coverage').textContent=rows.filter(p=>hasLocation(p)&&p.approximate).length+' approximate · '+(n-m)+' without coordinates';
  const body=$('breakdown');body.replaceChildren();
  for(const t of TYPES){const k=rows.filter(p=>p.type===t.id).length,r=el('div','break-row'),l=el('div','break-label'),s=el('span','');s.append(dot(t),document.createTextNode(t.short));l.append(s,el('b','',k+' · '+(n?(100*k/n).toFixed(1):'0.0')+'%'));const tr=el('div','bar-track'),f=el('div','bar-fill');f.style.width=(n?100*k/n:0)+'%';f.style.background=t.color;tr.append(f);r.append(l,tr);body.append(r)}
 }
