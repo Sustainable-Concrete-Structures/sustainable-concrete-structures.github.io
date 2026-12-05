@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive inventory of structural UHPFRC applications in Switzerland since 2003. Explore locations, structure types, annual applications and recorded volumes.">
+<title>UHPFRC applications in Switzerland · Sustainable Concrete Structures Laboratory</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header class="page-header">
+  <nav><a href="/tools/#uhpfrc-map">← Tools &amp; Data</a><a href="code-and-papers.html">Code &amp; Papers</a></nav>
+  <div class="eyebrow">SWISS INFRASTRUCTURE · APPLICATION INVENTORY</div>
+  <h1>UHPFRC applications in Switzerland</h1>
+  <p>Explore completed applications since 2003, from bridge rehabilitation to new structures. The historical MCS–EPFL inventory and supplementary records have been consolidated into a single map.</p>
+  <p class="small">Inventory records through 2025 · not an exhaustive national census</p>
+</header>
+<noscript><p class="panel">Enable JavaScript to use the interactive map and statistics.</p></noscript>
+<section class="metrics" aria-label="Summary for selected applications" aria-live="polite">
+  <div><span>Applications</span><strong id="total-count">—</strong><small id="period">All documented years</small></div>
+  <div><span>Recorded UHPFRC volume</span><strong id="total-volume">—</strong><small id="volume-coverage">Volume coverage</small></div>
+  <div><span>Mapped applications</span><strong id="mapped-count">—</strong><small id="map-coverage">Location coverage</small></div>
+  <div><span>Structure types</span><strong id="type-count">—</strong><small>Categorised by use</small></div>
+</section>
+<section class="panel" aria-labelledby="map-title">
+  <div class="section-heading"><div><div class="eyebrow">01 · GEOGRAPHIC DISTRIBUTION</div><h2 id="map-title">Map of applications</h2><p>One dot per recorded application. Select a dot or a project in the list for details.</p></div><button id="reset">Reset filters</button></div>
+  <div class="filters">
+    <label>Search project<input id="search" type="search" placeholder="e.g. Chillon, Pont, Zürich"></label>
+    <label>Canton<select id="canton"><option value="">All cantons</option></select></label>
+    <label>From year<select id="from"><option value="">All years</option></select></label>
+    <label>To year<select id="to"><option value="">All years</option></select></label>
+  </div>
+  <div id="types" class="types" aria-label="Filter by structure type"></div>
+  <div class="map-layout">
+    <figure class="map-frame">
+      <div class="map-toolbar"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset">Switzerland</button></div>
+      <svg id="map" viewBox="0 0 1120 720" role="group" aria-label="Map of Swiss cantons with UHPFRC applications" tabindex="0">
+        <g id="boundaries"></g><g id="labels" pointer-events="none"></g><g id="dots"></g>
+      </svg>
+      <div id="map-tip" role="status" hidden></div>
+      <figcaption><span>Swiss cantonal boundaries · simplified BFS 2025</span><span id="map-caption"></span></figcaption>
+    </figure>
+    <aside class="map-side">
+      <h3>Structure types</h3>
+      <div id="breakdown" class="breakdown"></div>
+      <div id="selection" class="selected"><h3>Project information</h3><p>Select a map marker or a project in the inventory below.</p></div>
+      <p class="small">Use + / − to zoom; drag the map to pan. Overlapping markers can be separated by zooming, or selected in the inventory.</p>
+    </aside>
+  </div>
+</section>
+<section class="panel" aria-labelledby="annual-title">
+  <div class="section-heading"><div><div class="eyebrow">02 · ADOPTION OVER TIME</div><h2 id="annual-title">Annual applications and UHPFRC volume</h2><p>Counts and known volumes by structure type. All charts respond to the map filters.</p></div><button id="export">Export annual CSV</button></div>
+  <div class="chart-legend" id="chart-legend"></div>
+  <figure class="chart"><figcaption>Applications per year <span>number of records</span></figcaption><div class="chart-scroll"><svg id="count-chart" viewBox="0 0 1100 265" role="img" aria-label="Stacked bars of annual applications"></svg></div></figure>
+  <figure class="chart"><figcaption>Recorded UHPFRC volume per year <span>m³</span></figcaption><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="Stacked bars of annual recorded volume"></svg></div></figure>
+  <p class="small" id="annual-note"></p>
+  <details><summary>Annual statistics table</summary>
+    <div class="table-wrap"><table><thead><tr><th>Year</th><th>Applications</th><th>Recorded volume (m³)</th><th>Volumes known</th><th>Volume coverage</th></tr></thead><tbody id="annual-table"></tbody></table></div>
+  </details>
+</section>
+<section class="panel" aria-labelledby="inventory-title">
+  <div class="section-heading"><div><div class="eyebrow">03 · PROJECT REGISTER</div><h2 id="inventory-title">Application inventory</h2><p>Click a project name to highlight it on the map. Empty fields indicate unavailable data.</p></div><span id="results-count" class="small"></span></div>
+  <div class="table-wrap"><table><thead><tr><th>Project</th><th>Canton</th><th>Year</th><th>Structure</th><th>Volume (m³)</th><th>Location</th></tr></thead><tbody id="project-table"></tbody></table></div>
+  <div class="pagination"><button id="prev">Previous</button><span id="page-label"></span><button id="next">Next</button></div>
+</section>
+<section class="panel methodology" aria-labelledby="source-title">
+  <h2 id="source-title">Data sources and interpretation</h2>
+  <p>Historic application inventory compiled by the Laboratory for Maintenance and Safety of Structures (MCS), EPFL, and its industry partners. This tool extends the original <a href="https://www.epfl.ch/labs/mcs/mcs-laboratory-for-maintenance-and-safety-of-structures/uhpfrc-map-switzerland/">MCS Swiss UHPFRC map</a> using the supplied updated records. The five structural categories follow the original presentation.</p>
+  <ul>
+    <li>Completed applications only; proposed projects, separate decorative applications and overseas projects are excluded.</li>
+    <li>Each inventory row counts as one application; paired structures or multi-phase works may be bundled or recorded separately according to the source.</li>
+    <li>Volume sums use available values only; they are not estimates of national consumption. Projects with no date are included in the overall count, but not assigned to a year. Missing coordinates are not invented.</li>
+    <li>Structure categories come from the classified MCS and railway inventories where available; some recent entries are classified from project descriptions and remain provisional.</li>
+  </ul>
+  <p class="small">See <a href="code-and-papers.html">Code &amp; Papers</a> for reconciliation notes, sources and map attribution. For corrections and additional projects, contact the <a href="/reach-out/">Sustainable Concrete Structures Laboratory</a>.</p>
+</section>
+</main>
+</body>
+</html>
