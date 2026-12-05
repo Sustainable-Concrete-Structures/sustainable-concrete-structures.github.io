@@ -6,8 +6,8 @@
 <meta name="description" content="Interactive inventory of structural UHPFRC applications in Switzerland since 2003. Explore locations, structure types, annual applications and recorded volumes.">
 <title>UHPFRC applications in Switzerland · Sustainable Concrete Structures Laboratory</title>
 <link rel="stylesheet" href="styles.css">
-<script defer src="data.js"></script>
-<script defer src="app.js"></script>
+<script defer src="data.js?v=20261205-2"></script>
+<script defer src="app.js?v=20261205-2"></script>
 </head>
 <body>
 <main>
@@ -16,7 +16,7 @@
   <div class="eyebrow">SWISS INFRASTRUCTURE · APPLICATION INVENTORY</div>
   <h1>UHPFRC applications in Switzerland</h1>
   <p>Explore completed applications since 2003, from bridge rehabilitation to new structures. The historical MCS–EPFL inventory and supplementary records have been consolidated into a single map.</p>
-  <p class="small">Inventory records through 2025 · not an exhaustive national census</p>
+  <p class="small">Inventory records through 2026 · not an exhaustive national census</p>
 </header>
 <noscript><p class="panel">Enable JavaScript to use the interactive map and statistics.</p></noscript>
 <section class="metrics" aria-label="Summary for selected applications" aria-live="polite">
@@ -26,7 +26,7 @@
   <div><span>Structure types</span><strong id="type-count">—</strong><small>Categorised by use</small></div>
 </section>
 <section class="panel" aria-labelledby="map-title">
-  <div class="section-heading"><div><div class="eyebrow">01 · GEOGRAPHIC DISTRIBUTION</div><h2 id="map-title">Map of applications</h2><p>One dot per recorded application. Select a dot or a project in the list for details.</p></div><button id="reset">Reset filters</button></div>
+  <div class="section-heading"><div><div class="eyebrow">01 · GEOGRAPHIC DISTRIBUTION</div><h2 id="map-title">Map of applications</h2><p>One dot per recorded application. Faded dots indicate approximate locations. Select a dot or a project in the list for details.</p></div><button id="reset">Reset filters</button></div>
   <div class="filters">
     <label>Search project<input id="search" type="search" placeholder="e.g. Chillon, Pont, Zürich"></label>
     <label>Canton<select id="canton"><option value="">All cantons</option></select></label>
@@ -72,7 +72,7 @@
   <ul>
     <li>Completed applications only; proposed projects, separate decorative applications and overseas projects are excluded.</li>
     <li>Each inventory row counts as one application; paired structures or multi-phase works may be bundled or recorded separately according to the source.</li>
-    <li>Volume sums use available values only; they are not estimates of national consumption. Projects with no date are included in the overall count, but not assigned to a year. Missing coordinates are not invented.</li>
+    <li>Volume sums use available values only; they are not estimates of national consumption. Projects with no date are included in the overall count, but not assigned to a year. Where an exact coordinate is unavailable, a publicly documented town or project-area location may be shown and labelled approximate.</li>
     <li>Structure categories come from the classified MCS and railway inventories where available; some recent entries are classified from project descriptions and remain provisional.</li>
   </ul>
   <p class="small">See <a href="code-and-papers.html">Code &amp; Papers</a> for reconciliation notes, sources and map attribution. For corrections and additional projects, contact the <a href="/reach-out/">Sustainable Concrete Structures Laboratory</a>.</p>
