@@ -329,6 +329,11 @@ const apps = [
       const labels=await page.locator('#'+id+' text').allTextContents();
       assert.ok(labels.includes('2003')&&labels.includes('2026'),'full year labels in '+id);
     }
+    await page.locator('#search').fill('Monthey');
+    await metric(page,'#total-count',4);
+    await page.locator('#from').selectOption('2024');
+    await metric(page,'#total-count',2);
+    await page.locator('#reset').click();
     await page.locator('#search').fill('Peter Merian');
     await metric(page,'#total-count',1);
     await page.locator('#reset').click();
@@ -337,7 +342,7 @@ const apps = [
     await page.locator('#reset').click();
     await page.locator('#from').selectOption('2024');
     await page.locator('#to').selectOption('2024');
-    await metric(page,'#total-count',54);
+    await metric(page,'#total-count',56);
     await page.locator('#reset').click();
     await metric(page,'#total-count',480);
     await download(page,'#export');
