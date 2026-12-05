@@ -320,23 +320,26 @@ const apps = [
     return '#comparison-title';
   }],
   ['uhpfrc-map','/assets/tools/uhpfrc-map/',async page => {
-    await metric(page,'#total-count',460);
+    await metric(page,'#total-count',480);
     await page.locator('#map .marker').first().waitFor({state:'visible'});
-    assert.equal(await page.locator('#map .marker').count(),460);
+    assert.equal(await page.locator('#map .marker').count(),480);
     const volume=await page.locator('#total-volume').innerText();
-    assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-18916.3)<0.11,'recorded UHPFRC volume reconciles');
+    assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-19210.3)<0.11,'recorded UHPFRC volume reconciles');
     for(const id of ['count-chart','volume-chart']){
       const labels=await page.locator('#'+id+' text').allTextContents();
       assert.ok(labels.includes('2003')&&labels.includes('2026'),'full year labels in '+id);
     }
+    await page.locator('#search').fill('Peter Merian');
+    await metric(page,'#total-count',1);
+    await page.locator('#reset').click();
     await page.locator('#search').fill('chillon');
     await metric(page,'#total-count',2);
     await page.locator('#reset').click();
     await page.locator('#from').selectOption('2024');
     await page.locator('#to').selectOption('2024');
-    await metric(page,'#total-count',48);
+    await metric(page,'#total-count',54);
     await page.locator('#reset').click();
-    await metric(page,'#total-count',460);
+    await metric(page,'#total-count',480);
     await download(page,'#export');
     return '#annual-title';
   }],
