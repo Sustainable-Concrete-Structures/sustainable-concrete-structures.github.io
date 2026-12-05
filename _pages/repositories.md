@@ -52,6 +52,13 @@ tool_groups:
         references:
           - [Code & Papers, /assets/tools/uhpfrc-assessment-code-and-papers.html]
           - [Swiss network study, /papers/swiss-bridge-network/]
+      - title: Explore UHPFRC applications in Switzerland
+        id: uhpfrc-map
+        url: /assets/tools/uhpfrc-map/
+        description: Explore more than 450 documented Swiss applications on an interactive map. Filter by year, canton and structure type, and compare the annual number of applications and recorded UHPFRC volume.
+        references:
+          - [Code & Papers, /assets/tools/uhpfrc-map/code-and-papers.html]
+          - [Map of UHPFRC applications at MCS-EPFL, "https://www.epfl.ch/labs/mcs/mcs-laboratory-for-maintenance-and-safety-of-structures/uhpfrc-map-switzerland/"]
       - title: Calculate the environmental impact of a UHPFRC mix
         id: uhpfrc-mix-impact
         url: /assets/tools/uhpfrc-mix/
