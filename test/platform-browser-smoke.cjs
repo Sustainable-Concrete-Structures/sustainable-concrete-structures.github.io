@@ -67,8 +67,9 @@ async function paperCarbon(page) {
 }
 const pages = [
   ['home','/'],['tools','/tools/',async page => {
-    assert.equal(await page.locator('.lab-tool-actions .lab-tool-launch').count(),7);
-    assert.equal(await page.locator('.lab-tool-actions a').count(),14);
+    assert.equal(await page.locator('.lab-tool-actions .lab-tool-launch').count(),8);
+    assert.equal(await page.locator('.lab-tool-actions a').count(),16);
+    assert.equal(await page.locator('#bridge-strengthening #uhpfrc-map .lab-tool-launch[href="/assets/tools/uhpfrc-map/"]').count(),1,'Swiss applications map listed once in regenerative strengthening');
     assert.equal(await page.locator('#navbar a[href="/code-and-papers/"]').count(),0,'no separate main navigation entry');
   }],['research-themes','/research-themes/'],
   ['projects','/research/'],['case-studies','/case-studies/',async page => {
@@ -317,6 +318,27 @@ const apps = [
     await page.locator('[data-load-mix=UA]').click();
     await metric(page,'#current-total',1367.41,0.011);
     return '#comparison-title';
+  }],
+  ['uhpfrc-map','/assets/tools/uhpfrc-map/',async page => {
+    await metric(page,'#total-count',454);
+    await page.locator('#map .marker').first().waitFor({state:'visible'});
+    assert.equal(await page.locator('#map .marker').count(),451);
+    const volume=await page.locator('#total-volume').innerText();
+    assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-18878.8)<0.11,'recorded UHPFRC volume reconciles');
+    for(const id of ['count-chart','volume-chart']){
+      const labels=await page.locator('#'+id+' text').allTextContents();
+      assert.ok(labels.includes('2003')&&labels.includes('2025'),'full year labels in '+id);
+    }
+    await page.locator('#search').fill('chillon');
+    await metric(page,'#total-count',2);
+    await page.locator('#reset').click();
+    await page.locator('#from').selectOption('2024');
+    await page.locator('#to').selectOption('2024');
+    await metric(page,'#total-count',46);
+    await page.locator('#reset').click();
+    await metric(page,'#total-count',454);
+    await download(page,'#export');
+    return '#annual-title';
   }],
   ['uhpfrc-network','/assets/tools/uhpfrc-assessment.html',async page => {
     await page.locator('#period-heading').waitFor({state:'visible',timeout:45000});
