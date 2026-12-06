@@ -85,6 +85,11 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "label": "INGPHI – work retrospective, January 2023",
         "url": "https://ingphi.ch/2023/01/19/refection-du-grand-pont-retrospective-travaux/",
         "kind": "Construction documentation"
+      },
+      {
+        "label": "Journée CFUP 2023 – Réfection du Grand-Pont de Lausanne, Fig. 7",
+        "url": "https://www.hta-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=48",
+        "kind": "Conference proceedings"
       }
     ],
     "photos": [
@@ -95,6 +100,22 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
         "source": "https://commons.wikimedia.org/wiki/File:Terrasse_Jean-Monnet_et_Grand-Pont%2C_Lausanne_2023-1.jpg",
         "caption": "2023-11-08 · completed Grand-Pont"
+      },
+      {
+        "src": "photos/grand-pont-uhpfrc-installation.jpg",
+        "source": "https://www.hta-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=48",
+        "credit": "INGPHI (2022)",
+        "licence": "Supplied conference proceedings extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Placement of UHPFRC waterproofing layer. Source: Réfection du Grand-Pont de Lausanne, Journée CFUP / Tagungsband UHFB 2023, Fig. 7 (printed p. 38)."
+      },
+      {
+        "src": "photos/grand-pont-uhpfrc-finishing.jpg",
+        "source": "https://www.hta-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=48",
+        "credit": "INGPHI (2022)",
+        "licence": "Supplied conference proceedings extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Finishing of UHPFRC waterproofing layer. Source: Réfection du Grand-Pont de Lausanne, Journée CFUP / Tagungsband UHFB 2023, Fig. 7 (printed p. 38)."
       }
     ],
     "fields": {
@@ -121,6 +142,11 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "label": "Deutsche Bahn – UHPFRC design guide, Wipkingen photographs and details",
         "url": "https://www.deutschebahn.com/resource/blob/13133926/bcd55167f8ede29a366ccfab6d267ff3/Gestaltungsleitfaden-UHFB-data.pdf#page=13",
         "kind": "Technical report; photograph permission not established"
+      },
+      {
+        "label": "espazium – UHPFRC rehabilitation of the Wipkinger Viaduct",
+        "url": "https://www.espazium.ch/de/aktuelles/uhfb-instandsetzung-wipkinger-viadukt",
+        "kind": "Technical article"
       }
     ],
     "photos": [
@@ -131,12 +157,53 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
         "source": "https://commons.wikimedia.org/wiki/File:Wipkinger_Viadukt_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg",
         "caption": "2018-09-08 · railway viaduct before 2024 rehabilitation"
+      },
+      {
+        "src": "photos/wipkinger-viadukt-completed-2025.jpg",
+        "source": "https://www.espazium.ch/de/aktuelles/uhfb-instandsetzung-wipkinger-viadukt",
+        "credit": "Eugen Brühwiler",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed Wipkinger railway viaduct in service, 15 May 2025. Source: Eugen Brühwiler, Luxembourg presentation, 16 April 2026, slide 27."
+      },
+      {
+        "src": "photos/wipkinger-viadukt-completed-detail.jpg",
+        "source": "https://www.espazium.ch/de/aktuelles/uhfb-instandsetzung-wipkinger-viadukt",
+        "credit": "Eugen Brühwiler",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Detail of completed R-UHPFRC bridge deck, 16 April 2025. Source: Eugen Brühwiler, Luxembourg presentation, 16 April 2026, slide 26."
+      },
+      {
+        "src": "photos/wipkinger-truss-installation.jpg",
+        "source": "https://www.espazium.ch/de/aktuelles/uhfb-instandsetzung-wipkinger-viadukt",
+        "credit": "Numa Bertola presentation (photographer not stated)",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Installation of the UHPFRC deck over the existing steel truss. Source: Numa Bertola, 2026 SBP presentation, slide 56."
+      },
+      {
+        "src": "photos/wipkinger-viadukt-worksite.jpg",
+        "source": "https://www.espazium.ch/de/aktuelles/uhfb-instandsetzung-wipkinger-viadukt",
+        "credit": "Eugen Brühwiler",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Railway viaduct during intervention, 15 August 2024. Source: Eugen Brühwiler, Luxembourg presentation, 16 April 2026, slide 25."
+      },
+      {
+        "src": "photos/wipkinger-viadukt-trough.jpg",
+        "source": "https://www.espazium.ch/de/aktuelles/uhfb-instandsetzung-wipkinger-viadukt",
+        "credit": "Eugen Brühwiler",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "R-UHPFRC deck trough during intervention, 15 August 2024. Source: Eugen Brühwiler, Luxembourg presentation, 16 April 2026, slide 25."
       }
     ],
     "fields": {
       "projectDescription": "The 2024 rail renewal used lightweight prefabricated UHPFRC ballast troughs on riveted steel truss girders and UHPFRC trough details on the historic masonry viaducts. The published construction photographs document the grouped intervention.",
       "client": "SBB CFF FFS"
-    }
+    },
+    "preferredPhoto": "photos/wipkinger-viadukt-completed-2025.jpg"
   },
   "CH-293": {
     "references": [
@@ -792,7 +859,24 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "kind": "Photo source; permission required"
       }
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/hirschen-completed.jpg",
+        "source": "https://www.espazium.ch/fr/actualites/concevoir-des-structures-innovantes-grace-au-cfup",
+        "credit": "Yanik Bürkli / espazium.ch",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed Hirschen footbridge, Altendorf. Source: SBB presentation, UHFB: Erfahrungen und Ausblick (2026), slide 15; credit retained."
+      },
+      {
+        "src": "photos/hirschen-arch-installation.jpg",
+        "source": "https://www.strabag.ch/projekte/neubau-fussgaengerbruecke-hirschen",
+        "credit": "Conzett Bronzini Partner (CBP)",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Night-time installation of the prefabricated UHPFRC arch. Source: Numa Bertola, 2026 SBP presentation, slide 73; credit retained."
+      }
+    ],
     "fields": {
       "projectDescription": "The new Hirschen footbridge was erected during 2024 using four precast UHPFRC arch elements. It is a distinct structure from the protected adjacent historic road bridge.",
       "completionYear": 2024
@@ -1087,13 +1171,210 @@ const ATLAS_PHOTO_ENRICHMENT = {
       "client": "City of Brig-Glis",
       "thickness": "30–40 mm"
     }
+  },
+  "CH-117": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/unterwalden-sbb-completed.jpg",
+        "source": "https://kost-partner.ch/wp-content/uploads/2024/12/Fachbeitrag-Bau-einer-Bahnbruecke-aus-bewehrtem-UHFB-2.pdf",
+        "credit": "SBB",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed railway underpass in service. Source: SBB presentation, UHFB: Erfahrungen und Ausblick (2026), slide 12."
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/unterwalden-sbb-completed.jpg"
+  },
+  "CH-287": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/aiguillon-sbb-completed.jpg",
+        "source": "https://doi.org/10.1617/s11527-022-01931-x",
+        "credit": "SBB",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed railway bridge, showing UHPFRC ribbed deck soffit. Source: SBB presentation, UHFB: Erfahrungen und Ausblick (2026), slide 12."
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/aiguillon-sbb-completed.jpg"
+  },
+  "CH-GLUR": {
+    "references": [
+      {
+        "label": "Pegrila – Gluringen UHPFRC element bridge",
+        "url": "https://pegrila.ch/fr/uhfb-splittmatrix-elementbruecke-gluringen-station/",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/gluringen-sbb-installation.jpg",
+        "source": "https://bau-referenzen.ch/firma/107828/projekt/20545/station-gluringen",
+        "credit": "SBB",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Installation of the prefabricated bridge element at Gluringen station. Source: SBB presentation, UHFB: Erfahrungen und Ausblick (2026), slide 12."
+      },
+      {
+        "src": "photos/gluringen-platform-uhpfrc.jpg",
+        "source": "https://pegrila.ch/fr/uhfb-splittmatrix-elementbruecke-gluringen-station/",
+        "credit": "Pegrila (2024) / SBB presentation",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Gluringen UHPFRC element bridge. Source: SBB presentation, UHFB: Erfahrungen und Ausblick (2026), slide 14; credit as shown on slide."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-MUEHL-ST": {
+    "references": [
+      {
+        "label": "INGPHI – Mühlebach bridge",
+        "url": "https://ingphi.ch/de/projekte/muhlebach-brucke/",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/muehlebach-stalden-completed.jpg",
+        "source": "https://ingphi.ch/de/projekte/muhlebach-brucke/",
+        "credit": "INGPHI (2026) / SBB presentation",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Mühlebach bridge at Stalden viewed from the valley. Source: SBB presentation, UHFB: Erfahrungen und Ausblick (2026), slide 14; the slide credits INGPHI (2026)."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-222": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/fruttli-completed-kaelin.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Edgar Kälin",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed timber–UHPFRC composite bridge over the Rotenfluebach. Source: Numa Bertola, 2026 SBP presentation, slide 69; also published in Bertola et al. (2021), Fig. 15A."
+      },
+      {
+        "src": "photos/fruttli-casting-kaelin.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Edgar Kälin",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Casting the UHPFRC deck. Source: Numa Bertola, 2026 SBP presentation, slide 69; also published in Bertola et al. (2021), Fig. 15B."
+      },
+      {
+        "src": "photos/fruttli-timber-underside-kaelin.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Edgar Kälin / supplied project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Underside of timber–UHPFRC composite bridge, showing the timber members; individual photo from the supplied Fruttli archive."
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/fruttli-completed-kaelin.jpg"
+  },
+  "CH-244": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/taverne-bruehwiler-01.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Eugen Brühwiler",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed Taverne bridge in service. Photograph taken 20 July 2021; source: Eugen Brühwiler, Luxembourg presentation, 16 April 2026, slide 30."
+      },
+      {
+        "src": "photos/taverne-bruehwiler-02.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Eugen Brühwiler",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Edge detail of the UHPFRC girders. Photograph taken 20 July 2021; source: Eugen Brühwiler, Luxembourg presentation, 16 April 2026, slide 30."
+      },
+      {
+        "src": "photos/taverne-bruehwiler-03.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Eugen Brühwiler",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed bridge deck and driving surface. Photograph taken 20 July 2021; source: Eugen Brühwiler, Luxembourg presentation, 16 April 2026, slide 30."
+      },
+      {
+        "src": "photos/taverne-bruehwiler-04.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Eugen Brühwiler",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Underside showing UHPFRC girders. Photograph taken 20 July 2021; source: Eugen Brühwiler, Luxembourg presentation, 16 April 2026, slide 30."
+      }
+    ],
+    "fields": {},
+    "removePhotos": [
+      "photos/taverne-1.jpg",
+      "photos/taverne-2.jpg"
+    ],
+    "preferredPhoto": "photos/taverne-bruehwiler-01.jpg"
+  },
+  "CH-390": {
+    "references": [
+      {
+        "label": "Wikimedia Commons – photograph and licence",
+        "url": "https://commons.wikimedia.org/wiki/File:Fussg%C3%A4ngerbr%C3%BCcke_beim_Stade_Philippe_Pottier_%C3%BCber_die_Vi%C3%A8ze%2C_Monthey_VS_20241013-jag9889.jpg",
+        "kind": "Photograph"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Fussg%C3%A4ngerbr%C3%BCcke_beim_Stade_Philippe_Pottier_%C3%BCber_die_Vi%C3%A8ze%2C_Monthey_VS_20241013-jag9889.jpg/960px-Fussg%C3%A4ngerbr%C3%BCcke_beim_Stade_Philippe_Pottier_%C3%BCber_die_Vi%C3%A8ze%2C_Monthey_VS_20241013-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Fussg%C3%A4ngerbr%C3%BCcke_beim_Stade_Philippe_Pottier_%C3%BCber_die_Vi%C3%A8ze%2C_Monthey_VS_20241013-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "Footbridge over the Vièze by Stade Philippe Pottier, 13 October 2024."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-392": {
+    "references": [
+      {
+        "label": "Wikimedia Commons – photograph and licence",
+        "url": "https://commons.wikimedia.org/wiki/File:Fussg%C3%A4ngersteg_beim_Le_Nant_de_Choex_%C3%BCber_die_Vi%C3%A8ze%2C_Monthey_VS_20241013-jag9889.jpg",
+        "kind": "Photograph"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Fussg%C3%A4ngersteg_beim_Le_Nant_de_Choex_%C3%BCber_die_Vi%C3%A8ze%2C_Monthey_VS_20241013-jag9889.jpg/960px-Fussg%C3%A4ngersteg_beim_Le_Nant_de_Choex_%C3%BCber_die_Vi%C3%A8ze%2C_Monthey_VS_20241013-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Fussg%C3%A4ngersteg_beim_Le_Nant_de_Choex_%C3%BCber_die_Vi%C3%A8ze%2C_Monthey_VS_20241013-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "Footbridge over the Vièze near Nant de Choëx, 13 October 2024."
+      }
+    ],
+    "fields": {}
   }
 };
 for (const [id, update] of Object.entries(ATLAS_PHOTO_ENRICHMENT)) {
   const detail = ATLAS_DETAILS[id];
   if (!detail) continue;
   for (const ref of update.references) if (!detail.references.some(r => r.url === ref.url)) detail.references.push(ref);
+  if (update.removePhotos) detail.photos = detail.photos.filter(photo => !update.removePhotos.includes(photo.src));
   for (const photo of update.photos) if (!detail.photos.some(p => p.src === photo.src)) detail.photos.push(photo);
+  if (update.preferredPhoto) {
+    const i = detail.photos.findIndex(photo => photo.src === update.preferredPhoto);
+    if (i > 0) detail.photos.unshift(...detail.photos.splice(i, 1));
+  }
   Object.assign(detail, update.fields);
 }
 ATLAS_META.photos = Object.values(ATLAS_DETAILS).filter(d => d.photos.length).length;
