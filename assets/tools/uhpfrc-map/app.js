@@ -114,8 +114,8 @@ let mapView={x:0,y:0,w:1120,h:720};
 const map=$('map');
 function constrain(){mapView.x=Math.min(Math.max(mapView.x,0),1120-mapView.w);mapView.y=Math.min(Math.max(mapView.y,0),720-mapView.h)}
 function setMap(w,x,y){w=Math.max(28,Math.min(1120,w));const h=w*720/1120;mapView={w,h,x:x-w/2,y:y-h/2};constrain();renderMap()}
-function zoom(factor){setMap(mapView.w*factor,mapView.x+mapView.w/2,mapView.y+mapView.h/2)}
-function resetMap(){mapView={x:0,y:0,w:1120,h:720};if(activeView==='map')renderMap()}
+function zoom(factor){if(osmActive()){osmMap.setZoom(osmMap.getZoom()+(factor<1?1:-1));return}setMap(mapView.w*factor,mapView.x+mapView.w/2,mapView.y+mapView.h/2)}
+function resetMap(){mapView={x:0,y:0,w:1120,h:720};if(osmMap&&osmActive())fitSwitzerland();if(activeView==='map')renderMap()}
 $('zoom-in').onclick=()=>zoom(.55);$('zoom-out').onclick=()=>zoom(1/.55);$('zoom-reset').onclick=resetMap;$('map-color').onchange=renderMap;
 let drag=null;
 map.addEventListener('pointerdown',e=>{if((e.pointerType==='touch'&&mapView.w>=1120)||e.target.closest('.marker,.cluster'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,vx:mapView.x,vy:mapView.y};map.setPointerCapture(e.pointerId);map.classList.add('dragging')});
@@ -123,7 +123,7 @@ map.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;co
 for(const event of ['pointerup','pointercancel','lostpointercapture'])map.addEventListener(event,()=>{if(drag){drag=null;map.classList.remove('dragging');renderMap()}});
 map.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY<0?.75:1/.75)}},{passive:false});
 function activate(node,fn,label){node.setAttribute('tabindex','0');node.setAttribute('role','button');node.setAttribute('aria-label',label);node.addEventListener('click',fn);node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
-function renderMap(){
+function renderOutline(){
  map.setAttribute('viewBox',[mapView.x,mapView.y,mapView.w,mapView.h].join(' '));map.style.touchAction=mapView.w<1120?'none':'pan-y';$('zoom-in').disabled=mapView.w<=28;$('zoom-out').disabled=mapView.w>=1120;
  const g=$('markers');g.replaceChildren();const scale=mapView.w/1120,cell=52*scale,groups=new Map();
  for(const p of current.filter(hasLocation)){const [x,y]=projectPoint(p.lat,p.lon);const key=Math.floor(x/cell)+','+Math.floor(y/cell);if(!groups.has(key))groups.set(key,[]);groups.get(key).push({p,x,y})}
@@ -132,8 +132,64 @@ function renderMap(){
   if(n===1){const p=pts[0].p,t=$('map-color').value==='type'?byType[p.type]:interventionOf(p);const node=svgEl('g',{class:'marker'+(p.approximate?' approx':'')+(selected?.id===p.id?' selected':''),'data-count':1,'data-project':p.id});node.append(svgEl('circle',{cx:x,cy:y,r:Math.max(0.16,6.5*scale),fill:t.color}),svgEl('title',{},p.name+' · '+yearText(p)+' · '+interventionOf(p).name));activate(node,()=>{selected=p;renderMap();renderPreview()},p.name+' · '+yearText(p));g.append(node)}
   else{const node=svgEl('g',{class:'cluster','data-count':n});const r=(12+Math.min(9,Math.log2(n)*2))*scale;node.append(svgEl('circle',{cx:x,cy:y,r}),svgEl('text',{x,y,'font-size':11*scale},n),svgEl('title',{},n+' applications — zoom to explore'));activate(node,()=>{const spread=Math.max(...pts.map(v=>Math.max(Math.abs(v.x-x),Math.abs(v.y-y))));if(mapView.w>28&&spread>.02){setMap(Math.max(28,Math.min(mapView.w*.5,spread*5)),x,y)}else{selected=null;renderCluster(pts.map(v=>v.p))}},n+' applications. Zoom or open projects.');g.append(node)}
  }
- const mapped=current.filter(hasLocation);$('map-caption').textContent=fmt(mapped.length)+' mapped applications · '+fmt(mapped.filter(p=>p.approximate).length)+' approximate';const legend=$('map-legend');legend.replaceChildren();for(const t of $('map-color').value==='type'?TYPES:INTERVENTIONS){const a=el('span');a.append(dot(t),document.createTextNode(t.name));legend.append(a)}const c=el('span');const d=el('span','dot');d.style.background='#42645c';c.append(d,document.createTextNode('Cluster (count)'));legend.append(c);
+
 }
+// Geographic basemap; the existing offline vector map remains available as a fallback.
+const osmContainer=$('osm-map'),mapBase=$('map-base');
+let osmMap=null,osmMarkers=null,osmTiles=null,osmFailed=false,tileFailures=0;
+const osmActive=()=>mapBase.value!=='outline'&&!!window.L&&!osmFailed;
+function fitSwitzerland(){osmMap.fitBounds([[45.80,5.90],[47.83,10.55]],{padding:[18,18],animate:false})}
+function initOsm(){
+ if(osmMap)return;
+ const L=window.L;
+ osmMap=L.map(osmContainer,{zoomControl:false,scrollWheelZoom:false,minZoom:5,maxZoom:19,zoomSnap:1,preferCanvas:false});
+ osmMarkers=L.layerGroup().addTo(osmMap);
+ osmTiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+   maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+ }).addTo(osmMap);
+ osmTiles.on('tileerror',()=>{if(++tileFailures>=3&&osmActive()){$('map-tip').textContent='Some map tiles are unavailable. Choose Swiss outline to browse without the basemap.';$('map-tip').hidden=false}});
+ osmTiles.on('tileload',()=>{tileFailures=0;$('map-tip').hidden=true});
+ L.control.scale({position:'bottomleft',imperial:false}).addTo(osmMap);
+ osmMap.on('zoomend moveend',()=>{if(osmActive()&&activeView==='map'&&!profileId)renderOsmMarkers()});
+ fitSwitzerland();
+}
+function renderOsmMarkers(){
+ if(!osmMap||!osmMarkers)return;
+ const L=window.L,z=osmMap.getZoom(),groups=new Map(),cell=44;
+ for(const p of current.filter(hasLocation)){
+   const q=osmMap.project([p.lat,p.lon],z),key=Math.floor(q.x/cell)+','+Math.floor(q.y/cell);
+   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);
+ }
+ osmMarkers.clearLayers();
+ for(const pts of groups.values()){
+   const n=pts.length,lat=pts.reduce((s,p)=>s+p.lat,0)/n,lon=pts.reduce((s,p)=>s+p.lon,0)/n;
+   const p=pts[0],t=$('map-color').value==='type'?byType[p.type]:interventionOf(p),isSelected=selected?.id===p.id;
+   const size=n===1?18:Math.round(29+Math.min(13,Math.log2(n)*3));
+   const markerIcon=L.divIcon({className:'atlas-leaflet-icon',iconSize:[size,size],iconAnchor:[size/2,size/2],
+     html:n===1?'<span class="osm-point'+(p.approximate?' approx':'')+(isSelected?' selected':'')+'" style="--marker-color:'+t.color+'"></span>':'<span class="osm-cluster">'+n+'</span>'});
+   const label=n===1?p.name+' · '+yearText(p):n+' applications — zoom or open projects';
+   const mark=L.marker([lat,lon],{icon:markerIcon,keyboard:true,title:label,alt:label,riseOnHover:true}).addTo(osmMarkers);
+   const node=mark.getElement();if(node){node.dataset.count=String(n);node.setAttribute('aria-label',label);node.classList.add(n===1?'marker':'cluster');if(n===1)node.dataset.project=p.id;}
+   mark.on('click',()=>{
+     if(n===1){selected=p;renderPreview();renderOsmMarkers();return}
+     const spread=Math.max(...pts.map(v=>Math.hypot(v.lat-lat,v.lon-lon)));
+     if(spread<0.000025||osmMap.getZoom()>=19){selected=null;renderCluster(pts);return}
+     const bounds=L.latLngBounds(pts.map(v=>[v.lat,v.lon]));
+     const target=Math.min(19,Math.max(osmMap.getZoom()+1,osmMap.getBoundsZoom(bounds,false,[100,100])));
+     osmMap.setView([lat,lon],target);
+   });
+ }
+ $('zoom-in').disabled=z>=19;$('zoom-out').disabled=z<=5;
+}
+function renderMap(){
+ if(osmActive()){
+   osmContainer.hidden=false;map.hidden=true;
+   try{initOsm();osmMap.invalidateSize({pan:false,animate:false});renderOsmMarkers();}
+   catch(error){console.warn('OpenStreetMap unavailable; using outline',error);osmFailed=true;mapBase.value='outline';osmContainer.hidden=true;map.hidden=false;renderOutline();}
+ }else{osmContainer.hidden=true;map.hidden=false;renderOutline();if(!window.L&&mapBase.value!=='outline'){mapBase.value='outline';$('map-tip').textContent='OpenStreetMap could not load. Showing the Swiss outline.';$('map-tip').hidden=false;}}
+  const mapped=current.filter(hasLocation);$('map-caption').textContent=fmt(mapped.length)+' mapped applications · '+fmt(mapped.filter(p=>p.approximate).length)+' approximate';const legend=$('map-legend');legend.replaceChildren();for(const t of $('map-color').value==='type'?TYPES:INTERVENTIONS){const a=el('span');a.append(dot(t),document.createTextNode(t.name));legend.append(a)}const c=el('span');const d=el('span','dot');d.style.background='#42645c';c.append(d,document.createTextNode('Cluster (count)'));legend.append(c);
+}
+mapBase.onchange=()=>{$('map-tip').hidden=true;renderMap()};
 function renderPreview(){const panel=$('preview');panel.replaceChildren();if(!selected){panel.append(el('div','eyebrow','EXPLORE THE INVENTORY'),el('h2','','Select a project'),el('p','','Zoom into the map or select a cluster. Individual markers show the application function and open a project profile.'),el('p','','Approximate locations are flagged; clusters represent multiple recorded applications.'));const browse=el('button','primary','Browse photographed projects');browse.onclick=()=>{$('photos-only').checked=true;refresh(false);switchView('grid')};panel.append(browse);const featured=el('div','preview-projects');for(const p of sorted().filter(p=>p.details.photos.length).slice(0,3)){const link=makeLink(p,'','featured');link.append(photoBox(p,undefined,false),el('span','',p.name+' · '+yearText(p)));featured.append(link)}panel.append(featured);return}
  const p=selected;panel.append(photoBox(p),el('div','eyebrow',p.id),el('h2','',p.name),el('p','',locationText(p)+' · '+yearText(p)),tag(p),el('p','',byType[p.type]?.name),el('p','',hasVolume(p)?fmt(p.volume)+' m³ recorded':'Volume not reported'));if(p.approximate)panel.append(el('p','quality-note','Approximate recorded location'));panel.append(makeLink(p,'Open project profile →','button primary'))}
 function renderCluster(rows){const panel=$('preview');panel.replaceChildren(el('div','eyebrow','NEARBY APPLICATIONS'),el('h2','',rows.length+' projects'),el('p','','Select an application below. Multiple applications may share a location.'));const list=el('div','cluster-list');for(const p of rows){const b=el('button','',p.name+' · '+yearText(p));b.onclick=()=>{selected=p;renderPreview()};list.append(b)}panel.append(list)}
