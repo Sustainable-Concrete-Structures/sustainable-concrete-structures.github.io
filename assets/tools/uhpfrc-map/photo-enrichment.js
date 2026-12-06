@@ -335,6 +335,16 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "label": "Espazium – UHPFRC roof pergola; photographs by Brauen Wälchli Architectes / Marc Schellenberg",
         "url": "https://www.espazium.ch/fr/actualites/concevoir-des-structures-innovantes-grace-au-cfup",
         "kind": "Technical article; photo permission not established"
+      },
+      {
+        "label": "Project or photographic source",
+        "url": "https://brauenwaelchli.com/portfolio/culturel-spirituel/musee-olympique",
+        "kind": "Project source"
+      },
+      {
+        "label": "Bertola, Küpfer, Schiltz & Brühwiler (2024) – UHPFRC for preservation, strengthening and transformation of existing buildings",
+        "url": "https://hdl.handle.net/10993/64819",
+        "kind": "Conference paper"
       }
     ],
     "photos": [
@@ -345,11 +355,20 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
         "source": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Olympique%2C_Lausanne.jpg",
         "caption": "2019-09-03 · Olympic Museum, Lausanne (contextual view; not a photograph of the roof works)"
+      },
+      {
+        "src": "photos/olympic-museum-pergola.jpg",
+        "source": "https://brauenwaelchli.com/portfolio/culturel-spirituel/musee-olympique",
+        "credit": "Brauen Wälchli Architectes / Marc Schellenberg",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed UHPFRC roof pergola of the Olympic Museum extension, Lausanne. Extracted from the supplied architect portfolio. Photo credit per Bertola et al. (2024), Fig. 8."
       }
     ],
     "fields": {
       "projectDescription": "The 2013 extension of the Olympic Museum used a lightweight 71 m by 21 m roof pergola made from slender prefabricated prestressed UHPFRC beams, reducing additional loading on the existing structure."
-    }
+    },
+    "preferredPhoto": "photos/olympic-museum-pergola.jpg"
   },
   "CH-107": {
     "references": [
@@ -449,6 +468,11 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "label": "Brühwiler – Riddes viaduct UHPFRC construction photograph, AFGC workshop (2023), page 15",
         "url": "https://www.afgc.asso.fr/app/uploads/2023/07/5_AFGC_BFUP_Pont_d_Ouche_EPFL.pdf#page=15",
         "kind": "Public technical presentation"
+      },
+      {
+        "label": "Vicat / Smart-Up – Viaduc de Riddes",
+        "url": "https://www.smartup-vicat.com/viaduc-de-riddes",
+        "kind": "Material supplier project source"
       }
     ],
     "photos": [
@@ -1360,6 +1384,643 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "CC BY-SA 4.0",
         "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
         "caption": "Footbridge over the Vièze near Nant de Choëx, 13 October 2024."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-010": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/morge-archive-completed.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Supplied Numa Bertola research archive (photographer not stated)",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed Morge bridge from the research archive, original photograph."
+      },
+      {
+        "src": "photos/morge-uhpfrc-casting-2004.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "A. Hertzog",
+        "licence": "CC BY 4.0 (published review figure)",
+        "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "Casting of the UHPFRC intervention in 2004. Source: Denarié and Brühwiler (2015); reproduced in Bertola et al. (2021), Fig. 6B."
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/morge-archive-completed.jpg"
+  },
+  "CH-016": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/dalvazza-arch-overview.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "P. Schiltz / 2021 review project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Overview of the completed Vierendeel bridge. Source: supplied Dalvazza photographic archive associated with Bertola et al. (2021), Fig. 7."
+      },
+      {
+        "src": "photos/dalvazza-deck-surface.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "P. Schiltz / 2021 review project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Detail of the finished UHPFRC road surface. Source: supplied Dalvazza photographic archive associated with Bertola et al. (2021), Fig. 7."
+      },
+      {
+        "src": "photos/dalvazza-vierendeel-deck.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "P. Schiltz / 2021 review project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed deck and historic Vierendeel structure. Source: supplied Dalvazza photographic archive associated with Bertola et al. (2021), Fig. 7."
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/dalvazza-arch-overview.jpg",
+    "removePhotos": [
+      "photos/dalvazza-1.jpg",
+      "photos/dalvazza-2.jpg"
+    ]
+  },
+  "CH-145": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/bouveret-completed-side.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Philippe Schiltz",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed pedestrian bridge over the railway. Original photographs from the review project archive, Bertola et al. (2021), Fig. 12."
+      },
+      {
+        "src": "photos/bouveret-completed-deck.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Philippe Schiltz",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "View along the completed UHPFRC footbridge. Original photographs from the review project archive, Bertola et al. (2021), Fig. 12."
+      },
+      {
+        "src": "photos/bouveret-parapet-detail.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Philippe Schiltz",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Detail of the sculpted UHPFRC parapet. Original photographs from the review project archive, Bertola et al. (2021), Fig. 12."
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/bouveret-completed-side.jpg",
+    "removePhotos": [
+      "photos/bouveret-1.jpg",
+      "photos/bouveret-2.jpg"
+    ]
+  },
+  "CH-083": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/martinet-completed-original.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Eugen Brühwiler",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed Martinet footbridge. Source: supplied Martinet research archive and Bertola et al. (2021), Fig. 11."
+      },
+      {
+        "src": "photos/martinet-parapet-mould.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Eugen Brühwiler",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Mould for the organic UHPFRC parapet. Source: supplied Martinet research archive and Bertola et al. (2021), Fig. 11."
+      },
+      {
+        "src": "photos/martinet-deck-load-test.jpg",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "credit": "Eugen Brühwiler",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Full-scale laboratory load test of the deck. Source: supplied Martinet research archive and Bertola et al. (2021), Fig. 11."
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/martinet-completed-original.jpg",
+    "removePhotos": [
+      "photos/martinet-1.jpg"
+    ]
+  },
+  "CH-233": {
+    "references": [
+      {
+        "label": "Brühwiler – preservation of historic bridges, Geissfusssteg",
+        "url": "https://xn--luterenbrcke-llb.ch/wp-content/uploads/2024/09/05_Technologien-zur-Erhaltung-historischer-Bruecken_Bruehwiler-Eugen.pdf#page=10",
+        "kind": "Presentation"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/geissfusssteg-deck.jpg",
+        "source": "https://xn--luterenbrcke-llb.ch/wp-content/uploads/2024/09/05_Technologien-zur-Erhaltung-historischer-Bruecken_Bruehwiler-Eugen.pdf#page=10",
+        "credit": "Supplied research archive (photographer not stated)",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed Geissfusssteg road bridge, Alpnach. Source: supplied Geissfusssteg project folder; 2024 presentation documents the 2020 intervention."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-430": {
+    "references": [
+      {
+        "label": "Kälin, Brühwiler & Bertola (2025) – Neumühle bridge rehabilitation",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=29",
+        "kind": "Conference paper"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/neumuehle-completed-2025.jpg",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=30",
+        "credit": "Edgar Kälin, Eugen Brühwiler & Numa Bertola (publication; individual photographer not stated)",
+        "licence": "Supplied conference paper extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed historic Neumühle bridge in February 2025. Kälin, Brühwiler & Bertola (2025), “Instandsetzung der denkmalgeschützten Neumühlebrücke unter Verwendung von UHFB”, Fig. 4."
+      },
+      {
+        "src": "photos/neumuehle-uhpfrc-screeding.jpg",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=34",
+        "credit": "Edgar Kälin, Eugen Brühwiler & Numa Bertola (publication; individual photographer not stated)",
+        "licence": "Supplied conference paper extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Placement of the UHPFRC deck using a vibrating screed. Kälin, Brühwiler & Bertola (2025), “Instandsetzung der denkmalgeschützten Neumühlebrücke unter Verwendung von UHFB”, Fig. 13."
+      },
+      {
+        "src": "photos/neumuehle-restored-side.jpg",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=36",
+        "credit": "Edgar Kälin, Eugen Brühwiler & Numa Bertola (publication; individual photographer not stated)",
+        "licence": "Supplied conference paper extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Restored exterior of the historic concrete bridge. Kälin, Brühwiler & Bertola (2025), “Instandsetzung der denkmalgeschützten Neumühlebrücke unter Verwendung von UHFB”, Fig. 21."
+      }
+    ],
+    "fields": {
+      "projectDescription": "The historic 1914 Neumühle bridge over the Emme at Lauperswil was reopened in November 2024 after a UHPFRC intervention preserving the original structure. The intervention removed heavy surfacing, reconstructed the road deck in UHPFRC and rehabilitated and strengthened the deteriorated lower chords.",
+      "completionYear": 2024
+    }
+  },
+  "CH-068": {
+    "references": [
+      {
+        "label": "Brühwiler et al. (2015), Strengthening the Chillon viaducts deck slabs with reinforced UHPFRC",
+        "url": "https://doi.org/10.2749/222137815818358457",
+        "kind": "Conference paper"
+      },
+      {
+        "label": "Wikimedia Commons – 2026 photograph and licence",
+        "url": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chillon,_the_Chillon_viaduct_and_a_railway_line,_Veytaux,_Vaud.jpg",
+        "kind": "Photograph"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/chillon-overview-iabse.jpg",
+        "source": "https://doi.org/10.2749/222137815818358457",
+        "credit": "Brühwiler et al. (2015; individual photographer not stated)",
+        "licence": "Supplied conference paper extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Overview of the Chillon twin viaducts and château from Lake Geneva. Source: original 2015 IABSE paper, Fig. 1."
+      },
+      {
+        "src": "photos/chillon-casting-iabse.jpg",
+        "source": "https://doi.org/10.2749/222137815818358457",
+        "credit": "Brühwiler et al. (2015; individual photographer not stated)",
+        "licence": "Supplied conference paper extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Specialised UHPFRC casting machine during the intervention. Source: original 2015 IABSE paper, Fig. 8; documented twin-viaduct campaign."
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Ch%C3%A2teau_de_Chillon%2C_the_Chillon_viaduct_and_a_railway_line%2C_Veytaux%2C_Vaud.jpg/1280px-Ch%C3%A2teau_de_Chillon%2C_the_Chillon_viaduct_and_a_railway_line%2C_Veytaux%2C_Vaud.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chillon,_the_Chillon_viaduct_and_a_railway_line,_Veytaux,_Vaud.jpg",
+        "credit": "Christian David / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "Chillon castle, motorway viaducts and railway from the lakeshore, 13 June 2026."
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/chillon-overview-iabse.jpg",
+    "removePhotos": [
+      "photos/chillon-1.jpg",
+      "photos/chillon-2.jpg"
+    ]
+  },
+  "CH-085": {
+    "references": [
+      {
+        "label": "Brühwiler et al. (2015), Strengthening the Chillon viaducts deck slabs with reinforced UHPFRC",
+        "url": "https://doi.org/10.2749/222137815818358457",
+        "kind": "Conference paper"
+      },
+      {
+        "label": "Wikimedia Commons – 2026 photograph and licence",
+        "url": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chillon,_the_Chillon_viaduct_and_a_railway_line,_Veytaux,_Vaud.jpg",
+        "kind": "Photograph"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/chillon-overview-iabse.jpg",
+        "source": "https://doi.org/10.2749/222137815818358457",
+        "credit": "Brühwiler et al. (2015; individual photographer not stated)",
+        "licence": "Supplied conference paper extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Overview of the Chillon twin viaducts and château from Lake Geneva. Source: original 2015 IABSE paper, Fig. 1."
+      },
+      {
+        "src": "photos/chillon-casting-iabse.jpg",
+        "source": "https://doi.org/10.2749/222137815818358457",
+        "credit": "Brühwiler et al. (2015; individual photographer not stated)",
+        "licence": "Supplied conference paper extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Specialised UHPFRC casting machine during the intervention. Source: original 2015 IABSE paper, Fig. 8; documented twin-viaduct campaign."
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Ch%C3%A2teau_de_Chillon%2C_the_Chillon_viaduct_and_a_railway_line%2C_Veytaux%2C_Vaud.jpg/1280px-Ch%C3%A2teau_de_Chillon%2C_the_Chillon_viaduct_and_a_railway_line%2C_Veytaux%2C_Vaud.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chillon,_the_Chillon_viaduct_and_a_railway_line,_Veytaux,_Vaud.jpg",
+        "credit": "Christian David / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "Chillon castle, motorway viaducts and railway from the lakeshore, 13 June 2026."
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/chillon-overview-iabse.jpg",
+    "removePhotos": [
+      "photos/chillon-1.jpg",
+      "photos/chillon-2.jpg"
+    ]
+  },
+  "CH-071": {
+    "references": [
+      {
+        "label": "Project or photographic source",
+        "url": "https://ingphi.ch/projets/ubs-rhone/",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ubs-rhone-completed.jpg",
+        "source": "https://ingphi.ch/projets/ubs-rhone/",
+        "credit": "INGPHI – project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed UBS Rhône office block. Source: INGPHI project portfolio, saved in the supplied archive."
+      },
+      {
+        "src": "photos/ubs-rhone-deck-strengthening.jpg",
+        "source": "https://ingphi.ch/projets/ubs-rhone/",
+        "credit": "INGPHI project archive (individual photographer not stated)",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Deck construction during the UBS Rhône modernisation. Source: supplied project photographic archive."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-156": {
+    "references": [
+      {
+        "label": "Project or photographic source",
+        "url": "https://bau-referenzen.ch/firma/107828/projekt/1309/gedeckter-velo-abstellplatz-des-schul-und-sportzentrums-cossy",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/nyon-bicycle-shelter.jpg",
+        "source": "https://bau-referenzen.ch/firma/107828/projekt/1309/gedeckter-velo-abstellplatz-des-schul-und-sportzentrums-cossy",
+        "credit": "Element AG / supplied project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed covered bicycle parking, Cossy school and sports centre, Nyon."
+      },
+      {
+        "src": "photos/nyon-bicycle-shelter-exterior.jpg",
+        "source": "https://bau-referenzen.ch/firma/107828/projekt/1309/gedeckter-velo-abstellplatz-des-schul-und-sportzentrums-cossy",
+        "credit": "Element AG / supplied project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Exterior of the completed bicycle shelter."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-166": {
+    "references": [
+      {
+        "label": "Project or photographic source",
+        "url": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/obersee-center-column.jpg",
+        "source": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "credit": "KIBAG / AHADUR project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Rehabilitated parking column at Obersee Center, Lachen. Source: supplied AHADUR reference image ahadur_ref_pfeiler_2.jpg."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-202": {
+    "references": [
+      {
+        "label": "Bertola, Küpfer, Schiltz & Brühwiler (2024) – UHPFRC for preservation, strengthening and transformation of existing buildings",
+        "url": "https://hdl.handle.net/10993/64819",
+        "kind": "Conference paper"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/metropole-slab-rebar.jpg",
+        "source": "https://hdl.handle.net/10993/64819",
+        "credit": "Supplied building project archive (photographer not stated)",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Reinforcement arrangement around the column during slab punching-shear strengthening. Source: supplied Métropole 2000 project archive; related intervention documented in Bertola et al. (2024), Fig. 5."
+      },
+      {
+        "src": "photos/metropole-uhpfrc-finishing.jpg",
+        "source": "https://hdl.handle.net/10993/64819",
+        "credit": "Supplied building project archive (photographer not stated)",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Finishing the UHPFRC layer around the column. Source: supplied Métropole 2000 archive and case study in Bertola et al. (2024), Fig. 5."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-221": {
+    "references": [
+      {
+        "label": "Bertola, Küpfer, Schiltz & Brühwiler (2024) – UHPFRC for preservation, strengthening and transformation of existing buildings",
+        "url": "https://hdl.handle.net/10993/64819",
+        "kind": "Conference paper"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/dupont-slab-casting.jpg",
+        "source": "https://hdl.handle.net/10993/64819",
+        "credit": "KIBAG / AHADUR project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Casting UHPFRC onto the historic ribbed slab during the transformation of DuPont Haus, Zürich. Project documented in Bertola et al. (2024), Fig. 4."
+      },
+      {
+        "src": "photos/dupont-slab-reinforcement.jpg",
+        "source": "https://hdl.handle.net/10993/64819",
+        "credit": "KIBAG / AHADUR project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Reinforcement and UHPFRC construction works at DuPont Haus. Source: supplied KIBAG reference images; 2024 review Fig. 4."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-225": {
+    "references": [
+      {
+        "label": "Project or photographic source",
+        "url": "https://www.ingware.com/fr/r%C3%A9f%C3%A9rences/analyse-structurelle/sd-ingenierie-deneriaz-et-pralong-sion-sa/",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/golf-sion-roof.jpg",
+        "source": "https://www.ingware.com/fr/r%C3%A9f%C3%A9rences/analyse-structurelle/sd-ingenierie-deneriaz-et-pralong-sion-sa/",
+        "credit": "Supplied building project archive (photographer not stated)",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Alveolar UHPFRC connecting roof at Golf Club Sion. Source: supplied Golf de Sion archive."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-250": {
+    "references": [
+      {
+        "label": "Project or photographic source",
+        "url": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/chastebiel-parking-repair.jpg",
+        "source": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "credit": "KIBAG / AHADUR project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "UHPFRC repair at the Chastebiel parking garage; supplied AHADUR reference photograph."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-249": {
+    "references": [
+      {
+        "label": "Project or photographic source",
+        "url": "https://pegrila.ch/de/kreisel-parkhaus-migros-westside/",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/westside-parking-completed.jpg",
+        "source": "https://pegrila.ch/de/kreisel-parkhaus-migros-westside/",
+        "credit": "KIBAG / AHADUR project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed Westside parking drive lane, Bern. Source: AHADUR reference archive."
+      },
+      {
+        "src": "photos/westside-parking-ramp.jpg",
+        "source": "https://pegrila.ch/de/kreisel-parkhaus-migros-westside/",
+        "credit": "KIBAG / AHADUR project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed UHPFRC wearing surface at the Westside parking garage."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-214": {
+    "references": [
+      {
+        "label": "Project or photographic source",
+        "url": "https://www.ductal.com/en/parking-saas-fee",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/saas-fee-parking-uhpfrc.jpg",
+        "source": "https://www.ductal.com/en/parking-saas-fee",
+        "credit": "Supplied building project archive (photographer not stated)",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Parking garage strengthening during the 2019–2020 Saas-Fee campaign; archive image timestamped 23 October 2019."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-305": {
+    "references": [
+      {
+        "label": "Bertola, Küpfer, Schiltz & Brühwiler (2024) – UHPFRC for preservation, strengthening and transformation of existing buildings",
+        "url": "https://hdl.handle.net/10993/64819",
+        "kind": "Conference paper"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/holenstein-fire-damaged-structure.jpg",
+        "source": "https://hdl.handle.net/10993/64819",
+        "credit": "Edgar Kälin / KIBAG project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Fire-damaged structural beams of the Holenstein textile factory, Glarus. See Bertola et al. (2024), Fig. 7, credited to E. Kälin."
+      },
+      {
+        "src": "photos/holenstein-uhpfrc-repair.jpg",
+        "source": "https://hdl.handle.net/10993/64819",
+        "credit": "Edgar Kälin / KIBAG project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Rehabilitation of Holenstein beams following fire damage; project documented in the 2024 review, Fig. 7, credited to E. Kälin."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-311": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/zollikon-column-jacket.jpg",
+        "source": null,
+        "credit": "Supplied building project archive (photographer not stated)",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed rehabilitated underground parking column, Schützenstrasse, Zollikon. Source: supplied project reference photographs."
+      },
+      {
+        "src": "photos/zollikon-column-installation.jpg",
+        "source": null,
+        "credit": "Supplied building project archive (photographer not stated)",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Installation of column jacket during fire protection intervention in Zollikon. Source: supplied project reference photographs."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-348": {
+    "references": [
+      {
+        "label": "Project or photographic source",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=131",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/coop-fribourg-completed.jpg",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=131",
+        "credit": "Supplied Coop Fribourg-Sud archive (photographer not stated)",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed parking deck at Coop Fribourg-Sud, Villars-sur-Glâne; source image dated 1 December 2022."
+      },
+      {
+        "src": "photos/coop-fribourg-casting.jpg",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=131",
+        "credit": "Supplied Coop Fribourg-Sud archive (photographer not stated)",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Placement and finishing of the UHPFRC layer, 27 October 2022."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-337": {
+    "references": [
+      {
+        "label": "Project or photographic source",
+        "url": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/emil-frey-garage-casting.jpg",
+        "source": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "credit": "KIBAG / AHADUR project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Placement of the UHPFRC layer in the Emil Frey garage, Zürich Altstetten."
+      },
+      {
+        "src": "photos/emil-frey-garage-finished-layer.jpg",
+        "source": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "credit": "KIBAG / AHADUR project archive",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Finished UHPFRC layer alongside the prepared reinforcement at Emil Frey garage."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-310": {
+    "references": [
+      {
+        "label": "Project or photographic source",
+        "url": "https://www.uhfb-fertigbelag.ch/",
+        "kind": "Project source"
+      },
+      {
+        "label": "Bertola, Küpfer, Schiltz & Brühwiler (2024) – UHPFRC for preservation, strengthening and transformation of existing buildings",
+        "url": "https://hdl.handle.net/10993/64819",
+        "kind": "Conference paper"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/lyssach-ikea-completed.jpg",
+        "source": "https://www.uhfb-fertigbelag.ch/",
+        "credit": "KIBAG",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Completed IKEA Lyssach open parking deck; individual photograph extracted from the supplied project image sheet."
+      },
+      {
+        "src": "photos/lyssach-ikea-casting.jpg",
+        "source": "https://www.uhfb-fertigbelag.ch/",
+        "credit": "KIBAG",
+        "licence": "Supplied project archive photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "UHPFRC placement on the IKEA Lyssach parking deck; individual photograph extracted from the supplied project image sheet. Fig. 6 of the 2024 review credits KIBAG."
       }
     ],
     "fields": {}
