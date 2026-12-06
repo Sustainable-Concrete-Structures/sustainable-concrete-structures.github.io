@@ -10,8 +10,8 @@
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js"></script>
 <script defer src="atlas-details.js?v=20261206-atlas"></script>
-<script defer src="photo-enrichment.js?v=20261206-4"></script>
-<script defer src="app.js?v=20261206-osm2"></script>
+<script defer src="photo-enrichment.js?v=20261206-5"></script>
+<script defer src="app.js?v=20261206-atlas5"></script>
 </head>
 <body>
 <main>
@@ -60,11 +60,11 @@
 </div>
 </section>
 <section class="view" id="view-grid" hidden aria-label="Photographic atlas">
-<div class="section-bar"><div><h2>Project atlas</h2><p>Photographs with credits and licence; a neutral placeholder where permissions are not established.</p></div><label class="inline-label">Sort by <select id="sort-grid"><option value="photo">Photographs first</option><option value="year">Year (newest first)</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
+<div class="section-bar"><div><h2>Project atlas</h2><p>Photographs with credits and licence; a neutral placeholder where permissions are not established.</p></div><label class="inline-label">Sort by <select id="sort-grid"><option value="photo">Photographs first · landmark cases</option><option value="year">Year (newest first)</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
 <div id="project-grid" class="project-grid"></div><div id="grid-pagination" class="pagination"></div>
 </section>
 <section class="view" id="view-list" hidden aria-label="Project register">
-<div class="section-bar"><div><h2>Project register</h2><p id="results-count"></p></div><label class="inline-label">Sort by <select id="sort-list"><option value="photo">Photographs first</option><option value="year">Year (newest first)</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
+<div class="section-bar"><div><h2>Project register</h2><p id="results-count"></p></div><label class="inline-label">Sort by <select id="sort-list"><option value="photo">Photographs first · landmark cases</option><option value="year">Year (newest first)</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
 <div class="table-wrap"><table><thead><tr><th>Project</th><th>Canton</th><th>Year</th><th>Structure</th><th>Intervention</th><th>Volume (m³)</th><th>Location</th></tr></thead><tbody id="project-table"></tbody></table></div><div id="list-pagination" class="pagination"></div>
 </section>
 <section class="view" id="view-statistics" hidden aria-label="Statistics">
