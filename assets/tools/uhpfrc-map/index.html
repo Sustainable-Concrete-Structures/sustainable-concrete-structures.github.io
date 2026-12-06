@@ -11,7 +11,7 @@
 <script defer src="data.js"></script>
 <script defer src="atlas-details.js?v=20261206-atlas"></script>
 <script defer src="photo-enrichment.js?v=20261206-6"></script>
-<script defer src="app.js?v=20261206-atlas6"></script>
+<script defer src="app.js?v=20261206-atlas7"></script>
 </head>
 <body>
 <main>
@@ -30,7 +30,7 @@
 <section id="atlas-browser">
 <div class="toolbar">
 <div class="tabs" aria-label="Atlas views">
-<button data-view="map" class="tab active" aria-pressed="true">Map</button><button data-view="grid" class="tab" aria-pressed="false">Photographic atlas</button><button data-view="list" class="tab" aria-pressed="false">Project register</button><button data-view="statistics" class="tab" aria-pressed="false">Statistics</button>
+<button data-view="map" class="tab active" aria-pressed="true">Map</button><button data-view="grid" class="tab" aria-pressed="false">Project atlas</button><button data-view="list" class="tab" aria-pressed="false">Project register</button><button data-view="statistics" class="tab" aria-pressed="false">Statistics</button>
 </div>
 <button id="export-projects" class="subtle">↓ Project CSV</button>
 </div>
@@ -41,7 +41,7 @@
 <label>Intervention<select id="intervention"><option value="">All functions</option></select></label>
 <label>From<select id="from"><option value="">Any year</option></select></label>
 <label>To<select id="to"><option value="">Any year</option></select></label>
-<div class="filter-footer"><label class="check"><input type="checkbox" id="photos-only"> Projects with photographs only</label><span id="filter-count" role="status"></span><button id="reset" class="text-button">Reset filters</button></div>
+<div class="filter-footer"><label class="check"><input type="checkbox" id="photos-only"> Photographs only (optional)</label><span id="filter-count" role="status"></span><button id="reset" class="text-button">Reset filters</button></div>
 </div>
 <section class="view" id="view-map" aria-label="Geographic view">
 <div class="map-layout">
@@ -59,8 +59,8 @@
 <aside id="preview" class="preview" aria-label="Project preview"></aside>
 </div>
 </section>
-<section class="view" id="view-grid" hidden aria-label="Photographic atlas">
-<div class="section-bar"><div><h2>Project atlas</h2><p>Photographs with credits and licence; a neutral placeholder where permissions are not established.</p></div><label class="inline-label">Sort by <select id="sort-grid"><option value="photo">Photographs first · landmark cases</option><option value="year">Year (newest first)</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
+<section class="view" id="view-grid" hidden aria-label="Project atlas">
+<div class="section-bar"><div><h2>Project atlas</h2><p>Browse every application. Photographed landmark cases appear first; projects without a photograph remain in the same atlas.</p></div><label class="inline-label">Sort by <select id="sort-grid"><option value="photo">Photographs first · landmark cases</option><option value="year">Year (newest first)</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
 <div id="project-grid" class="project-grid"></div><div id="grid-pagination" class="pagination"></div>
 </section>
 <section class="view" id="view-list" hidden aria-label="Project register">
