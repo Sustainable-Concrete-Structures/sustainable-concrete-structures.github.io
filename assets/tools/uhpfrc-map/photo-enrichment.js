@@ -523,6 +523,242 @@ const ATLAS_PHOTO_ENRICHMENT = {
       "projectDescription": "This is one structure/direction within the three twin Arth-Goldau viaducts. The documented group intervention used an approximately 100 mm reinforced UHPFRC layer in the support regions and a 45 mm layer elsewhere, also providing waterproofing. The photograph of the first twin viaducts in Figure 10 is not assigned to a specific inventory record without confirmation.",
       "thickness": "45 mm / 100 mm in support regions (group intervention)"
     }
+  },
+  "CH-416": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Z%C3%A4hringerbr%C3%BCcke_%C3%BCber_die_Saane%2C_Freiburg_FR_20211031-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "City of Fribourg – rehabilitation scope and scheduled works",
+        "url": "https://www.ville-fribourg.ch/chantiers/remise-en-etat-du-pont-de-zaehringen-et-securisation-contre-les-suicides",
+        "kind": "Official project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Z%C3%A4hringerbr%C3%BCcke_%C3%BCber_die_Saane%2C_Freiburg_FR_20211031-jag9889.jpg/960px-Z%C3%A4hringerbr%C3%BCcke_%C3%BCber_die_Saane%2C_Freiburg_FR_20211031-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Z%C3%A4hringerbr%C3%BCcke_%C3%BCber_die_Saane%2C_Freiburg_FR_20211031-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2021-10-31 · Zähringen Bridge before the 2022–2024 refurbishment"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The city records a 2022–2024 rehabilitation programme for the upper and lower Zähringen bridge structures, including waterproofing, renewal of deck surfacing and concrete repairs. The inventory records the 20 m³ UHPFRC application in 2024.",
+      "client": "City of Fribourg"
+    }
+  },
+  "CH-332": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Aarestrasse-Br%C3%BCcke_%C3%BCber_die_Aare%2C_Schinznach_Dorf_AG_%E2%80%93_Schinznach_Bad_AG_20241108-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Bänziger Partner – Aarebrücke B-028, Schinznach",
+        "url": "https://www.bp-ing.ch/projekte-sammlung/aarebruecke-schinznach",
+        "kind": "Engineering project; photo permission not established"
+      },
+      {
+        "label": "Canton of Aargau – strengthening of Aare and SBB bridges in Schinznach",
+        "url": "https://www.ag.ch/de/medien/medienmitteilungen?mm=sbb-und-aarebruecke-in-schinznach-werden-ab-februar-2022-verstaerkt-7eb078c1-a04b-4ed2-8005-f012ee75988a_de",
+        "kind": "Official project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Aarestrasse-Br%C3%BCcke_%C3%BCber_die_Aare%2C_Schinznach_Dorf_AG_%E2%80%93_Schinznach_Bad_AG_20241108-jag9889.jpg/960px-Aarestrasse-Br%C3%BCcke_%C3%BCber_die_Aare%2C_Schinznach_Dorf_AG_%E2%80%93_Schinznach_Bad_AG_20241108-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Aarestrasse-Br%C3%BCcke_%C3%BCber_die_Aare%2C_Schinznach_Dorf_AG_%E2%80%93_Schinznach_Bad_AG_20241108-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2024-11-08 · Aare bridge after 2022 UHPFRC strengthening"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The canton identifies the deck strengthening of the Aarebrücke B-028 in 2022 using UHPFRC to meet updated loading requirements. A public engineering-office project profile confirms the UHPFRC deck rehabilitation.",
+      "client": "Canton of Aargau"
+    }
+  },
+  "CH-LI-PORT": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Port-Br%C3%BCcke_%C3%BCber_den_Nidau-B%C3%BCren-Kanal_(Aare)%2C_Br%C3%BCgg_BE_%E2%80%93_Port_BE_20241009-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "B+S AG – full project details, Wehrbrücke Port–Brügg",
+        "url": "https://www.bs-ing.ch/dienstleistungen/fachkompetenzen/projekt-2409",
+        "kind": "Engineering project; photo permission not established"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Port-Br%C3%BCcke_%C3%BCber_den_Nidau-B%C3%BCren-Kanal_%28Aare%29%2C_Br%C3%BCgg_BE_%E2%80%93_Port_BE_20241009-jag9889.jpg/960px-Port-Br%C3%BCcke_%C3%BCber_den_Nidau-B%C3%BCren-Kanal_%28Aare%29%2C_Br%C3%BCgg_BE_%E2%80%93_Port_BE_20241009-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Port-Br%C3%BCcke_%C3%BCber_den_Nidau-B%C3%BCren-Kanal_(Aare)%2C_Br%C3%BCgg_BE_%E2%80%93_Port_BE_20241009-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2024-10-09 · completed Port–Brügg road bridge over the Nidau–Büren canal"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The 1938 road bridge over the Nidau–Büren Canal was comprehensively rehabilitated. B+S documents strengthening of the crossbeam and roadway slab with UHPFRC. The downstream longitudinal girder was replaced; a separate steel bridge was built for non-motorised traffic.",
+      "projectAuthor": "B+S AG",
+      "contractor": "Stettler AG"
+    }
+  },
+  "CH-238": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Wipkingerbr%C3%BCcke_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "KIBAG AHADUR UHPFRC technical brochure – Wipkingerbrücke reference",
+        "url": "https://www.kibag.ch/fr/groupe/telechargements.html?_hash=Ukct%2B%2F8vLATyYKt1xvolILS42qTs3TGQJfUGz6kYyvo%3D&cid=2925&ctx=a%3A1%3A%7Bs%3A2%3A%22id%22%3Bi%3A11001%3B%7D&d=attachment&f=AHADUR+UHFB.pdf&file=files%2Fpdf%2Ffr%2FKIBAG+Environnement.pdf&p=pdf%2Fde%2Fbaustoffprodukte%2FAHADUR+UHFB.pdf#page=10",
+        "kind": "Supplier project brochure"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Wipkingerbr%C3%BCcke_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg/960px-Wipkingerbr%C3%BCcke_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Wipkingerbr%C3%BCcke_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2018-09-08 · road bridge before the 2020 works; distinct from the Wipkinger railway viaduct"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The road bridge over the Limmat is separate from the railway Wipkinger Viadukt. The historic inventory identifies a 2020 class UA UHPFRC deck-sealing application."
+    }
+  },
+  "CH-149": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Kappelenbr%C3%BCcke_%C3%BCber_den_Wohlensee_(Aare)%2C_Bern-Eymatt_BE_%E2%80%93_Hinterkappelen_BE_20240827-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Mapei – Kappelenbrücke Hinterkappelen 2018 project report",
+        "url": "https://cdnmedia.mapei.com/docs/projects-documents-switzerland/kappelenbruecke-hinterkappelen-pdf.pdf?sfvrsn=de993690_0#page=3",
+        "kind": "Product project report"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Kappelenbr%C3%BCcke_%C3%BCber_den_Wohlensee_%28Aare%29%2C_Bern-Eymatt_BE_%E2%80%93_Hinterkappelen_BE_20240827-jag9889.jpg/960px-Kappelenbr%C3%BCcke_%C3%BCber_den_Wohlensee_%28Aare%29%2C_Bern-Eymatt_BE_%E2%80%93_Hinterkappelen_BE_20240827-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Kappelenbr%C3%BCcke_%C3%BCber_den_Wohlensee_(Aare)%2C_Bern-Eymatt_BE_%E2%80%93_Hinterkappelen_BE_20240827-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2024-08-27 · completed Kappelenbrücke after 2018 intervention"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The Kappelenbrücke crosses the Wohlensee between Bern-Eymatt and Hinterkappelen. The inventory documents use of UHPFRC for joints between precast deck elements in the 2018 intervention."
+    }
+  },
+  "CH-100": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Strassenbr%C3%BCcke_Waldshut%E2%80%93Koblenz_2021.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Wikimedia Commons – road bridge identification and location",
+        "url": "https://commons.wikimedia.org/wiki/Category:Strassenbr%C3%BCcke_Waldshut%E2%80%93Koblenz",
+        "kind": "Location source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/File%3AKappelenbr%C3%BCcke_%C3%BCber_den_Wohlensee_%28Aare%29%2C_Bern-Eymatt_BE_%E2%80%93_Hinterkappelen_BE_20240827-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Strassenbr%C3%BCcke_Waldshut%E2%80%93Koblenz_2021.jpg",
+        "credit": "Achilaos / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2021-03-13 · road bridge after the recorded 2015 application, before the 2023 intervention"
+      }
+    ],
+    "fields": {
+      "projectDescription": "This record refers to the Koblenz–Waldshut road bridge over the Rhine, not the neighbouring railway bridge. The historic inventory records distinct 2015 and 2023 applications; the shared photograph was taken between these interventions."
+    }
+  },
+  "CH-382": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Strassenbr%C3%BCcke_Waldshut%E2%80%93Koblenz_2021.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Wikimedia Commons – road bridge identification and location",
+        "url": "https://commons.wikimedia.org/wiki/Category:Strassenbr%C3%BCcke_Waldshut%E2%80%93Koblenz",
+        "kind": "Location source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/File%3AKappelenbr%C3%BCcke_%C3%BCber_den_Wohlensee_%28Aare%29%2C_Bern-Eymatt_BE_%E2%80%93_Hinterkappelen_BE_20240827-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Strassenbr%C3%BCcke_Waldshut%E2%80%93Koblenz_2021.jpg",
+        "credit": "Achilaos / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2021-03-13 · same road bridge after the recorded 2015 application, before the 2023 intervention"
+      }
+    ],
+    "fields": {
+      "projectDescription": "This record refers to the Koblenz–Waldshut road bridge over the Rhine, not the neighbouring railway bridge. The historic inventory records distinct 2015 and 2023 applications; the shared photograph was taken between these interventions."
+    }
+  },
+  "CH-420": {
+    "references": [
+      {
+        "label": "WALO – Walchebrücke, design and construction photographs",
+        "url": "https://www.walo.ch/de-ch/projekte/sanierung-walchebruecke",
+        "kind": "Contractor project; photo permission not established"
+      },
+      {
+        "label": "2018 licensed photo of Walchebrücke (source link)",
+        "url": "https://commons.wikimedia.org/wiki/File:Walchebr%C3%BCcke_%C3%BCber_die_Limmat,_Stadt_Z%C3%BCrich_ZH_20180908-jag9889.jpg",
+        "kind": "Licensed photograph; thumbnail unavailable"
+      }
+    ],
+    "photos": [],
+    "fields": {
+      "projectDescription": "WALO reports that the renewal of the roadway waterproofing between the sidewalks and tram trough uses a variable-thickness UHPFRC layer with a minimum thickness of 40 mm under the mastic asphalt.",
+      "thickness": "≥40 mm"
+    }
+  },
+  "CH-HIRSCH": {
+    "references": [
+      {
+        "label": "STRABAG – new Hirschen footbridge and construction images",
+        "url": "https://www.strabag.ch/projekte/neubau-fussgaengerbruecke-hirschen",
+        "kind": "Contractor project; photo permission not established"
+      },
+      {
+        "label": "Espazium – Hirschen bridge, photo by Yanik Bürkli",
+        "url": "https://www.espazium.ch/fr/actualites/concevoir-des-structures-innovantes-grace-au-cfup",
+        "kind": "Photo source; permission required"
+      }
+    ],
+    "photos": [],
+    "fields": {
+      "projectDescription": "The new Hirschen footbridge was erected during 2024 using four precast UHPFRC arch elements. It is a distinct structure from the protected adjacent historic road bridge.",
+      "completionYear": 2024
+    }
   }
 };
 for (const [id, update] of Object.entries(ATLAS_PHOTO_ENRICHMENT)) {
