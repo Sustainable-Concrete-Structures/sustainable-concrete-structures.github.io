@@ -10,9 +10,9 @@
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js"></script>
 <script defer src="atlas-details.js?v=20261206-atlas"></script>
-<script defer src="photo-enrichment.js?v=20261206-6"></script>
-<script defer src="atlas-research.js?v=20261206-1"></script>
-<script defer src="app.js?v=20261206-atlas8"></script>
+<script defer src="photo-enrichment.js?v=20261206-7"></script>
+<script defer src="atlas-research.js?v=20261206-2"></script>
+<script defer src="app.js?v=20261206-atlas9"></script>
 </head>
 <body>
 <main>
@@ -71,19 +71,19 @@
 <section class="view" id="view-statistics" hidden aria-label="Statistics">
 
 <section class="savings-statistics" aria-labelledby="savings-heading">
-<div class="section-bar"><div><div class="eyebrow">NATURE COMMUNICATIONS · 2026</div><h2 id="savings-heading">Indicative savings from strengthening</h2><p>Compared with replacement, using the filtered inventory. These are bridge-benchmark-equivalent estimates, not measured project results.</p></div><button id="export-savings">↓ Savings CSV</button></div>
+<div class="section-bar"><div><div class="eyebrow">NATURE COMMUNICATIONS · 2026</div><h2 id="savings-heading">Indicative savings from bridge strengthening</h2><p>Compared with replacement, using only identified bridge strengthening applications in the filtered inventory. Buildings and other infrastructure are excluded. These are model-based estimates, not measured project results.</p></div><button id="export-savings">↓ Savings CSV</button></div>
 <div class="savings-metrics">
-<div><span>Strengthening applications</span><strong id="savings-count">—</strong><small id="savings-coverage">—</small></div>
+<div><span>Bridge strengthening applications</span><strong id="savings-count">—</strong><small id="savings-coverage">—</small></div>
 <div><span>Documented / equivalent area</span><strong id="savings-area">—</strong><small id="savings-area-note">—</small></div>
 <div><span>Indicative avoided carbon</span><strong id="savings-carbon">—</strong><small>835 kgCO₂e/m²</small></div>
 <div><span>Indicative avoided construction cost</span><strong id="savings-cost">—</strong><small>CHF 7,500/m²</small></div>
 </div>
 <p id="savings-note" class="quality-note"></p>
 <div class="savings-method"><h3>Calculation assumptions</h3><div class="savings-rates"><div><strong>1,000 → 165</strong><small>kgCO₂e/m² · replacement → intervention</small></div><div><strong>10,000 → 2,500</strong><small>CHF/m² · replacement → intervention</small></div><div><strong>55 mm</strong><small>Equivalent UHPFRC thickness when only volume is known</small></div></div>
-<p>Use published project deck or intervention area when documented; otherwise divide reported volume by 0.055 m. Only strengthening and combined strengthening/protection applications are considered. The comparison uses the conservative replacement carbon benchmark, not the study's mean replacement value. Non-road cases are extrapolations; the bridge-specific LCA and LCC assumptions are not validated for other structures. Excludes discounting, future maintenance, indirect impacts and any unquantified records. <a href="https://doi.org/10.1038/s41467-026-69103-x" target="_blank" rel="noopener noreferrer">Bertola, Küpfer &amp; Brühwiler (2026), Nature Communications, bridge-scale analysis and Fig. 4 ↗</a></p></div>
-<h3>Savings by benchmark scope</h3><div class="table-wrap"><table><thead><tr><th>Scope</th><th>Quantified / all</th><th>Surface (m²)</th><th>Avoided carbon (tCO₂e)</th><th>Avoided cost (CHF)</th></tr></thead><tbody id="savings-group-table"></tbody></table></div>
+<p>Use published project deck or intervention area when documented; otherwise divide reported volume by 0.055 m. Only identified road, railway and pedestrian bridges with strengthening or combined strengthening/protection are considered. Buildings and other infrastructure are excluded. The comparison uses the conservative replacement carbon benchmark, not the study's mean replacement value. Railway and pedestrian bridges are extrapolations of the road-bridge benchmark. Excludes discounting, future maintenance, indirect impacts and any unquantified records. <a href="https://doi.org/10.1038/s41467-026-69103-x" target="_blank" rel="noopener noreferrer">Bertola, Küpfer &amp; Brühwiler (2026), Nature Communications, bridge-scale analysis and Fig. 4 ↗</a></p></div>
+<h3>Savings by bridge category</h3><div class="table-wrap"><table><thead><tr><th>Scope</th><th>Quantified / all</th><th>Surface (m²)</th><th>Avoided carbon (tCO₂e)</th><th>Avoided cost (CHF)</th></tr></thead><tbody id="savings-group-table"></tbody></table></div>
 <div class="chart-panel"><h3>Indicative avoided carbon per application year (tCO₂e)</h3><div class="chart-scroll"><svg id="savings-chart" viewBox="0 0 1100 265" role="img" aria-label="Indicative carbon savings per application year"></svg></div></div>
-<h3>Annual strengthening estimates</h3><div class="table-wrap"><table><thead><tr><th>Application year</th><th>Quantified / all</th><th>Surface (m²)</th><th>Avoided carbon (tCO₂e)</th><th>Avoided cost (CHF)</th></tr></thead><tbody id="savings-annual-table"></tbody></table></div>
+<h3>Annual bridge strengthening estimates</h3><div class="table-wrap"><table><thead><tr><th>Application year</th><th>Quantified / all</th><th>Surface (m²)</th><th>Avoided carbon (tCO₂e)</th><th>Avoided cost (CHF)</th></tr></thead><tbody id="savings-annual-table"></tbody></table></div>
 </section>
 
 <div class="section-bar"><div><h2>Annual applications and recorded volumes</h2><p>Calculated from the filtered inventory. Missing volumes are excluded, never assumed to be zero.</p></div><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
