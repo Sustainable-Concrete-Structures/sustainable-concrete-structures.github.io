@@ -716,6 +716,11 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "label": "B+S AG – full project details, Wehrbrücke Port–Brügg",
         "url": "https://www.bs-ing.ch/dienstleistungen/fachkompetenzen/projekt-2409",
         "kind": "Engineering project; photo permission not established"
+      },
+      {
+        "label": "B+S — Wehrbrücke Port commissioning; adjacent steel pedestrian and cycle bridge",
+        "url": "https://www.bs-ing.ch/news/artikel/gesamtinstandsetzung-der-wehrbruecke-port-inbetriebnahme",
+        "kind": "Engineering project"
       }
     ],
     "photos": [
@@ -726,6 +731,14 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "CC BY-SA 4.0",
         "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
         "caption": "2024-10-09 · completed Port–Brügg road bridge over the Nidau–Büren canal"
+      },
+      {
+        "src": "photos/wehrbruecke-port-aerial-stettler.jpg",
+        "credit": "Stettler AG",
+        "licence": "Supplied project photograph · copyright retained",
+        "licenceURL": null,
+        "source": "https://de.linkedin.com/posts/stettler-ag-biel-studen_wirbauenqualit%C3%A4t-br%C3%BCckensanierung-innovation-activity-7313545880018550784-IlRb",
+        "caption": "Aerial view of the Wehrbrücke Port–Brügg rehabilitation and the adjacent new steel pedestrian and cycle bridge. The separate steel bridge is not itself presented as a UHPFRC structure."
       }
     ],
     "fields": {
@@ -2021,6 +2034,124 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
         "caption": "UHPFRC placement on the IKEA Lyssach parking deck; individual photograph extracted from the supplied project image sheet. Fig. 6 of the 2024 review credits KIBAG."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-LI-AMTSHAUS-II": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/amtshaus-ii-holcim.jpg",
+        "credit": "Holcim",
+        "licence": "Supplied project photograph · copyright retained",
+        "licenceURL": null,
+        "source": "https://de.linkedin.com/posts/holcim-switzerland_amtshausz%C3%BCrich-ductal-uhfb-activity-7341770546788941826-KS5P",
+        "caption": "Courtyard of Amtshaus II, Zürich, during the rehabilitation project. Photographer/organisation credit supplied with image."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-LI-WILLISAU": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/willisau-refer-strengthening.jpg",
+        "credit": "re-fer",
+        "licence": "Supplied project photograph · copyright retained",
+        "licenceURL": null,
+        "source": "https://www.re-fer.eu/referenz/deckenverstaerkung-mit-uhfb-willisau/",
+        "caption": "Slab and balcony strengthening works with memory steel and UHPFRC, Willisau."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-LI-FREZILLON": {
+    "references": [
+      {
+        "label": "Marti Construction — Vallorbe, Pont du Frézillon",
+        "url": "https://www.martisa.ch/fr/actualites/news/actualite/vallorbe-pont-du-frezillon.php",
+        "kind": "Engineering project"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/frezillon-girder-installation-marti.jpg",
+        "credit": "Marti Construction / Photodrone.pro – Pedro Gutiérrez",
+        "licence": "Supplied project photograph · copyright retained",
+        "licenceURL": null,
+        "source": "https://fr.linkedin.com/posts/element-ag-schweiz_trois-poutres-en-bfup-pr%C3%A9fabriqu%C3%A9es-par-el%C3%A9ment-activity-7508130218948173824-Oh8S",
+        "caption": "Installation of the precast UHPFRC girders of the new Pont du Frézillon at Vallorbe, 2026. The published Marti Construction account credits Photodrone.pro – Pedro Gutiérrez."
+      },
+      {
+        "src": "photos/frezillon-aerial-marti.jpg",
+        "credit": "Marti Construction / Photodrone.pro – Pedro Gutiérrez",
+        "licence": "Supplied project photograph · copyright retained",
+        "licenceURL": null,
+        "source": "https://fr.linkedin.com/posts/element-ag-schweiz_trois-poutres-en-bfup-pr%C3%A9fabriqu%C3%A9es-par-el%C3%A9ment-activity-7508130218948173824-Oh8S",
+        "caption": "Aerial view of the Pont du Frézillon construction site over the Orbe. The published Marti Construction account credits Photodrone.pro – Pedro Gutiérrez."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-LI-PENEY": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/peney-uhpfrc-intervention.jpg",
+        "credit": "Gauthier Simoncini",
+        "licence": "Supplied project photograph · copyright retained",
+        "licenceURL": null,
+        "source": "https://fr.linkedin.com/posts/gauthier-simoncini-944511229_op%C3%A9ration-r%C3%A9ussie-sur-le-pont-de-peney-activity-7494769251132719104-dkP3",
+        "caption": "Deck rehabilitation works on the Pont de Peney, 2026."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-WEB-SCHEEREN": {
+    "references": [
+      {
+        "label": "Municipality of Feusisberg — Scheerenbrücke rehabilitation",
+        "url": "https://www.feusisberg.ch/projekte/baustelleninfos/sanierung-scheerenbruecke.html/213",
+        "kind": "Official project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/scheerenbruecke-jm.jpg",
+        "credit": "Jasmin Morgan",
+        "licence": "Supplied project photograph · copyright retained",
+        "licenceURL": null,
+        "source": "https://www.hoefner.ch/2026/11/11/scheerenbruecke-gesperrt/",
+        "caption": "Scheerenbrücke over the Sihl during the 2026 rehabilitation period. Credit supplied with image."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-LI-CHANDELAR-2026": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/chandelar-intervention-barrier.jpg",
+        "credit": "Oscar Barrier",
+        "licence": "Supplied project photograph · copyright retained",
+        "licenceURL": null,
+        "source": "https://fr.linkedin.com/posts/oscar-barrier_retour-sur-mon-exp%C3%A9rience-suisse-au-sein-activity-7500228627108732928-jZv5",
+        "caption": "UHPFRC deck intervention on the Chandelar motorway viaduct, 2026."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-LI-KAEMMI": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/kaemmibrueggli-completed.jpg",
+        "credit": "Müller-Steinag Element AG (project archive; individual photographer not stated)",
+        "licence": "Supplied project photograph · copyright retained",
+        "licenceURL": null,
+        "source": "https://ms-element.ch/magazin/kaemmibrueggli-therwil-bl/",
+        "caption": "Completed Kämmibrüggli footbridge over the Marchbach, Therwil."
       }
     ],
     "fields": {}

@@ -420,13 +420,13 @@ const ATLAS_ROAD_BRIDGE_IDS = new Set(["CH-016","CH-023","CH-032","CH-040","CH-0
 const ATLAS_OTHER_BRIDGE_IDS = new Set(["CH-172","CH-179","CH-188","CH-334","CH-380","CH-389","CH-402","CH-403","CH-411","CH-MUEHL-ST"]);
 const ATLAS_SAVINGS_GROUPS = [
   {id:"road-bridge",name:"Identified road bridges",note:"Bridge-method screening estimate"},
-  {id:"other-bridge",name:"Rail and pedestrian bridges",note:"Extrapolation of road-bridge benchmark"},
-  {id:"other",name:"Buildings and other infrastructure",note:"Benchmark-equivalent only; not a building LCA/LCC"}
+  {id:"other-bridge",name:"Rail and pedestrian bridges",note:"Extrapolation of road-bridge benchmark"}
 ];
 function atlasSavings(p){
   if(!["strengthening","both"].includes(p.intervention))return null;
+  if(!ATLAS_ROAD_BRIDGE_IDS.has(p.id)&&!ATLAS_OTHER_BRIDGE_IDS.has(p.id))return null;
   const documented=ATLAS_SAVINGS_AREAS[p.id];
-  const scope=ATLAS_ROAD_BRIDGE_IDS.has(p.id)?"road-bridge":ATLAS_OTHER_BRIDGE_IDS.has(p.id)?"other-bridge":"other";
+  const scope=ATLAS_ROAD_BRIDGE_IDS.has(p.id)?"road-bridge":"other-bridge";
   const volume=Number.isFinite(p.volume)&&p.volume>0?p.volume:null;
   const area=documented?.area??(volume===null?null:volume/ATLAS_SAVINGS_MODEL.equivalentThickness);
   const basis=documented?.basis??(area===null?"No quantity or documented deck area":"Reported UHPFRC volume / 0.055 m; equivalent surface area");
