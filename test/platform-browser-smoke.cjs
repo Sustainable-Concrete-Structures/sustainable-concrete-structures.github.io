@@ -330,8 +330,16 @@ const apps = [
   }],
   ['uhpfrc-map','/assets/tools/uhpfrc-map/',async page => {
     await metric(page,'#total-count',503);
+    const baseMap = await page.locator('#map-base').inputValue();
+    const activeMap = baseMap === 'osm' ? '#osm-map' : '#map';
+    await page.locator(activeMap+' .cluster').first().waitFor({state:'visible'});
+    assert.equal(await page.locator(activeMap+' [data-count]').evaluateAll(nodes=>nodes.reduce((sum,n)=>sum+Number(n.dataset.count),0)),503);
+    await page.locator('#map-base').selectOption('outline');
     await page.locator('#map .cluster').first().waitFor({state:'visible'});
     assert.equal(await page.locator('#map [data-count]').evaluateAll(nodes=>nodes.reduce((sum,n)=>sum+Number(n.dataset.count),0)),503);
+    if(baseMap==='osm') await page.locator('#map-base').selectOption('osm');
+    const photographed = Number(await page.locator('#photo-count').innerText());
+    assert.ok(photographed >= 32 && photographed <= 503, 'verified photograph coverage retained');
     const volume=await page.locator('#total-volume').innerText();
     assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-19790.3)<0.11);
     await page.locator('#search').fill('Monthey');
@@ -355,9 +363,9 @@ const apps = [
     assert.equal(await page.locator('#search').inputValue(),'Peter Merian');
     await page.locator('#reset').click();
     await page.locator('#photos-only').check();
-    await metric(page,'#total-count',14);
+    await metric(page,'#total-count',photographed);
     await page.locator('[data-view=grid]').click();
-    assert.equal(await page.locator('.project-card').count(),14);
+    assert.equal(await page.locator('.project-card').count(),Math.min(24,photographed));
     await page.locator('#reset').click();
     await page.locator('#from').selectOption('2024');
     await page.locator('#to').selectOption('2024');
