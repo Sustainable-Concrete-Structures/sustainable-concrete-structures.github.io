@@ -67,9 +67,18 @@ async function paperCarbon(page) {
 }
 const pages = [
   ['home','/'],['tools','/tools/',async page => {
-    assert.equal(await page.locator('.lab-tool-actions .lab-tool-launch').count(),8);
-    assert.equal(await page.locator('.lab-tool-actions a').count(),16);
+    assert.equal(await page.locator('.lab-tool-actions .lab-tool-launch').count(),9);
+    assert.equal(await page.locator('.lab-tool-actions a').count(),17);
     assert.equal(await page.locator('#bridge-strengthening #uhpfrc-map .lab-tool-launch[href="/assets/tools/uhpfrc-map/"]').count(),1,'Swiss applications map listed once in regenerative strengthening');
+    const arc=page.locator('#floor-reuse #atlas-of-reused-concrete');
+    assert.equal(await arc.count(),1,'partner atlas listed once in structural reuse');
+    assert.equal(await arc.locator('.lab-tool-badge').innerText(),'External tool · Developed by the Structural Xploration Lab (SXL), EPFL, a research partner');
+    assert.equal(await arc.locator('.lab-tool-launch').innerText(),'Explore the Atlas ↗');
+    assert.equal(await arc.locator('.lab-tool-launch').getAttribute('href'),'https://concrete-reuse.epfl.ch/');
+    assert.equal(await arc.locator('.lab-tool-visual img').count(),1);
+    await arc.locator('.lab-tool-visual img').evaluate(img=>img.decode());
+    assert.ok(await arc.locator('.lab-tool-visual a[href="https://creativecommons.org/licenses/by/4.0/"]').count(),'representative image licence linked');
+    assert.equal(await arc.locator('.lab-tool-actions a').count(),1,'external atlas is not presented as a lab-developed applet');
     assert.equal(await page.locator('#navbar a[href="/code-and-papers/"]').count(),0,'no separate main navigation entry');
   }],['research-themes','/research-themes/'],
   ['projects','/research/'],['case-studies','/case-studies/',async page => {

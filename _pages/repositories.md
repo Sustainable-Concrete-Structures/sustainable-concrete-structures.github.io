@@ -66,9 +66,25 @@ tool_groups:
         references:
           - [Code & Papers, /assets/tools/uhpfrc-mix/code-and-papers.html]
           - [Source code on GitHub, "https://github.com/Sustainable-Concrete-Structures/sustainable-concrete-structures.github.io/tree/main/assets/tools/uhpfrc-mix"]
-  - title: Concrete reuse
+  - title: Structural reuse of concrete elements
     id: floor-reuse
     tools:
+      - title: Atlas of Reused Concrete (ARC)
+        id: atlas-of-reused-concrete
+        url: https://concrete-reuse.epfl.ch/
+        attribution: "External tool · Developed by the Structural Xploration Lab (SXL), EPFL, a research partner"
+        launch_label: Explore the Atlas
+        description: An interactive database documenting construction projects worldwide that incorporate structurally reused concrete elements, with a map, project photographs, technical information and references.
+        visual:
+          asset: /assets/cases/flore.webp
+          alt: A person walking on the FLO:RE floor prototype constructed with reclaimed concrete slabs and steel profiles.
+          caption: "Example of structural concrete reuse: FLO:RE prototype."
+          credit: "Küpfer et al. (2025), Fig. 2"
+          source: https://doi.org/10.1007/s44150-025-00138-2
+          license: CC BY 4.0
+          license_url: https://creativecommons.org/licenses/by/4.0/
+        references:
+          - [Atlas of Reused Concrete at EPFL, "https://www.epfl.ch/schools/enac/atlas-of-reused-concrete/"]
       - title: Explore reclaimed-slab floor designs at EPFL
         id: flore-floor-calculator
         url: https://flore.epfl.ch/
@@ -95,6 +111,9 @@ tool_groups:
 .lab-tools-grid p { margin:0 0 .8rem; }
 .lab-tools-grid a { overflow-wrap:anywhere; }
 .lab-tools-grid .lab-tool-badge { align-self:flex-start; margin:0 0 .5rem; padding:.15rem .45rem; border:1px solid var(--global-divider-color,#9eaaaa); border-radius:.25rem; font-size:.8rem; font-weight:500; }
+.lab-tools-grid .lab-tool-visual { margin:0 0 .85rem; }
+.lab-tools-grid .lab-tool-visual img { display:block;width:100%;height:auto;aspect-ratio:2.4/1;object-fit:contain;border-radius:.3rem;background:#f7f7f7; }
+.lab-tools-grid .lab-tool-visual figcaption { font-size:.75rem;line-height:1.35;margin-top:.45rem;overflow-wrap:anywhere; }
 .lab-tools-grid .lab-tool-actions { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:auto; }
 .lab-tool-actions a { display:inline-block; padding:.55rem .7rem; border:1px solid var(--global-theme-color,#11675c); border-radius:.35rem; font-weight:600; line-height:1.3; text-decoration:none; }
 .lab-tool-actions .lab-tool-launch { background:var(--global-theme-color,#11675c); color:var(--global-bg-color,#fff); }
@@ -119,11 +138,17 @@ tool_groups:
     {% assign first_char = target | slice: 0 %}
     {% if first_char == '/' %}{% assign target = target | relative_url %}{% endif %}
     <article{% if tool.id %} id="{{ tool.id }}"{% endif %}>
-      {% if tool.url contains '://' %}<span class="lab-tool-badge">External tool</span>{% endif %}
+      {% if tool.attribution %}<span class="lab-tool-badge">{{ tool.attribution | escape }}</span>{% elsif tool.url contains '://' %}<span class="lab-tool-badge">External tool</span>{% endif %}
       <h3>{{ tool.title | escape }}</h3>
+      {% if tool.visual %}
+      <figure class="lab-tool-visual">
+        <img src="{{ tool.visual.asset | relative_url }}" alt="{{ tool.visual.alt | escape }}" loading="lazy" decoding="async">
+        <figcaption>{{ tool.visual.caption | escape }} <a href="{{ tool.visual.source | escape }}">{{ tool.visual.credit | escape }}</a> · <a href="{{ tool.visual.license_url | escape }}">{{ tool.visual.license | escape }}</a>.</figcaption>
+      </figure>
+      {% endif %}
       <p>{{ tool.description | escape }}</p>
       <div class="lab-tool-actions">
-        <a class="lab-tool-launch" href="{{ target | escape }}" aria-label="Open app: {{ tool.title | escape }}">Open app{% if tool.url contains '://' %} <span aria-hidden="true">↗</span>{% endif %}</a>
+        <a class="lab-tool-launch" href="{{ target | escape }}" aria-label="{{ tool.launch_label | default: 'Open app' | escape }}: {{ tool.title | escape }}">{{ tool.launch_label | default: 'Open app' | escape }}{% if tool.url contains '://' %} <span aria-hidden="true">↗</span>{% endif %}</a>
         {% for reference in tool.references %}
           {% if reference[0] == 'Code & Papers' %}
             {% assign reference_url = reference[1] %}
