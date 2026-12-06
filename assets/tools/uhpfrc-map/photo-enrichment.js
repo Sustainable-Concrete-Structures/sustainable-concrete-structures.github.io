@@ -377,9 +377,23 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "label": "UHPC Symposium 2023 – Figure 5, construction and casting photos",
         "url": "https://www.iastatedigitalpress.com/uhpc/article/16651/galley/15042/view/#page=6",
         "kind": "Conference paper; photo permission not established"
+      },
+      {
+        "label": "Brühwiler – Riddes viaduct UHPFRC construction photograph, AFGC workshop (2023), page 15",
+        "url": "https://www.afgc.asso.fr/app/uploads/2023/07/5_AFGC_BFUP_Pont_d_Ouche_EPFL.pdf#page=15",
+        "kind": "Public technical presentation"
       }
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/riddes-uhpfrc-casting.jpg",
+        "source": "https://www.afgc.asso.fr/app/uploads/2023/07/5_AFGC_BFUP_Pont_d_Ouche_EPFL.pdf#page=15",
+        "credit": "Eugen Brühwiler",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "UHPFRC casting on the Riddes viaduct, 2021. Source: Bertola, Küpfer & Brühwiler, “Systemizing UHPFRC intervention for existing bridges”, ACI–fib–RILEM Workshop, Budapest (2026), slide 4. Original photograph extracted, rotated to match the slide and resized."
+      }
+    ],
     "fields": {
       "projectDescription": "The twin post-tensioned box-girder viaduct crosses the Rhône, Simplon railway and A9. INGPHI reports approximately 22,000 m² of deck waterproofed and strengthened with UHPFRC in the 2021 intervention.",
       "client": "FEDRO (OFROU) / Canton of Valais",
@@ -1041,6 +1055,38 @@ const ATLAS_PHOTO_ENRICHMENT = {
       }
     ],
     "fields": {}
+  },
+  "CH-239": {
+    "references": [
+      {
+        "label": "Pegrila – Gamsen bridge technical project sheet, 2021",
+        "url": "https://assets01.sdd1.ch/assets/lbwp-cdn/uhfb/files/1623933307/210311_boebe_pegrila_gamsenbruecke-naters_uhfb_2s_web.pdf",
+        "kind": "Contractor technical report"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/gamsen-aerial.jpg",
+        "source": "https://pegrila.ch/de/bruecke-ueber-die-eisenbahn-gamsen/",
+        "credit": "Pegrila AG",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Aerial view of the Gamsen railway overpass during UHPFRC intervention. Source: Bertola, Küpfer & Brühwiler, “Systemizing UHPFRC intervention for existing bridges”, ACI–fib–RILEM Workshop, Budapest (2026), slide 8; credit as stated on slide."
+      },
+      {
+        "src": "photos/gamsen-uhpfrc-placement.jpg",
+        "source": "https://assets01.sdd1.ch/assets/lbwp-cdn/uhfb/files/1623933307/210311_boebe_pegrila_gamsenbruecke-naters_uhfb_2s_web.pdf",
+        "credit": "Pegrila AG",
+        "licence": "Supplied presentation extract · copyright retained",
+        "licenceURL": null,
+        "caption": "Placement and finishing of the UHPFRC deck layer. Source: Bertola, Küpfer & Brühwiler, “Systemizing UHPFRC intervention for existing bridges”, ACI–fib–RILEM Workshop, Budapest (2026), slide 8; credit as stated on slide."
+      }
+    ],
+    "fields": {
+      "projectDescription": "The railway overpass received a 30–40 mm UHPFRC layer for strengthening and waterproofing, installed in five stages in July 2020. The contractor reports approximately 520 m² of deck and 25 m³ of UHPFRC.",
+      "client": "City of Brig-Glis",
+      "thickness": "30–40 mm"
+    }
   }
 };
 for (const [id, update] of Object.entries(ATLAS_PHOTO_ENRICHMENT)) {
