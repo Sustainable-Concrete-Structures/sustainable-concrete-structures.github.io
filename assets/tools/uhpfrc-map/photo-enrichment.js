@@ -367,6 +367,16 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "label": "Bertola (2026) – Riddes construction photograph, research narrative",
         "url": "https://communities.springernature.com/amp/posts/from-saving-one-bridge-to-an-asset-management-solution",
         "kind": "Photo source; permission not established"
+      },
+      {
+        "label": "El Jisr, Moreillon & Menétrey (2024) – Strengthening of the Riddes Viaduct Through UHPFRC-Based Rehabilitation",
+        "url": "https://doi.org/10.1080/10168664.2023.2194898",
+        "kind": "Scientific paper"
+      },
+      {
+        "label": "UHPC Symposium 2023 – Figure 5, construction and casting photos",
+        "url": "https://www.iastatedigitalpress.com/uhpc/article/16651/galley/15042/view/#page=6",
+        "kind": "Conference paper; photo permission not established"
       }
     ],
     "photos": [],
@@ -412,6 +422,11 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "label": "UHFB 2023 conference proceedings – Figure 3, views of the Rosel footbridge",
         "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=87",
         "kind": "Conference paper; photo permission not established"
+      },
+      {
+        "label": "Prix Béton 2025 – completed Rosel footbridge project and images",
+        "url": "https://2025.prixbeton.ch/fr/projets-d-infrastructure/1306/Passerelle-du-Rosel",
+        "kind": "Project photo source; permission required"
       }
     ],
     "photos": [],
@@ -730,12 +745,21 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "kind": "Contractor project; photo permission not established"
       },
       {
-        "label": "2018 licensed photo of Walchebrücke (source link)",
-        "url": "https://commons.wikimedia.org/wiki/File:Walchebr%C3%BCcke_%C3%BCber_die_Limmat,_Stadt_Z%C3%BCrich_ZH_20180908-jag9889.jpg",
-        "kind": "Licensed photograph; thumbnail unavailable"
+        "label": "Wikimedia Commons – photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Walchebr%C3%BCcke_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_ZH_20180908-jag9889.jpg",
+        "kind": "Licensed photograph"
       }
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Walchebr%C3%BCcke_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_ZH_20180908-jag9889.jpg/960px-Walchebr%C3%BCcke_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_ZH_20180908-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Walchebr%C3%BCcke_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_ZH_20180908-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2018-09-08 · Walchebrücke over the Limmat before the 2024 UHPFRC rehabilitation"
+      }
+    ],
     "fields": {
       "projectDescription": "WALO reports that the renewal of the roadway waterproofing between the sidewalks and tram trough uses a variable-thickness UHPFRC layer with a minimum thickness of 40 mm under the mastic asphalt.",
       "thickness": "≥40 mm"
@@ -759,6 +783,264 @@ const ATLAS_PHOTO_ENRICHMENT = {
       "projectDescription": "The new Hirschen footbridge was erected during 2024 using four precast UHPFRC arch elements. It is a distinct structure from the protected adjacent historic road bridge.",
       "completionYear": 2024
     }
+  },
+  "CH-342": {
+    "references": [
+      {
+        "label": "Wikimedia Commons – photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Aarebruecke_Aarburg_02_11.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Canton of Aargau – Maillart bridge rehabilitation, 2022",
+        "url": "https://www.ag.ch/de/medien/medienmitteilungen?mm=maillartbruecke-in-aarburg-wird-ab-13-juni-2022-instandgesetzt-b2884b6f-ad40-4a95-802c-b0d2560f8a60_de",
+        "kind": "Official project source"
+      },
+      {
+        "label": "Equi Bridges – Maillart bridge project reference",
+        "url": "https://equibridges.ch/wp-content/uploads/2021/11/Referenzblatt_Equi_Bridges_Aarburg.pdf",
+        "kind": "Engineering project; photo permission not established"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Aarebruecke_Aarburg_02_11.jpg/960px-Aarebruecke_Aarburg_02_11.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Aarebruecke_Aarburg_02_11.jpg",
+        "credit": "Chriusha / Хрюша / Wikimedia Commons",
+        "licence": "CC BY-SA 3.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "2011-05-21 · Robert Maillart’s 1912 Aare bridge, before the 2022 intervention"
+      }
+    ],
+    "fields": {
+      "projectDescription": "Robert Maillart’s 1912 reinforced-concrete arch bridge was rehabilitated in 2022; the UHPFRC layer protects and reinforces the existing deck and allows traffic on areas previously used as sidewalks.",
+      "client": "Canton of Aargau",
+      "completionYear": 2022
+    }
+  },
+  "CH-157": {
+    "references": [
+      {
+        "label": "Wikimedia Commons – photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Ey-Br%C3%BCcke_%C3%BCber_den_Nidau-B%C3%BCren-Kanal_%28Aare%29%2C_B%C3%BCren_an_der_Aare_BE_20241009-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Municipality Büren an der Aare – rehabilitation programme, 2018",
+        "url": "https://www.bueren.ch/de/aktuelles/meldungen/Sperrung-Ey-Bruecke.php",
+        "kind": "Official project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Ey-Br%C3%BCcke_%C3%BCber_den_Nidau-B%C3%BCren-Kanal_%28Aare%29%2C_B%C3%BCren_an_der_Aare_BE_20241009-jag9889.jpg/960px-Ey-Br%C3%BCcke_%C3%BCber_den_Nidau-B%C3%BCren-Kanal_%28Aare%29%2C_B%C3%BCren_an_der_Aare_BE_20241009-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Ey-Br%C3%BCcke_%C3%BCber_den_Nidau-B%C3%BCren-Kanal_%28Aare%29%2C_B%C3%BCren_an_der_Aare_BE_20241009-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2024-10-09 · Ey bridge over the Nidau–Büren Canal after the 2018 rehabilitation"
+      }
+    ],
+    "fields": {}
+  },
+  "CH-260": {
+    "references": [
+      {
+        "label": "Wikimedia Commons – photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:SBB-Br%C3%BCcke_%C3%BCber_die_Sense%2C_Flamatt_FR_%E2%80%93_Th%C3%B6rishaus_BE_20211022-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "SBB works notice published in Laupen Anzeiger, 23 July 2020 (p. 6)",
+        "url": "https://www.laupenanzeiger.ch/wp-content/uploads/LA30-23-07-2020.pdf#page=6",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/SBB-Br%C3%BCcke_%C3%BCber_die_Sense%2C_Flamatt_FR_%E2%80%93_Th%C3%B6rishaus_BE_20211022-jag9889.jpg/960px-SBB-Br%C3%BCcke_%C3%BCber_die_Sense%2C_Flamatt_FR_%E2%80%93_Th%C3%B6rishaus_BE_20211022-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:SBB-Br%C3%BCcke_%C3%BCber_die_Sense%2C_Flamatt_FR_%E2%80%93_Th%C3%B6rishaus_BE_20211022-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2021-10-22 · Sense railway viaduct after the recorded 2020 rehabilitation"
+      }
+    ],
+    "fields": {
+      "client": "SBB",
+      "projectDescription": "The 2020 SBB rehabilitation concerned the railway viaduct between Thörishaus Dorf and Flamatt. The historical UHPFRC inventory records a deck-sealing application. The photograph depicts the railway structure, not the nearby A12 road bridge."
+    }
+  },
+  "CH-191": {
+    "references": [
+      {
+        "label": "Wikimedia Commons – photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Fribourg_-_Pont_des_Neigles.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "City of Fribourg – Pont des Neigles rehabilitation",
+        "url": "https://www.ville-fribourg.ch/transformations/pont-neigles",
+        "kind": "Official project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Fribourg_-_Pont_des_Neigles.jpg/960px-Fribourg_-_Pont_des_Neigles.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Fribourg_-_Pont_des_Neigles.jpg",
+        "credit": "Ludovic Péron / Wikimedia Commons",
+        "licence": "CC BY-SA 3.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "2008-04-13 · Pont des Neigles before the 2018–2019 rehabilitation"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The city describes rehabilitation including hydrodemolition and reprofiling of the deck surface with UHPFRC, followed by renewal of the surfacing.",
+      "client": "City of Fribourg"
+    }
+  },
+  "CH-262": {
+    "references": [
+      {
+        "label": "Wikimedia Commons – photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Fribourg_-_Pont_Saint-Jean.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "City of Fribourg – municipal project and investment message",
+        "url": "https://www.ville-fribourg.ch/sites/default/files/inline-files/Message43_PontSain-Jean.pdf",
+        "kind": "Official project source"
+      },
+      {
+        "label": "Frapp – 2021 heritage bridge maintenance photographs",
+        "url": "https://frapp.ch/fr/articles/stories/entretien-sur-le-pont-de-saint-jean",
+        "kind": "Media project context; photo permission not established"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Fribourg_-_Pont_Saint-Jean.jpg/960px-Fribourg_-_Pont_Saint-Jean.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Fribourg_-_Pont_Saint-Jean.jpg",
+        "credit": "Ludovic Péron / Wikimedia Commons",
+        "licence": "CC BY-SA 3.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "2008-04-13 · historic Pont Saint-Jean before the recorded 2020 UHPFRC works"
+      }
+    ],
+    "fields": {
+      "client": "City of Fribourg"
+    }
+  },
+  "CH-232": {
+    "references": [
+      {
+        "label": "Wikimedia Commons – photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Schwimmbadstrasse_Br%C3%BCcke_%C3%BCber_die_Limmat%2C_Wettingen_AG_-_Neuenhof_AG_20180910-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Canton of Aargau – UHFB newsletter, October 2020",
+        "url": "https://www.ag.ch/media/kanton-aargau/bvu/mobilitaet-und-verkehr/strasseninfrastruktur/newsletter-atb/nl-4-20-uhfb.pdf",
+        "kind": "Official technical report"
+      },
+      {
+        "label": "Canton of Aargau – Limmatbrücke N1-504 project report, construction photographs",
+        "url": "https://www.ag.ch/media/kanton-aargau/bvu/mobilitaet-und-verkehr/strasseninfrastruktur/strassenprojekte/wettingen-neuenhof-ao-limmatbruecke-n1-504.pdf",
+        "kind": "Official technical report; photo permission not established"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Schwimmbadstrasse_Br%C3%BCcke_%C3%BCber_die_Limmat%2C_Wettingen_AG_-_Neuenhof_AG_20180910-jag9889.jpg/960px-Schwimmbadstrasse_Br%C3%BCcke_%C3%BCber_die_Limmat%2C_Wettingen_AG_-_Neuenhof_AG_20180910-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Schwimmbadstrasse_Br%C3%BCcke_%C3%BCber_die_Limmat%2C_Wettingen_AG_-_Neuenhof_AG_20180910-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2018-09-10 · Schwimmbadstrasse / K273 crossing before the 2020 rehabilitation"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The two-level bridge carries road traffic above a pedestrian/cycle route. In 2020 the cantilever head, waterproofing and wearing surface were rehabilitated using UHPFRC, including Splitt-UHFB.",
+      "client": "Canton of Aargau",
+      "completionYear": 2020
+    }
+  },
+  "CH-330": {
+    "references": [
+      {
+        "label": "Wikimedia Commons – photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:A4_Autobahnbr%C3%BCcken_%C3%BCber_die_Thur%2C_Kleinandelfingen_ZH_%E2%80%93_Andelfingen_ZH_20190805-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "FEDRO – A4 Kleinandelfingen project factsheet, 2022 pier rehabilitation",
+        "url": "https://www.astra.admin.ch/dam/astra/de/dokumente/autobahnschweiz_-filialewinterthur/a4_unstandstellung_anschluesse_kleinandelfingen_adlikon/2021-02-16_N04_Kleinandelfingen_Verzweigung_Winterthur_Nord_Engpassbeseitigung.pdf.download.pdf/2021-02-16_N04_Kleinandelfingen_Verzweigung_Winterthur_Nord_Engpassbeseitigung.pdf#page=2",
+        "kind": "Official project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/A4_Autobahnbr%C3%BCcken_%C3%BCber_die_Thur%2C_Kleinandelfingen_ZH_%E2%80%93_Andelfingen_ZH_20190805-jag9889.jpg/960px-A4_Autobahnbr%C3%BCcken_%C3%BCber_die_Thur%2C_Kleinandelfingen_ZH_%E2%80%93_Andelfingen_ZH_20190805-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:A4_Autobahnbr%C3%BCcken_%C3%BCber_die_Thur%2C_Kleinandelfingen_ZH_%E2%80%93_Andelfingen_ZH_20190805-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2019-08-05 · Weinlandbrücke A4 crossing over the Thur, prior to the 2022 pier/crossbeam rehabilitation (overall crossing view)"
+      }
+    ],
+    "fields": {
+      "client": "FEDRO (ASTRA)"
+    }
+  },
+  "CH-211": {
+    "references": [
+      {
+        "label": "Wikimedia Commons – photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Schaalbr%C3%BCcke_%C3%BCber_die_Aare%2C_Unterseen_BE_20221108-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Municipality Unterseen – Schaalbrücke rehabilitation, March 2019",
+        "url": "https://www.unterseen.ch/newsmeldungen/archiv/240-gemeinderat-news-03-2019.html",
+        "kind": "Official project context"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Schaalbr%C3%BCcke_%C3%BCber_die_Aare%2C_Unterseen_BE_20221108-jag9889.jpg/960px-Schaalbr%C3%BCcke_%C3%BCber_die_Aare%2C_Unterseen_BE_20221108-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Schaalbr%C3%BCcke_%C3%BCber_die_Aare%2C_Unterseen_BE_20221108-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2022-11-08 · historic Schaalbrücke connecting Spielmatte and Unterseen after the 2019 works"
+      }
+    ],
+    "fields": {}
+  },
+  "CH-212": {
+    "references": [
+      {
+        "label": "Wikimedia Commons – photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Hohe_Br%C3%BCcke_%C3%BCber_die_Aare%2C_Interlaken_BE_%E2%80%93_Unterseen_BE_20221108-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Municipality Interlaken – Hohebrücke rehabilitation project",
+        "url": "https://www.interlaken-gemeinde.ch/download/pictures/5e/k0xreb2ffdftwtxlmca37u6sq5h2kq/hoehebruecke_tb_ggr20161018.pdf",
+        "kind": "Official project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Hohe_Br%C3%BCcke_%C3%BCber_die_Aare%2C_Interlaken_BE_%E2%80%93_Unterseen_BE_20221108-jag9889.jpg/960px-Hohe_Br%C3%BCcke_%C3%BCber_die_Aare%2C_Interlaken_BE_%E2%80%93_Unterseen_BE_20221108-jag9889.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Hohe_Br%C3%BCcke_%C3%BCber_die_Aare%2C_Interlaken_BE_%E2%80%93_Unterseen_BE_20221108-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "2022-11-08 · Hohe Brücke connecting Marktgasse and Spielmatte after the recorded 2019 works"
+      }
+    ],
+    "fields": {}
   }
 };
 for (const [id, update] of Object.entries(ATLAS_PHOTO_ENRICHMENT)) {
