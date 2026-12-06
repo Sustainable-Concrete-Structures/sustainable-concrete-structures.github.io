@@ -1,0 +1,536 @@
+// Verified photographic and project-source enrichment, 6 December 2026.
+// Original inventory and coordinates are not changed. Render licensed source thumbnails; keep rights-unclear images as references only.
+const ATLAS_PHOTO_ENRICHMENT = {
+  "CH-118": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Kanderviadukt_I_%C3%BCber_die_Kander%2C_Frutigen_BE_20220712-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "B+S AG – rehabilitation of the historic Kanderviadukt",
+        "url": "https://www.bs-ing.ch/projekte/projekt-2405",
+        "kind": "Engineering project"
+      },
+      {
+        "label": "Jokisch et al. (2019) – UHPFRC waterproofing of the old Kanderviadukt",
+        "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=23",
+        "kind": "Conference paper"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Kanderviadukt_I_%C3%BCber_die_Kander%2C_Frutigen_BE_20220712-jag9889.jpg/960px-Kanderviadukt_I_%C3%BCber_die_Kander%2C_Frutigen_BE_20220712-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Kanderviadukt_I_%C3%BCber_die_Kander%2C_Frutigen_BE_20220712-jag9889.jpg",
+        "caption": "2022-07-12 · completed historic Kanderviadukt I"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The approximately 280 m historic natural-stone railway viaduct was rehabilitated in 2017. UHPFRC waterproofing of the concrete ballast trough was chosen to stop water ingress into the protected masonry.",
+      "client": "BLS Netz AG",
+      "completionYear": 2017
+    }
+  },
+  "CH-192": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:M%C3%A4der_Rheinbr%C3%BCcke_Schr%C3%A4gluftbild.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Schällibaum AG – bridge rehabilitation and strengthening details",
+        "url": "https://www.schaellibaum.ch/bauingenieurwesen/instandsetzungen/bruecke-rhein",
+        "kind": "Engineering project"
+      },
+      {
+        "label": "Municipality of Lustenau – 2019 works and traffic closure",
+        "url": "https://www.lustenau.at/de/neuigkeiten/rheinbruecke-kriessern-maeder-wird-gesperrt",
+        "kind": "Official project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/M%C3%A4der_Rheinbr%C3%BCcke_Schr%C3%A4gluftbild.jpg/960px-M%C3%A4der_Rheinbr%C3%BCcke_Schr%C3%A4gluftbild.jpg",
+        "credit": "Herbert Heim / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:M%C3%A4der_Rheinbr%C3%BCcke_Schr%C3%A4gluftbild.jpg",
+        "caption": "2019-10-14 · aerial view of the road bridge during the rehabilitation year"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The 333.10 m prestressed continuous road bridge between Kriessern and Mäder was strengthened with class UB UHPFRC. The overlay was 90 mm at piers and 45 mm in span regions.",
+      "client": "Canton of St. Gallen",
+      "thickness": "45 mm (spans); 90 mm (piers)"
+    }
+  },
+  "CH-343": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Terrasse_Jean-Monnet_et_Grand-Pont%2C_Lausanne_2023-1.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "INGPHI – Grand-Pont design and UHPFRC applications",
+        "url": "https://ingphi.ch/projets/refection-grand-pont/",
+        "kind": "Engineering project"
+      },
+      {
+        "label": "INGPHI – work retrospective, January 2023",
+        "url": "https://ingphi.ch/2023/01/19/refection-du-grand-pont-retrospective-travaux/",
+        "kind": "Construction documentation"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Terrasse_Jean-Monnet_et_Grand-Pont%2C_Lausanne_2023-1.jpg/960px-Terrasse_Jean-Monnet_et_Grand-Pont%2C_Lausanne_2023-1.jpg",
+        "credit": "MHM55 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Terrasse_Jean-Monnet_et_Grand-Pont%2C_Lausanne_2023-1.jpg",
+        "caption": "2023-11-08 · completed Grand-Pont"
+      }
+    ],
+    "fields": {
+      "projectDescription": "Adrien Pichard's 1844 masonry arch bridge underwent refurbishment in 2022. The deck renewal used a mineral UHPFRC waterproofing layer and thin UHPFRC edges, preserving the historic masonry and railings.",
+      "client": "City of Lausanne",
+      "projectAuthor": "INGPHI SA / Bächtold & Moor AG",
+      "contractor": "Walo Bertschinger AG",
+      "completionYear": 2022
+    }
+  },
+  "CH-411": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Wipkinger_Viadukt_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Brühwiler (2025) – Figure 4, construction photographs in open-access paper",
+        "url": "https://doi.org/10.1080/15732479.2025.2524808",
+        "kind": "CC BY 4.0 publication; photo extraction pending"
+      },
+      {
+        "label": "Deutsche Bahn – UHPFRC design guide, Wipkingen photographs and details",
+        "url": "https://www.deutschebahn.com/resource/blob/13133926/bcd55167f8ede29a366ccfab6d267ff3/Gestaltungsleitfaden-UHFB-data.pdf#page=13",
+        "kind": "Technical report; photograph permission not established"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Wipkinger_Viadukt_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg/960px-Wipkinger_Viadukt_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Wipkinger_Viadukt_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg",
+        "caption": "2018-09-08 · railway viaduct before 2024 rehabilitation"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The 2024 rail renewal used lightweight prefabricated UHPFRC ballast troughs on riveted steel truss girders and UHPFRC trough details on the historic masonry viaducts. The published construction photographs document the grouped intervention.",
+      "client": "SBB CFF FFS"
+    }
+  },
+  "CH-293": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Hochbr%C3%BCcke_%C3%BCber_die_Limmat%2C_Baden_AG_20180910-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Specogna Bau – UHPFRC project reference, Hochbrücke Baden",
+        "url": "https://specogna-bau.ch/leistungen/uhfb/",
+        "kind": "Contractor project; photo permission not established"
+      },
+      {
+        "label": "Canton Aargau – 2021 rehabilitation scope",
+        "url": "https://www.ag.ch/de/medien/medienmitteilungen?mm=baustart-an-der-hochbruecke-in-baden-am-8-maerz-2021-b4b9aa6e-4cee-4530-9676-692649b219a6_de",
+        "kind": "Official project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Hochbr%C3%BCcke_%C3%BCber_die_Limmat%2C_Baden_AG_20180910-jag9889.jpg/960px-Hochbr%C3%BCcke_%C3%BCber_die_Limmat%2C_Baden_AG_20180910-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hochbr%C3%BCcke_%C3%BCber_die_Limmat%2C_Baden_AG_20180910-jag9889.jpg",
+        "caption": "2018-09-10 · Hochbrücke before 2021 rehabilitation"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The 245 m Hochbrücke between Baden and Wettingen was repaired in 2021. UHPFRC replaced the waterproofing and wearing layers, alongside repairs of the reinforced-concrete arch soffits.",
+      "client": "Canton of Aargau",
+      "projectAuthor": "Bänziger Partner AG",
+      "completionYear": 2021
+    }
+  },
+  "CH-223": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Zollstrasse-Br%C3%BCcke_%C3%BCber_den_Rhein%2C_Buchs_SG_%E2%80%93_Schaan_LI_20170731-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Bertola et al. – network study, supplementary case-study table",
+        "url": "https://infoscience.epfl.ch/bitstreams/b0b0fdd7-58e1-4327-bec0-0e20b0bc16bb/download#page=24",
+        "kind": "Research publication"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Zollstrasse-Br%C3%BCcke_%C3%BCber_den_Rhein%2C_Buchs_SG_%E2%80%93_Schaan_LI_20170731-jag9889.jpg/960px-Zollstrasse-Br%C3%BCcke_%C3%BCber_den_Rhein%2C_Buchs_SG_%E2%80%93_Schaan_LI_20170731-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Zollstrasse-Br%C3%BCcke_%C3%BCber_den_Rhein%2C_Buchs_SG_%E2%80%93_Schaan_LI_20170731-jag9889.jpg",
+        "caption": "2017-07-31 · road bridge before rehabilitation"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The inventory identifies the 1977 road bridge on Zollstrasse between Buchs and Schaan, not the railway or pedestrian bridges. UHPFRC was used to protect and strengthen the deck."
+    }
+  },
+  "CH-WEB-TAMINA": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Pf%C3%A4ferserstrasse_Br%C3%BCcke_%C3%BCber_die_Tamina%2C_Bad_Ragaz_SG_20190914-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "KIBAG – exact historic Taminabrücke project and technical scope",
+        "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff",
+        "kind": "Material supplier; photo permission not established"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Pf%C3%A4ferserstrasse_Br%C3%BCcke_%C3%BCber_die_Tamina%2C_Bad_Ragaz_SG_20190914-jag9889.jpg/960px-Pf%C3%A4ferserstrasse_Br%C3%BCcke_%C3%BCber_die_Tamina%2C_Bad_Ragaz_SG_20190914-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Pf%C3%A4ferserstrasse_Br%C3%BCcke_%C3%BCber_die_Tamina%2C_Bad_Ragaz_SG_20190914-jag9889.jpg",
+        "caption": "2019-09-14 · historic Pfäferserstrasse crossing in Bad Ragaz before 2025 rehabilitation (not the modern Tamina gorge bridge)"
+      }
+    ],
+    "fields": {
+      "projectDescription": "KIBAG identifies the historic 33.20 m crossing linking Pfäferserstrasse and Bernhard-Simon-Strasse in Bad Ragaz, originally built around 1843. A 30–50 mm non-metallic-fibre U0 waterproofing layer was installed on the sidewalks. This is distinct from the modern Tamina gorge bridge.",
+      "thickness": "30–50 mm (U0 sidewalk layer)"
+    }
+  },
+  "CH-039": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Valtschielbr%C3%BCcke_%C3%BCber_das_Valtschieltal%2C_Donat_GR_20230616-jag9889.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Beton UPDATE 3/2014 – Valtschielbrücke restoration",
+        "url": "https://www.beton.org/fileadmin/beton-org/media/Dokumente/PDF/Service/Update/update_2014-3_DE_ES.pdf#page=6",
+        "kind": "Technical report with restoration photos; permission not established"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Valtschielbr%C3%BCcke_%C3%BCber_das_Valtschieltal%2C_Donat_GR_20230616-jag9889.jpg/960px-Valtschielbr%C3%BCcke_%C3%BCber_das_Valtschieltal%2C_Donat_GR_20230616-jag9889.jpg",
+        "credit": "Jag9889 / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Valtschielbr%C3%BCcke_%C3%BCber_das_Valtschieltal%2C_Donat_GR_20230616-jag9889.jpg",
+        "caption": "2023-06-16 · restored Maillart bridge at Donat"
+      }
+    ],
+    "fields": {
+      "projectDescription": "Robert Maillart's 1924 stiffened arch bridge at Donat was restored in 2013 using a 30 mm UHPFRC waterproofing layer with embedded chippings for a slip-resistant surface. The project retains its historic geometry. The published project reference identifies Holcim 710, whereas the archived inventory lists H707; product designation requires reconciliation.",
+      "thickness": "30 mm",
+      "client": "Municipality of Donat / Naturpark Beverin"
+    }
+  },
+  "CH-046": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Olympique%2C_Lausanne.jpg",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "Espazium – UHPFRC roof pergola; photographs by Brauen Wälchli Architectes / Marc Schellenberg",
+        "url": "https://www.espazium.ch/fr/actualites/concevoir-des-structures-innovantes-grace-au-cfup",
+        "kind": "Technical article; photo permission not established"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mus%C3%A9e_Olympique%2C_Lausanne.jpg/500px-Mus%C3%A9e_Olympique%2C_Lausanne.jpg",
+        "credit": "Matanya / Wikimedia Commons",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Olympique%2C_Lausanne.jpg",
+        "caption": "2019-09-03 · Olympic Museum, Lausanne (contextual view; not a photograph of the roof works)"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The 2013 extension of the Olympic Museum used a lightweight 71 m by 21 m roof pergola made from slender prefabricated prestressed UHPFRC beams, reducing additional loading on the existing structure."
+    }
+  },
+  "CH-107": {
+    "references": [
+      {
+        "label": "Photograph, date and reuse terms",
+        "url": "https://commons.wikimedia.org/wiki/File:Pont_Carouge.JPG",
+        "kind": "Licensed photograph"
+      },
+      {
+        "label": "SIA – Pont de Carouge site visit and project details",
+        "url": "https://www.ge.sia.ch/sites/ge.sia.ch/files/SIA_Visite_Pont%20de%20Carouge.pdf",
+        "kind": "Technical report"
+      },
+      {
+        "label": "B+S ingénieurs conseils – Pont de Carouge project",
+        "url": "https://bs-ingenieurs.ch/projets/pont-de-carouge.html",
+        "kind": "Engineering project"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Pont_Carouge.JPG/960px-Pont_Carouge.JPG",
+        "credit": "Mourad Ben Abdallah / Wikimedia Commons",
+        "licence": "Public domain",
+        "licenceURL": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Pont_Carouge.JPG",
+        "caption": "2007-08-25 · Pont de Carouge before 2016 rehabilitation"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The Pont de Carouge (Pont Neuf), crossing the Arve, is approximately 78 m long and 12 m wide. The 2016 intervention included prefabricated UHPFRC edge elements according to the atlas inventory.",
+      "client": "Cities of Geneva and Carouge",
+      "completionYear": 2016
+    }
+  },
+  "CH-084": {
+    "references": [
+      {
+        "label": "2022 photograph of completed Guillermaux Bridge — Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Rue_de_Guillermaux-Br%C3%BCcke_%C3%BCber_die_Broye,_Payerne_VD_20220918-jag9889.jpg",
+        "kind": "Licensed photograph (source link; thumbnail unavailable)"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://www.frontiersin.org/files/Articles/769686/xml-images/fbuil-07-769686-g008.webp",
+        "credit": "Bertola et al. (2021); construction photos A. Herzog",
+        "licence": "CC BY 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "caption": "Figure 8 · Annotated view, intervention section and UHPFRC placement photographs, Guillermaux Bridge"
+      }
+    ],
+    "fields": {
+      "projectDescription": "The protected historic three-hinged reinforced-concrete arch bridge was rehabilitated with a 50 mm reinforced UHPFRC layer. The intervention locked the crown hinge and formed tensile membranes at the approaches, improving resistance while retaining the historic appearance.",
+      "thickness": "50 mm"
+    }
+  },
+  "CH-307": {
+    "references": [
+      {
+        "label": "INGPHI – Riddes viaduct strengthening project",
+        "url": "https://ingphi.ch/projets/viaduc-de-riddes/",
+        "kind": "Engineering project"
+      },
+      {
+        "label": "KrampeHarex – 50 mm UHPFRC overlay and construction process",
+        "url": "https://www.krampeharex.com/en/fibres/case-studies/bridge-rehabilitation-A9/",
+        "kind": "Supplier project; photo permission not established"
+      },
+      {
+        "label": "INGPHI – panoramic and drone images, credits INGPHI and Adrien Pilet",
+        "url": "https://ingphi.ch/2021/12/24/ingphi-vous-souhaite-de-joyeuses-fetes/",
+        "kind": "Photo source; permission required"
+      },
+      {
+        "label": "Brühwiler (2026) – Figure 5, UHPFRC casting and viaduct in open-access article",
+        "url": "https://doi.org/10.1080/10168664.2026.2669563",
+        "kind": "CC BY 4.0 publication; photo extraction pending"
+      },
+      {
+        "label": "Bertola (2026) – Riddes construction photograph, research narrative",
+        "url": "https://communities.springernature.com/amp/posts/from-saving-one-bridge-to-an-asset-management-solution",
+        "kind": "Photo source; permission not established"
+      }
+    ],
+    "photos": [],
+    "fields": {
+      "projectDescription": "The twin post-tensioned box-girder viaduct crosses the Rhône, Simplon railway and A9. INGPHI reports approximately 22,000 m² of deck waterproofed and strengthened with UHPFRC in the 2021 intervention.",
+      "client": "FEDRO (OFROU) / Canton of Valais",
+      "projectAuthor": "INGPHI SA",
+      "thickness": "50 mm (supplier case study)"
+    }
+  },
+  "CH-148": {
+    "references": [
+      {
+        "label": "INGPHI – Paudèze highway bridges, design and completed project",
+        "url": "https://ingphi.ch/projets/ponts-sur-la-paudeze/",
+        "kind": "Engineering project; photo permission not established"
+      },
+      {
+        "label": "INGPHI – UHPFRC brackets and strengthening, August 2018",
+        "url": "https://ingphi.ch/2018/08/09/renforcement-du-tablier-ponts-paudeze/",
+        "kind": "Construction documentation; photo permission not established"
+      }
+    ],
+    "photos": [],
+    "fields": {
+      "projectDescription": "The twin N09 highway bridges have five spans each and a maximum span of 104 m. The published 2018 intervention describes reinforced UHPFRC brackets supporting the deck overhangs and reinforced UHPFRC at the web-to-bottom-slab connections. The archived protection category is retained; the project documentation also demonstrates a structural strengthening function.",
+      "client": "FEDRO (OFROU)"
+    }
+  },
+  "CH-283": {
+    "references": [
+      {
+        "label": "GayMenzel – completed footbridge, photographs credited to GayMenzel",
+        "url": "https://gaymenzel.com/projets/passerelle-du-rosel/",
+        "kind": "Photograph source; permission required"
+      },
+      {
+        "label": "Canton Valais – June 2021 installation announcement",
+        "url": "https://www.vs.ch/documents/529400/11955902/2021%2B06%2B17%2B-%2BCommuniqu%C3%A9%2B-%2BPasserelle%2BRosel.pdf/8c409e67-1edc-c464-1744-6fe7ebabef04",
+        "kind": "Official report"
+      },
+      {
+        "label": "UHFB 2023 conference proceedings – Figure 3, views of the Rosel footbridge",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=87",
+        "kind": "Conference paper; photo permission not established"
+      }
+    ],
+    "photos": [],
+    "fields": {
+      "projectDescription": "The 74 m UHPFRC footbridge installed in June 2021 at Martigny has a central span of approximately 50 m and a structural height of 1.4 m. Shaped, slender precast segments create a distinctive curved profile.",
+      "client": "Canton of Valais",
+      "completionYear": 2021
+    }
+  },
+  "CH-331": {
+    "references": [
+      {
+        "label": "Marti – Grenzbrücke Basel, 2022 placement and construction details",
+        "url": "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&referenceID=552",
+        "kind": "Contractor project; photo permission not established"
+      },
+      {
+        "label": "UHFB 2023 conference proceedings – Grenzbrücke Basel",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=109",
+        "kind": "Conference paper"
+      }
+    ],
+    "photos": [],
+    "fields": {
+      "projectDescription": "The 2022 project on the N02 cross-border viaduct comprised production and placement of UHPFRC on three bridge sections; high layer thickness required casting in two lifts.",
+      "client": "FEDRO (ASTRA)"
+    }
+  },
+  "CH-141": {
+    "references": [
+      {
+        "label": "Bertola et al. (2021) – Figure 10, shared Arth-Goldau campaign photographs and intervention drawings",
+        "url": "https://www.frontiersin.org/files/Articles/769686/xml-images/fbuil-07-769686-g010.webp",
+        "kind": "Publication figure; individual viaduct identity and third-party photo rights to confirm"
+      }
+    ],
+    "photos": [],
+    "fields": {
+      "projectDescription": "This is one structure/direction within the three twin Arth-Goldau viaducts. The documented group intervention used an approximately 100 mm reinforced UHPFRC layer in the support regions and a 45 mm layer elsewhere, also providing waterproofing. The photograph of the first twin viaducts in Figure 10 is not assigned to a specific inventory record without confirmation.",
+      "thickness": "45 mm / 100 mm in support regions (group intervention)"
+    }
+  },
+  "CH-142": {
+    "references": [
+      {
+        "label": "Bertola et al. (2021) – Figure 10, shared Arth-Goldau campaign photographs and intervention drawings",
+        "url": "https://www.frontiersin.org/files/Articles/769686/xml-images/fbuil-07-769686-g010.webp",
+        "kind": "Publication figure; individual viaduct identity and third-party photo rights to confirm"
+      }
+    ],
+    "photos": [],
+    "fields": {
+      "projectDescription": "This is one structure/direction within the three twin Arth-Goldau viaducts. The documented group intervention used an approximately 100 mm reinforced UHPFRC layer in the support regions and a 45 mm layer elsewhere, also providing waterproofing. The photograph of the first twin viaducts in Figure 10 is not assigned to a specific inventory record without confirmation.",
+      "thickness": "45 mm / 100 mm in support regions (group intervention)"
+    }
+  },
+  "CH-143": {
+    "references": [
+      {
+        "label": "Bertola et al. (2021) – Figure 10, shared Arth-Goldau campaign photographs and intervention drawings",
+        "url": "https://www.frontiersin.org/files/Articles/769686/xml-images/fbuil-07-769686-g010.webp",
+        "kind": "Publication figure; individual viaduct identity and third-party photo rights to confirm"
+      }
+    ],
+    "photos": [],
+    "fields": {
+      "projectDescription": "This is one structure/direction within the three twin Arth-Goldau viaducts. The documented group intervention used an approximately 100 mm reinforced UHPFRC layer in the support regions and a 45 mm layer elsewhere, also providing waterproofing. The photograph of the first twin viaducts in Figure 10 is not assigned to a specific inventory record without confirmation.",
+      "thickness": "45 mm / 100 mm in support regions (group intervention)"
+    }
+  },
+  "CH-183": {
+    "references": [
+      {
+        "label": "Bertola et al. (2021) – Figure 10, shared Arth-Goldau campaign photographs and intervention drawings",
+        "url": "https://www.frontiersin.org/files/Articles/769686/xml-images/fbuil-07-769686-g010.webp",
+        "kind": "Publication figure; individual viaduct identity and third-party photo rights to confirm"
+      }
+    ],
+    "photos": [],
+    "fields": {
+      "projectDescription": "This is one structure/direction within the three twin Arth-Goldau viaducts. The documented group intervention used an approximately 100 mm reinforced UHPFRC layer in the support regions and a 45 mm layer elsewhere, also providing waterproofing. The photograph of the first twin viaducts in Figure 10 is not assigned to a specific inventory record without confirmation.",
+      "thickness": "45 mm / 100 mm in support regions (group intervention)"
+    }
+  },
+  "CH-184": {
+    "references": [
+      {
+        "label": "Bertola et al. (2021) – Figure 10, shared Arth-Goldau campaign photographs and intervention drawings",
+        "url": "https://www.frontiersin.org/files/Articles/769686/xml-images/fbuil-07-769686-g010.webp",
+        "kind": "Publication figure; individual viaduct identity and third-party photo rights to confirm"
+      }
+    ],
+    "photos": [],
+    "fields": {
+      "projectDescription": "This is one structure/direction within the three twin Arth-Goldau viaducts. The documented group intervention used an approximately 100 mm reinforced UHPFRC layer in the support regions and a 45 mm layer elsewhere, also providing waterproofing. The photograph of the first twin viaducts in Figure 10 is not assigned to a specific inventory record without confirmation.",
+      "thickness": "45 mm / 100 mm in support regions (group intervention)"
+    }
+  },
+  "CH-185": {
+    "references": [
+      {
+        "label": "Bertola et al. (2021) – Figure 10, shared Arth-Goldau campaign photographs and intervention drawings",
+        "url": "https://www.frontiersin.org/files/Articles/769686/xml-images/fbuil-07-769686-g010.webp",
+        "kind": "Publication figure; individual viaduct identity and third-party photo rights to confirm"
+      }
+    ],
+    "photos": [],
+    "fields": {
+      "projectDescription": "This is one structure/direction within the three twin Arth-Goldau viaducts. The documented group intervention used an approximately 100 mm reinforced UHPFRC layer in the support regions and a 45 mm layer elsewhere, also providing waterproofing. The photograph of the first twin viaducts in Figure 10 is not assigned to a specific inventory record without confirmation.",
+      "thickness": "45 mm / 100 mm in support regions (group intervention)"
+    }
+  }
+};
+for (const [id, update] of Object.entries(ATLAS_PHOTO_ENRICHMENT)) {
+  const detail = ATLAS_DETAILS[id];
+  if (!detail) continue;
+  for (const ref of update.references) if (!detail.references.some(r => r.url === ref.url)) detail.references.push(ref);
+  for (const photo of update.photos) if (!detail.photos.some(p => p.src === photo.src)) detail.photos.push(photo);
+  Object.assign(detail, update.fields);
+}
+ATLAS_META.photos = Object.values(ATLAS_DETAILS).filter(d => d.photos.length).length;
+ATLAS_META.referenced = Object.values(ATLAS_DETAILS).filter(d => d.references.length).length;
