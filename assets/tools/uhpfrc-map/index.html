@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Swiss UHPFRC Atlas: a searchable research inventory of structural applications in Switzerland since 2003, with maps, photographs, project profiles and annual statistics.">
 <title>Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory</title>
-<link rel="stylesheet" href="styles.css?v=20261206-atlas">
+<link rel="stylesheet" href="styles.css?v=20261206-osm">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js"></script>
 <script defer src="atlas-details.js?v=20261206-atlas"></script>
-<script defer src="app.js?v=20261206-atlas"></script>
+<script defer src="photo-enrichment.js?v=20261206-2"></script>
+<script defer src="app.js?v=20261206-osm2"></script>
 </head>
 <body>
 <main>
@@ -43,13 +46,14 @@
 <section class="view" id="view-map" aria-label="Geographic view">
 <div class="map-layout">
 <div class="map-main">
-<div class="map-bar"><span id="map-title" class="eyebrow">APPLICATION LOCATIONS</span><label class="inline-label">Colour by <select id="map-color"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
+<div class="map-bar"><span id="map-title" class="eyebrow">APPLICATION LOCATIONS</span><label class="inline-label">Basemap <select id="map-base"><option value="osm">OpenStreetMap</option><option value="outline">Swiss outline</option></select></label><label class="inline-label">Colour by <select id="map-color"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
 <div class="mapframe">
+<div id="osm-map" hidden role="region" aria-label="Interactive OpenStreetMap project map"></div>
 <svg id="map" viewBox="0 0 1120 720" role="group" aria-label="Swiss project map"><g id="boundaries"></g><g id="labels" pointer-events="none"></g><g id="markers"></g></svg>
 <div class="map-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset" aria-label="Reset map extent">⌂</button></div>
-<div id="map-tip" hidden></div>
+<div id="map-tip" hidden role="status"></div>
 </div>
-<div class="map-bottom"><span id="map-caption"></span><span>Click a cluster to zoom · dashed markers = approximate location</span></div>
+<div class="map-bottom"><span id="map-caption"></span><span>Click a cluster to zoom · dashed markers = approximate location · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report a basemap issue ↗</a></span></div>
 <div id="map-legend" class="legend"></div>
 </div>
 <aside id="preview" class="preview" aria-label="Project preview"></aside>
