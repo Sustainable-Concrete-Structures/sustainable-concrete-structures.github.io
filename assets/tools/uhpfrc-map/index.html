@@ -3,89 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Interactive inventory of structural UHPFRC applications in Switzerland since 2003. Explore locations, structure types, intervention functions, annual applications and recorded volumes.">
-<title>UHPFRC applications in Switzerland · Sustainable Concrete Structures Laboratory</title>
-<link rel="stylesheet" href="styles.css?v=20261205-6">
-<script defer src="data.js?v=20261205-6"></script>
-<script defer src="app.js?v=20261205-6"></script>
+<meta name="description" content="Swiss UHPFRC Atlas: a searchable research inventory of structural applications in Switzerland since 2003, with maps, photographs, project profiles and annual statistics.">
+<title>Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory</title>
+<link rel="stylesheet" href="styles.css?v=20261206-atlas">
+<script defer src="data.js"></script>
+<script defer src="atlas-details.js?v=20261206-atlas"></script>
+<script defer src="app.js?v=20261206-atlas"></script>
 </head>
 <body>
 <main>
-<header class="page-header">
-  <nav class="applet-tabs" aria-label="Tool navigation"><a href="/tools/#uhpfrc-map">← Tools &amp; Data</a><a href="code-and-papers.html">Code &amp; Papers</a></nav>
-  <div class="eyebrow">SWISS INFRASTRUCTURE · APPLICATION INVENTORY</div>
-  <h1>UHPFRC applications in Switzerland</h1>
-  <p>Explore completed applications since 2003, from bridge rehabilitation to new structures. The historical MCS–EPFL inventory and supplementary records have been consolidated into a single map.</p>
-  <p class="small">Inventory records through 2026 · not an exhaustive national census</p>
+<header class="masthead">
+<nav aria-label="Tool navigation"><a href="/tools/#uhpfrc-map">← Tools &amp; Data</a><a href="/">Sustainable Concrete Structures Laboratory</a><a href="code-and-papers.html">Code &amp; Papers</a></nav>
+<div class="hero"><div><div class="eyebrow">RESEARCH ATLAS / SWITZERLAND</div><h1>Swiss UHPFRC Atlas</h1><p>Explore ultra-high-performance fibre-reinforced cementitious composite applications since 2003, from the regenerative strengthening of existing structures to new construction.</p></div><a class="button primary" href="#contribute" id="submit-link">+ Submit a project or correction</a></div>
+<div class="provenance-top">Historical inventory: MCS–EPFL · Extended by Sustainable Concrete Structures Laboratory · Research inventory, not an exhaustive national census</div>
 </header>
-<noscript><p class="panel">Enable JavaScript to use the interactive map and statistics.</p></noscript>
-<section class="metrics" aria-label="Summary for selected applications" aria-live="polite">
-  <div><span>Applications</span><strong id="total-count">—</strong><small id="period">All documented years</small></div>
-  <div><span>Recorded UHPFRC volume</span><strong id="total-volume">—</strong><small id="volume-coverage">Volume coverage</small></div>
-  <div><span>Mapped applications</span><strong id="mapped-count">—</strong><small id="map-coverage">Location coverage</small></div>
-  <div><span>Structure types</span><strong id="type-count">—</strong><small>Categorised by use</small></div>
+<noscript><p>Enable JavaScript to explore the atlas.</p></noscript>
+<section class="metrics" aria-label="Filtered inventory summary" aria-live="polite">
+<div><span>Applications</span><strong id="total-count">—</strong><small id="period">All documented years</small></div>
+<div><span>Recorded volume</span><strong id="total-volume">—</strong><small id="volume-coverage">Reported volumes</small></div>
+<div><span>Mapped applications</span><strong id="mapped-count">—</strong><small id="map-coverage">Location quality</small></div>
+<div><span>Photographed projects</span><strong id="photo-count">—</strong><small>Rights cleared or licensed</small></div>
 </section>
-<section class="panel" aria-labelledby="map-title">
-  <div class="section-heading"><div><div class="eyebrow">01 · GEOGRAPHIC DISTRIBUTION</div><h2 id="map-title">Map of applications</h2><p>One dot per recorded application. Faded dots indicate approximate locations. Select a dot or a project in the list for details.</p></div><button id="reset">Reset filters</button></div>
-  <div class="filters">
-    <label>Search project<input id="search" type="search" placeholder="e.g. Chillon, Pont, Zürich"></label>
-    <label>Canton<select id="canton"><option value="">All cantons</option></select></label>
-    <label>From year<select id="from"><option value="">All years</option></select></label>
-    <label>To year<select id="to"><option value="">All years</option></select></label>
-  </div>
-  <div id="types" class="types" aria-label="Filter by structure type"></div>
-  <div class="intervention-controls">
-    <label>Intervention function<select id="intervention"><option value="">All intervention functions</option></select></label>
-    <label>Color map &amp; group charts by<select id="group-by"><option value="type">Structure type</option><option value="intervention">Intervention function</option></select></label>
-  </div>
-  <p class="small intervention-help">Strengthening = structural capacity; protective layer = durability, sealing or wear protection; both = both functions documented; new construction = new or replacement structure. Grey / not classified means the function is not yet established.</p>
-  <div class="map-layout">
-    <figure class="map-frame">
-      <div class="map-toolbar"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset">Switzerland</button></div>
-      <svg id="map" viewBox="0 0 1120 720" role="group" aria-label="Map of Swiss cantons with UHPFRC applications" tabindex="0">
-        <g id="boundaries"></g><g id="labels" pointer-events="none"></g><g id="dots"></g>
-      </svg>
-      <div id="map-tip" role="status" hidden></div>
-      <figcaption><span>Swiss cantonal boundaries · simplified BFS 2025</span><span id="map-caption"></span></figcaption>
-    </figure>
-    <aside class="map-side">
-      <h3>Structure types</h3>
-      <div id="breakdown" class="breakdown"></div>
-      <h3 class="intervention-heading">Intervention functions</h3>
-      <div id="intervention-breakdown" class="breakdown"></div>
-      <div id="selection" class="selected"><h3>Project information</h3><p>Select a map marker or a project in the inventory below.</p></div>
-      <p class="small">Use + / − to zoom; drag the map to pan. Overlapping markers can be separated by zooming, or selected in the inventory.</p>
-    </aside>
-  </div>
+<section id="atlas-browser">
+<div class="toolbar">
+<div class="tabs" aria-label="Atlas views">
+<button data-view="map" class="tab active" aria-pressed="true">Map</button><button data-view="grid" class="tab" aria-pressed="false">Photographic atlas</button><button data-view="list" class="tab" aria-pressed="false">Project register</button><button data-view="statistics" class="tab" aria-pressed="false">Statistics</button>
+</div>
+<button id="export-projects" class="subtle">↓ Project CSV</button>
+</div>
+<div class="filter-panel" aria-label="Shared project filters">
+<label class="search-label">Search projects<input id="search" type="search" placeholder="Name, location, office, ID…" autocomplete="off"></label>
+<label>Canton<select id="canton"><option value="">All cantons</option></select></label>
+<label>Structure<select id="structure"><option value="">All types</option></select></label>
+<label>Intervention<select id="intervention"><option value="">All functions</option></select></label>
+<label>From<select id="from"><option value="">Any year</option></select></label>
+<label>To<select id="to"><option value="">Any year</option></select></label>
+<div class="filter-footer"><label class="check"><input type="checkbox" id="photos-only"> Projects with photographs only</label><span id="filter-count" role="status"></span><button id="reset" class="text-button">Reset filters</button></div>
+</div>
+<section class="view" id="view-map" aria-label="Geographic view">
+<div class="map-layout">
+<div class="map-main">
+<div class="map-bar"><span id="map-title" class="eyebrow">APPLICATION LOCATIONS</span><label class="inline-label">Colour by <select id="map-color"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
+<div class="mapframe">
+<svg id="map" viewBox="0 0 1120 720" role="group" aria-label="Swiss project map"><g id="boundaries"></g><g id="labels" pointer-events="none"></g><g id="markers"></g></svg>
+<div class="map-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset" aria-label="Reset map extent">⌂</button></div>
+<div id="map-tip" hidden></div>
+</div>
+<div class="map-bottom"><span id="map-caption"></span><span>Click a cluster to zoom · dashed markers = approximate location</span></div>
+<div id="map-legend" class="legend"></div>
+</div>
+<aside id="preview" class="preview" aria-label="Project preview"></aside>
+</div>
 </section>
-<section class="panel" aria-labelledby="annual-title">
-  <div class="section-heading"><div><div class="eyebrow">02 · ADOPTION OVER TIME</div><h2 id="annual-title">Annual applications and UHPFRC volume</h2><p>Counts and known volumes by structure type or intervention function, according to the grouping control above. All charts respond to the filters.</p></div><button id="export">Export annual CSV</button></div>
-  <div class="chart-legend" id="chart-legend"></div>
-  <figure class="chart"><figcaption>Applications per year <span>number of records</span></figcaption><div class="chart-scroll"><svg id="count-chart" viewBox="0 0 1100 265" role="img" aria-label="Stacked bars of annual applications"></svg></div></figure>
-  <figure class="chart"><figcaption>Recorded UHPFRC volume per year <span>m³</span></figcaption><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="Stacked bars of annual recorded volume"></svg></div></figure>
-  <p class="small" id="annual-note"></p>
-  <details><summary>Annual statistics table</summary>
-    <div class="table-wrap"><table><thead><tr><th>Year</th><th>Applications</th><th>Recorded volume (m³)</th><th>Volumes known</th><th>Volume coverage</th></tr></thead><tbody id="annual-table"></tbody></table></div>
-  </details>
+<section class="view" id="view-grid" hidden aria-label="Photographic atlas">
+<div class="section-bar"><div><h2>Project atlas</h2><p>Photographs with credits and licence; a neutral placeholder where permissions are not established.</p></div><label class="inline-label">Sort by <select id="sort-grid"><option value="photo">Photographs first</option><option value="year">Year (newest first)</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
+<div id="project-grid" class="project-grid"></div><div id="grid-pagination" class="pagination"></div>
 </section>
-<section class="panel" aria-labelledby="inventory-title">
-  <div class="section-heading"><div><div class="eyebrow">03 · PROJECT REGISTER</div><h2 id="inventory-title">Application inventory</h2><p>Click a project name to highlight it on the map. Empty fields indicate unavailable data.</p></div><span id="results-count" class="small"></span></div>
-  <div class="table-wrap"><table><thead><tr><th>Project</th><th>Canton</th><th>Year</th><th>Structure</th><th>Intervention function</th><th>Volume (m³)</th><th>Location</th></tr></thead><tbody id="project-table"></tbody></table></div>
-  <div class="pagination"><button id="prev">Previous</button><span id="page-label"></span><button id="next">Next</button></div>
+<section class="view" id="view-list" hidden aria-label="Project register">
+<div class="section-bar"><div><h2>Project register</h2><p id="results-count"></p></div><label class="inline-label">Sort by <select id="sort-list"><option value="photo">Photographs first</option><option value="year">Year (newest first)</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
+<div class="table-wrap"><table><thead><tr><th>Project</th><th>Canton</th><th>Year</th><th>Structure</th><th>Intervention</th><th>Volume (m³)</th><th>Location</th></tr></thead><tbody id="project-table"></tbody></table></div><div id="list-pagination" class="pagination"></div>
 </section>
-<section class="panel methodology" aria-labelledby="source-title">
-  <h2 id="source-title">Data sources and interpretation</h2>
-  <p>Historic application inventory compiled by the Laboratory for Maintenance and Safety of Structures (MCS), EPFL, and its industry partners. This tool extends the original <a href="https://www.epfl.ch/labs/mcs/mcs-laboratory-for-maintenance-and-safety-of-structures/uhpfrc-map-switzerland/">MCS Swiss UHPFRC map</a> using the supplied updated records. The five structural categories follow the original presentation.</p>
-  <ul>
-    <li>Verified installed UHPFRC applications only, including documented placement on ongoing works; proposed projects, separate decorative applications and overseas projects are excluded.</li>
-    <li>Each inventory row counts as one application; paired structures or multi-phase works may be bundled or recorded separately according to the source.</li>
-    <li>Volume sums use available values only; they are not estimates of national consumption. Projects with no date are included in the overall count, but not assigned to a year. Where an exact coordinate is unavailable, a publicly documented town or project-area location may be shown and labelled approximate.</li>
-    <li>Intervention functions are independent of structure type. The classification is conservative: a generic rehabilitation description does not establish strengthening, protection or both. New construction includes complete replacements or new structural components; note fields identify protective roles in new construction where documented. Unclassified records remain in totals and are not assigned a speculative function.</li>
-    <li>Structure categories come from the classified MCS and railway inventories where available; some recent entries are classified from project descriptions and remain provisional.</li>
-  </ul>
-  <p class="small">See <a href="code-and-papers.html">Code &amp; Papers</a> for reconciliation notes, sources and map attribution. <a href="code-and-papers.html#latest-additions">Review the 20 earlier additions</a> and <a href="code-and-papers.html#linkedin-additions">23 further additions from the extended LinkedIn and public-source sweep</a>. For corrections and additional projects, contact the <a href="/reach-out/">Sustainable Concrete Structures Laboratory</a>.</p>
+<section class="view" id="view-statistics" hidden aria-label="Statistics">
+<div class="section-bar"><div><h2>Annual applications and recorded volumes</h2><p>Calculated from the filtered inventory. Missing volumes are excluded, never assumed to be zero.</p></div><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
+<div id="chart-legend" class="legend"></div>
+<div class="chart-panel"><h3>Applications per year</h3><div class="chart-scroll"><svg id="count-chart" viewBox="0 0 1100 265" role="img" aria-label="Applications per year"></svg></div></div>
+<div class="chart-panel"><h3>Recorded volume per year (m³)</h3><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="Recorded UHPFRC volume per year"></svg></div></div>
+<p id="annual-note" class="small"></p>
+<div class="breakdowns"><div><h3>Structure types</h3><div id="breakdown"></div></div><div><h3>Intervention functions</h3><div id="intervention-breakdown"></div></div></div>
+<div class="section-bar"><h3>Annual data</h3><button id="export">↓ Annual CSV</button></div>
+<div class="table-wrap"><table><thead><tr><th>Year</th><th>Applications</th><th>Known volume (m³)</th><th>Volumes reported</th><th>Coverage</th></tr></thead><tbody id="annual-table"></tbody></table></div>
 </section>
+</section>
+<article id="profile" hidden aria-label="Individual project profile"></article>
+<section id="contribute" class="contribute" hidden>
+<div class="section-bar"><div><div class="eyebrow">COMMUNITY CONTRIBUTION</div><h2>Submit a project or correction</h2><p>Help complete the Swiss inventory. Submissions open a prepared email for review; nothing is sent automatically.</p></div><button id="close-contribute">Close</button></div>
+<form id="submission-form"><div class="form-grid">
+<label>Project name or existing ID*<input name="project" required></label>
+<label>Location / canton<input name="location"></label><label>Application year<input name="year" type="number" min="1900" max="2100"></label>
+<label>Structure type<input name="structure"></label><label>Intervention<select name="intervention"><option value="">Not specified</option><option>Strengthening</option><option>Protective layer</option><option>Both</option><option>New construction</option><option>Unknown</option></select></label>
+<label>UHPFRC volume (m³)<input name="volume" type="number" min="0" step="any"></label><label>Material class / layer thickness<input name="material"></label><label>Client / engineer / contractor / supplier<input name="organisations"></label>
+<label class="wide">Public source URL<input name="reference" type="url"></label><label class="wide">Description or correction*<textarea name="description" required rows="4"></textarea></label>
+<label class="wide">Photograph URL, author and reuse permission / licence (optional)<textarea name="photo" rows="2"></textarea></label><label class="wide">Your contact details (optional)<input name="contact"></label>
+</div><div class="form-actions"><button id="send-submission" class="primary" type="submit">Open email draft</button><button id="copy-submission" type="button">Copy submission text</button><span id="submission-status" role="status"></span></div></form>
+</section>
+<footer><div><strong>Swiss UHPFRC Atlas</strong><p>Historical MCS–EPFL inventory, supplemented with archived application sheets and documented public sources. The recorded year refers to the application unless completion is independently documented; project status, quantities and location accuracy vary.</p></div><div><a href="code-and-papers.html#atlas-provenance">Data provenance &amp; method ↗</a><a href="#contribute" class="open-contribute">Contribute a project ↗</a><a href="/case-studies/">Laboratory case studies ↗</a></div></footer>
 </main>
 </body>
 </html>
-

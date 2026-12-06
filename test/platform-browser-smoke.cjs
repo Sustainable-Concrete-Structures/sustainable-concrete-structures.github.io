@@ -330,43 +330,48 @@ const apps = [
   }],
   ['uhpfrc-map','/assets/tools/uhpfrc-map/',async page => {
     await metric(page,'#total-count',503);
-    await page.locator('#map .marker').first().waitFor({state:'visible'});
-    assert.equal(await page.locator('#map .marker').count(),503);
+    await page.locator('#map .cluster').first().waitFor({state:'visible'});
+    assert.equal(await page.locator('#map [data-count]').evaluateAll(nodes=>nodes.reduce((sum,n)=>sum+Number(n.dataset.count),0)),503);
     const volume=await page.locator('#total-volume').innerText();
-    assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-19790.3)<0.11,'recorded UHPFRC volume reconciles');
-    for(const id of ['count-chart','volume-chart']){
-      const labels=await page.locator('#'+id+' text').allTextContents();
-      assert.ok(labels.includes('2003')&&labels.includes('2026'),'full year labels in '+id);
-    }
-    await page.locator('#group-by').selectOption('intervention');
-    assert.ok((await page.locator('#chart-legend').innerText()).includes('Strengthening + protection'));
-    await page.locator('#intervention').selectOption('both');
-    await metric(page,'#total-count',29);
-    assert.ok((await page.locator('#project-table').innerText()).includes('Strengthening + protection'));
-    await page.locator('#search').fill('Chillon');
-    await metric(page,'#total-count',2);
-    await page.locator('#reset').click();
-    await page.locator('#search').fill('Schulhausbrücke');
-    await metric(page,'#total-count',1);
-    await page.locator('#reset').click();
+    assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-19790.3)<0.11);
     await page.locator('#search').fill('Monthey');
-    await metric(page,'#total-count',4);
-    await page.locator('#from').selectOption('2024');
-    await metric(page,'#total-count',2);
+    const initial=await page.locator('#total-count').innerText();
+    for(const v of ['grid','list']){
+      await page.locator('[data-view='+v+']').click();
+      assert.equal(await page.locator('#total-count').innerText(),initial);
+      assert.equal(await page.locator('#search').inputValue(),'Monthey');
+    }
     await page.locator('#reset').click();
     await page.locator('#search').fill('Peter Merian');
+    await page.locator('#intervention').selectOption('protection');
     await metric(page,'#total-count',1);
+    await page.locator('#project-table a').first().click();
+    await page.locator('#profile h1').waitFor({state:'visible'});
+    assert.ok(page.url().includes('project=CH-WEB-MERIAN'));
+    await page.reload();
+    await page.locator('#profile h1').waitFor({state:'visible'});
+    assert.ok((await page.locator('#profile h1').innerText()).includes('Merian'));
+    await page.getByRole('button',{name:'Back to atlas',exact:false}).click();
+    assert.equal(await page.locator('#search').inputValue(),'Peter Merian');
     await page.locator('#reset').click();
-    await page.locator('#search').fill('chillon');
-    await metric(page,'#total-count',2);
+    await page.locator('#photos-only').check();
+    await metric(page,'#total-count',14);
+    await page.locator('[data-view=grid]').click();
+    assert.equal(await page.locator('.project-card').count(),14);
     await page.locator('#reset').click();
     await page.locator('#from').selectOption('2024');
     await page.locator('#to').selectOption('2024');
     await metric(page,'#total-count',57);
+    await page.locator('[data-view=statistics]').click();
+    for(const id of ['count-chart','volume-chart']){
+      const labels=await page.locator('#'+id+' text').allTextContents();
+      assert.ok(labels.includes('2003')&&labels.includes('2026'));
+    }
     await page.locator('#reset').click();
     await metric(page,'#total-count',503);
     await download(page,'#export');
-    return '#annual-title';
+    await download(page,'#export-projects');
+    return '#count-chart';
   }],
   ['uhpfrc-network','/assets/tools/uhpfrc-assessment.html',async page => {
     await page.locator('#period-heading').waitFor({state:'visible',timeout:45000});

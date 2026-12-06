@@ -52,10 +52,11 @@ tool_groups:
         references:
           - [Code & Papers, /assets/tools/uhpfrc-assessment-code-and-papers.html]
           - [Swiss network study, /papers/swiss-bridge-network/]
-      - title: Explore UHPFRC applications in Switzerland
+      - title: Swiss UHPFRC Atlas
         id: uhpfrc-map
         url: /assets/tools/uhpfrc-map/
-        description: Explore more than 450 documented Swiss applications on an interactive map. Filter by year, canton and structure type, and compare the annual number of applications and recorded UHPFRC volume.
+        launch_label: Explore the atlas
+        description: Explore 503 documented Swiss applications through a clustered map, photographic atlas, searchable project register and annual statistics. Filter by year, canton, structure and intervention; open individual project profiles or download the filtered inventory.
         references:
           - [Code & Papers, /assets/tools/uhpfrc-map/code-and-papers.html]
           - [Map of UHPFRC applications at MCS-EPFL, "https://www.epfl.ch/labs/mcs/mcs-laboratory-for-maintenance-and-safety-of-structures/uhpfrc-map-switzerland/"]

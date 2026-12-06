@@ -16,9 +16,6 @@ const INTERVENTIONS=[
 ];
 const byIntervention=Object.fromEntries(INTERVENTIONS.map(t=>[t.id,t]));
 const interventionOf=p=>byIntervention[p.intervention]||byIntervention.unknown;
-const grouping=()=>$('group-by').value==='intervention'?INTERVENTIONS:TYPES;
-const markerCategory=p=>$('group-by').value==='intervention'?interventionOf(p):byType[p.type];
-
 const $=id=>document.getElementById(id);
 const nf=new Intl.NumberFormat('en-CH',{maximumFractionDigits:1});
 const fmt=x=>nf.format(x);
@@ -26,77 +23,26 @@ const hasVolume=p=>Number.isFinite(p.volume);
 const hasLocation=p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon);
 const sumVolume=rows=>rows.reduce((s,p)=>s+(hasVolume(p)?p.volume:0),0);
 const years=Array.from({length:Math.max(...PROJECTS.map(p=>p.year||0))-2003+1},(_,i)=>2003+i);
-const activeTypes=new Set(TYPES.map(t=>t.id));
-let selected=null,current=[],page=0,annual=[];
-const pageSize=20,NS='http://www.w3.org/2000/svg';
+const NS='http://www.w3.org/2000/svg';
 function svgEl(tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function dot(t){const e=el('span','dot');e.style.background=t.color;return e}
 function option(value,label){const e=el('option','',label);e.value=value;return e}
 const cantonNames={AG:'Aargau',AI:'Appenzell Innerrhoden',AR:'Appenzell Ausserrhoden',BE:'Bern',BL:'Basel-Landschaft',BS:'Basel-Stadt',FR:'Fribourg',GE:'Geneva',GL:'Glarus',GR:'Graubünden',JU:'Jura',LU:'Lucerne',NE:'Neuchâtel',NW:'Nidwalden',OW:'Obwalden',SG:'St. Gallen',SH:'Schaffhausen',SO:'Solothurn',SZ:'Schwyz',TG:'Thurgau',TI:'Ticino',UR:'Uri',VD:'Vaud',VS:'Valais',ZG:'Zug',ZH:'Zurich'};
-for(const c of Object.keys(cantonNames).sort())$('canton').append(option(c,c+' · '+cantonNames[c]));
-for(const y of years){$('from').append(option(y,y));$('to').append(option(y,y))}
-for(const t of INTERVENTIONS)$('intervention').append(option(t.id,t.name));
-for(const t of TYPES){
- const b=el('button','type-button');b.type='button';b.setAttribute('aria-pressed','true');b.append(dot(t),el('span','',t.name));b.dataset.type=t.id;
- b.addEventListener('click',()=>{activeTypes.has(t.id)?activeTypes.delete(t.id):activeTypes.add(t.id);refresh()});
- $('types').append(b);
-
-}
+/* Only include photographs available in this published release. */
+ATLAS_DETAILS['CH-244'].photos=ATLAS_DETAILS['CH-244'].photos.filter(photo=>photo.src!=='photos/taverne-2.jpg');
+const records=PROJECTS.map(p=>({...p,details:ATLAS_DETAILS[p.id]||{photos:[],references:[],application:[],provenance:[]},intervention:ATLAS_DETAILS[p.id]?.intervention||p.intervention||'unknown'}));
+const index=new Map(records.map(p=>[p.id,p]));
+const grouping=()=>$('group-by').value==='intervention'?INTERVENTIONS:TYPES;
+let current=[],annual=[],selected=null,activeView='map',sort='photo',pages={grid:0,list:0},profileId=null;
 function projectPoint(lat,lon){return [(lon-5.8)*220+20,(47.85-lat)*320+18]}
 function pathFor(polygons){return polygons.map(poly=>poly.map(ring=>ring.map(([lon,lat],i)=>{const [x,y]=projectPoint(lat,lon);return (i?'L':'M')+x.toFixed(2)+','+y.toFixed(2)}).join(' ')+'Z').join(' ')).join(' ')}
 for(const c of CANTONS){const path=svgEl('path',{d:pathFor(c.polygons),class:'canton','data-canton':c.canton});path.append(svgEl('title',{},cantonNames[c.canton]||c.canton));$('boundaries').append(path)}
 const cities=[['Geneva',46.204,6.143],['Lausanne',46.52,6.63],['Neuchâtel',46.99,6.93],['Bern',46.948,7.447],['Basel',47.56,7.59],['Zurich',47.38,8.54],['Lucerne',47.05,8.31],['St. Gallen',47.42,9.37],['Chur',46.85,9.53],['Sion',46.23,7.36],['Lugano',46.00,8.95],['Fribourg',46.80,7.15],['Bellinzona',46.19,9.02]];
 for(const [name,lat,lon] of cities){const [x,y]=projectPoint(lat,lon);$('labels').append(svgEl('text',{x:x+8,y:y-9,class:'city-label'},name))}
 for(const [name,lat,lon] of [['FRANCE',46.85,6.02],['GERMANY',47.77,8.0],['ITALY',45.87,9.55],['AUSTRIA',47.32,10.14]]){const [x,y]=projectPoint(lat,lon);$('labels').append(svgEl('text',{x,y,class:'country-label','text-anchor':'middle'},name))}
-let view={x:0,y:0,w:1120,h:720};
-const map=$('map');
-function applyView(){map.setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '));document.querySelectorAll('.marker').forEach(c=>c.setAttribute('r',Math.max(1.5,5.3*view.w/1120)));$('zoom-in').disabled=view.w<=140;$('zoom-out').disabled=view.w>=1120}
-function constrain(){view.x=Math.min(Math.max(view.x,0),1120-view.w);view.y=Math.min(Math.max(view.y,0),720-view.h)}
-function zoom(factor){const w=Math.min(1120,Math.max(140,view.w*factor)),h=w*720/1120;view={x:view.x+(view.w-w)/2,y:view.y+(view.h-h)/2,w,h};constrain();applyView()}
-function resetView(){view={x:0,y:0,w:1120,h:720};applyView()}
-function focusProject(p){if(!hasLocation(p))return;const [x,y]=projectPoint(p.lat,p.lon);view={x:x-180,y:y-180*720/1120,w:360,h:360*720/1120};constrain();applyView()}
-$('zoom-in').onclick=()=>zoom(.65);$('zoom-out').onclick=()=>zoom(1/.65);$('zoom-reset').onclick=resetView;
-let drag=null;
-map.addEventListener('pointerdown',e=>{if(e.target.closest('.marker')||e.pointerType==='touch')return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};map.setPointerCapture(e.pointerId);map.classList.add('dragging')});
-map.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const r=map.getBoundingClientRect();view.x=drag.vx-(e.clientX-drag.x)*view.w/r.width;view.y=drag.vy-(e.clientY-drag.y)*view.h/r.height;constrain();applyView()});
-function endDrag(){drag=null;map.classList.remove('dragging')}
-map.addEventListener('pointerup',endDrag);map.addEventListener('pointercancel',endDrag);
-map.addEventListener('keydown',e=>{if(e.target!==map)return;let d=view.w*.12;if(e.key==='+'||e.key==='=')zoom(.65);else if(e.key==='-')zoom(1/.65);else if(e.key==='ArrowLeft')view.x-=d;else if(e.key==='ArrowRight')view.x+=d;else if(e.key==='ArrowUp')view.y-=d;else if(e.key==='ArrowDown')view.y+=d;else return;e.preventDefault();constrain();applyView()});
-function fold(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
-function filtered(){const q=fold($('search').value.trim()),ca=$('canton').value,lo=+$('from').value||null,hi=+$('to').value||null,iv=$('intervention').value;
- return PROJECTS.filter(p=>activeTypes.has(p.type)&&(!iv||interventionOf(p).id===iv)&&(!ca||p.canton===ca)&&(!q||fold([p.name,p.place,p.canton,cantonNames[p.canton],byType[p.type].name,interventionOf(p).name].join(' ')).includes(q))&&(!lo||p.year!==null&&p.year>=lo)&&(!hi||p.year!==null&&p.year<=hi))}
-function selectProject(p,focus=false){selected=p;renderSelection();document.querySelectorAll('.marker').forEach(n=>n.classList.toggle('selected',n.dataset.id===p.id));if(focus)focusProject(p)}
-function renderSelection(){const box=$('selection');box.replaceChildren(el('h3','','Project information'));
- if(!selected){box.append(el('p','','Select a map marker or a project in the inventory below.'));return}
- const p=selected,t=byType[p.type];const tag=el('span','tag');tag.append(dot(t),document.createTextNode(t.name));
- const it=interventionOf(p),itTag=el('span','tag intervention-tag');itTag.append(dot(it),document.createTextNode(it.name));box.append(el('h4','',p.name),tag,itTag);
- const dl=el('dl','');for(const [k,v] of [['Canton',p.canton||'Unknown'],['Year',p.year??'Unknown'],['Volume',hasVolume(p)?fmt(p.volume)+' m³':'Not reported'],['Location',hasLocation(p)?(p.approximate?'Approximate':'Recorded'):'Not reported']])dl.append(el('dt','',k),el('dd','',v));
- box.append(dl);
- if(p.place)box.append(el('p','small',p.place));
- box.append(el('p','small','Category: '+p.categorySource+'.'));
- if(hasVolume(p)&&p.volumeSource)box.append(el('p','small','Volume source: '+p.volumeSource+'.'));
- if(p.note)box.append(el('p','small',p.note));
- if(p.interventionNote)box.append(el('p','small','Intervention: '+p.interventionNote));
- else if(it.id==='unknown')box.append(el('p','small','Intervention function not established from the available record.'));
- for(const [href,label] of [[p.reference,'Project reference ↗'],[p.locationReference,'Location reference ↗'],[p.interventionReference!==p.reference?p.interventionReference:null,'Intervention evidence ↗']])if(href){const a=el('a','source-link',label);a.href=href;a.target='_blank';a.rel='noopener';const line=el('p','small');line.append(a);box.append(line)}
- if(hasLocation(p)){const b=el('button','','Zoom to project');b.style.marginTop='10px';b.onclick=()=>focusProject(p);box.append(b)}
-}
-function renderMap(rows){const g=$('dots');g.replaceChildren();$('map-tip').hidden=true;
- for(const path of $('boundaries').children)path.classList.toggle('active',path.dataset.canton===$('canton').value);
- for(const p of rows.filter(hasLocation)){const [x,y]=projectPoint(p.lat,p.lon),t=markerCategory(p);
-  const c=svgEl('circle',{cx:x,cy:y,r:5.3*view.w/1120,fill:t.color,'fill-opacity':p.approximate ? 0.5 : 1,class:'marker'+(selected?.id===p.id?' selected':''),tabindex:0,role:'button','aria-label':p.name+', '+(p.year??'unknown year')+', '+byType[p.type].name+', '+interventionOf(p).name,'data-id':p.id});
-  c.append(svgEl('title',{},p.name+' · '+(p.year??'Unknown year')+' · '+interventionOf(p).name+' · '+(hasVolume(p)?fmt(p.volume)+' m³':'Volume not reported')+(p.approximate?' · Approximate location':'')));
-  c.addEventListener('click',()=>selectProject(p));
-  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectProject(p)}});
-  c.addEventListener('pointerenter',()=>{$('map-tip').textContent=p.name+' · '+(p.year??'Unknown year')+' · '+interventionOf(p).name+' · '+(hasVolume(p)?fmt(p.volume)+' m³':'Volume not reported')+(p.approximate?' · Approximate location':'');$('map-tip').hidden=false});
-  c.addEventListener('pointerleave',()=>{$('map-tip').hidden=true});
-  g.append(c)
- }
- const n=rows.filter(hasLocation).length;$('map-caption').textContent=n+' dots · '+rows.filter(p=>hasLocation(p)&&p.approximate).length+' approximate · '+(rows.length-n)+' without coordinates';
-}
 function renderSummary(rows){const n=rows.length,v=rows.filter(hasVolume).length,m=rows.filter(hasLocation).length,types=new Set(rows.map(p=>p.type)).size,dated=rows.filter(p=>p.year!==null).map(p=>p.year);
- $('total-count').textContent=fmt(n);$('total-volume').textContent=v?fmt(sumVolume(rows))+' m³':'—';$('mapped-count').textContent=fmt(m);$('type-count').textContent=types;
+ $('total-count').textContent=fmt(n);$('total-volume').textContent=v?fmt(sumVolume(rows))+' m³':'—';$('mapped-count').textContent=fmt(m);$('photo-count').textContent=rows.filter(p=>p.details.photos.length).length;
  $('period').textContent=dated.length?Math.min(...dated)+'–'+Math.max(...dated)+(n-dated.length?' · '+(n-dated.length)+' undated':''):'No dated records';
  $('volume-coverage').textContent=v+' / '+n+' reported'+(n?' ('+(100*v/n).toFixed(0)+'%)':'');$('map-coverage').textContent=rows.filter(p=>hasLocation(p)&&p.approximate).length+' approximate · '+(n-m)+' without coordinates';
  function breakdown(id,categories,getCategory){const body=$(id);body.replaceChildren();
@@ -123,16 +69,95 @@ function renderAnnual(rows){const legend=$('chart-legend');legend.replaceChildre
  for(const d of annual){const tr=el('tr','');for(const v of [d.year,d.count,d.known?fmt(d.volume):'—',d.known+' / '+d.count,d.count?(100*d.known/d.count).toFixed(0)+'%':'—'])tr.append(el('td','',v));table.append(tr)}
  const undated=rows.filter(p=>p.year===null),missing=rows.filter(p=>!hasVolume(p)).length;$('annual-note').textContent='Hollow markers in the volume chart indicate years with applications but no reported volume. '+undated.length+' undated application(s) excluded from annual charts; '+missing+' selected application(s) lack a volume. Zero-height bars do not imply zero national consumption.';
 }
-function renderTable(){const sorted=[...current].sort((a,b)=>(b.year??0)-(a.year??0)||a.name.localeCompare(b.name));const body=$('project-table');body.replaceChildren();
- const pages=Math.max(1,Math.ceil(sorted.length/pageSize));page=Math.min(page,pages-1);
- for(const p of sorted.slice(page*pageSize,(page+1)*pageSize)){const tr=el('tr',''),td=el('td',''),b=el('button','project-name',p.name);b.onclick=()=>{selectProject(p,true);$('map-title').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};td.append(b);tr.append(td,el('td','',p.canton||'—'),el('td','',p.year??'—'));const t=el('td',''),tag=el('span','tag');tag.append(dot(byType[p.type]),document.createTextNode(byType[p.type].short));t.append(tag);const intervention=el('td',''),it=interventionOf(p),itTag=el('span','tag');itTag.append(dot(it),document.createTextNode(it.name));intervention.append(itTag);tr.append(t,intervention,el('td','',hasVolume(p)?fmt(p.volume):'—'),el('td','',hasLocation(p)?(p.approximate?'Approximate':'Mapped'):'Unknown'));body.append(tr)}
- if(!sorted.length){const tr=el('tr',''),td=el('td','empty','No matching applications.');td.colSpan=7;tr.append(td);body.append(tr)}
- $('results-count').textContent=sorted.length+' matching applications';$('page-label').textContent='Page '+(page+1)+' of '+pages;$('prev').disabled=page===0;$('next').disabled=page===pages-1;
+const fieldIds=['search','canton','structure','intervention','from','to','photos-only'];
+const urlKeys={search:'q',canton:'canton',structure:'type',intervention:'intervention',from:'from',to:'to','photos-only':'photos'};
+for(const c of Object.keys(cantonNames).sort())$('canton').append(option(c,c+' · '+cantonNames[c]));
+for(const y of years){$('from').append(option(y,y));$('to').append(option(y,y))}
+for(const t of TYPES)$('structure').append(option(t.id,t.name));
+for(const t of INTERVENTIONS)$('intervention').append(option(t.id,t.name));
+const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function filtered(){
+ const q=normalize($('search').value).trim().split(/\s+/).filter(Boolean),from=+$('from').value,to=+$('to').value;
+ return records.filter(p=>{
+ const d=p.details,hay=normalize([p.name,p.id,p.place,p.canton,cantonNames[p.canton],p.note,p.interventionNote,d.archiveNote,d.projectAuthor,d.contractor,d.supplier,d.client,d.product,d.materialClass].filter(Boolean).join(' '));
+ return q.every(w=>hay.includes(w))&&(!$('canton').value||p.canton===$('canton').value)&&(!$('structure').value||p.type===$('structure').value)&&(!$('intervention').value||p.intervention===$('intervention').value)&&(!from||(p.year!==null&&p.year>=from))&&(!to||(p.year!==null&&p.year<=to))&&(!$('photos-only').checked||d.photos.length);
+ });
 }
-function refresh(){for(const b of $('types').children)b.setAttribute('aria-pressed',String(activeTypes.has(b.dataset.type)));current=filtered();page=0;if(selected&&!current.some(p=>p.id===selected.id))selected=null;renderSummary(current);renderMap(current);renderSelection();renderAnnual(current);renderTable()}
-for(const id of ['search','canton','from','to','intervention','group-by'])$(id).addEventListener(id==='search'?'input':'change',()=>{const from=+$('from').value,to=+$('to').value;if(from&&to&&from>to){if(id==='from')$('to').value=String(from);else $('from').value=String(to)}refresh()});
-$('reset').onclick=()=>{for(const id of ['search','canton','from','to','intervention','group-by'])$(id).value='';$('group-by').value='type';TYPES.forEach(t=>activeTypes.add(t.id));selected=null;resetView();refresh()};
-$('prev').onclick=()=>{page--;renderTable()};$('next').onclick=()=>{page++;renderTable()};
-$('export').onclick=()=>{const lines=[['year','applications','recorded_volume_m3','volume_known','volume_missing',...TYPES.flatMap(t=>[t.id+'_applications',t.id+'_recorded_m3',t.id+'_volume_known']),...INTERVENTIONS.flatMap(t=>['intervention_'+t.id+'_applications','intervention_'+t.id+'_recorded_m3','intervention_'+t.id+'_volume_known'])]];for(const a of annual)lines.push([a.year,a.count,a.known?+a.volume.toFixed(6):'',a.known,a.count-a.known,...a.byType.flatMap(t=>[t.count,t.known?+t.volume.toFixed(6):'',t.known]),...a.byIntervention.flatMap(t=>[t.count,t.known?+t.volume.toFixed(6):'',t.known])]);const undated=current.filter(p=>p.year===null);if(undated.length){const known=undated.filter(hasVolume).length;lines.push(['Unknown',undated.length,known?sumVolume(undated):'',known,undated.length-known,...TYPES.flatMap(t=>{const r=undated.filter(p=>p.type===t.id),n=r.filter(hasVolume).length;return [r.length,n?sumVolume(r):'',n]}),...groupStats(undated,INTERVENTIONS,p=>interventionOf(p).id).flatMap(t=>[t.count,t.known?+t.volume.toFixed(6):'',t.known])])}const url=URL.createObjectURL(new Blob([lines.map(r=>r.join(',')).join('\n')],{type:'text/csv;charset=utf-8'}));const a=el('a','');a.href=url;a.download='swiss-uhpfrc-annual-statistics.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
-resetView();refresh();
-
+function urlFor(id=null){const u=new URL(location.href);u.search='';u.hash='';if(activeView!=='map')u.searchParams.set('view',activeView);for(const field of fieldIds){const v=field==='photos-only'?($('photos-only').checked?'1':''):$(field).value;if(v)u.searchParams.set(urlKeys[field],v)}if(sort!=='photo')u.searchParams.set('sort',sort);if(id)u.searchParams.set('project',id);return u}
+function syncUrl(push=false){const u=urlFor(profileId);if(u.href!==location.href)history[push?'pushState':'replaceState']({},'',u)}
+function readUrl(){const u=new URL(location.href),v=u.searchParams.get('view');activeView=['map','grid','list','statistics'].includes(v)?v:'map';sort=['photo','year','name','volume'].includes(u.searchParams.get('sort'))?u.searchParams.get('sort'):'photo';for(const id of fieldIds){const v=u.searchParams.get(urlKeys[id])||'';if(id==='photos-only')$(id).checked=v==='1';else $(id).value=v}profileId=index.has(u.searchParams.get('project'))?u.searchParams.get('project'):null;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};selected=null;refresh(false);if(profileId)renderProfile(index.get(profileId));else showBrowser()}
+function makeLink(p,label,cls=''){const a=el('a',cls,label);a.href=urlFor(p.id).href;a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openProfile(p)};return a}
+function external(url,label){const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function tag(p){const t=interventionOf(p),s=el('span','tag');s.append(dot(t),document.createTextNode(t.name));return s}
+function locationText(p){return [p.place,p.canton].filter(Boolean).join(' · ')||'Location not documented'}
+function yearText(p){return p.year??'Year unknown'}
+function photoBox(p,photo=p.details.photos[0],credit=true){const box=el('div','photo');const placeholder=()=>{box.replaceChildren();const h=el('div','placeholder');const icon=svgEl('svg',{viewBox:'0 0 48 48','aria-hidden':'true',fill:'none',stroke:'currentColor','stroke-width':1.4});icon.append(svgEl('rect',{x:5,y:8,width:38,height:32,rx:4}),svgEl('path',{d:'M5 34 L17 23 L25 29 L33 19 L43 30'}),svgEl('circle',{cx:17,cy:17,r:3}));h.append(icon,el('span','',photo?'Photograph unavailable':'No licensed photograph'));box.append(h)};
+ if(!photo){placeholder();return box}const img=el('img','');img.alt=photo.caption+' — '+p.name;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=placeholder;img.src=photo.src;box.append(img);if(credit)box.append(el('span','photo-source-mini','© '+photo.credit+' · '+photo.licence));return box}
+function showBrowser(){profileId=null;$('profile').hidden=true;$('atlas-browser').hidden=false;document.title='Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory';renderActive()}
+function switchView(v,push=true){activeView=v;showBrowser();if(push)syncUrl(true)}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+function renderActive(){
+ document.querySelectorAll('[data-view]').forEach(b=>{const a=b.dataset.view===activeView;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))});
+ for(const v of ['map','grid','list','statistics'])$('view-'+v).hidden=v!==activeView;
+ if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else renderAnnual(current);
+}
+function refresh(updateURL=true){current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;renderSummary(current);$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications';if(!profileId)renderActive();if(updateURL)syncUrl();}
+for(const id of fieldIds)$(id).addEventListener(id==='search'?'input':'change',()=>{if(+$('from').value>+$('to').value&&$('from').value&&$('to').value){if(id==='from')$('to').value=$('from').value;else $('from').value=$('to').value}refresh()});
+$('reset').onclick=()=>{for(const id of fieldIds){if(id==='photos-only')$(id).checked=false;else $(id).value=''}selected=null;resetMap();refresh()};
+for(const id of ['sort-grid','sort-list'])$(id).onchange=()=>{sort=$(id).value;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};renderActive();syncUrl()};
+$('group-by').onchange=()=>renderAnnual(current);
+function sorted(){return [...current].sort((a,b)=>{const byYear=(b.year??-1)-(a.year??-1),byName=a.name.localeCompare(b.name);if(sort==='name')return byName||byYear;if(sort==='volume')return (b.volume??-Infinity)-(a.volume??-Infinity)||byYear||byName;if(sort==='photo')return Number(!!b.details.photos.length)-Number(!!a.details.photos.length)||byYear||byName;return byYear||byName})}
+function paginate(rows,mode,size){const n=Math.max(1,Math.ceil(rows.length/size));pages[mode]=Math.min(pages[mode],n-1);const panel=$(mode+'-pagination');panel.replaceChildren();const prev=el('button','','← Previous'),next=el('button','','Next →');prev.disabled=pages[mode]===0;next.disabled=pages[mode]===n-1;prev.onclick=()=>{pages[mode]--;renderActive();$('view-'+mode).scrollIntoView({block:'start'})};next.onclick=()=>{pages[mode]++;renderActive();$('view-'+mode).scrollIntoView({block:'start'})};panel.append(prev,el('span','','Page '+(pages[mode]+1)+' of '+n),next);return rows.slice(pages[mode]*size,(pages[mode]+1)*size)}
+function renderGrid(){const grid=$('project-grid');grid.replaceChildren();for(const p of paginate(sorted(),'grid',24)){const card=makeLink(p,'','project-card');card.dataset.project=p.id;card.append(photoBox(p));const body=el('div','card-text');body.append(el('div','muted',[p.canton,yearText(p),byType[p.type]?.short].filter(Boolean).join(' · ')),el('h3','',p.name),el('div','muted',hasVolume(p)?fmt(p.volume)+' m³ recorded':'Volume not reported'),tag(p));card.append(body);grid.append(card)}if(!current.length)grid.append(el('p','empty','No applications match these filters.'))}
+function renderList(){const body=$('project-table');body.replaceChildren();for(const p of paginate(sorted(),'list',30)){const tr=el('tr','');tr.dataset.project=p.id;const cell=el('td','');cell.append(makeLink(p,p.name),el('div','muted',p.id+' · '+(p.place||'Unknown locality')));tr.append(cell,el('td','',p.canton||'—'),el('td','',yearText(p)),el('td','',byType[p.type]?.short||'Other'));const t=el('td','');t.append(tag(p));tr.append(t,el('td','',hasVolume(p)?fmt(p.volume):'—'),el('td','',hasLocation(p)?(p.approximate?'Approximate':'Recorded'):'Unknown'));body.append(tr)}if(!current.length){const tr=el('tr'),td=el('td','empty','No matching applications.');td.colSpan=7;tr.append(td);body.append(tr)}$('results-count').textContent=fmt(current.length)+' matching applications'}
+let mapView={x:0,y:0,w:1120,h:720};
+const map=$('map');
+function constrain(){mapView.x=Math.min(Math.max(mapView.x,0),1120-mapView.w);mapView.y=Math.min(Math.max(mapView.y,0),720-mapView.h)}
+function setMap(w,x,y){w=Math.max(28,Math.min(1120,w));const h=w*720/1120;mapView={w,h,x:x-w/2,y:y-h/2};constrain();renderMap()}
+function zoom(factor){setMap(mapView.w*factor,mapView.x+mapView.w/2,mapView.y+mapView.h/2)}
+function resetMap(){mapView={x:0,y:0,w:1120,h:720};if(activeView==='map')renderMap()}
+$('zoom-in').onclick=()=>zoom(.55);$('zoom-out').onclick=()=>zoom(1/.55);$('zoom-reset').onclick=resetMap;$('map-color').onchange=renderMap;
+let drag=null;
+map.addEventListener('pointerdown',e=>{if((e.pointerType==='touch'&&mapView.w>=1120)||e.target.closest('.marker,.cluster'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,vx:mapView.x,vy:mapView.y};map.setPointerCapture(e.pointerId);map.classList.add('dragging')});
+map.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const r=map.getBoundingClientRect();mapView.x=drag.vx-(e.clientX-drag.x)*mapView.w/r.width;mapView.y=drag.vy-(e.clientY-drag.y)*mapView.h/r.height;constrain();map.setAttribute('viewBox',[mapView.x,mapView.y,mapView.w,mapView.h].join(' '))});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])map.addEventListener(event,()=>{if(drag){drag=null;map.classList.remove('dragging');renderMap()}});
+map.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY<0?.75:1/.75)}},{passive:false});
+function activate(node,fn,label){node.setAttribute('tabindex','0');node.setAttribute('role','button');node.setAttribute('aria-label',label);node.addEventListener('click',fn);node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
+function renderMap(){
+ map.setAttribute('viewBox',[mapView.x,mapView.y,mapView.w,mapView.h].join(' '));map.style.touchAction=mapView.w<1120?'none':'pan-y';$('zoom-in').disabled=mapView.w<=28;$('zoom-out').disabled=mapView.w>=1120;
+ const g=$('markers');g.replaceChildren();const scale=mapView.w/1120,cell=52*scale,groups=new Map();
+ for(const p of current.filter(hasLocation)){const [x,y]=projectPoint(p.lat,p.lon);const key=Math.floor(x/cell)+','+Math.floor(y/cell);if(!groups.has(key))groups.set(key,[]);groups.get(key).push({p,x,y})}
+ for(const pts of groups.values()){
+  const n=pts.length,x=pts.reduce((a,b)=>a+b.x,0)/n,y=pts.reduce((a,b)=>a+b.y,0)/n;
+  if(n===1){const p=pts[0].p,t=$('map-color').value==='type'?byType[p.type]:interventionOf(p);const node=svgEl('g',{class:'marker'+(p.approximate?' approx':'')+(selected?.id===p.id?' selected':''),'data-count':1,'data-project':p.id});node.append(svgEl('circle',{cx:x,cy:y,r:Math.max(0.16,6.5*scale),fill:t.color}),svgEl('title',{},p.name+' · '+yearText(p)+' · '+interventionOf(p).name));activate(node,()=>{selected=p;renderMap();renderPreview()},p.name+' · '+yearText(p));g.append(node)}
+  else{const node=svgEl('g',{class:'cluster','data-count':n});const r=(12+Math.min(9,Math.log2(n)*2))*scale;node.append(svgEl('circle',{cx:x,cy:y,r}),svgEl('text',{x,y,'font-size':11*scale},n),svgEl('title',{},n+' applications — zoom to explore'));activate(node,()=>{const spread=Math.max(...pts.map(v=>Math.max(Math.abs(v.x-x),Math.abs(v.y-y))));if(mapView.w>28&&spread>.02){setMap(Math.max(28,Math.min(mapView.w*.5,spread*5)),x,y)}else{selected=null;renderCluster(pts.map(v=>v.p))}},n+' applications. Zoom or open projects.');g.append(node)}
+ }
+ const mapped=current.filter(hasLocation);$('map-caption').textContent=fmt(mapped.length)+' mapped applications · '+fmt(mapped.filter(p=>p.approximate).length)+' approximate';const legend=$('map-legend');legend.replaceChildren();for(const t of $('map-color').value==='type'?TYPES:INTERVENTIONS){const a=el('span');a.append(dot(t),document.createTextNode(t.name));legend.append(a)}const c=el('span');const d=el('span','dot');d.style.background='#42645c';c.append(d,document.createTextNode('Cluster (count)'));legend.append(c);
+}
+function renderPreview(){const panel=$('preview');panel.replaceChildren();if(!selected){panel.append(el('div','eyebrow','EXPLORE THE INVENTORY'),el('h2','','Select a project'),el('p','','Zoom into the map or select a cluster. Individual markers show the application function and open a project profile.'),el('p','','Approximate locations are flagged; clusters represent multiple recorded applications.'));const browse=el('button','primary','Browse photographed projects');browse.onclick=()=>{$('photos-only').checked=true;refresh(false);switchView('grid')};panel.append(browse);const featured=el('div','preview-projects');for(const p of sorted().filter(p=>p.details.photos.length).slice(0,3)){const link=makeLink(p,'','featured');link.append(photoBox(p,undefined,false),el('span','',p.name+' · '+yearText(p)));featured.append(link)}panel.append(featured);return}
+ const p=selected;panel.append(photoBox(p),el('div','eyebrow',p.id),el('h2','',p.name),el('p','',locationText(p)+' · '+yearText(p)),tag(p),el('p','',byType[p.type]?.name),el('p','',hasVolume(p)?fmt(p.volume)+' m³ recorded':'Volume not reported'));if(p.approximate)panel.append(el('p','quality-note','Approximate recorded location'));panel.append(makeLink(p,'Open project profile →','button primary'))}
+function renderCluster(rows){const panel=$('preview');panel.replaceChildren(el('div','eyebrow','NEARBY APPLICATIONS'),el('h2','',rows.length+' projects'),el('p','','Select an application below. Multiple applications may share a location.'));const list=el('div','cluster-list');for(const p of rows){const b=el('button','',p.name+' · '+yearText(p));b.onclick=()=>{selected=p;renderPreview()};list.append(b)}panel.append(list)}
+function openProfile(p){profileId=p.id;syncUrl(true);renderProfile(p);$('profile').scrollIntoView({block:'start'})}
+function factGrid(rows){const dl=el('dl','fact-grid');for(const [key,val] of rows){dl.append(el('dt','',key),el('dd','',val??'Not documented'))}return dl}
+function renderProfile(p){
+ const d=p.details,root=$('profile');root.replaceChildren();root.hidden=false;$('atlas-browser').hidden=true;document.title=p.name+' · Swiss UHPFRC Atlas';
+ const nav=el('div','profile-nav'),back=el('button','','← Back to atlas'),share=el('button','','Copy project link');back.onclick=()=>{showBrowser();syncUrl(true)};share.onclick=async()=>{const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('project',p.id);try{await navigator.clipboard.writeText(u.href);share.textContent='Link copied'}catch{share.textContent='Shareable link: '+p.id;window.prompt('Copy this project link:',u.href)}};nav.append(back,el('span','eyebrow',p.id),share);root.append(nav,el('h1','',p.name));const meta=el('div','profile-meta');meta.append(el('span','',locationText(p)),el('span','',String(yearText(p))),el('span','',byType[p.type]?.name),tag(p));root.append(meta);
+ const layout=el('div','profile-layout'),gallery=el('div','gallery');
+ if(d.photos.length){for(const photo of d.photos){const fig=el('figure');fig.append(photoBox(p,photo,false));const cap=el('figcaption');cap.append(document.createTextNode(photo.caption+' · © '+photo.credit+' · '),photo.licenceURL?external(photo.licenceURL,photo.licence):document.createTextNode(photo.licence),document.createTextNode(' · '),external(photo.source,'Original source ↗'));fig.append(cap);gallery.append(fig)}}else{gallery.append(photoBox(p),el('p','small','No reuse permission has been established for a project photograph. Original project sources, where known, are linked below.'))}
+ const facts=el('div','profile-data');facts.append(el('h3','','Application and function'));const desc=[p.interventionNote,p.note,d.archiveNote].filter(Boolean);if(desc.length){for(const t of [...new Set(desc)])facts.append(el('p','',t))}else facts.append(el('p','muted','Detailed project description not documented.'));if(d.application.length)facts.append(el('p','', 'Recorded applications: '+d.application.join('; ')+'.'));if(d.roleNote)facts.append(el('p','quality-note',d.roleNote));facts.append(el('h3','','Project data'),factGrid([
+ ['Location',locationText(p)],['Coordinates',hasLocation(p)?p.lat.toFixed(5)+', '+p.lon.toFixed(5)+(p.approximate?' (approximate)':' (inventory)'):null],['Recorded application year',p.year],['Completion year',d.completionYear??(p.year?'Not independently documented':'Not documented')],['Structure',byType[p.type]?.name],['Intervention',interventionOf(p).name],['Reported UHPFRC volume',hasVolume(p)?fmt(p.volume)+' m³':null],['Material class',d.materialClass||null],['Material / product',d.product||null],['Layer thickness',d.thickness||null],['Client',d.client||null],['Engineering office / project author',d.projectAuthor||null],['Contractor',d.contractor||null],['Supplier',d.supplier||null]
+ ]));const notes=[p.approximate?'Location estimated or locality-level; do not interpret as exact site coordinates.':null,d.yearNote,p.year==null?'Application year unknown.':null,!hasVolume(p)?'Volume not reported; excluded from summed volumes.':null,p.intervention==='unknown'?'Intervention classification not established.':null,d.uncertainApplications?.length?'Uncertain application flags: '+d.uncertainApplications.join('; '):null,d.materialUncertain?'Material classification uncertain: '+d.materialUncertain:null,!desc.length?'Description incomplete.':null].filter(Boolean);if(notes.length)facts.append(el('div','quality-note',notes.join(' ')));layout.append(gallery,facts);root.append(layout);
+ const refs=el('section','profile-references');refs.append(el('h3','','References and data provenance'));const ul=el('ul','ref-list');
+ for(const r of d.references){const li=el('li');li.append(external(r.url,r.label+' ↗'),el('small','',r.kind));ul.append(li)}if(!d.references.length)ul.append(el('li','muted','No project-specific public reference currently documented.'));refs.append(ul,el('p','small','Inventory source: '+(p.source||'Not documented')+' · Structure category: '+(p.categorySource||'Not documented')+' · Volume source: '+(p.volumeSource||'Not documented')),el('p','small','Classification: '+(d.roleEvidence||'Not established')+'.'),el('p','small',d.provenance.join(' · ')));if(d.archiveMatch)refs.append(el('p','small','Supporting archive matched ('+d.archiveDocuments+' file(s)); archive images and correspondence are not republished without permission.'));const link=el('a','button','Submit correction for '+p.id);link.href='#contribute';link.onclick=e=>{e.preventDefault();openContribution(p)};refs.append(link);root.append(refs)
+}
+function escapeCSV(v){if(v===null||v===undefined)return '';let s=typeof v==='number'?String(v):String(v);if(typeof v!=='number'&&/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function downloadCSV(name,lines){const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(r=>r.map(escapeCSV).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+$('export-projects').onclick=()=>{const header=['id','name','canton','locality','application_year','completion_year','structure_type','intervention','volume_m3','latitude','longitude','approximate_location','material_class','material_product','layer_thickness','client','engineering_office','contractor','supplier','application_functions','original_notes','original_intervention','original_intervention_note','archive_note','role_evidence','role_note','uncertain_applications','material_uncertain','year_note','inventory_source','volume_source','category_source','references','provenance','photo_sources','photo_credits','profile_url'];downloadCSV('swiss-uhpfrc-atlas-filtered.csv',[header,...sorted().map(p=>{const d=p.details,u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('project',p.id);return [p.id,p.name,p.canton,p.place,p.year,d.completionYear,p.type,p.intervention,p.volume,p.lat,p.lon,!!p.approximate,d.materialClass,d.product,d.thickness,d.client,d.projectAuthor,d.contractor,d.supplier,d.application.join('; '),p.note,PROJECTS.find(x=>x.id===p.id)?.intervention,p.interventionNote,d.archiveNote,d.roleEvidence,d.roleNote,d.uncertainApplications?.join('; '),d.materialUncertain,d.yearNote,p.source,p.volumeSource,p.categorySource,d.references.map(x=>x.url).join(' | '),d.provenance.join(' | '),d.photos.map(x=>x.source).join(' | '),d.photos.map(x=>x.credit+' · '+x.licence).join(' | '),u.href]})])};
+$('export').onclick=()=>{const header=['year','applications','recorded_volume_m3','volume_known','volume_missing',...TYPES.flatMap(t=>[t.id+'_applications',t.id+'_recorded_m3',t.id+'_volume_known']),...INTERVENTIONS.flatMap(t=>['intervention_'+t.id+'_applications','intervention_'+t.id+'_recorded_m3','intervention_'+t.id+'_volume_known'])];const rows=summarize(current),undated=current.filter(p=>p.year===null);if(undated.length)rows.push({year:'Unknown',count:undated.length,known:undated.filter(hasVolume).length,volume:sumVolume(undated),byType:groupStats(undated,TYPES,p=>p.type),byIntervention:groupStats(undated,INTERVENTIONS,p=>p.intervention)});downloadCSV('swiss-uhpfrc-annual-statistics.csv',[header,...rows.map(a=>[a.year,a.count,a.known?+a.volume.toFixed(6):'',a.known,a.count-a.known,...a.byType.flatMap(t=>[t.count,t.known?+t.volume.toFixed(6):'',t.known]),...a.byIntervention.flatMap(t=>[t.count,t.known?+t.volume.toFixed(6):'',t.known])])])};
+function openContribution(p){$('contribute').hidden=false;if(p)$('submission-form').elements.project.value=p.id+' · '+p.name;$('contribute').scrollIntoView({block:'start'})}
+$('submit-link').onclick=e=>{e.preventDefault();openContribution(profileId?index.get(profileId):null)};document.querySelectorAll('.open-contribute').forEach(a=>a.onclick=e=>{e.preventDefault();openContribution()});$('close-contribute').onclick=()=>{$('contribute').hidden=true};
+const form=$('submission-form');function submissionText(){return 'Swiss UHPFRC Atlas — project or correction\n\n'+Array.from(new FormData(form).entries()).filter(([,v])=>String(v).trim()).map(([k,v])=>k+': '+v).join('\n\n')+'\n\nPlease review and verify before publication.'}
+form.onsubmit=e=>{e.preventDefault();const href='mailto:numa.bertola@uni.lu?subject='+encodeURIComponent('Swiss UHPFRC Atlas contribution')+'&body='+encodeURIComponent(submissionText());$('submission-status').textContent='Prepared email draft; please review and send using your email client.';location.href=href};
+$('copy-submission').onclick=async()=>{if(!form.reportValidity())return;try{await navigator.clipboard.writeText(submissionText());$('submission-status').textContent='Submission copied. Please email it to numa.bertola@uni.lu.'}catch{$('submission-status').textContent='Clipboard unavailable; use Open email draft.'}};
+window.addEventListener('popstate',readUrl);
+readUrl();if(location.hash==='#contribute')openContribution();
