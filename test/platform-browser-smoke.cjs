@@ -418,6 +418,9 @@ const apps = [
     assert.equal(await page.locator('#lca-17-projects-plot a[href*="project=CH-068"]').count(),1);
     assert.equal(await page.locator('#lca-new-projects-plot .lca-data-row').count(),3,'Mély and both conventional references shown separately from strengthening');
     assert.match(await page.locator('#lca-new-projects-plot').innerText(),/PS Mély/);
+    const reductions=await chart17.locator('.lca-data-total small').allTextContents();
+    assert.deepEqual(reductions,['−88%','−89%','−89%','−83%','−83%','−83%','−83%','−87%','−86%','−85%','−83%','−83%','−83%','−83%','−86%','−79%','−86%']);
+    assert.equal(await page.locator('#lca-strengthening-17 .lca-data-table tbody tr').count(),17);
     assert.equal(await page.locator('#lca-17-projects-figure').count(),0);
     assert.equal(await page.locator('#lca-strengthening-17').count(),1);
     const ferpecle=await page.locator('#lca-ferpecle').innerText();
