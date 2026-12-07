@@ -112,7 +112,7 @@ const pages = [
       assert.ok(response.ok(),'lab activity target exists: '+href);
       assert.ok((await response.text()).includes('id="'+url.hash.slice(1)+'"'),'lab activity links directly to the relevant test section');
     }
-    assert.equal(await page.locator('.lab-case-placeholder').count(),Object.values(caseDetails).filter(c=>c.image_policy!=='display').length,'show source-only placeholders only for uncleared images');
+    assert.equal(await page.locator('.lab-case-placeholder').count(),0,'every case has a licensed, supplied or original schematic visual');
     for(let i=0;i<19;i++){
       const card=cards.nth(i);
       assert.equal(await card.locator('.lab-case-result').innerText(),caseDetails[await card.getAttribute('data-case-id')].headline,'card displays the current published case highlight');
@@ -121,17 +121,16 @@ const pages = [
       const suppliedGroupPhoto=['ferpecle','exeter','singapore','rockingham','powder-mill','chaumeny'].includes(await card.getAttribute('data-case-id'));
       assert.equal(await card.locator('.lab-image-credit').count(),suppliedGroupPhoto?0:1,'credit visible on external or published photos only');
       if(!suppliedGroupPhoto)assert.ok((await card.locator('.lab-image-credit').innerText()).length>20);
-      assert.equal(await img.count(),expectedImage?1:0);
-      let imagePath=null;
-      if(expectedImage){
-        await img.scrollIntoViewIfNeeded();
-        imagePath=await img.getAttribute('src');
-        assert.ok(!imagePath.includes('/illustrations/'),'case cards use original case images');
-        assert.ok(!imagePath.startsWith('https://'),'do not hotlink an unverified third-party photograph');
-        await img.evaluate(node=>node.decode());
-        assert.ok(await img.evaluate(node=>node.naturalWidth>0),'local case image loads');
-        assert.equal(await img.evaluate(node=>getComputedStyle(node).objectFit),'contain','case image is not cropped');
-      }else{
+      assert.equal(await img.count(),1,'every case has a visible visual');
+      await img.scrollIntoViewIfNeeded();
+      const imagePath=await img.getAttribute('src');
+      assert.equal(imagePath.includes('/illustrations/'),!expectedImage,'only source-only cases substitute an original schematic');
+      assert.ok(!imagePath.startsWith('https://'),'do not hotlink an unverified third-party photograph');
+      await img.evaluate(node=>node.decode());
+      assert.ok(await img.evaluate(node=>node.naturalWidth>0),'local case image loads');
+      assert.equal(await img.evaluate(node=>getComputedStyle(node).objectFit),'contain','case image is not cropped');
+      if(!expectedImage){
+        assert.match(await card.locator('.lab-image-credit').innerText(),/Original schematic/);
         assert.match(await card.locator('.lab-image-credit').innerText(),/reuse permission not confirmed/);
       }
       assert.equal(await card.locator('.lab-case-meta span').count(),(await card.getAttribute('data-case-id'))==='regenerative-strengthening-of-bridge-network'?2:3);
@@ -143,8 +142,8 @@ const pages = [
       const response=await page.request.get(new URL(href,page.url()).href);
       assert.ok(response.ok(),'case page loads: '+href);
       const body=await response.text();
-      if(expectedImage)assert.ok(body.includes('src="'+imagePath+'"'),'case detail displays its licensed or supplied lead image: '+href);
-      else assert.match(body,/reproduction permission has not been confirmed|reuse permission not documented|independent reuse permission not documented/,'source-only image preserves the original attribution');
+      assert.ok(body.includes('src="'+imagePath+'"'),'case detail displays its licensed, supplied or original schematic lead visual: '+href);
+      if(!expectedImage)assert.match(body,/reproduction permission has not been confirmed|reuse permission not documented|independent reuse permission not documented/,'source-only original image preserves the original attribution');
       assert.match(body,/Headline result/); assert.match(body,/Limitations/); assert.match(body,/Numa Bertola/);
       assert.match(body,/og:image/); assert.match(body,/application\/ld\+json/);
       if((await card.getAttribute('data-case-id'))=== 'regenerative-strengthening-of-bridge-network'){
