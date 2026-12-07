@@ -9,8 +9,6 @@ case_summary: "Examining a 1963 concrete slab bridge whose structural drawings w
 case_groups: ["Monitoring"]
 case_papers: ["data-informed-examination"]
 case_image: "/assets/cases/girarde.webp"
-case_illustration: "/assets/cases/illustrations/girarde.svg"
-case_illustration_alt: "Conceptual load-test elevation, three deflection measurement targets, hollow-core hypothesis and published identification results."
 case_alt: "A side view of the Girarde Bridge, examined when its original structural drawings were unavailable."
 case_credit: "Fig. 8A in Bertola, Schiltz and Brühwiler (2026)"
 case_source: "https://doi.org/10.1080/15732479.2024.2337088"
@@ -22,8 +20,6 @@ case_origin_detail: "The case study originated in earlier EPFL work by Numa Bert
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
 {% include case_context.html %}
-
-{% include case_figure.html image=page.case_illustration alt=page.case_illustration_alt credit="Original schematic prepared for this case study; not an as-built representation." original=true %}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 

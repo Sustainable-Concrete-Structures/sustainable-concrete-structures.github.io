@@ -19,6 +19,8 @@
 {% assign author_reuse = false %}
 {% if source_rule.author_reuse_assets contains include.image %}{% assign display_figure = true %}{% assign figure_license = nil %}{% assign author_reuse = true %}{% endif %}
 {% if site.data.image_rights.blocked_assets[include.image] %}{% assign display_figure = false %}{% endif %}
+{% assign supplied_case_photo = site.data.image_rights.supplied_case_photographs[include.image] %}
+{% if supplied_case_photo and supplied_case_photo.source == include.source %}{% assign display_figure = true %}{% assign figure_license = nil %}{% assign author_reuse = false %}{% endif %}
 {% if src contains '://' %}
   {% assign display_figure = false %}
 {% else %}{% assign src = src | relative_url %}{% endif %}

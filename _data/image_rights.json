@@ -1,6 +1,5 @@
 {
   "blocked_assets": {
-    "/assets/cases/bukit-panjang.webp": "Photograph courtesy of Lian Soon Construction Pte Ltd; independent reuse permission not documented.",
     "https://www.groupe-grisoni.ch/wp-content/uploads/2021/04/bfup_1-768x1024.jpg": "Groupe Grisoni project photograph; reuse permission not documented.",
     "/assets/papers/bio-cementation-fig5.webp": "Based in the paper on the framework of Lee and Park (2018). Separate figure reuse permission not established.",
     "/assets/papers/bio-cementation-fig7.webp": "The review attributes this diagram to Meng et al., reference 108. Separate figure reuse permission not established.",
@@ -34,26 +33,43 @@
     "/assets/papers/sensing-asset-management-collection-synthesis.webp": {
       "credit": "Summary prepared for this page from the editorial.",
       "kind": "original_visualization"
+    }
+  },
+  "supplied_case_photographs": {
+    "/assets/cases/girarde.webp": {
+      "source": "https://doi.org/10.1080/15732479.2024.2337088",
+      "credit": "Fig. 8A in Bertola, Schiltz and Brühwiler (2026)",
+      "provenance": "Existing case-study photograph from the maintainer-supplied research materials.",
+      "display_authorised_by": "Laboratory website maintainer, 7 December 2026",
+      "public_reuse_licence": null
     },
-    "/assets/cases/illustrations/girarde.svg": {
-      "credit": "Original case-study schematic based on documented project and research facts; not an as-built representation.",
-      "kind": "original_visualization"
+    "/assets/cases/bukit-panjang.webp": {
+      "source": "https://doi.org/10.1007/s13349-023-00711-7",
+      "credit": "Fig. 6 in Bertola et al. (2023) · Photograph courtesy of Lian Soon Construction Pte Ltd",
+      "provenance": "Existing case-study photograph from the maintainer-supplied research materials.",
+      "display_authorised_by": "Laboratory website maintainer, 7 December 2026",
+      "public_reuse_licence": null
     },
-    "/assets/cases/illustrations/bukit-panjang.svg": {
-      "credit": "Original case-study schematic based on documented project and research facts; not an as-built representation.",
-      "kind": "original_visualization"
+    "/assets/cases/alpine-pass.webp": {
+      "source": "https://doi.org/10.1080/15732479.2021.1959621",
+      "credit": "Fig. 4a in Bertola and Brühwiler (2023)",
+      "provenance": "Existing case-study photograph from the maintainer-supplied research materials.",
+      "display_authorised_by": "Laboratory website maintainer, 7 December 2026",
+      "public_reuse_licence": null
     },
-    "/assets/cases/illustrations/alpine-pass.svg": {
-      "credit": "Original case-study schematic based on documented project and research facts; not an as-built representation.",
-      "kind": "original_visualization"
+    "/assets/cases/rail-pad.webp": {
+      "source": "https://doi.org/10.1177/1475921719887117",
+      "credit": "Fig. 8a–b in Cao et al. (2023)",
+      "provenance": "Existing case-study photograph from the maintainer-supplied research materials.",
+      "display_authorised_by": "Laboratory website maintainer, 7 December 2026",
+      "public_reuse_licence": null
     },
-    "/assets/cases/illustrations/rail-pad.svg": {
-      "credit": "Original case-study schematic based on documented project and research facts; not an as-built representation.",
-      "kind": "original_visualization"
-    },
-    "/assets/cases/illustrations/galexis.svg": {
-      "credit": "Original case-study schematic based on documented project and research facts; not an as-built representation.",
-      "kind": "original_visualization"
+    "/assets/cases/galexis.jpg": {
+      "source": "https://www.groupe-grisoni.ch/chantiers/galexis-ag-modernise-son-site-decublens-vd/",
+      "credit": "Groupe Grisoni · project report and photographs",
+      "provenance": "Photograph from the maintainer-supplied Galexis project archive (Groupe Grisoni project report); photo panel extracted without altering image contents.",
+      "display_authorised_by": "Laboratory website maintainer, 7 December 2026",
+      "public_reuse_licence": null
     }
   }
 }

@@ -116,7 +116,7 @@
     "provenance": "Earlier EPFL research collaboration",
     "role": "Co-authored and contributed to the data-informed examination framework and interpretation of the bridge investigation with Philippe Schiltz and Eugen Brühwiler.",
     "limitation": "One bridge with missing drawings; identified configurations depend on the chosen model classes and uncertainty bounds. Ground-penetrating radar provided a separate cross-section check.",
-    "image_policy": "link_only",
+    "image_policy": "display",
     "resources": [
       [
         "View published sensor-placement results",
@@ -300,7 +300,7 @@
     "provenance": "Earlier Singapore-ETH Centre / EPFL geotechnical collaboration",
     "role": "Co-authored the geotechnical measurement-selection research and contributed to the data-selection and model-identification methodology; the construction monitoring came from the project’s field team.",
     "limitation": "One excavation with four construction stages; 528 is the candidate set in the 2023 paper, not the total number of raw spreadsheet readings. Results depend on outlier treatment, model assumptions and chosen uncertainty bounds.",
-    "image_policy": "link_only",
+    "image_policy": "display",
     "resources": [
       [
         "View published sensor-placement results",
@@ -321,7 +321,7 @@
     "provenance": "Earlier EPFL risk-based inspection research",
     "role": "Co-authored and developed the risk-based condition-assessment methodology with Eugen Brühwiler, including analysis of the inspection portfolio.",
     "limitation": "One 40 km road portfolio and four detailed reinspections; risk classes are qualitative and do not substitute for quantitative safety verification.",
-    "image_policy": "link_only"
+    "image_policy": "display"
   },
   "rail-pad": {
     "year": "2019 (online study)",
@@ -332,7 +332,7 @@
     "provenance": "Earlier collaborative railway research led by Wen-Jun Cao",
     "role": "Co-authored the time-series data interpretation study and contributed to its measurement-selection approach; the train-track experiment was collaborative work.",
     "limitation": "One controlled train passage and a specific wheel/track model; the surviving interval depends on force-measurement and model uncertainties.",
-    "image_policy": "link_only",
+    "image_policy": "display",
     "resources": [
       [
         "Sensor-placement code and example templates",
@@ -371,7 +371,7 @@
     "provenance": "Earlier engineering application",
     "role": "Contributed to the structural intervention design; the contractor Groupe Grisoni reports the construction works.",
     "limitation": "A specific slab and punching-shear design; the reported 3,000 m² and 14-day programme are contractor-reported project values, not an experimentally validated general productivity rate.",
-    "image_policy": "link_only"
+    "image_policy": "display"
   },
   "fruttli": {
     "year": "2020 (construction); 2021–2023 (studies)",

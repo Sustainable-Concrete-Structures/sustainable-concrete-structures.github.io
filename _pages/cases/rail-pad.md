@@ -9,8 +9,6 @@ case_summary: "Estimating wheel-flat size from the force transmitted into the tr
 case_groups: ["Monitoring"]
 case_papers: ["wheel-flat-identification"]
 case_image: "/assets/cases/rail-pad.webp"
-case_illustration: "/assets/cases/illustrations/rail-pad.svg"
-case_illustration_alt: "Conceptual instrumented railway track with ten force-sensing pads on five sleepers and a wheel-flat impact inset."
 case_alt: "The test track at the Singapore depot and the force sensor installed beneath the rail."
 case_credit: "Fig. 8a–b in Cao et al. (2023)"
 case_source: "https://doi.org/10.1177/1475921719887117"
@@ -22,8 +20,6 @@ case_origin_detail: "Earlier collaborative railway-monitoring research led by We
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
 {% include case_context.html %}
-
-{% include case_figure.html image=page.case_illustration alt=page.case_illustration_alt credit="Original schematic prepared for this case study; not an as-built representation." original=true %}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 

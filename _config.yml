@@ -228,10 +228,6 @@ exclude:
   - docker-compose-slim.yml
   - docs/
   # Images whose standalone republication is not currently cleared; originals retained in source history.
-  - assets/cases/alpine-pass.webp
-  - assets/cases/bukit-panjang.webp
-  - assets/cases/girarde.webp
-  - assets/cases/rail-pad.webp
   - assets/papers/air-bubble-entrainment-fig6.webp
   - assets/papers/bio-cementation-fig2.webp
   - assets/papers/bio-cementation-fig5.webp
