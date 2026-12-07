@@ -2433,6 +2433,13 @@ const ATLAS_PHOTO_ENRICHMENT = {
     "references": [],
     "photos": [
       {
+        "src": "photos/rose-marie-aerial-cfup-2025.jpg",
+        "credit": "Schittli, Martin & Brühwiler (2025)",
+        "licence": "Source: Journée CFUP 2025, p. 33; individual photographer not specified",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=45",
+        "caption": "Aerial view of the restored Pont Rose-Marie, published in Journée CFUP 2025 (p. 33)."
+      },
+      {
         "src": "https://espazium.s3.eu-central-1.amazonaws.com/files/2026-03/Rossini%C3%A8re-pont-rose-marie-cfup-03.jpg",
         "credit": "Eugen Brühwiler",
         "licence": "Published project photograph (source credited)",
@@ -2441,7 +2448,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       }
     ],
     "fields": {},
-    "preferredPhoto": "https://espazium.s3.eu-central-1.amazonaws.com/files/2026-03/Rossini%C3%A8re-pont-rose-marie-cfup-03.jpg"
+    "preferredPhoto": "photos/rose-marie-aerial-cfup-2025.jpg"
   }
 };
 for (const [id, update] of Object.entries(ATLAS_PHOTO_ENRICHMENT)) {
