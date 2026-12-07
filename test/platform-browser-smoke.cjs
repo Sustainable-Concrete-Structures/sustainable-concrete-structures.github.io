@@ -211,6 +211,7 @@ const pages = [
       'marco-rampini':['brice'],
       'raphael-saraiva':['bridgen'],
       'joey-hucher':['matters'],
+      'jacques-aoustin':['nexus'],
       'perla-el-boueiz':['brice'],
       'numa-bertola':['ferpecle','brice','bridgen','matters','flore','rescue','nexus','cyber-civil-infrastructure']
     };
@@ -357,7 +358,14 @@ const apps = [
     const photographed = Number(await page.locator('#photo-count').innerText());
     assert.ok(photographed >= 32 && photographed <= 503, 'verified photograph coverage retained');
     const volume=await page.locator('#total-volume').innerText();
-    assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-19790.3)<0.11);
+    // The inventory is maintained independently of this browser test. Compute the expected
+    // total directly from the checked-in published dataset, rather than hard-coding a stale sum.
+    const atlasSource=fs.readFileSync(path.join(__dirname,'../assets/tools/uhpfrc-map/data.js'),'utf8');
+    const projectData=atlasSource.match(/^const PROJECTS\s*=\s*(\[.*\]);\s*$/m);
+    assert.ok(projectData,'published atlas inventory is readable as JSON');
+    const atlasRows=JSON.parse(projectData[1]);
+    const recordedVolume=atlasRows.reduce((total,record)=>total+(Number.isFinite(record.volume)?record.volume:0),0);
+    assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-recordedVolume)<0.11,'rendered volume equals sum of recorded inventory volumes');
     await page.locator('#search').fill('Monthey');
     const initial=await page.locator('#total-count').innerText();
     for(const v of ['grid','list']){

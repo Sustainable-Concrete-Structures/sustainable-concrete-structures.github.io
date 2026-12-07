@@ -54,7 +54,7 @@ member_groups:
         portrait_role: PhD
         role: Doctoral Researcher
         bio: >-
-          Jacques has a background in concrete recycling and mineral carbonation.
+          Jacques works on carbon uptake and the durability of reused concrete within NEXUS. He has a background in concrete recycling and mineral carbonation.
           At TU Delft, he used handheld X-ray fluorescence to identify cement types in concrete as part of research on increasing the use of recycled concrete aggregates.
         profile_url: https://repository.tudelft.nl/record/uuid%3A6e394791-799e-436d-aabb-c01cef597b80
         profile_label: TU Delft thesis
