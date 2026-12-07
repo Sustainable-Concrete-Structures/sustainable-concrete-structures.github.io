@@ -272,5 +272,91 @@ $('submit-link').onclick=e=>{e.preventDefault();openContribution(profileId?index
 const form=$('submission-form');function submissionText(){return 'Swiss UHPFRC Atlas — project or correction\n\n'+Array.from(new FormData(form).entries()).filter(([,v])=>String(v).trim()).map(([k,v])=>k+': '+v).join('\n\n')+'\n\nPlease review and verify before publication.'}
 form.onsubmit=e=>{e.preventDefault();const href='mailto:numa.bertola@uni.lu?subject='+encodeURIComponent('Swiss UHPFRC Atlas contribution')+'&body='+encodeURIComponent(submissionText());$('submission-status').textContent='Prepared email draft; please review and send using your email client.';location.href=href};
 $('copy-submission').onclick=async()=>{if(!form.reportValidity())return;try{await navigator.clipboard.writeText(submissionText());$('submission-status').textContent='Submission copied. Please email it to numa.bertola@uni.lu.'}catch{$('submission-status').textContent='Clipboard unavailable; use Open email draft.'}};
+
+/* Derive the screening plot and input-status highlights directly from the table.
+   Source quantities and assumed project inputs remain distinguishable. */
+function renderEstimatePlot(){
+  const plot=document.getElementById('lca-estimated-projects-plot');
+  const rows=Array.from(document.querySelectorAll('#lca-estimated-projects .lca-estimate-row'));
+  if(!plot||!rows.length)return;
+  const components=[
+    ['uhpfrc','UHPFRC production'],['steel','Steel production'],['concrete','Concrete production'],
+    ['asphalt','Asphalt production'],['removal','Material removal'],['transport','Transport'],
+    ['excavation','Excavation'],['construction','Construction'],['other','Other']
+  ];
+  const groups=[
+    ['documented or design geometry','Source-based geometry'],
+    ['source thickness','Area inferred from documented nominal thickness'],
+    ['assumed 70 mm','Area inferred assuming a 70 mm layer']
+  ];
+  const maximum=Math.max(...rows.map(row=>Number(row.dataset.gwp)));
+  const step=50;
+  const axisMax=Math.max(step,Math.ceil(maximum/step)*step);
+  const gridStep=100*step/axisMax;
+  const legend=el('div','lca-legend lca-data-legend');
+  for(const [key,label] of components){
+    const entry=el('span','');entry.append(el('i','lca-data-'+key),document.createTextNode(label));legend.append(entry);
+  }
+  const axis=el('div','lca-data-axis'),ticks=el('div','lca-axis-ticks');
+  ticks.setAttribute('aria-hidden','true');
+  for(let v=0;v<=axisMax;v+=step){
+    const tick=el('span','',String(v));tick.style.left=(100*v/axisMax)+'%';ticks.append(tick);
+  }
+  axis.append(el('span','','Project'),ticks,el('span','lca-axis-total','Subtotal'));
+  plot.replaceChildren(legend,el('p','lca-unit','Global warming potential · kgCO₂e/m² of adopted area'),axis);
+  function assumed(cell,reason){
+    if(!cell||cell.classList.contains('lca-estimate-missing'))return;
+    cell.classList.add('lca-assumed');cell.dataset.assumption=reason;
+    cell.title=[cell.title,reason].filter(Boolean).join(' · ');
+  }
+  for(const [basis,label] of groups){
+    const group=rows.filter(row=>row.dataset.areaMethod===basis);
+    if(!group.length)continue;
+    const heading=el('div','lca-estimate-plot-group',label+' · '+group.length+' projects');
+    plot.append(heading);
+    for(const row of group){
+      const cells=row.cells;
+      const srcLink=cells[0].querySelector('a');
+      const name=srcLink.textContent;
+      const total=Number(row.dataset.gwp);
+      const id=row.dataset.estimateId;
+      const areaInferred=basis!=='documented or design geometry';
+      const modeledVolume=/modeled:|design quantity|tender quantity|tender:/i.test(cells[0].textContent);
+      if(areaInferred)assumed(cells[2],basis==='assumed 70 mm'?'Adopted equivalent area = UHPFRC volume / assumed 70 mm thickness':'Adopted equivalent area = UHPFRC volume / documented nominal thickness');
+      if(modeledVolume)assumed(cells[1],'Modeled, design-stage or tender quantity; not independently verified as-built');
+      if(areaInferred||modeledVolume)assumed(cells[3],'UHPFRC production intensity depends on inferred area or non-as-built quantity');
+      assumed(cells[4],'Additional steel assumed to be 3% of UHPFRC volume');
+      if(row.dataset.concreteVolume)assumed(cells[5],'Additional concrete volume estimated from project details');
+      assumed(cells[6],'Standardized 80 mm asphalt scenario');
+      assumed(cells[7],'Standardized removal scenario, with individually estimated additions where documented');
+      assumed(cells[8],'Standardized transport distance and load assumptions');
+      assumed(cells[10],'Standardized construction impact per square metre');
+      const bar=el('div','lca-data-row');
+      bar.dataset.estimatePlotId=id;bar.dataset.total=String(total);bar.dataset.areaMethod=basis;
+      const labelBox=el('div','lca-data-label');
+      const link=el('a','',name);link.href=srcLink.getAttribute('href');labelBox.append(link);
+      const track=el('div','lca-data-track');
+      track.style.setProperty('--lca-estimate-grid-step',gridStep+'%');
+      track.setAttribute('aria-label',name+': '+total.toFixed(1)+' kgCO₂e/m², modeled subtotal');
+      for(let i=0;i<components.length;i++){
+        const cell=cells[3+i];
+        if(!cell.hasAttribute('data-component'))continue;
+        const value=Number(cell.dataset.component);
+        if(!Number.isFinite(value))continue;
+        const [key,componentLabel]=components[i];
+        const segment=el('span','lca-data-segment lca-data-'+key);
+        segment.dataset.value=String(value);
+        segment.style.width=(100*value/axisMax)+'%';
+        segment.title=componentLabel+': '+value.toFixed(2)+' kgCO₂e/m²'+(cell.dataset.assumption?' · '+cell.dataset.assumption:'');
+        segment.setAttribute('aria-hidden','true');
+        track.append(segment);
+      }
+      const totalBox=el('div','lca-data-total');totalBox.append(el('strong','',total.toFixed(1)));
+      bar.append(labelBox,track,totalBox);plot.append(bar);
+    }
+  }
+}
+renderEstimatePlot();
+
 window.addEventListener('popstate',readUrl);
 readUrl();if(location.hash==='#contribute')openContribution();

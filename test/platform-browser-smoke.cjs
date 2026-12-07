@@ -440,6 +440,16 @@ const apps = [
     const estimated=await estimateRows.evaluateAll(rows=>rows.map(row=>({id:row.dataset.estimateId,area:Number(row.dataset.area),volume:Number(row.dataset.volume),total:Number(row.dataset.gwp),method:row.dataset.areaMethod,thickness:Number(row.dataset.thickness||0),sum:[...row.querySelectorAll('[data-component]')].reduce((s,c)=>s+Number(c.dataset.component),0)})));
     assert.equal(new Set(estimated.map(row=>row.id)).size,33);
     assert.ok(estimated.every(row=>row.area>0&&row.volume>0&&Math.abs(row.sum-row.total)<1e-8));
+    const estimatedPlot=page.locator('#lca-estimated-projects-plot .lca-data-row');
+    assert.equal(await estimatedPlot.count(),33,'one screening bar per remaining strengthening case');
+    assert.equal(await page.locator('#lca-estimated-projects-plot .lca-estimate-plot-group').count(),3);
+    const plottedEstimates=await estimatedPlot.evaluateAll(rows=>rows.map(row=>({id:row.dataset.estimatePlotId,total:Number(row.dataset.total),sum:[...row.querySelectorAll('[data-value]')].reduce((s,c)=>s+Number(c.dataset.value),0)})));
+    assert.ok(plottedEstimates.every(p=>Math.abs(p.total-p.sum)<1e-8&&Math.abs(p.total-estimated.find(r=>r.id===p.id).total)<1e-8));
+    assert.equal(await page.locator('[data-estimate-id="CH-059"] td').nth(2).getAttribute('data-assumption'),'Adopted equivalent area = UHPFRC volume / assumed 70 mm thickness');
+    assert.equal(await page.locator('[data-estimate-id="CH-016"] td.lca-assumed').count(),7);
+    assert.equal(await page.locator('[data-estimate-id="CH-040"] td.lca-assumed').count(),6);
+    assert.equal(await page.locator('[data-estimate-id="CH-WEB-BROC"] td').nth(2).getAttribute('data-assumption'),null);
+    assert.equal(await page.locator('[data-estimate-id="CH-WEB-BROC"] .lca-estimate-missing.lca-assumed').count(),0);
     const defaultArea=estimated.filter(row=>row.method==='assumed 70 mm');
     assert.equal(defaultArea.length,19);
     assert.ok(defaultArea.every(row=>Math.abs(row.area-row.volume/0.07)<1e-8&&row.thickness===0.07&&Math.abs(row.total-161.57860968696278)<1e-8));
