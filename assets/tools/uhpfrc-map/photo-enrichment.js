@@ -1,6 +1,8 @@
 // Verified photographic and project-source enrichment, 6 December 2026.
 // Original inventory and coordinates are not changed. Render licensed source thumbnails; keep rights-unclear images as references only.
 const ATLAS_PHOTO_ENRICHMENT = {
+  "CH-366": {"references":[{"label":"ASTRA — A2 EP22 Campaccio (project photograph)","url":"https://www.astra.admin.ch/fr/a2-ep22-campaccio-fr","kind":"Project source"}],"photos":[{"src":"photos/campaccio-completed-astra.jpg","credit":"ASTRA","licence":"User-supplied project photograph; copyright retained","licenceURL":null,"source":"https://www.astra.admin.ch/fr/a2-ep22-campaccio-fr","caption":"Completed twin viaducts of Campaccio following the 2022–2024 rehabilitation."}],"fields":{}},
+  "CH-401": {"references":[{"label":"ASTRA — A2 EP22 Campaccio (project photograph)","url":"https://www.astra.admin.ch/fr/a2-ep22-campaccio-fr","kind":"Project source"}],"photos":[{"src":"photos/campaccio-completed-astra.jpg","credit":"ASTRA","licence":"User-supplied project photograph; copyright retained","licenceURL":null,"source":"https://www.astra.admin.ch/fr/a2-ep22-campaccio-fr","caption":"Completed twin viaducts of Campaccio following the 2022–2024 rehabilitation."}],"fields":{}},
   "CH-118": {
     "references": [
       {
