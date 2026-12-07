@@ -1688,10 +1688,18 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licenceURL": null,
         "source": null,
         "caption": "Mechanised placement of the reinforced UHPFRC layer on the Chillon viaduct deck; detail of the paving equipment and reinforcement."
+      },
+      {
+        "src": "photos/chillon-viaduct-deck-overview-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Overview of the Chillon twin viaducts during deck rehabilitation, with traffic on the adjacent carriageway."
       }
     ],
     "fields": {},
-    "preferredPhoto": "photos/chillon-overview-iabse.jpg",
+    "preferredPhoto": "photos/chillon-viaduct-deck-overview-bruehwiler.webp",
     "removePhotos": [
       "photos/chillon-1.jpg",
       "photos/chillon-2.jpg"
@@ -1742,10 +1750,18 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licenceURL": null,
         "source": null,
         "caption": "Mechanised placement of the reinforced UHPFRC layer on the Chillon viaduct deck; detail of the paving equipment and reinforcement."
+      },
+      {
+        "src": "photos/chillon-viaduct-deck-overview-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Overview of the Chillon twin viaducts during deck rehabilitation, with traffic on the adjacent carriageway."
       }
     ],
     "fields": {},
-    "preferredPhoto": "photos/chillon-overview-iabse.jpg",
+    "preferredPhoto": "photos/chillon-viaduct-deck-overview-bruehwiler.webp",
     "removePhotos": [
       "photos/chillon-1.jpg",
       "photos/chillon-2.jpg"
@@ -2298,6 +2314,43 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licenceURL": null,
         "source": null,
         "caption": "Detail of the composite timber arch, deck and parapets."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-375": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/ferpecle-completed-bertola.webp",
+        "credit": "Numa Bertola",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Completed widening and strengthening of the Ferpècle bridge across the Borgne, autumn 2023."
+      },
+      {
+        "src": "photos/ferpecle-intervention-losinger-prader.webp",
+        "credit": "Losinger Prader",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Placement of the UHPFRC layer during the Ferpècle bridge intervention."
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/ferpecle-completed-bertola.webp"
+  },
+  "CH-273": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/chaumeny-night-calculs-ch.webp",
+        "credit": "Calculs.ch",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Illuminated underside and intersecting flights of the Chaumény footbridge at night."
       }
     ],
     "fields": {}
