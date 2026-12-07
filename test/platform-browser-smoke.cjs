@@ -425,6 +425,9 @@ const apps = [
     assert.equal(await page.locator('#lca-strengthening-17').count(),1);
     const estimateRows=page.locator('#lca-estimated-projects .lca-estimate-row');
     assert.equal(await estimateRows.count(),34,'separate additional screening estimates');
+    const montbovon=page.locator('[data-estimate-id="CH-040"]');
+    assert.equal(await montbovon.getAttribute('data-reported-cost-chf-m2'),'1940');
+    assert.match(await montbovon.innerText(),/CHF 1,940\/m²/);
     const estimated=await estimateRows.evaluateAll(rows=>rows.map(row=>({id:row.dataset.estimateId,area:Number(row.dataset.area),volume:Number(row.dataset.volume),total:Number(row.dataset.gwp),method:row.dataset.areaMethod,thickness:Number(row.dataset.thickness||0),sum:[...row.querySelectorAll('[data-component]')].reduce((s,c)=>s+Number(c.dataset.component),0)})));
     assert.equal(new Set(estimated.map(row=>row.id)).size,34);
     assert.ok(estimated.every(row=>row.area>0&&row.volume>0&&Math.abs(row.sum-row.total)<1e-8));
