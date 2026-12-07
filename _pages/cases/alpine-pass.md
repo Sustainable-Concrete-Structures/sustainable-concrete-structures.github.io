@@ -9,6 +9,8 @@ case_summary: "Reassessing inspection records for 60 bridges along a 40 km road.
 case_groups: ["Monitoring"]
 case_papers: ["visual-inspection-risk"]
 case_image: "/assets/cases/alpine-pass.webp"
+case_illustration: "/assets/cases/illustrations/alpine-pass.svg"
+case_illustration_alt: "Conceptual Alpine road portfolio and risk-based inspection approach; actual locations and ratings are not shown."
 case_alt: "Bridge I, one of the bridges examined along the Swiss Alpine pass road."
 case_credit: "Fig. 4a in Bertola and Brühwiler (2023)"
 case_source: "https://doi.org/10.1080/15732479.2021.1959621"
@@ -20,6 +22,8 @@ case_origin_detail: "Earlier published research by Numa Bertola and Eugen Brühw
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
 {% include case_context.html %}
+
+{% include case_figure.html image=page.case_illustration alt=page.case_illustration_alt credit="Original schematic prepared for this case study; not an as-built representation." original=true %}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 

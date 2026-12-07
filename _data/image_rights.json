@@ -34,6 +34,26 @@
     "/assets/papers/sensing-asset-management-collection-synthesis.webp": {
       "credit": "Summary prepared for this page from the editorial.",
       "kind": "original_visualization"
+    },
+    "/assets/cases/illustrations/girarde.svg": {
+      "credit": "Original case-study schematic based on documented project and research facts; not an as-built representation.",
+      "kind": "original_visualization"
+    },
+    "/assets/cases/illustrations/bukit-panjang.svg": {
+      "credit": "Original case-study schematic based on documented project and research facts; not an as-built representation.",
+      "kind": "original_visualization"
+    },
+    "/assets/cases/illustrations/alpine-pass.svg": {
+      "credit": "Original case-study schematic based on documented project and research facts; not an as-built representation.",
+      "kind": "original_visualization"
+    },
+    "/assets/cases/illustrations/rail-pad.svg": {
+      "credit": "Original case-study schematic based on documented project and research facts; not an as-built representation.",
+      "kind": "original_visualization"
+    },
+    "/assets/cases/illustrations/galexis.svg": {
+      "credit": "Original case-study schematic based on documented project and research facts; not an as-built representation.",
+      "kind": "original_visualization"
     }
   }
 }

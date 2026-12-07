@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="title desc">
+<title id="title">Girarde Bridge — load testing and structural identification</title><desc id="desc">Original schematic: truck loading, three deflection-measurement locations and a hollow-core hypothesis. 16.5 m span, 360 candidates and 12 retained; symbolic geometry, not as built.</desc>
+<defs>
+ <pattern id="soil" width="26" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="1.5" fill="#a28c6b" opacity=".45"/><path d="M11 13l6 -2" stroke="#a28c6b" opacity=".4" stroke-width="2"/></pattern>
+ <pattern id="rock" width="32" height="24" patternUnits="userSpaceOnUse"><path d="M0 13l12 -7 20 10M10 24l10 -9" stroke="#8e9593" stroke-width="2" opacity=".45" fill="none"/></pattern>
+ <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0 0l8 4-8 4z" fill="#176b63"/></marker>
+</defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#193b3e}.headline{font-size:31px;font-weight:700}.label{font-size:24px;font-weight:600}.small{font-size:19px;font-weight:600}.num{font-size:38px;font-weight:700;fill:#176b63}.metric{font-size:22px;font-weight:600}.dim{stroke:#176b63;stroke-width:2.5;marker-start:url(#arrow);marker-end:url(#arrow)}.line{stroke:#46646a;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.teal{stroke:#176b63;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="800" height="480" rx="16" fill="#f5f7f6"/>
+<text x="32" y="35" class="small" letter-spacing="1.2" fill="#47676b">CONCEPTUAL SCHEMATIC</text>
+
+<path d="M25 310L98 198H702L775 310V338H25Z" fill="#dce2df"/>
+<path d="M90 196V325H158V242H642V325H710V196" fill="#b5c2c2" class="line"/>
+<rect x="88" y="177" width="624" height="67" rx="5" fill="#aebcbe" class="line"/>
+<rect x="88" y="166" width="624" height="14" fill="#697d81"/>
+<path d="M108 160h584" stroke="#c4cece" stroke-width="6"/>
+<path d="M108 159v-14m64 14v-14m64 14v-14m64 14v-14m64 14v-14m64 14v-14m64 14v-14m64 14v-14m64 14v-14m64 14v-14" stroke="#667c7e" stroke-width="4"/>
+<g transform="translate(295 97)"><rect x="0" y="10" width="132" height="45" rx="4" fill="#176b63"/><path d="M132 19h38l19 20v16h-57z" fill="#3c8c85"/><path d="M147 23h20l13 15h-33z" fill="#d8e8e6"/><circle cx="25" cy="60" r="13" fill="#263f43"/><circle cx="113" cy="60" r="13" fill="#263f43"/><circle cx="170" cy="60" r="13" fill="#263f43"/></g>
+<g fill="#e39e53" stroke="#fff" stroke-width="3"><circle cx="225" cy="247" r="10"/><circle cx="400" cy="247" r="10"/><circle cx="575" cy="247" r="10"/></g>
+<g stroke="#176b63" stroke-width="3" stroke-dasharray="6 5"><path d="M225 258V283"/><path d="M400 258V283"/><path d="M575 258V283"/></g>
+<text x="400" y="307" text-anchor="middle" class="label">Three deflection targets</text>
+<path class="dim" d="M161 330H639"/>
+<text x="400" y="355" text-anchor="middle" class="small">16.5 m span</text>
+<g transform="translate(535 48)"><rect width="232" height="88" rx="10" fill="#fff" stroke="#c1cdcc" stroke-width="2"/><rect x="13" y="10" width="206" height="35" rx="5" fill="#b4c0c0" stroke="#667f83" stroke-width="2"/><g fill="#f5f7f6" stroke="#667f83" stroke-width="2"><ellipse cx="44" cy="27" rx="17" ry="10"/><ellipse cx="92" cy="27" rx="17" ry="10"/><ellipse cx="140" cy="27" rx="17" ry="10"/><ellipse cx="187" cy="27" rx="17" ry="10"/></g><text x="116" y="71" text-anchor="middle" class="small">Hollow-core hypothesis</text></g>
+<rect x="28" y="376" width="744" height="80" rx="12" fill="#e2eeeb"/>
+<text x="68" y="412" class="num">360 → 12</text><text x="69" y="439" class="metric">Candidate models retained</text>
+<path d="M442 391v50" stroke="#b8cdca" stroke-width="2"/>
+<text x="484" y="413" class="num">7.44 Hz</text><text x="485" y="439" class="metric">Measured frequency</text>
+
+</svg>

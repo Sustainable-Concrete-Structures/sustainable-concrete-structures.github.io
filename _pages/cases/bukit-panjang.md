@@ -10,6 +10,8 @@ case_summary: "Selecting wall-deflection readings across four excavation stages.
 case_groups: ["Monitoring"]
 case_papers: ["measurement-point-selection","excavation-back-analysis"]
 case_image: "/assets/cases/bukit-panjang.webp"
+case_illustration: "/assets/cases/illustrations/bukit-panjang.svg"
+case_illustration_alt: "Conceptual excavation cross-section showing two strut levels, wall-deflection monitoring and published measurement-selection results."
 case_alt: "The Bukit Panjang excavation, where inclinometers recorded the movement of the retaining wall."
 case_credit: "Fig. 6 in Bertola et al. (2023) · Photograph courtesy of Lian Soon Construction Pte Ltd"
 case_source: "https://doi.org/10.1007/s13349-023-00711-7"
@@ -21,6 +23,8 @@ case_origin_detail: "Earlier published geotechnical-monitoring research conducte
 [← All case studies]({{ '/case-studies/' | relative_url }})
 
 {% include case_context.html %}
+
+{% include case_figure.html image=page.case_illustration alt=page.case_illustration_alt credit="Original schematic prepared for this case study; not an as-built representation." original=true %}
 
 {% include case_figure.html image=page.case_image alt=page.case_alt credit=page.case_credit source=page.case_source license=page.case_license %}
 
