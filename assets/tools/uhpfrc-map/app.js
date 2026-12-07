@@ -320,10 +320,19 @@ function renderEstimatePlot(){
     }
     axis.append(el('span','','Project'),ticks,el('span','lca-axis-total','Subtotal'));
     plot.replaceChildren(legend,el('p','lca-unit','Global warming potential · kgCO₂e/m² of adopted area'),axis);
-    for(const row of visibleRows.filter(r=>r.dataset.estimateScope===plot.dataset.estimatePlot)){
+    const plottedRows=visibleRows.filter(r=>plot.dataset.estimatePlot==='combined'||r.dataset.estimateScope===plot.dataset.estimatePlot);
+    const scopeLabels={conventional:'Conventional deck strengthening',other:'Other structural interventions'};
+    let previousScope=null;
+    for(const row of plottedRows){
+      const scope=row.dataset.estimateScope;
+      if(plot.dataset.estimatePlot==='combined'&&scope!==previousScope){
+        const count=plottedRows.filter(r=>r.dataset.estimateScope===scope).length;
+        plot.append(el('div','lca-estimate-plot-group',(scopeLabels[scope]||scope)+' · '+count+' projects'));
+        previousScope=scope;
+      }
       const cells=row.cells,srcLink=cells[0].querySelector('a'),name=srcLink.textContent,total=Number(row.dataset.gwp);
       const bar=el('div','lca-data-row');
-      bar.dataset.estimatePlotId=row.dataset.estimateId;bar.dataset.total=String(total);bar.dataset.areaMethod=row.dataset.areaMethod;
+      bar.dataset.estimatePlotId=row.dataset.estimateId;bar.dataset.total=String(total);bar.dataset.areaMethod=row.dataset.areaMethod;bar.dataset.estimateScope=row.dataset.estimateScope;
       const labelBox=el('div','lca-data-label');
       const link=el('a','',name);link.href=srcLink.getAttribute('href');labelBox.append(link);
       const scopeTag=cells[0].querySelector('.lca-scope-tag');

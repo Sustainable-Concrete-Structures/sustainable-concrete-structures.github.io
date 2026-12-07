@@ -428,8 +428,8 @@ const apps = [
     assert.equal(await page.locator('#lca-strengthening .lca-estimate-row:visible').count(),8,'only source-based geometry cases visible');
     assert.equal(await page.locator('#lca-strengthening .lca-estimates-table:visible').count(),1,'all visible estimates in one combined table');
     assert.equal(await page.locator('#lca-visible-estimate-table .lca-estimate-group').count(),2);
-    assert.equal(await page.locator('#lca-visible-estimate-table [data-estimate-scope="conventional"]').count(),3);
-    assert.equal(await page.locator('#lca-visible-estimate-table [data-estimate-scope="other"]').count(),5);
+    assert.equal(await page.locator('#lca-visible-estimate-table .lca-estimate-row[data-estimate-scope="conventional"]').count(),3);
+    assert.equal(await page.locator('#lca-visible-estimate-table .lca-estimate-row[data-estimate-scope="other"]').count(),5);
     assert.equal(await page.locator('#lca-estimate-appendix .lca-estimate-row').count(),24);
     assert.equal(await page.locator('#lca-estimate-appendix').getAttribute('open'),null);
     assert.equal(await page.locator('[data-estimate-id="CH-326"]').count(),0,'Mülenen requires separate project-specific LCA');
@@ -450,8 +450,12 @@ const apps = [
     assert.ok(estimated.every(row=>row.area>0&&row.volume>0&&Math.abs(row.sum-row.total)<1e-8));
     const estimatedPlot=page.locator('#lca-strengthening [data-estimate-plot] .lca-data-row');
     assert.equal(await estimatedPlot.count(),8,'one screening bar per visible source-based case');
-    assert.equal(await page.locator('#lca-estimated-projects-plot .lca-data-row').count(),3);
-    assert.equal(await page.locator('#lca-other-estimated-projects-plot .lca-data-row').count(),5);
+    assert.equal(await page.locator('#lca-strengthening [data-estimate-plot]').count(),1,'all eight estimates share one plot');
+    assert.equal(await page.locator('#lca-estimated-projects-plot .lca-data-row').count(),8);
+    assert.equal(await page.locator('#lca-estimated-projects-plot .lca-data-row[data-estimate-scope="conventional"]').count(),3);
+    assert.equal(await page.locator('#lca-estimated-projects-plot .lca-data-row[data-estimate-scope="other"]').count(),5);
+    assert.equal(await page.locator('#lca-estimated-projects-plot .lca-estimate-plot-group').count(),2);
+    assert.equal(await page.locator('#lca-visible-estimate-table [data-estimate-plot]').count(),1,'chart and table share the same card');
     const plottedEstimates=await estimatedPlot.evaluateAll(rows=>rows.map(row=>({id:row.dataset.estimatePlotId,total:Number(row.dataset.total),sum:[...row.querySelectorAll('[data-value]')].reduce((s,c)=>s+Number(c.dataset.value),0)})));
     assert.ok(plottedEstimates.every(p=>Math.abs(p.total-p.sum)<1e-8&&Math.abs(p.total-estimated.find(r=>r.id===p.id).total)<1e-8));
     assert.equal(await page.locator('[data-estimate-id="CH-059"] td').nth(2).getAttribute('data-assumption'),'Adopted equivalent area = UHPFRC volume / assumed 70 mm thickness');
