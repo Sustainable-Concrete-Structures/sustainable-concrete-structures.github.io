@@ -473,7 +473,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       {
         "label": "2022 photograph of completed Guillermaux Bridge — Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Rue_de_Guillermaux-Br%C3%BCcke_%C3%BCber_die_Broye,_Payerne_VD_20220918-jag9889.jpg",
-        "kind": "Licensed photograph (source link; thumbnail unavailable)"
+        "kind": "Licensed photograph"
       }
     ],
     "photos": [
@@ -484,12 +484,21 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
         "source": "https://doi.org/10.3389/fbuil.2021.769686",
         "caption": "Figure 8 · Annotated view, intervention section and UHPFRC placement photographs, Guillermaux Bridge"
+      },
+      {
+        "src": "photos/guillermaux-completed-jag9889.jpg",
+        "credit": "Jag9889",
+        "licence": "CC BY-SA 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Rue_de_Guillermaux-Br%C3%BCcke_%C3%BCber_die_Broye,_Payerne_VD_20220918-jag9889.jpg",
+        "caption": "Completed Guillermaux Bridge over the Broye, 18 September 2022 (resized photograph)."
       }
     ],
     "fields": {
       "projectDescription": "The protected historic three-hinged reinforced-concrete arch bridge was rehabilitated with a 50 mm reinforced UHPFRC layer. The intervention locked the crown hinge and formed tensile membranes at the approaches, improving resistance while retaining the historic appearance.",
       "thickness": "50 mm"
-    }
+    },
+    "preferredPhoto": "photos/guillermaux-completed-jag9889.jpg"
   },
   "CH-307": {
     "references": [
@@ -2394,3 +2403,4 @@ for (const [id, update] of Object.entries(ATLAS_PHOTO_ENRICHMENT)) {
 }
 ATLAS_META.photos = Object.values(ATLAS_DETAILS).filter(d => d.photos.length).length;
 ATLAS_META.referenced = Object.values(ATLAS_DETAILS).filter(d => d.references.length).length;
+

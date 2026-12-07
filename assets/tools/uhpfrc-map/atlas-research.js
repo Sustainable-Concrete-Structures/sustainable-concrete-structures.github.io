@@ -780,6 +780,36 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
         "kind": "Technical source"
       }
     ]
+  },
+  "CH-084": {
+    "fields": {
+      "dimensions": "35 m total length; 28 m arch clear span; 440 m² deck area",
+      "completionYear": 2015,
+      "yearNote": "The 2026 study dates the UHPFRC intervention to 2014; the engineering portfolio reports the overall works in 2013–2015.",
+      "client": "Commune de Payerne",
+      "projectAuthor": "Sollertia; Küng & Associés SA (partner)",
+      "thickness": "50 mm reinforced layer (2021 review); 40 mm waterproofing layer reported by Sollertia"
+    },
+    "description": "Built in 1921. The engineering portfolio reports a CHF 1.5 million rehabilitation, enabling 40 t heavy vehicles and exceptional transport. The 2026 research case study reports 440 m² of deck area and 16.3 m³ of UHPFRC.",
+    "references": [
+      {
+        "label": "Sollertia — Pont de Guillermaux à Payerne · project description and photographs",
+        "url": "https://sollertia.ch/portfolio/pont-de-guillermaux-a-payerne/",
+        "kind": "Engineering project"
+      },
+      {
+        "label": "Nature Communications (2026) — bridge intervention case-study analysis",
+        "url": "https://doi.org/10.1038/s41467-026-69103-x",
+        "kind": "Lab publication · case study",
+        "research": true
+      },
+      {
+        "label": "EPFL manuscript — supplementary case-study table (Guillermaux deck area and UHPFRC volume)",
+        "url": "https://infoscience.epfl.ch/bitstreams/b0b0fdd7-58e1-4327-bec0-0e20b0bc16bb/download#page=24",
+        "kind": "Lab publication · case-study dimensions",
+        "research": true
+      }
+    ]
   }
 };
 for (const [id, update] of Object.entries(ATLAS_TECHNICAL_ENRICHMENT)) {
@@ -791,6 +821,7 @@ for (const [id, update] of Object.entries(ATLAS_TECHNICAL_ENRICHMENT)) {
 ATLAS_META.referenced = Object.values(ATLAS_DETAILS).filter(d=>d.references.length).length;
 const ATLAS_SAVINGS_MODEL=Object.freeze({replacementGwp:1000,interventionGwp:165,replacementCost:10000,interventionCost:2500,equivalentThickness:0.055,url:"https://doi.org/10.1038/s41467-026-69103-x"});
 const ATLAS_SAVINGS_AREAS = {
+  "CH-084": {"area":440,"basis":"440 m² deck size directly reported in the supplementary UHPFRC intervention case-study table (35 m total length, 16.3 m³ volume).","url":"https://infoscience.epfl.ch/bitstreams/b0b0fdd7-58e1-4327-bec0-0e20b0bc16bb/download#page=24"},
   "CH-451": {"area":254.54545454545453,"method":"55 mm equivalent (tender quantity)","basis":"14 m³ specified for the 2024 Genolier deck intervention in ASTRA tender 174789-2024; divided by the 55 mm screening thickness. Final as-built quantity unverified.","url":"https://ted.europa.eu/de/notice/174789-2024/pdfs#page=1"},
   "CH-WEB-BROC": {"area":164.32000000000002,"basis":"31.60 m total bridge length × 5.20 m width; reported 18 m³ UHPFRC in 2025 conference case study, p. 15. Deck plan area used for screening.","url":"https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=27"},
   "CH-LI-PENEY": {"area":2254,"basis":"175 m deck length (Geneva PL 13572) × (7.00 m carriageway + 2.38 m upstream and 3.50 m downstream sidewalks), post-intervention widths supplied by Numa Bertola. Full deck plan area used for screening, not a measured treatment surface.","url":"https://ge.ch/grandconseil/data/texte/PL13572.pdf#page=6"},
@@ -856,3 +887,4 @@ function atlasSavingsTotals(rows){
   const results=rows.map(atlasSavings).filter(Boolean), known=results.filter(x=>x.area!==null);
   return {count:results.length,known:known.length,missing:results.length-known.length,area:known.reduce((s,x)=>s+x.area,0),cost:known.reduce((s,x)=>s+x.cost,0),carbon:known.reduce((s,x)=>s+x.carbon,0),documented:known.filter(x=>x.method==="documented area").length};
 }
+
