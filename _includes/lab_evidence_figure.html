@@ -2,14 +2,12 @@
 {% unless figure_paper %}{% assign figure_paper = site.data.lab_research.papers | where: 'doi', include.doi | first %}{% endunless %}
 {% assign doi_key = include.doi | downcase %}
 {% assign rights = site.data.case_figure_rights[doi_key] %}
-{% assign display_figure = false %}
 {% assign original_visual = site.data.image_rights.original_visualizations[include.fig.asset] %}
-{% if rights.license %}{% assign display_figure = true %}{% endif %}
-{% if rights.link_only %}{% assign display_figure = false %}{% endif %}
-{% if rights.license == 'CC BY-NC-ND 4.0' %}{% unless rights.intact_assets contains include.fig.asset %}{% assign display_figure = false %}{% endunless %}{% endif %}
-{% if include.fig.credit contains 'courtesy of' %}{% assign display_figure = false %}{% endif %}
-{% if original_visual %}{% assign display_figure = true %}{% endif %}
-{% if site.data.image_rights.blocked_assets[include.fig.asset] %}{% assign display_figure = false %}{% endif %}
+{% assign supplied_figure = site.data.image_rights.supplied_publication_figures[include.fig.asset] %}
+{% capture figure_visibility %}{% include lab_figure_visibility.html fig=include.fig doi=include.doi %}{% endcapture %}
+{% assign figure_visibility = figure_visibility | strip %}
+{% assign display_figure = false %}
+{% if figure_visibility == 'yes' %}{% assign display_figure = true %}{% endif %}
 {% assign figure_label = include.fig.label | replace: 'Figure ', 'Fig. ' %}
 {% if figure_paper %}
   {% assign author_list = figure_paper.authors | split: ',' %}
@@ -28,6 +26,6 @@
   <figcaption style="margin-top:.6rem"><strong>{{ figure_label | escape }}.</strong> {{ include.fig.caption | escape }}
     {% if include.fig.credit %}{{ include.fig.credit | escape }}{% endif %}
     {% if include.fig.source %}<a href="{{ include.fig.source | escape }}">View original figure</a>{% else %}<a href="https://doi.org/{{ include.doi | escape }}">View original article</a>{% endif %}
-    {% if display_figure == false %} · <small>Figure linked; {% if site.data.image_rights.blocked_assets[include.fig.asset] %}{{ site.data.image_rights.blocked_assets[include.fig.asset] | escape }}{% else %}reproduction permission has not been confirmed.{% endif %}</small>{% elsif original_visual %}{% elsif rights.license == 'CC BY 4.0' %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% elsif rights.license == 'CC BY-NC-ND 4.0' %} · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> · full figure, no content modification{% endif %}
+    {% if display_figure == false %} · <small>Figure linked; {% if site.data.image_rights.blocked_assets[include.fig.asset] %}{{ site.data.image_rights.blocked_assets[include.fig.asset] | escape }}{% else %}reproduction permission has not been confirmed.{% endif %}</small>{% elsif supplied_figure %} · <small>Author-supplied publication figure</small>{% elsif original_visual %}{% elsif rights.license == 'CC BY 4.0' %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% elsif rights.license == 'CC BY-NC-ND 4.0' %} · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> · full figure, no content modification{% endif %}
   </figcaption>
 </figure>

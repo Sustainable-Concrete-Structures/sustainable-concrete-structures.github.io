@@ -1,0 +1,12 @@
+{%- assign visibility_doi = include.doi | downcase -%}
+{%- assign visibility_rights = site.data.case_figure_rights[visibility_doi] -%}
+{%- assign visibility_original = site.data.image_rights.original_visualizations[include.fig.asset] -%}
+{%- assign visibility_supplied = site.data.image_rights.supplied_publication_figures[include.fig.asset] -%}
+{%- assign visible = false -%}
+{%- if visibility_rights.license -%}{%- assign visible = true -%}{%- endif -%}
+{%- if visibility_rights.link_only -%}{%- assign visible = false -%}{%- endif -%}
+{%- if visibility_rights.license == 'CC BY-NC-ND 4.0' -%}{%- unless visibility_rights.intact_assets contains include.fig.asset -%}{%- assign visible = false -%}{%- endunless -%}{%- endif -%}
+{%- if include.fig.credit contains 'courtesy of' -%}{%- assign visible = false -%}{%- endif -%}
+{%- if visibility_original or visibility_supplied -%}{%- assign visible = true -%}{%- endif -%}
+{%- if site.data.image_rights.blocked_assets[include.fig.asset] -%}{%- assign visible = false -%}{%- endif -%}
+{%- if include.fig.asset and visible -%}yes{%- endif -%}

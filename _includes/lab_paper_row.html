@@ -1,6 +1,27 @@
 <article style="padding:.85rem 0;border-bottom:1px solid #9da9a966">
+  {% assign thumbnail = nil %}
+  {% assign row_evidence = site.data.paper_evidence[paper.slug] %}
+  {% for candidate in row_evidence.figures %}
+    {% unless site.data.image_rights.original_visualizations[candidate.asset] %}
+      {% capture thumbnail_visibility %}{% include lab_figure_visibility.html fig=candidate doi=paper.doi %}{% endcapture %}
+      {% assign thumbnail_visibility = thumbnail_visibility | strip %}
+      {% if thumbnail_visibility == 'yes' %}{% assign thumbnail = candidate %}{% break %}{% endif %}
+    {% endunless %}
+  {% endfor %}
+  <div style="display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap">
+    {% if thumbnail %}
+      <figure style="flex:0 0 124px;margin:0">
+        <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/#study-findings" aria-label="View figures for {{ paper.title | escape }}">
+          <img class="lab-publication-thumbnail" src="{{ thumbnail.asset | relative_url | escape }}" alt="{{ thumbnail.alt | escape }}" loading="lazy" width="124" height="88" style="width:124px;height:88px;object-fit:contain;border:1px solid #9da9a966;border-radius:4px">
+        </a>
+        <figcaption style="font-size:.72rem;line-height:1.3;margin-top:.2rem"><a href="https://doi.org/{{ paper.doi | escape }}">{{ thumbnail.label | replace: 'Figure ', 'Fig. ' | escape }} · original article</a></figcaption>
+      </figure>
+    {% endif %}
+    <div style="flex:1 1 230px;min-width:0">
   <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/"><strong>{{ paper.title | escape }}</strong></a>
   <div><small>{{ paper.authors | escape }} · <i>{{ paper.venue | escape }}</i> · {{ paper.year }}</small></div>
   <small><a href="https://doi.org/{{ paper.doi }}">Journal</a>{% if paper.original_applet %} · <a href="{{ paper.original_applet }}">FLO:RE calculator at EPFL</a>{% endif %}{% if paper.slug == 'swiss-bridge-network' %} · <a href="{{ '/tools/uhpfrc-assessment/' | relative_url }}">Network assessment tool</a>{% endif %}{% if paper.slug == 'validate-sensor-placement' %} · <a href="{{ '/assets/tools/edmf/' | relative_url }}">EDMF app</a> · <a href="{{ '/assets/tools/sensor-placement/' | relative_url }}#validation-2020">2020 validation figures</a>{% endif %}{% if site.data.open_access_pdfs[paper.slug] %} · <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/#paper-pdf">Read PDF</a>{% elsif paper.pdf %} · <a href="{{ paper.pdf | escape }}">Open PDF</a>{% endif %} · <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/#study-findings">Study findings</a>{% unless paper.mode == 'findings' %} · <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/applet/">Interactive app</a>{% endunless %} · <a href="{{ '/papers/' | relative_url }}{{ paper.slug }}/code-and-papers/">Code &amp; Papers</a>{% if paper.applet_source %} · <a href="{{ paper.applet_source | escape }}">Applet source</a>{% endif %}</small>
   {% include lab_case_links.html paper_slug=paper.slug %}
+    </div>
+  </div>
 </article>

@@ -71,5 +71,197 @@
       "display_authorised_by": "Laboratory website maintainer, 7 December 2026",
       "public_reuse_licence": null
     }
+  },
+  "supplied_publication_figures": {
+    "/assets/papers/bio-cementation-fig2.webp": {
+      "source": "https://doi.org/10.1016/j.cscm.2026.e06100",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/bridge-load-testing-review-fig19.webp": {
+      "source": "https://doi.org/10.1080/15732479.2025.2594077",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/bridge-load-testing-review-fig15.webp": {
+      "source": "https://doi.org/10.1080/15732479.2025.2594077",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/data-informed-examination-fig13.webp": {
+      "source": "https://doi.org/10.1080/15732479.2024.2337088",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/data-informed-examination-fig1.webp": {
+      "source": "https://doi.org/10.1080/15732479.2024.2337088",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/data-informed-examination-fig2.webp": {
+      "source": "https://doi.org/10.1080/15732479.2024.2337088",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/data-informed-examination-fig3.webp": {
+      "source": "https://doi.org/10.1080/15732479.2024.2337088",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/data-informed-examination-fig4.webp": {
+      "source": "https://doi.org/10.1080/15732479.2024.2337088",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/data-informed-examination-fig5.webp": {
+      "source": "https://doi.org/10.1080/15732479.2024.2337088",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/data-informed-examination-fig6.webp": {
+      "source": "https://doi.org/10.1080/15732479.2024.2337088",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/data-informed-examination-fig7.webp": {
+      "source": "https://doi.org/10.1080/15732479.2024.2337088",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/early-age-uhpfrc-fig13.webp": {
+      "source": "https://doi.org/10.1016/j.conbuildmat.2025.140319",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/early-age-uhpfrc-fig1.webp": {
+      "source": "https://doi.org/10.1016/j.conbuildmat.2025.140319",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/excavation-back-analysis-fig8.webp": {
+      "source": "https://doi.org/10.1016/j.aei.2021.101296",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/excavation-back-analysis-fig1.webp": {
+      "source": "https://doi.org/10.1016/j.aei.2021.101296",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/excavation-back-analysis-fig3.webp": {
+      "source": "https://doi.org/10.1016/j.aei.2021.101296",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/ferpecle-dfos-fig13.webp": {
+      "source": "https://doi.org/10.1177/14759217251384701",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/ferpecle-dfos-fig1.webp": {
+      "source": "https://doi.org/10.1177/14759217251384701",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/ferpecle-dfos-fig5.webp": {
+      "source": "https://doi.org/10.1177/14759217251384701",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/ferpecle-static-system-fig13.webp": {
+      "source": "https://doi.org/10.1061/JBENF2.BEENG-7234",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/ferpecle-static-system-fig3.webp": {
+      "source": "https://doi.org/10.1061/JBENF2.BEENG-7234",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/ferpecle-static-system-fig6.webp": {
+      "source": "https://doi.org/10.1061/JBENF2.BEENG-7234",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/multi-criteria-load-testing-fig9.webp": {
+      "source": "https://doi.org/10.1016/j.aei.2019.01.004",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/multi-criteria-load-testing-fig1.webp": {
+      "source": "https://doi.org/10.1016/j.aei.2019.01.004",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/multi-criteria-load-testing-fig4.webp": {
+      "source": "https://doi.org/10.1016/j.aei.2019.01.004",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/static-dynamic-testing-fig20.webp": {
+      "source": "https://doi.org/10.1016/j.jsv.2019.114953",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/static-dynamic-testing-fig1.webp": {
+      "source": "https://doi.org/10.1016/j.jsv.2019.114953",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/static-dynamic-testing-fig5.webp": {
+      "source": "https://doi.org/10.1016/j.jsv.2019.114953",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/validate-sensor-placement-fig6.webp": {
+      "source": "https://doi.org/10.1109/JSEN.2020.2969470",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/validate-sensor-placement-fig1.webp": {
+      "source": "https://doi.org/10.1109/JSEN.2020.2969470",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/validate-sensor-placement-fig2.webp": {
+      "source": "https://doi.org/10.1109/JSEN.2020.2969470",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/visual-inspection-risk-fig8.webp": {
+      "source": "https://doi.org/10.1080/15732479.2021.1959621",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/visual-inspection-risk-fig1.webp": {
+      "source": "https://doi.org/10.1080/15732479.2021.1959621",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/visual-inspection-risk-fig4.webp": {
+      "source": "https://doi.org/10.1080/15732479.2021.1959621",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/wheel-flat-identification-fig17.webp": {
+      "source": "https://doi.org/10.1177/1475921719887117",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/wheel-flat-identification-fig5.webp": {
+      "source": "https://doi.org/10.1177/1475921719887117",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/wheel-flat-identification-fig6.webp": {
+      "source": "https://doi.org/10.1177/1475921719887117",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    },
+    "/assets/papers/wheel-flat-identification-fig11.webp": {
+      "source": "https://doi.org/10.1177/1475921719887117",
+      "provenance": "Figure extracted from the laboratory maintainer's supplied publication PDF; display authorized for the laboratory website.",
+      "public_reuse_licence": null
+    }
   }
 }
