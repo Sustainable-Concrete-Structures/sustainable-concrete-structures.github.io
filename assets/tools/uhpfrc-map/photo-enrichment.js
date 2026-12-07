@@ -567,6 +567,11 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "label": "Vicat / Smart-Up – Viaduc de Riddes",
         "url": "https://www.smartup-vicat.com/viaduc-de-riddes",
         "kind": "Material supplier project source"
+      },
+      {
+        "label": "Moreillon, Broquet, Fargier, Menétrey & Richon (2023) — Réfection du viaduc de Riddes. Journée CFUP 2023",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=123",
+        "kind": "Conference paper · case study"
       }
     ],
     "photos": [
@@ -577,6 +582,20 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "Supplied presentation extract · copyright retained",
         "licenceURL": null,
         "caption": "UHPFRC casting on the Riddes viaduct, 2021. Source: Bertola, Küpfer & Brühwiler, “Systemizing UHPFRC intervention for existing bridges”, ACI–fib–RILEM Workshop, Budapest (2026), slide 4. Original photograph extracted, rotated to match the slide and resized."
+      },
+      {
+        "src": "photos/cfup-2023-0261.jpg",
+        "credit": "Moreillon, Broquet, Fargier, Menétrey & Richon (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Overview of the Riddes viaduct.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=124"
+      },
+      {
+        "src": "photos/cfup-2023-0275.jpg",
+        "credit": "Moreillon, Broquet, Fargier, Menétrey & Richon (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Aerial view of strengthening work on the viaduct.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=129"
       }
     ],
     "fields": {
@@ -584,7 +603,8 @@ const ATLAS_PHOTO_ENRICHMENT = {
       "client": "FEDRO (OFROU) / Canton of Valais",
       "projectAuthor": "INGPHI SA",
       "thickness": "50 mm (supplier case study)"
-    }
+    },
+    "preferredPhoto": "photos/cfup-2023-0261.jpg"
   },
   "CH-148": {
     "references": [
@@ -597,13 +617,34 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "label": "INGPHI – UHPFRC brackets and strengthening, August 2018",
         "url": "https://ingphi.ch/2018/08/09/renforcement-du-tablier-ponts-paudeze/",
         "kind": "Construction documentation; photo permission not established"
+      },
+      {
+        "label": "Moreillon, Menétrey & Bastien-Masse (2019) — Renforcement de tablier de ponts à l’aide de béquilles en BFUP. Journée CFUP 2019",
+        "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=143",
+        "kind": "Conference paper · case study"
       }
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/cfup-2019-0297.jpg",
+        "credit": "Moreillon, Menétrey & Bastien-Masse (2019) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "View of the strengthened Paudèze viaduct deck and supports.",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=151"
+      },
+      {
+        "src": "photos/cfup-2019-0295.jpg",
+        "credit": "Moreillon, Menétrey & Bastien-Masse (2019) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Installation of the prefabricated UHPFRC strengthening elements.",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=150"
+      }
+    ],
     "fields": {
       "projectDescription": "The twin N09 highway bridges have five spans each and a maximum span of 104 m. The published 2018 intervention describes reinforced UHPFRC brackets supporting the deck overhangs and reinforced UHPFRC at the web-to-bottom-slab connections. The archived protection category is retained; the project documentation also demonstrates a structural strengthening function.",
       "client": "FEDRO (OFROU)"
-    }
+    },
+    "preferredPhoto": "photos/cfup-2019-0297.jpg"
   },
   "CH-283": {
     "references": [
@@ -626,14 +667,35 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "label": "Prix Béton 2025 – completed Rosel footbridge project and images",
         "url": "https://2025.prixbeton.ch/fr/projets-d-infrastructure/1306/Passerelle-du-Rosel",
         "kind": "Project photo source; permission required"
+      },
+      {
+        "label": "Fürst, Pellissier & Laurencet (2023) — Passerelle préfabriquée en BFUP précontraint du Rosel à Martigny. Journée CFUP 2023",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=85",
+        "kind": "Conference paper · case study"
       }
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/cfup-2023-0206.jpg",
+        "credit": "Fürst, Pellissier & Laurencet (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed Rosel footbridge in its landscape.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=87"
+      },
+      {
+        "src": "photos/cfup-2023-0209.jpg",
+        "credit": "Fürst, Pellissier & Laurencet (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Architectural detail of the bridge entrance and parapets.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=87"
+      }
+    ],
     "fields": {
       "projectDescription": "The 74 m UHPFRC footbridge installed in June 2021 at Martigny has a central span of approximately 50 m and a structural height of 1.4 m. Shaped, slender precast segments create a distinctive curved profile.",
       "client": "Canton of Valais",
       "completionYear": 2021
-    }
+    },
+    "preferredPhoto": "photos/cfup-2023-0206.jpg"
   },
   "CH-331": {
     "references": [
@@ -1335,7 +1397,14 @@ const ATLAS_PHOTO_ENRICHMENT = {
     "preferredPhoto": "photos/unterwalden-sbb-completed.jpg"
   },
   "CH-287": {
-    "references": [],
+    "references": [
+      {
+        "label": "Trinh, Brühwiler, Garcia & Bertola (2023) — Un nouveau pont ferroviaire entièrement en CFUP – Pont de l’Aiguillon. Journée CFUP 2023",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=63",
+        "kind": "Lab publication · case study",
+        "research": true
+      }
+    ],
     "photos": [
       {
         "src": "photos/aiguillon-sbb-completed.jpg",
@@ -1344,6 +1413,13 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "Supplied presentation extract · copyright retained",
         "licenceURL": null,
         "caption": "Completed railway bridge, showing UHPFRC ribbed deck soffit. Source: SBB presentation, UHFB: Erfahrungen und Ausblick (2026), slide 12."
+      },
+      {
+        "src": "photos/cfup-2023-0174.jpg",
+        "credit": "Trinh, Brühwiler, Garcia & Bertola (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Night-time installation of the UHPFRC bridge element.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=70"
       }
     ],
     "fields": {},
@@ -1355,6 +1431,11 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "label": "Pegrila – Gluringen UHPFRC element bridge",
         "url": "https://pegrila.ch/fr/uhfb-splittmatrix-elementbruecke-gluringen-station/",
         "kind": "Project source"
+      },
+      {
+        "label": "Lindegger & Paratte (2025) — UHFB-Bahn- und -Perronbrücke Gluringen. Journée CFUP 2025",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=167",
+        "kind": "Conference paper · case study"
       }
     ],
     "photos": [
@@ -1373,6 +1454,13 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "Supplied presentation extract · copyright retained",
         "licenceURL": null,
         "caption": "Gluringen UHPFRC element bridge. Source: SBB presentation, UHFB: Erfahrungen und Ausblick (2026), slide 14; credit as shown on slide."
+      },
+      {
+        "src": "photos/cfup-2025-0520.jpg",
+        "credit": "Lindegger & Paratte (2025) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed underside of the railway overbridge at Gluringen.",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=173"
       }
     ],
     "fields": {}
@@ -1429,7 +1517,13 @@ const ATLAS_PHOTO_ENRICHMENT = {
     "preferredPhoto": "photos/fruttli-completed-kaelin.jpg"
   },
   "CH-244": {
-    "references": [],
+    "references": [
+      {
+        "label": "Fleury, Boiron & Hardegger (2023) — Pont de Taverne (TI) Premier pont routier de Suisse intégralement en CFUP. Journée CFUP 2023",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=73",
+        "kind": "Conference paper · case study"
+      }
+    ],
     "photos": [
       {
         "src": "photos/taverne-bruehwiler-01.jpg",
@@ -1535,7 +1629,13 @@ const ATLAS_PHOTO_ENRICHMENT = {
     "preferredPhoto": "photos/morge-archive-completed.jpg"
   },
   "CH-016": {
-    "references": [],
+    "references": [
+      {
+        "label": "Fleury, Oesterlee & Wassmann (2011) — Exemples de concepts d’utilisation du BFUP. Journée CFUP 2011",
+        "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=149",
+        "kind": "Conference paper · case study"
+      }
+    ],
     "photos": [
       {
         "src": "photos/dalvazza-arch-overview.jpg",
@@ -1560,6 +1660,13 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
         "caption": "Completed deck and historic Vierendeel structure. Source: supplied Dalvazza photographic archive associated with Bertola et al. (2021), Fig. 7."
+      },
+      {
+        "src": "photos/cfup-2011-0372.jpg",
+        "credit": "Fleury, Oesterlee & Wassmann (2011) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Construction of the UHPFRC intervention at Dalvazza.",
+        "source": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=152"
       }
     ],
     "fields": {},
@@ -1570,7 +1677,13 @@ const ATLAS_PHOTO_ENRICHMENT = {
     ]
   },
   "CH-145": {
-    "references": [],
+    "references": [
+      {
+        "label": "Teixeira, Laurencet & Brühwiler (2019) — Passerelle intégrale en CFUP armé et précontraint au Bouveret. Journée CFUP 2019",
+        "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=177",
+        "kind": "Conference paper · case study"
+      }
+    ],
     "photos": [
       {
         "src": "photos/bouveret-completed-side.jpg",
@@ -1595,6 +1708,13 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
         "caption": "Detail of the sculpted UHPFRC parapet. Original photographs from the review project archive, Bertola et al. (2021), Fig. 12."
+      },
+      {
+        "src": "photos/cfup-2019-0354.jpg",
+        "credit": "Teixeira, Laurencet & Brühwiler (2019) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Night-time installation of the Bouveret footbridge.",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=185"
       }
     ],
     "fields": {},
@@ -1605,7 +1725,13 @@ const ATLAS_PHOTO_ENRICHMENT = {
     ]
   },
   "CH-083": {
-    "references": [],
+    "references": [
+      {
+        "label": "Robyr, Galrito & Brühwiler (2015) — Passerelle du Martinet en BFUP armé. Journée CFUP 2015",
+        "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=83",
+        "kind": "Conference paper · case study"
+      }
+    ],
     "photos": [
       {
         "src": "photos/martinet-completed-original.jpg",
@@ -1630,6 +1756,13 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
         "caption": "Full-scale laboratory load test of the deck. Source: supplied Martinet research archive and Bertola et al. (2021), Fig. 11."
+      },
+      {
+        "src": "photos/cfup-2015-0144.jpg",
+        "credit": "Robyr, Galrito & Brühwiler (2015) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Lifting the prefabricated footbridge during construction.",
+        "source": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=92"
       }
     ],
     "fields": {},
@@ -2351,7 +2484,13 @@ const ATLAS_PHOTO_ENRICHMENT = {
     "fields": {}
   },
   "CH-140": {
-    "references": [],
+    "references": [
+      {
+        "label": "Berchtold, Hemmi & Lauber (2019) — Neubau Gletschersandbrücke in Grindelwald. Journée CFUP 2019",
+        "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=153",
+        "kind": "Conference paper · case study"
+      }
+    ],
     "photos": [
       {
         "src": "photos/gletschersandbruecke-overview-bruehwiler.webp",
@@ -2368,6 +2507,13 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licenceURL": null,
         "source": null,
         "caption": "Detail of the composite timber arch, deck and parapets."
+      },
+      {
+        "src": "photos/cfup-2019-0302.jpg",
+        "credit": "Berchtold, Hemmi & Lauber (2019) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Construction of the composite timber–UHPFRC bridge deck.",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=156"
       }
     ],
     "fields": {}
@@ -2445,10 +2591,717 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "Published project photograph (source credited)",
         "source": "https://www.espazium.ch/fr/actualites/restaurer-un-pont-historique-au-moyen-du-cfup",
         "caption": "Rose-Marie Bridge in the final phase of the restoration."
+      },
+      {
+        "src": "photos/cfup-2025-0091.jpg",
+        "credit": "Schittli, Martin & Brühwiler (2025) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "View along the refurbished deck of the historic Rose-Marie bridge.",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=44"
       }
     ],
     "fields": {},
     "preferredPhoto": "photos/rose-marie-aerial-cfup-2025.jpg"
+  },
+  "CH-009": {
+    "references": [
+      {
+        "label": "Racordon, Forrer & Petit (2011) — UHFB Fertigteilelemente - Markt und Anwendungen. Journée CFUP 2011",
+        "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=159",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2011-0460.jpg",
+        "credit": "Racordon, Forrer & Petit (2011) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed pedestrian bridge at Lauterbrunnen.",
+        "source": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=166"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2011-0460.jpg"
+  },
+  "CH-012": {
+    "references": [
+      {
+        "label": "Eugen Brühwiler (2011) — Entwurf, Bemessung und Ausführung von Stahl-UHFB – Stahlbeton Verbundbauteilen. Journée CFUP 2011",
+        "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=125",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2011-0338.jpg",
+        "credit": "Eugen Brühwiler (2011) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "UHPFRC-coated motorway barrier, matching the 2006 protective intervention documented in the Furtbach inventory.",
+        "source": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=133"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2011-0338.jpg"
+  },
+  "CH-014": {
+    "references": [
+      {
+        "label": "Fleury, Oesterlee & Wassmann (2011) — Exemples de concepts d’utilisation du BFUP. Journée CFUP 2011",
+        "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=149",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2011-0375.jpg",
+        "credit": "Fleury, Oesterlee & Wassmann (2011) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed protection of the motorway bridge pier at Killwangen.",
+        "source": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=154"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2011-0375.jpg"
+  },
+  "CH-021": {
+    "references": [
+      {
+        "label": "Purro & Amadio (2011) — Béton fibré Ultra Performant BFUP – Application sur chantier. Journée CFUP 2011",
+        "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=141",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2011-0360.jpg",
+        "credit": "Purro & Amadio (2011) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Placement and finishing of UHPFRC waterproofing at Creux de Genthod.",
+        "source": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=144"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2011-0360.jpg"
+  },
+  "CH-040": {
+    "references": [
+      {
+        "label": "Damien Metry & Eugen Brühwiler (2015) — Renforcement et remise en état du Pont de Montbovon. Journée CFUP 2015",
+        "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=117",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2015-0198.jpg",
+        "credit": "Damien Metry & Eugen Brühwiler (2015) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Overview of the Pont de Montbovon.",
+        "source": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=117"
+      },
+      {
+        "src": "photos/cfup-2015-0205.jpg",
+        "credit": "Damien Metry & Eugen Brühwiler (2015) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Casting the UHPFRC strengthening layer.",
+        "source": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=123"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2015-0198.jpg"
+  },
+  "CH-070": {
+    "references": [
+      {
+        "label": "Feller & Hartenbach (2015) — Instandsetzung und Verstärkung Brücke T13 Jupiterstrasse, Bern. Journée CFUP 2015",
+        "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=105",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2015-0188.jpg",
+        "credit": "Feller & Hartenbach (2015) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Temporary support beneath the T13 Jupiterstrasse bridge during the rehabilitation (same structure, separately recorded applications).",
+        "source": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=109"
+      },
+      {
+        "src": "photos/cfup-2015-0194.jpg",
+        "credit": "Feller & Hartenbach (2015) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "UHPFRC placement on the T13 Jupiterstrasse bridge.",
+        "source": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=112"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2015-0188.jpg"
+  },
+  "CH-081": {
+    "references": [
+      {
+        "label": "Feller & Hartenbach (2015) — Instandsetzung und Verstärkung Brücke T13 Jupiterstrasse, Bern. Journée CFUP 2015",
+        "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=105",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2015-0188.jpg",
+        "credit": "Feller & Hartenbach (2015) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Temporary support beneath the T13 Jupiterstrasse bridge during the rehabilitation (same structure, separately recorded applications).",
+        "source": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=109"
+      },
+      {
+        "src": "photos/cfup-2015-0194.jpg",
+        "credit": "Feller & Hartenbach (2015) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "UHPFRC placement on the T13 Jupiterstrasse bridge.",
+        "source": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=112"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2015-0188.jpg"
+  },
+  "CH-078": {
+    "references": [
+      {
+        "label": "Wassmann (2015) — UHFB aus Sicht des Baustoffproduzenten. Journée CFUP 2015",
+        "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=127",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2015-0211.jpg",
+        "credit": "Wassmann (2015) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "UHPFRC protection at the Töss bridge, Winterthur.",
+        "source": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=129"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2015-0211.jpg"
+  },
+  "CH-087": {
+    "references": [
+      {
+        "label": "Wassmann (2015) — UHFB aus Sicht des Baustoffproduzenten. Journée CFUP 2015",
+        "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=127",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2015-0220.jpg",
+        "credit": "Wassmann (2015) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Hebeltobel bridge after refurbishment of its pedestrian deck.",
+        "source": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=133"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2015-0220.jpg"
+  },
+  "CH-092": {
+    "references": [
+      {
+        "label": "Wassmann (2015) — UHFB aus Sicht des Baustoffproduzenten. Journée CFUP 2015",
+        "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=127",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2015-0221.jpg",
+        "credit": "Wassmann (2015) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Overall view of the refurbished Passerelle ouvrage 39, Neuchâtel.",
+        "source": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=133"
+      },
+      {
+        "src": "photos/cfup-2015-0222.jpg",
+        "credit": "Wassmann (2015) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed steep pedestrian ramp with a UHPFRC surface.",
+        "source": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=133"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2015-0221.jpg"
+  },
+  "CH-146": {
+    "references": [
+      {
+        "label": "Brochellaz, Laurencet & Brühwiler (2019) — Renforcement au CFUP du pont de Bramois sur le Torrent de Verbier. Journée CFUP 2019",
+        "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=33",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2019-0081.jpg",
+        "credit": "Brochellaz, Laurencet & Brühwiler (2019) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "View of the bridge at Bramois, Verbier.",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=43"
+      },
+      {
+        "src": "photos/cfup-2019-0071.jpg",
+        "credit": "Brochellaz, Laurencet & Brühwiler (2019) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Bridge strengthening work at Bramois.",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=41"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2019-0081.jpg"
+  },
+  "CH-167": {
+    "references": [
+      {
+        "label": "Boiron (2019) — Evolution des utilisations du BFUP pour l’amélioration des ouvrages d’art – élargissement des possibles. Journée CFUP 2019",
+        "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=133",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2019-0249.jpg",
+        "credit": "Boiron (2019) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed UHPFRC railway bridge deck before reinstatement of the ballast.",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=136"
+      },
+      {
+        "src": "photos/cfup-2019-0248.jpg",
+        "credit": "Boiron (2019) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Placement of the UHPFRC layer on the Rhonewald II railway bridge.",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=136"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2019-0249.jpg"
+  },
+  "CH-150": {
+    "references": [
+      {
+        "label": "Boiron (2019) — Evolution des utilisations du BFUP pour l’amélioration des ouvrages d’art – élargissement des possibles. Journée CFUP 2019",
+        "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=133",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2019-0250.jpg",
+        "credit": "T engineering (credited in Boiron, 2019)",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed Pont du Lanciau railway bridge (photography credited to T engineering in Fig. 7).",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=137"
+      },
+      {
+        "src": "photos/cfup-2019-0251.jpg",
+        "credit": "Boiron (2019) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Work on the UHPFRC deck of the Lanciau railway bridge.",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=137"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2019-0250.jpg"
+  },
+  "CH-190": {
+    "references": [
+      {
+        "label": "Boiron (2019) — Evolution des utilisations du BFUP pour l’amélioration des ouvrages d’art – élargissement des possibles. Journée CFUP 2019",
+        "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=133",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2019-0253.jpg",
+        "credit": "Boiron (2019) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed UHPFRC bridge deck at Riddes, RC501.",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=137"
+      },
+      {
+        "src": "photos/cfup-2019-0252.jpg",
+        "credit": "Boiron (2019) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Casting on the bridge over the Rhône at Riddes, RC501.",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=137"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2019-0253.jpg"
+  },
+  "CH-155": {
+    "references": [
+      {
+        "label": "Boiron (2019) — Evolution des utilisations du BFUP pour l’amélioration des ouvrages d’art – élargissement des possibles. Journée CFUP 2019",
+        "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=133",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2019-0259.jpg",
+        "credit": "Boiron (2019) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "UHPFRC placement on the elevated Schwarzwaldallee, Basel.",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=139"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2019-0259.jpg"
+  },
+  "CH-278": {
+    "references": [
+      {
+        "label": "Edgar Kälin (2023) — Brücken in Holz-UHFB Verbundbauweise. Journée CFUP 2023",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=11",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2023-0030.jpg",
+        "credit": "Edgar Kälin (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed Rigiaa bridge near Goldau.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=15"
+      },
+      {
+        "src": "photos/cfup-2023-0042.jpg",
+        "credit": "Edgar Kälin (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Construction of the timber–UHPFRC composite deck.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=16"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2023-0030.jpg"
+  },
+  "CH-282": {
+    "references": [
+      {
+        "label": "Edgar Kälin (2023) — Brücken in Holz-UHFB Verbundbauweise. Journée CFUP 2023",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=11",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2023-0044.jpg",
+        "credit": "Edgar Kälin (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed pedestrian bridge over the Alp, Einsiedeln.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=17"
+      },
+      {
+        "src": "photos/cfup-2023-0045.jpg",
+        "credit": "Edgar Kälin (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed prefabricated UHPFRC walking surface; the timber girders and steel grid carry the bridge.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=17"
+      }
+    ],
+    "fields": {
+      "projectDescription": "Obere Allmeind footbridge over the Alp: two timber girders linked by a steel grid, supporting prefabricated non-load-sharing UHPFRC walking-surface plates.",
+      "dimensions": "18.6 m span"
+    },
+    "preferredPhoto": "photos/cfup-2023-0044.jpg"
+  },
+  "CH-384": {
+    "references": [
+      {
+        "label": "Guignard et al. (2023) — Remise en état de ponts sur la N5 avec du CFUP – Défis techniques et retours d’expérience. Journée CFUP 2023",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=31",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2023-0065.jpg",
+        "credit": "Guignard et al. (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Viaduct NB72 at Alfermée on the N5.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=32"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2023-0065.jpg"
+  },
+  "CH-385": {
+    "references": [
+      {
+        "label": "Guignard et al. (2023) — Remise en état de ponts sur la N5 avec du CFUP – Défis techniques et retours d’expérience. Journée CFUP 2023",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=31",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2023-0114.jpg",
+        "credit": "Guignard et al. (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Underside of viaduct NB73 at Alfermée on the N5.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=36"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2023-0114.jpg"
+  },
+  "CH-386": {
+    "references": [
+      {
+        "label": "Guignard et al. (2023) — Remise en état de ponts sur la N5 avec du CFUP – Défis techniques et retours d’expérience. Journée CFUP 2023",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=31",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2023-0119.jpg",
+        "credit": "Guignard et al. (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Viaduct NB74 at Alfermée on the N5.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=38"
+      },
+      {
+        "src": "photos/cfup-2023-0126.jpg",
+        "credit": "Guignard et al. (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed refurbished deck edge of NB74.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=41"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2023-0119.jpg"
+  },
+  "CH-350": {
+    "references": [
+      {
+        "label": "Jordan & Laurencet (2023) — Remplacement du Pont de Clarive – Nouveau pont préfabriqué en BFUP précontraint à St-Gingolph. Journée CFUP 2023",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=115",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2023-0257.jpg",
+        "credit": "Jordan & Laurencet (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed prefabricated UHPFRC deck of the Clarive bridge at St-Gingolph.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=119"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2023-0257.jpg"
+  },
+  "CH-354": {
+    "references": [
+      {
+        "label": "Menétrey, Chollet & El-Jisr (2023) — Passerelle rouge sur la Venoge. Journée CFUP 2023",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=97",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2023-0234.jpg",
+        "credit": "Menétrey, Chollet & El-Jisr (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "View of the Pont Rouge over the Venoge.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=103"
+      },
+      {
+        "src": "photos/cfup-2023-0233.jpg",
+        "credit": "Menétrey, Chollet & El-Jisr (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Installation of a bridge element by crane.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=103"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2023-0234.jpg"
+  },
+  "CH-371": {
+    "references": [
+      {
+        "label": "Pierre Bruchez (2023) — Assainissement du pont sur la Dranse et la voie ferroviaire TMR au Châble. Journée CFUP 2023",
+        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=133",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2023-0278.jpg",
+        "credit": "Pierre Bruchez (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Historic bridge over the Dranse and the TMR railway before refurbishment.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=133"
+      },
+      {
+        "src": "photos/cfup-2023-0305.jpg",
+        "credit": "Pierre Bruchez (2023) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed refurbished roadway on the bridge over the Dranse.",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=142"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2023-0278.jpg"
+  },
+  "CH-447": {
+    "references": [
+      {
+        "label": "Tschümperlin, Rupp, Hodel, Burri & Brühwiler (2025) — Erneuerung von SBB-Wegunterführungen mit UHFB-Schottertrögen. Journée CFUP 2025",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=47",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [],
+    "fields": {}
+  },
+  "CH-441": {
+    "references": [
+      {
+        "label": "Tschümperlin, Rupp, Hodel, Burri & Brühwiler (2025) — Erneuerung von SBB-Wegunterführungen mit UHFB-Schottertrögen. Journée CFUP 2025",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=47",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2025-0206.jpg",
+        "credit": "Tschümperlin, Rupp, Hodel, Burri & Brühwiler (2025) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Seeburg underpass in Lucerne before and after renewal with a UHPFRC ballast trough.",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=58"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2025-0206.jpg"
+  },
+  "CH-442": {
+    "references": [
+      {
+        "label": "Tschümperlin, Rupp, Hodel, Burri & Brühwiler (2025) — Erneuerung von SBB-Wegunterführungen mit UHFB-Schottertrögen. Journée CFUP 2025",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=47",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2025-0207.jpg",
+        "credit": "Tschümperlin, Rupp, Hodel, Burri & Brühwiler (2025) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Salzfass underpass after renewal with a UHPFRC ballast trough.",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=58"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2025-0207.jpg"
+  },
+  "CH-449": {
+    "references": [
+      {
+        "label": "Tschümperlin, Rupp, Hodel, Burri & Brühwiler (2025) — Erneuerung von SBB-Wegunterführungen mit UHFB-Schottertrögen. Journée CFUP 2025",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=47",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2025-0208.jpg",
+        "credit": "Tschümperlin, Rupp, Hodel, Burri & Brühwiler (2025) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Bürgenstock underpass after renewal with a UHPFRC ballast trough.",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=58"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2025-0208.jpg"
+  },
+  "CH-WEB-CRISSIER-RC179": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/cfup-2025-0273.jpg",
+        "credit": "Thiriot, Bellanger & Delemont (2025) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed bridge deck at Crissier.",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=77"
+      },
+      {
+        "src": "photos/cfup-2025-0270.jpg",
+        "credit": "Thiriot, Bellanger & Delemont (2025) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Placement of the UHPFRC base layer during construction of the new Crissier footbridge.",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=75"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2025-0273.jpg"
+  },
+  "CH-412": {
+    "references": [
+      {
+        "label": "Lebet, Zweiaacker & Spasojevic (2025) — Passage supérieur mixte CFUP-béton de Chenaule sur l’A9. Journée CFUP 2025",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=143",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2025-0444.jpg",
+        "credit": "Lebet, Zweiaacker & Spasojevic (2025) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Completed Pont de Chenaule.",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=143"
+      },
+      {
+        "src": "photos/cfup-2025-0462.jpg",
+        "credit": "Lebet, Zweiaacker & Spasojevic (2025) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Installation of the bridge elements at night.",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=151"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2025-0444.jpg"
+  },
+  "CH-413": {
+    "references": [
+      {
+        "label": "Chappuis, Cuennet & Fleury (2025) — Remplacement du PS de Mely par un pont cadre intégral en CFUP précontraint. Journée CFUP 2025",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=153",
+        "kind": "Conference paper · case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cfup-2025-0503.jpg",
+        "credit": "Chappuis, Cuennet & Fleury (2025) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "Aerial view of the completed Mély bridge.",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=165"
+      },
+      {
+        "src": "photos/cfup-2025-0504.jpg",
+        "credit": "Chappuis, Cuennet & Fleury (2025) — conference publication; individual photographer not identified",
+        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
+        "caption": "View from below the completed Mély bridge.",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=165"
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/cfup-2025-0503.jpg"
   }
 };
 for (const [id, update] of Object.entries(ATLAS_PHOTO_ENRICHMENT)) {

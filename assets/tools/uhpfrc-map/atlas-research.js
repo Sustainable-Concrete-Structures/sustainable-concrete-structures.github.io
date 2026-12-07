@@ -387,7 +387,8 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
       "projectAuthor": "Groupement NIP",
       "contractor": "Implenia Suisse SA",
       "supplier": "Vigier Ciment / Vicat",
-      "completionYear": 2024,
+      "completionYear": 2023,
+      "yearNote": "The CFUP 2025 proceedings (p. 152) state that the bridge opened to traffic in October 2023; the inventory records the application in 2024.",
       "quantityNote": "Supplier reports 150 m³ total. Conference paper documents 63 m³ for five girders and 61 m³ for the deck and end diaphragms; remaining material includes ancillary parts."
     },
     "description": "Prestressed integral frame bridge assembled from five beams and built adjacent to the motorway before transport into position.",
