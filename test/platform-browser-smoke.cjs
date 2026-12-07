@@ -198,19 +198,20 @@ const pages = [
   }],['people','/people/',async page => {
     const portraits=page.locator('.lab-member-photo');
     assert.equal(await portraits.count(),6);
-    assert.equal(await page.locator('.lab-portrait-card').count(),7);
+    assert.equal(await page.locator('.lab-portrait-card').count(),8);
     for(let i=0;i<await portraits.count();i++){
       const portrait=portraits.nth(i);
       await portrait.waitFor({state:'visible'});
       await portrait.evaluate(img=>img.decode());
       assert.ok(await portrait.evaluate(img=>img.naturalWidth>0 && getComputedStyle(img).objectFit==='contain'),'portraits load without cover cropping');
     }
-    assert.equal(await page.locator('.lab-member-bios .lab-member-card').count(),7);
+    assert.equal(await page.locator('.lab-member-bios .lab-member-card').count(),8);
     const researchers={
       'francesco-fabbricatore':['ferpecle'],
       'marco-rampini':['brice'],
       'raphael-saraiva':['bridgen'],
       'joey-hucher':['matters'],
+      'elias-silva':['matters'],
       'jacques-aoustin':['nexus'],
       'perla-el-boueiz':['brice'],
       'numa-bertola':['ferpecle','brice','bridgen','matters','flore','rescue','nexus','cyber-civil-infrastructure']
