@@ -404,7 +404,7 @@ const apps = [
     assert.equal(await page.locator('#view-statistics').isVisible(),false);
     assert.match(await page.locator('#lca-new-designs').innerText(),/15\.878/);
     assert.match(await page.locator('#lca-strengthening').innerText(),/179\.8/);
-    assert.deepEqual(await page.locator('#view-lca .lca-group').evaluateAll(nodes=>nodes.map(node=>node.id)),['lca-new-designs','lca-strengthening']);
+    assert.deepEqual(await page.locator('#view-lca .lca-group').evaluateAll(nodes=>nodes.map(node=>node.id)),['lca-strengthening','lca-new-designs']);
     assert.equal(await page.locator('#lca-fruttli-2023, #lca-luteren, #lca-riddes, #lca-overpasses, #lca-zurich-airport').count(),0,'no duplicate, potentially overlapping, unrealized or non-strengthening cases');
     const chart17=page.locator('#lca-17-projects-plot .lca-data-row');
     assert.equal(await chart17.count(),17,'all 17 realized interventions have individual named bars');
