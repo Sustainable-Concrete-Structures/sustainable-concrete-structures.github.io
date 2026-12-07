@@ -850,6 +850,51 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
         "kind": "Engineering project video"
       }
     ]
+  },
+  "CH-414": {
+    "fields": {
+      "intervention": "both",
+      "roleEvidence": "Schittli, Martin & Brühwiler (2025), section 3.2: structural load distribution and waterproofing",
+      "roleNote": "The paper documents improved load-bearing performance and a thin, rigid composite road deck; the original arches are retained.",
+      "application": [
+        "Reinforced UHPFRC–concrete load-distributing deck",
+        "Waterproofing",
+        "Gravel-textured UHPFRC wearing course"
+      ],
+      "dimensions": "55.4 m total length; masonry arch openings 16.8 and 10.3 m; clear roadway width about 2.3 m (2026 article)",
+      "materialClass": "UB",
+      "product": "Holcim Ductal UB C120",
+      "thickness": "40 mm UB layer + 15 mm gravel-matrix wearing course; locally 75 mm UHPFRC including wearing course above the arch crowns",
+      "completionYear": 2024,
+      "client": "Commune de Rossinière",
+      "projectAuthor": "Martin ingénieurs civils Sàrl; Eugen Brühwiler (UHPFRC expert)",
+      "contractor": "JPF Construction SA",
+      "supplier": "Holcim",
+      "quantityNote": "6 m³ from the MCS inventory; no separate as-built total in the 2025 paper."
+    },
+    "description": "The protected two-arch natural-stone bridge was built in 1785. In the 2022–2024 restoration, a thin reinforced UHPFRC–concrete deck replaced the flexible road structure to distribute wheel loads, improve bearing performance, and prevent infiltration into the masonry. The gravel-textured surface preserved the historic appearance.",
+    "references": [
+      {
+        "label": "Schittli, Q., Martin, H. & Brühwiler, E. (2025) — Restauration du pont en maçonnerie « Rose-Marie » au moyen du CFUP, Journée CFUP, pp. 27–33",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=39",
+        "kind": "Conference paper · case study"
+      },
+      {
+        "label": "Journée CFUP 2025 — aerial photograph of restored Rose-Marie Bridge (p. 33)",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=45",
+        "kind": "Photograph in conference article"
+      },
+      {
+        "label": "Schittli, Martin & Brühwiler (2026) — Restaurer un pont historique au moyen du CFUP, Tracés / Espazium",
+        "url": "https://www.espazium.ch/fr/actualites/restaurer-un-pont-historique-au-moyen-du-cfup",
+        "kind": "Published project article"
+      },
+      {
+        "label": "JPF Construction — Pont Rose-Marie, La Tine",
+        "url": "https://www.jpf.ch/renovation-batiment/",
+        "kind": "Contractor project reference"
+      }
+    ]
   }
 };
 for (const [id, update] of Object.entries(ATLAS_TECHNICAL_ENRICHMENT)) {
@@ -907,7 +952,7 @@ const ATLAS_SAVINGS_AREAS = {
     "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=36"
   }
 };
-const ATLAS_ROAD_BRIDGE_IDS = new Set(["CH-016","CH-023","CH-032","CH-040","CH-059","CH-062","CH-063","CH-068","CH-070","CH-073","CH-084","CH-085","CH-141","CH-142","CH-143","CH-146","CH-155","CH-170","CH-174","CH-183","CH-184","CH-185","CH-192","CH-196","CH-203","CH-223","CH-233","CH-239","CH-241","CH-243","CH-247","CH-277","CH-290","CH-295","CH-296","CH-307","CH-312","CH-326","CH-332","CH-344","CH-347","CH-362","CH-366","CH-368","CH-370","CH-372","CH-375","CH-376","CH-379","CH-386","CH-401","CH-407","CH-410","CH-430","CH-435","CH-436","CH-451","CH-455","CH-WEB-WURENLINGEN","CH-WEB-STANS","CH-WEB-RIEDSORT","CH-WEB-BROC","CH-LI-SEPEY","CH-LI-PENEY","CH-LI-CHANDELAR-2026","CH-LI-PORT"]);
+const ATLAS_ROAD_BRIDGE_IDS = new Set(["CH-016","CH-023","CH-032","CH-040","CH-059","CH-062","CH-063","CH-068","CH-070","CH-073","CH-084","CH-085","CH-141","CH-142","CH-143","CH-146","CH-155","CH-170","CH-174","CH-183","CH-184","CH-185","CH-192","CH-196","CH-203","CH-223","CH-233","CH-239","CH-241","CH-243","CH-247","CH-277","CH-290","CH-295","CH-296","CH-307","CH-312","CH-326","CH-332","CH-344","CH-347","CH-362","CH-366","CH-368","CH-370","CH-372","CH-375","CH-376","CH-379","CH-386","CH-401","CH-407","CH-410","CH-430","CH-435","CH-436","CH-451","CH-455","CH-WEB-WURENLINGEN","CH-WEB-STANS","CH-WEB-RIEDSORT","CH-WEB-BROC","CH-LI-SEPEY","CH-LI-PENEY","CH-LI-CHANDELAR-2026","CH-LI-PORT","CH-414"]);
 const ATLAS_OTHER_BRIDGE_IDS = new Set(["CH-172","CH-179","CH-188","CH-334","CH-380","CH-389","CH-402","CH-403","CH-411","CH-MUEHL-ST"]);
 const ATLAS_SAVINGS_GROUPS = [
   {id:"road-bridge",name:"Identified road bridges",note:"Bridge-method screening estimate"},

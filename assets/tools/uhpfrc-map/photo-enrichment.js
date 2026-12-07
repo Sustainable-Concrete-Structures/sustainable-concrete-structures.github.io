@@ -2428,6 +2428,20 @@ const ATLAS_PHOTO_ENRICHMENT = {
     ],
     "fields": {},
     "preferredPhoto": "photos/broc-completed-metry-2025.jpg"
+  },
+  "CH-414": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://espazium.s3.eu-central-1.amazonaws.com/files/2026-03/Rossini%C3%A8re-pont-rose-marie-cfup-03.jpg",
+        "credit": "Eugen Brühwiler",
+        "licence": "Published project photograph (source credited)",
+        "source": "https://www.espazium.ch/fr/actualites/restaurer-un-pont-historique-au-moyen-du-cfup",
+        "caption": "Rose-Marie Bridge in the final phase of the restoration."
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "https://espazium.s3.eu-central-1.amazonaws.com/files/2026-03/Rossini%C3%A8re-pont-rose-marie-cfup-03.jpg"
   }
 };
 for (const [id, update] of Object.entries(ATLAS_PHOTO_ENRICHMENT)) {
