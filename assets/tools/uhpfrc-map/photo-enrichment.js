@@ -478,12 +478,25 @@ const ATLAS_PHOTO_ENRICHMENT = {
     ],
     "photos": [
       {
-        "src": "https://www.frontiersin.org/files/Articles/769686/xml-images/fbuil-07-769686-g008.webp",
-        "credit": "Bertola et al. (2021); construction photos A. Herzog",
-        "licence": "CC BY 4.0",
-        "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
-        "source": "https://doi.org/10.3389/fbuil.2021.769686",
-        "caption": "Figure 8 · Annotated view, intervention section and UHPFRC placement photographs, Guillermaux Bridge"
+        "src": "photos/guillermaux-sollertia-02.png",
+        "credit": "Sollertia",
+        "licence": "Sollertia project portfolio photograph (no public licence stated)",
+        "source": "https://sollertia.ch/portfolio/pont-de-guillermaux-a-payerne/",
+        "caption": "Completed historic arch bridge over the Broye after rehabilitation."
+      },
+      {
+        "src": "photos/guillermaux-sollertia-01.png",
+        "credit": "Sollertia",
+        "licence": "Sollertia project portfolio photograph (no public licence stated)",
+        "source": "https://sollertia.ch/portfolio/pont-de-guillermaux-a-payerne/",
+        "caption": "Placement of UHPFRC over the reinforced deck."
+      },
+      {
+        "src": "photos/guillermaux-sollertia-03.png",
+        "credit": "Sollertia",
+        "licence": "Sollertia project portfolio photograph (no public licence stated)",
+        "source": "https://sollertia.ch/portfolio/pont-de-guillermaux-a-payerne/",
+        "caption": "Deck rehabilitation and UHPFRC works."
       },
       {
         "src": "photos/guillermaux-completed-jag9889.jpg",
@@ -492,13 +505,21 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
         "source": "https://commons.wikimedia.org/wiki/File:Rue_de_Guillermaux-Br%C3%BCcke_%C3%BCber_die_Broye,_Payerne_VD_20220918-jag9889.jpg",
         "caption": "Completed Guillermaux Bridge over the Broye, 18 September 2022 (resized photograph)."
+      },
+      {
+        "src": "https://www.frontiersin.org/files/Articles/769686/xml-images/fbuil-07-769686-g008.webp",
+        "credit": "Bertola et al. (2021); construction photos A. Herzog",
+        "licence": "CC BY 4.0",
+        "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://doi.org/10.3389/fbuil.2021.769686",
+        "caption": "Figure 8 · Annotated view, intervention section and UHPFRC placement photographs, Guillermaux Bridge"
       }
     ],
     "fields": {
       "projectDescription": "The protected historic three-hinged reinforced-concrete arch bridge was rehabilitated with a 50 mm reinforced UHPFRC layer. The intervention locked the crown hinge and formed tensile membranes at the approaches, improving resistance while retaining the historic appearance.",
       "thickness": "50 mm"
     },
-    "preferredPhoto": "photos/guillermaux-completed-jag9889.jpg"
+    "preferredPhoto": "photos/guillermaux-sollertia-02.png"
   },
   "CH-307": {
     "references": [
