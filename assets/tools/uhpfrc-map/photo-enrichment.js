@@ -1,8 +1,46 @@
 // Verified photographic and project-source enrichment, 6 December 2026.
 // Original inventory and coordinates are not changed. Render licensed source thumbnails; keep rights-unclear images as references only.
 const ATLAS_PHOTO_ENRICHMENT = {
-  "CH-366": {"references":[{"label":"ASTRA — A2 EP22 Campaccio (project photograph)","url":"https://www.astra.admin.ch/fr/a2-ep22-campaccio-fr","kind":"Project source"}],"photos":[{"src":"photos/campaccio-completed-astra.jpg","credit":"ASTRA","licence":"User-supplied project photograph; copyright retained","licenceURL":null,"source":"https://www.astra.admin.ch/fr/a2-ep22-campaccio-fr","caption":"Completed twin viaducts of Campaccio following the 2022–2024 rehabilitation."}],"fields":{}},
-  "CH-401": {"references":[{"label":"ASTRA — A2 EP22 Campaccio (project photograph)","url":"https://www.astra.admin.ch/fr/a2-ep22-campaccio-fr","kind":"Project source"}],"photos":[{"src":"photos/campaccio-completed-astra.jpg","credit":"ASTRA","licence":"User-supplied project photograph; copyright retained","licenceURL":null,"source":"https://www.astra.admin.ch/fr/a2-ep22-campaccio-fr","caption":"Completed twin viaducts of Campaccio following the 2022–2024 rehabilitation."}],"fields":{}},
+  "CH-366": {
+    "references": [
+      {
+        "label": "ASTRA — A2 EP22 Campaccio (project photograph)",
+        "url": "https://www.astra.admin.ch/fr/a2-ep22-campaccio-fr",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/campaccio-completed-astra.jpg",
+        "credit": "ASTRA",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": "https://www.astra.admin.ch/fr/a2-ep22-campaccio-fr",
+        "caption": "Completed twin viaducts of Campaccio following the 2022–2024 rehabilitation."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-401": {
+    "references": [
+      {
+        "label": "ASTRA — A2 EP22 Campaccio (project photograph)",
+        "url": "https://www.astra.admin.ch/fr/a2-ep22-campaccio-fr",
+        "kind": "Project source"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/campaccio-completed-astra.jpg",
+        "credit": "ASTRA",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": "https://www.astra.admin.ch/fr/a2-ep22-campaccio-fr",
+        "caption": "Completed twin viaducts of Campaccio following the 2022–2024 rehabilitation."
+      }
+    ],
+    "fields": {}
+  },
   "CH-118": {
     "references": [
       {
@@ -700,6 +738,22 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "CC BY-SA 4.0",
         "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
         "caption": "2024-11-08 · Aare bridge after 2022 UHPFRC strengthening"
+      },
+      {
+        "src": "photos/aare-schinznach-completed-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Aarebrücke Schinznach, completed bridge viewed from the riverbank."
+      },
+      {
+        "src": "photos/aare-schinznach-intervention-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Placement of the UHPFRC deck layer during strengthening."
       }
     ],
     "fields": {
@@ -1409,7 +1463,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       {
         "src": "photos/morge-archive-completed.jpg",
         "source": "https://doi.org/10.3389/fbuil.2021.769686",
-        "credit": "Supplied Numa Bertola research archive (photographer not stated)",
+        "credit": "Numa Bertola",
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
         "caption": "Completed Morge bridge from the research archive, original photograph."
@@ -1626,6 +1680,14 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "CC BY-SA 4.0",
         "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
         "caption": "Chillon castle, motorway viaducts and railway from the lakeshore, 13 June 2026."
+      },
+      {
+        "src": "photos/chillon-uhpfrc-placement-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Mechanised placement of the reinforced UHPFRC layer on the Chillon viaduct deck; detail of the paving equipment and reinforcement."
       }
     ],
     "fields": {},
@@ -1672,6 +1734,14 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "CC BY-SA 4.0",
         "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
         "caption": "Chillon castle, motorway viaducts and railway from the lakeshore, 13 June 2026."
+      },
+      {
+        "src": "photos/chillon-uhpfrc-placement-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Mechanised placement of the reinforced UHPFRC layer on the Chillon viaduct deck; detail of the paving equipment and reinforcement."
       }
     ],
     "fields": {},
@@ -2154,6 +2224,80 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licenceURL": null,
         "source": "https://ms-element.ch/magazin/kaemmibrueggli-therwil-bl/",
         "caption": "Completed Kämmibrüggli footbridge over the Marchbach, Therwil."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-410": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/killerhof-completed-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Killerhofbrücke (Illasbrücke), view of the completed arch bridge."
+      },
+      {
+        "src": "photos/killerhof-intervention-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "UHPFRC deck works during rehabilitation."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-326": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/kanderbruecke-muelenen-overview-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Kanderbrücke Mülenen, overview of the retained steel truss with the new deck."
+      },
+      {
+        "src": "photos/kanderbruecke-muelenen-deck-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "View along the completed UHPFRC deck."
+      },
+      {
+        "src": "photos/kanderbruecke-muelenen-detail-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Detail of the UHPFRC deck end and retained steel truss."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-140": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/gletschersandbruecke-overview-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Gletschersandbrücke in Grindelwald, view of the timber–UHPFRC composite bridge across the gorge."
+      },
+      {
+        "src": "photos/gletschersandbruecke-detail-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Detail of the composite timber arch, deck and parapets."
       }
     ],
     "fields": {}
