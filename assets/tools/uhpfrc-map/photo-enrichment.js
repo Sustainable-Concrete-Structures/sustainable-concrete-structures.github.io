@@ -2408,6 +2408,26 @@ const ATLAS_PHOTO_ENRICHMENT = {
       }
     ],
     "fields": {}
+  },
+  "CH-WEB-BROC": {
+    "references": [
+      {
+        "label": "Metry (2025) — completed bridge, Fig. 6",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=27",
+        "kind": "Conference case study"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/broc-completed-metry-2025.jpg",
+        "credit": "Damien Metry · Journée CFUP 2025",
+        "licence": "Conference proceedings photograph (individual photographer not stated)",
+        "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=27",
+        "caption": "Historic Broc power-station bridge after rehabilitation (Fig. 6)."
+      }
+    ],
+    "fields": {},
+    "preferredPhoto": "photos/broc-completed-metry-2025.jpg"
   }
 };
 for (const [id, update] of Object.entries(ATLAS_PHOTO_ENRICHMENT)) {

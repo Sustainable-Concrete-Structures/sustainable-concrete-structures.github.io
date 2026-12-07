@@ -810,6 +810,46 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
         "research": true
       }
     ]
+  },
+  "CH-WEB-BROC": {
+    "fields": {
+      "intervention": "both",
+      "roleEvidence": "Metry (2025), pp. 11–14: structural strengthening and waterproofing",
+      "application": [
+        "Reinforced UHPFRC deck / structural tie",
+        "Protective waterproofing layer",
+        "UHPFRC edge elements"
+      ],
+      "dimensions": "31.60 m total length; 21.50 m arch span; 5.20 m width (164.32 m² deck plan area)",
+      "thickness": "80 mm deck slab; 40 mm edge elements",
+      "client": "Groupe E",
+      "projectAuthor": "Damien Metry / sd ingénierie fribourg sa",
+      "quantityNote": "18 m³ total, including deck and edges (Metry, 2025, p. 15).",
+      "yearNote": "The engineering-office video (published 23 January 2023) identifies casting on the night of 28–29 July, suggesting 2022; execution year is not explicitly stated."
+    },
+    "description": "The century-old reinforced-concrete arch bridge (1919–1920 in the source) was retained. The reinforced UHPFRC deck acts as a structural tie connected to the spandrel walls, strengthens the arch under asymmetric traffic loads, and prevents water ingress. The project accommodated exceptional transport of 50 t transformers. Total intervention duration was approximately six months with a five-day bridge closure. Reported actual intervention cost: CHF 490,000 (CHF 2,980/m² of roadway); this is separate from the atlas's standard LCA/LCC screening estimate. The project video credits Implenia and Holcim for execution.",
+    "references": [
+      {
+        "label": "Metry, D. (2025) — Renforcement et remise en état du Pont de l’usine électrique de Broc, Journée CFUP, pp. 9–15",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=21",
+        "kind": "Conference paper · case study"
+      },
+      {
+        "label": "Metry (2025) — protective and structural functions",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=23",
+        "kind": "Technical source"
+      },
+      {
+        "label": "Metry (2025) — actual intervention cost and experience",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=26",
+        "kind": "Technical source"
+      },
+      {
+        "label": "sd ingénierie — Broc bridge construction video",
+        "url": "https://www.youtube.com/watch?v=p-YbtGJkgCU",
+        "kind": "Engineering project video"
+      }
+    ]
   }
 };
 for (const [id, update] of Object.entries(ATLAS_TECHNICAL_ENRICHMENT)) {
