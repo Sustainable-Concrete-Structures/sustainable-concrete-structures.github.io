@@ -428,6 +428,10 @@ const apps = [
     const montbovon=page.locator('[data-estimate-id="CH-040"]');
     assert.equal(await montbovon.getAttribute('data-reported-cost-chf-m2'),'1940');
     assert.match(await montbovon.innerText(),/CHF 1,940\/m²/);
+    assert.equal(await montbovon.getAttribute('data-concrete-volume'),'14');
+    assert.equal(await montbovon.getAttribute('data-estimated-removed-curb-volume'),'14');
+    assert.ok(Math.abs(Number(await montbovon.getAttribute('data-gwp'))-146.43206589254356)<1e-8);
+    assert.equal(atlasRows.find(row=>row.id==='CH-063').volume,130);
     const estimated=await estimateRows.evaluateAll(rows=>rows.map(row=>({id:row.dataset.estimateId,area:Number(row.dataset.area),volume:Number(row.dataset.volume),total:Number(row.dataset.gwp),method:row.dataset.areaMethod,thickness:Number(row.dataset.thickness||0),sum:[...row.querySelectorAll('[data-component]')].reduce((s,c)=>s+Number(c.dataset.component),0)})));
     assert.equal(new Set(estimated.map(row=>row.id)).size,34);
     assert.ok(estimated.every(row=>row.area>0&&row.volume>0&&Math.abs(row.sum-row.total)<1e-8));
