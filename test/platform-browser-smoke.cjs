@@ -352,6 +352,7 @@ const apps = [
     const photographed = Number(await page.locator('#photo-count').innerText());
     assert.ok(photographed >= 32 && photographed <= 503, 'verified photograph coverage retained');
     const volume=await page.locator('#total-volume').innerText();
+    assert.equal(await page.locator('#total-volume').evaluate(el=>el.parentElement.querySelector('span').textContent),'UHPFRC volume');
     // The inventory is maintained independently of this browser test. Compute the expected
     // total directly from the checked-in published dataset, rather than hard-coding a stale sum.
     const atlasSource=fs.readFileSync(path.join(__dirname,'../assets/tools/uhpfrc-map/data.js'),'utf8');
@@ -389,6 +390,7 @@ const apps = [
     await page.locator('#to').selectOption('2024');
     await metric(page,'#total-count',57);
     await page.locator('[data-view=statistics]').click();
+    assert.equal(await page.locator('#view-statistics').evaluate(section=>{const count=section.querySelector('#count-chart'),volume=section.querySelector('#volume-chart'),savings=section.querySelector('#savings-heading');return Boolean(count.compareDocumentPosition(volume)&Node.DOCUMENT_POSITION_FOLLOWING)&&Boolean(volume.compareDocumentPosition(savings)&Node.DOCUMENT_POSITION_FOLLOWING)}),true,'annual count and volume precede savings');
     for(const id of ['count-chart','volume-chart']){
       const labels=await page.locator('#'+id+' text').allTextContents();
       assert.ok(labels.includes('2003')&&labels.includes('2026'));
