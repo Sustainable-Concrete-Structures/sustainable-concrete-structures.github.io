@@ -131,7 +131,7 @@ function filtered(){
 }
 function urlFor(id=null){const u=new URL(location.href);u.search='';u.hash='';if(activeView!=='map')u.searchParams.set('view',activeView);for(const field of fieldIds){const v=field==='photos-only'?($('photos-only').checked?'1':''):$(field).value;if(v)u.searchParams.set(urlKeys[field],v)}if(sort!=='photo')u.searchParams.set('sort',sort);if(id)u.searchParams.set('project',id);return u}
 function syncUrl(push=false){const u=urlFor(profileId);if(u.href!==location.href)history[push?'pushState':'replaceState']({},'',u)}
-function readUrl(){const u=new URL(location.href),v=u.searchParams.get('view');activeView=['map','grid','list','statistics'].includes(v)?v:'map';sort=['photo','year','name','volume'].includes(u.searchParams.get('sort'))?u.searchParams.get('sort'):'photo';for(const id of fieldIds){const v=u.searchParams.get(urlKeys[id])||'';if(id==='photos-only')$(id).checked=v==='1';else $(id).value=v}profileId=index.has(u.searchParams.get('project'))?u.searchParams.get('project'):null;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};selected=null;refresh(false);if(profileId)renderProfile(index.get(profileId));else showBrowser()}
+function readUrl(){const u=new URL(location.href),v=u.searchParams.get('view');activeView=['map','grid','list','statistics','lca'].includes(v)?v:'map';sort=['photo','year','name','volume'].includes(u.searchParams.get('sort'))?u.searchParams.get('sort'):'photo';for(const id of fieldIds){const v=u.searchParams.get(urlKeys[id])||'';if(id==='photos-only')$(id).checked=v==='1';else $(id).value=v}profileId=index.has(u.searchParams.get('project'))?u.searchParams.get('project'):null;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};selected=null;refresh(false);if(profileId)renderProfile(index.get(profileId));else showBrowser()}
 function makeLink(p,label,cls=''){const a=el('a',cls,label);a.href=urlFor(p.id).href;a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openProfile(p)};return a}
 function external(url,label){const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 function tag(p){const t=interventionOf(p),s=el('span','tag');s.append(dot(t),document.createTextNode(t.name));return s}
@@ -148,8 +148,11 @@ function switchView(v,push=true){activeView=v;if(v==='statistics'&&$('photos-onl
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 function renderActive(){
  document.querySelectorAll('[data-view]').forEach(b=>{const a=b.dataset.view===activeView;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))});
- for(const v of ['map','grid','list','statistics'])$('view-'+v).hidden=v!==activeView;
- if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else renderAnnual(current);
+ document.querySelector('.filter-panel').hidden=activeView==='lca';
+ document.querySelector('.metrics').hidden=activeView==='lca';
+ $('export-projects').hidden=activeView==='lca';
+ for(const v of ['map','grid','list','statistics','lca'])$('view-'+v).hidden=v!==activeView;
+ if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics')renderAnnual(current);
 }
 function refresh(updateURL=true){current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;renderSummary(current);$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications'+($('photos-only').checked?' · photographs-only filter active':'');if(!profileId)renderActive();if(updateURL)syncUrl();}
 for(const id of fieldIds)$(id).addEventListener(id==='search'?'input':'change',()=>{if(+$('from').value>+$('to').value&&$('from').value&&$('to').value){if(id==='from')$('to').value=$('from').value;else $('from').value=$('to').value}refresh()});

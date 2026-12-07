@@ -397,7 +397,25 @@ const apps = [
     await metric(page,'#total-count',503);
     await download(page,'#export');
     await download(page,'#export-projects');
-    return '#count-chart';
+    await page.locator('[data-view=lca]').click();
+    assert.equal(await page.locator('#view-lca').isVisible(),true);
+    assert.equal(await page.locator('[data-view=lca]').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('.filter-panel').isVisible(),false);
+    assert.equal(await page.locator('#view-statistics').isVisible(),false);
+    assert.match(await page.locator('#lca-new-designs').innerText(),/15\.878/);
+    assert.match(await page.locator('#lca-strengthening').innerText(),/179\.8/);
+    const ferpecle=await page.locator('#lca-ferpecle').innerText();
+    assert.match(ferpecle,/widening project/i);
+    assert.match(ferpecle,/5\.3 m/);
+    assert.match(ferpecle,/7\.9 m/);
+    assert.match(ferpecle,/−55%/);
+    assert.match(page.url(),/view=lca/);
+    await page.reload();
+    await page.locator('#view-lca').waitFor({state:'visible'});
+    await page.locator('[data-view=statistics]').click();
+    assert.equal(await page.locator('.filter-panel').isVisible(),true);
+    await page.locator('[data-view=lca]').click();
+    return '#lca-new-designs';
   }],
   ['uhpfrc-network','/assets/tools/uhpfrc-assessment.html',async page => {
     await page.locator('#period-heading').waitFor({state:'visible',timeout:45000});
