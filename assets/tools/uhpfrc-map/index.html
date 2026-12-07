@@ -25,7 +25,7 @@
 <noscript><p>Enable JavaScript to explore the atlas.</p></noscript>
 <section class="metrics" aria-label="Filtered inventory summary" aria-live="polite">
 <div><span>Applications</span><strong id="total-count">—</strong><small id="period">All documented years</small></div>
-<div><span>Recorded volume</span><strong id="total-volume">—</strong><small id="volume-coverage">Reported volumes</small></div>
+<div><span>UHPFRC volume</span><strong id="total-volume">—</strong><small id="volume-coverage">Reported volumes</small></div>
 <div><span>Mapped applications</span><strong id="mapped-count">—</strong><small id="map-coverage">Location quality</small></div>
 <div><span>Photographed projects</span><strong id="photo-count">—</strong><small>Rights cleared or licensed</small></div>
 </section>
@@ -71,6 +71,15 @@
 </section>
 <section class="view" id="view-statistics" hidden aria-label="Statistics">
 
+<div class="section-bar"><div><h2>Annual applications and UHPFRC volumes</h2><p>Calculated from the filtered inventory. Missing volumes are excluded, never assumed to be zero.</p></div><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
+<div id="chart-legend" class="legend"></div>
+<div class="chart-panel"><h3>Applications per year</h3><div class="chart-scroll"><svg id="count-chart" viewBox="0 0 1100 265" role="img" aria-label="Applications per year"></svg></div></div>
+<div class="chart-panel"><h3>UHPFRC volume per year (m³)</h3><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="UHPFRC volume per year"></svg></div></div>
+<p id="annual-note" class="small"></p>
+<div class="breakdowns"><div><h3>Structure types</h3><div id="breakdown"></div></div><div><h3>Intervention functions</h3><div id="intervention-breakdown"></div></div></div>
+<div class="section-bar"><h3>Annual data</h3><button id="export">↓ Annual CSV</button></div>
+<div class="table-wrap"><table><thead><tr><th>Year</th><th>Applications</th><th>Known volume (m³)</th><th>Volumes reported</th><th>Coverage</th></tr></thead><tbody id="annual-table"></tbody></table></div>
+
 <section class="savings-statistics" aria-labelledby="savings-heading">
 <div class="section-bar"><div><div class="eyebrow">NATURE COMMUNICATIONS · 2026</div><h2 id="savings-heading">Indicative savings from bridge strengthening</h2><p>Compared with replacement, using only identified bridge strengthening applications in the filtered inventory. Buildings and other infrastructure are excluded. These are model-based estimates, not measured project results.</p></div><button id="export-savings">↓ Savings CSV</button></div>
 <div class="savings-metrics">
@@ -86,15 +95,6 @@
 <div class="chart-panel"><h3>Indicative avoided carbon per application year (tCO₂e)</h3><div class="chart-scroll"><svg id="savings-chart" viewBox="0 0 1100 265" role="img" aria-label="Indicative carbon savings per application year"></svg></div></div>
 <h3>Annual bridge strengthening estimates</h3><div class="table-wrap"><table><thead><tr><th>Application year</th><th>Quantified / all</th><th>Surface (m²)</th><th>Avoided carbon (tCO₂e)</th><th>Avoided cost (CHF)</th></tr></thead><tbody id="savings-annual-table"></tbody></table></div>
 </section>
-
-<div class="section-bar"><div><h2>Annual applications and recorded volumes</h2><p>Calculated from the filtered inventory. Missing volumes are excluded, never assumed to be zero.</p></div><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
-<div id="chart-legend" class="legend"></div>
-<div class="chart-panel"><h3>Applications per year</h3><div class="chart-scroll"><svg id="count-chart" viewBox="0 0 1100 265" role="img" aria-label="Applications per year"></svg></div></div>
-<div class="chart-panel"><h3>Recorded volume per year (m³)</h3><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="Recorded UHPFRC volume per year"></svg></div></div>
-<p id="annual-note" class="small"></p>
-<div class="breakdowns"><div><h3>Structure types</h3><div id="breakdown"></div></div><div><h3>Intervention functions</h3><div id="intervention-breakdown"></div></div></div>
-<div class="section-bar"><h3>Annual data</h3><button id="export">↓ Annual CSV</button></div>
-<div class="table-wrap"><table><thead><tr><th>Year</th><th>Applications</th><th>Known volume (m³)</th><th>Volumes reported</th><th>Coverage</th></tr></thead><tbody id="annual-table"></tbody></table></div>
 </section>
 <section class="view" id="view-lca" hidden aria-label="Life-cycle assessment">
 <div class="lca-intro"><div class="eyebrow">PUBLISHED RESEARCH · ENVIRONMENTAL PERFORMANCE</div><h2>Life-cycle assessment (LCA)</h2><p>Published environmental analyses of UHPFRC structural applications, based on the laboratory’s research. Two separate sections: strengthening of existing bridges and new structural designs. Each realized project is represented only once. The figures represent project-specific LCA results or explicitly identified benchmarks, and are not affected by atlas filters.</p><nav class="lca-nav" aria-label="LCA categories"><a href="#lca-strengthening">01 · Strengthening ↓</a><a href="#lca-new-designs">02 · New designs ↓</a></nav></div>

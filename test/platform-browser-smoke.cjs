@@ -266,6 +266,19 @@ const apps = [
     await download(page,'#download-example');
     await page.locator('#beam-scenario').selectOption('normal');
     await metric(page,'#metric-entropy',5.132224,0.006);
+    // Simulate a browser which constructs a Worker, but cannot start its script.
+    // The default beam must still load using the same engine in the main page.
+    await page.addInitScript(()=>{
+      window.Worker=class {
+        constructor(){this.terminated=false;}
+        postMessage(){setTimeout(()=>{if(!this.terminated&&this.onerror)this.onerror({message:'Simulated worker startup failure',preventDefault(){}});},0);}
+        terminate(){this.terminated=true;}
+      };
+    });
+    await page.reload();
+    await metric(page,'#metric-entropy',5.132224,0.006);
+    assert.equal(await page.locator('#results').getAttribute('data-execution-mode'),'main-thread','worker startup failure falls back to same engine');
+    await chart(page,'#entropy-chart svg');
     return '#results';
   }],
   ['edmf','/assets/tools/edmf/',async page => {
@@ -352,6 +365,7 @@ const apps = [
     const photographed = Number(await page.locator('#photo-count').innerText());
     assert.ok(photographed >= 32 && photographed <= 503, 'verified photograph coverage retained');
     const volume=await page.locator('#total-volume').innerText();
+    assert.equal(await page.locator('#total-volume').evaluate(el=>el.parentElement.querySelector('span').textContent),'UHPFRC volume');
     // The inventory is maintained independently of this browser test. Compute the expected
     // total directly from the checked-in published dataset, rather than hard-coding a stale sum.
     const atlasSource=fs.readFileSync(path.join(__dirname,'../assets/tools/uhpfrc-map/data.js'),'utf8');
@@ -389,6 +403,7 @@ const apps = [
     await page.locator('#to').selectOption('2024');
     await metric(page,'#total-count',57);
     await page.locator('[data-view=statistics]').click();
+    assert.equal(await page.locator('#view-statistics').evaluate(section=>{const count=section.querySelector('#count-chart'),volume=section.querySelector('#volume-chart'),savings=section.querySelector('#savings-heading');return Boolean(count.compareDocumentPosition(volume)&Node.DOCUMENT_POSITION_FOLLOWING)&&Boolean(volume.compareDocumentPosition(savings)&Node.DOCUMENT_POSITION_FOLLOWING)}),true,'annual count and volume precede savings');
     for(const id of ['count-chart','volume-chart']){
       const labels=await page.locator('#'+id+' text').allTextContents();
       assert.ok(labels.includes('2003')&&labels.includes('2026'));
