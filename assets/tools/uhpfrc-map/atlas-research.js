@@ -375,9 +375,423 @@ for (const [id, additions] of Object.entries(ATLAS_RESEARCH_REFERENCES)) {
 for (const [id, refs] of Object.entries({"CH-366":[{"label":"ASTRA — completion of Campaccio rehabilitation and phase chronology","url":"https://www.astra.admin.ch/it/a2-campaccio-terminati-i-lavori-di-risanamento-3","kind":"Project source"},{"label":"CSC — 40 mm UHPFRC deck strengthening","url":"https://csc-sa.ch/novita-comunicati/campaccio-getto-calcestruzzo-fibrorinforzato-su-piattabanda-viadotto-fase-3e","kind":"Project source"}],"CH-401":[{"label":"KIBAG — 2023 Campaccio UHPFRC quantity (carriageway label conflicts with chronology)","url":"https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff","kind":"Project source"},{"label":"CSC — north–south deck strengthening, 290 m viaduct and 40 mm nominal layer","url":"https://csc-sa.ch/novita-comunicati/campaccio-getto-calcestruzzo-fibrorinforzato-su-piattabanda-viadotto-fase-3e","kind":"Project source"},{"label":"ASTRA — completion and direction chronology","url":"https://www.astra.admin.ch/it/a2-campaccio-terminati-i-lavori-di-risanamento-3","kind":"Project source"}],"CH-WEB-BROC":[{"label":"UHFB 2025 proceedings — Broc bridge, section 6: quantities and geometry","url":"https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=27","kind":"Project source"}],"CH-LI-PENEY":[{"label":"Grand Conseil Geneva — PL 13572, 175 m deck length and intervention scope","url":"https://ge.ch/grandconseil/data/texte/PL13572.pdf#page=6","kind":"Project source"}],"CH-362":[{"label":"City of Bern — deck renewal and carriageway/sidewalk widths","url":"https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_ptk/die-denkmalgeschuetzte-schaenzlibruecke-wird-umfassend-saniert","kind":"Project source"}],"CH-451":[{"label":"ASTRA — existing and proposed Genolier overpass cross-sections","url":"https://www.astra.admin.ch/dam/astra/fr/dokumente/fachdokumente_fuernationalstrassen/erhaltungsprojekte_velowege_finanzielle_beteiligung.pdf.download.pdf/Projets_entretien_mobilite_cyclable_Participation_financiere_passages_superieurs_inferieurs.pdf#page=7","kind":"Project source"},{"label":"N01 rehabilitation tender — Genolier and Prés Carrés UHFB interventions","url":"https://ted.europa.eu/de/notice/174789-2024/pdfs#page=3","kind":"Project source"}],"CH-LI-SEPEY":[{"label":"Canton of Vaud — 150 m viaduct and rehabilitation programme","url":"https://www.vd.ch/fileadmin/user_upload/organisation/gc/fichiers_pdf/2022-2027/23_LEG_67_TexteCE.pdf#page=8","kind":"Project source"}],"CH-455":[{"label":"OPAN — strengthening of Madelon deck and edges using UHPFRC","url":"https://opan.ch/refection-du-pont-de-la-madelon-a-bure-rc-1524-video-5-5/","kind":"Project source"}]})) {
   const d=ATLAS_DETAILS[id]; if(d) for(const ref of refs) if(!d.references.some(r=>r.url===ref.url))d.references.push(ref);
 }
+/* Verified technical project information; unknown and estimated quantities are not promoted to as-built volumes. */
+const ATLAS_TECHNICAL_ENRICHMENT = {
+  "CH-413": {
+    "fields": {
+      "dimensions": "42.0 m single span",
+      "materialClass": "UB",
+      "product": "Vicat SmartUp Structure UB (3.75% steel fibres)",
+      "thickness": "70 mm UHPFRC over abutments",
+      "client": "ASTRA / OFROU",
+      "projectAuthor": "Groupement NIP",
+      "contractor": "Implenia Suisse SA",
+      "supplier": "Vigier Ciment / Vicat",
+      "completionYear": 2024,
+      "quantityNote": "Supplier reports 150 m³ total. Conference paper documents 63 m³ for five girders and 61 m³ for the deck and end diaphragms; remaining material includes ancillary parts."
+    },
+    "description": "Prestressed integral frame bridge assembled from five beams and built adjacent to the motorway before transport into position.",
+    "references": [
+      {
+        "label": "Vigier Ciment — total quantity and project data",
+        "url": "https://www.vigier-ciment.ch/fr/references/route-nationale-n0106-remplacement-du-ps-rc-de-mely",
+        "kind": "Technical source"
+      },
+      {
+        "label": "OPAN concept — geometry and integral bridge details",
+        "url": "https://opan.ch/references/n01-ps-rc-de-mely-en-cfup-2/",
+        "kind": "Technical source"
+      },
+      {
+        "label": "UHFB 2025 proceedings — Mély casting phases",
+        "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=159",
+        "kind": "Conference paper"
+      }
+    ]
+  },
+  "CH-451": {
+    "fields": {
+      "dimensions": "9.95 m existing deck width; 12.80 m proposed future cross-section",
+      "client": "ASTRA / OFROU",
+      "volumeBasis": "tender quantity",
+      "quantityNote": "14 m³ specified in the 2024 tender. Final consumption not verified; the other overpass in the same contract has asphalt works only."
+    },
+    "description": "UHPFRC deck strengthening and steel stiffening were specified in the Genolier works.",
+    "references": [
+      {
+        "label": "ASTRA procurement notice 174789-2024 — quantities and scope",
+        "url": "https://ted.europa.eu/de/notice/174789-2024/pdfs#page=1",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-ERSTFELD": {
+    "fields": {
+      "treatedSurface": "320 m² (contractor-reported)",
+      "thickness": "30–40 mm",
+      "materialClass": "UA",
+      "client": "SBB Infrastructure",
+      "projectAuthor": "Emch+Berger WSB AG",
+      "contractor": "Porr Suisse AG / Pegrila AG",
+      "quantityNote": "Approx. 9.6–12.8 m³ from reported surface × thickness; not a reported final volume."
+    },
+    "description": "The waterproofing layer was installed on the new underpass structure, with gradients reaching 9%.",
+    "references": [
+      {
+        "label": "Pegrila — Erstfeld reference sheet",
+        "url": "https://pegrila.ch/wp-content/uploads/2025/05/03_Referenzen_UHFB_UA_Brueckenunterfuehrung-Erstfeld.pdf#page=1",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-WEB-MUERREN-BLM": {
+    "fields": {
+      "treatedSurface": "350 m² (contractor-reported)",
+      "thickness": "30–40 mm",
+      "materialClass": "UA",
+      "client": "Schilthornbahn AG",
+      "contractor": "Pegrila / Weiss+Appetito",
+      "quantityNote": "Approx. 10.5–14.0 m³ from reported area × thickness; final volume not published."
+    },
+    "description": "UHPFRC waterproofing also functions as the finished slip-resistant floor.",
+    "references": [
+      {
+        "label": "Pegrila — Mürren station reference",
+        "url": "https://pegrila.ch/wp-content/uploads/2024/08/03_Referenzen_UHFB_UA_Bahnstation-BLM-Muerren.pdf",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-WEB-SCHILTHORN-GOODS": {
+    "fields": {
+      "treatedSurface": "1,040 m² (contractor-reported combined floor area)",
+      "contractor": "Pegrila AG",
+      "client": "Schilthornbahn AG"
+    },
+    "description": "The supplier documents the combined UHPFRC and UA floor installation in goods-handling areas at Stechelberg–Mürren. No separate final material volumes are published.",
+    "references": [
+      {
+        "label": "Pegrila — Stechelberg–Mürren floors",
+        "url": "https://pegrila.ch/de/uhfb-stechelberg-muerren/",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-LI-PIED-CRET": {
+    "fields": {
+      "treatedSurface": "More than 3,000 m² (planned full deck coverage)",
+      "thickness": "30 mm",
+      "contractor": "Marti arc jura",
+      "supplier": "Vigier",
+      "product": "Vicat SmartUp",
+      "quantityNote": "More than 90 m³ nominal layer volume for the planned completed surface; not an as-built total."
+    },
+    "description": "Contractor reports phased deck waterproofing during the Locle bypass construction.",
+    "references": [
+      {
+        "label": "Marti arc jura — deck area and layer thickness",
+        "url": "https://ch.linkedin.com/company/martiarcjura",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-276": {
+    "fields": {
+      "dimensions": "19.4 × 6.5 m; skew about 46°",
+      "thickness": "At least 50 mm",
+      "client": "BLS Netz AG",
+      "projectAuthor": "Emch+Berger",
+      "completionYear": 2021
+    },
+    "description": "A new single-span prestressed railway bridge with UHPFRC deck waterproofing; the existing steel bridge was replaced.",
+    "references": [
+      {
+        "label": "Emch+Berger — Fabrikkanalbrücke, geometry and waterproofing",
+        "url": "https://www.emchberger.ch/de/referenz/umbau-bahnhoefe-biberist-ost-und-gerlafingen-fabrikkanalbruecke?division=78",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-273": {
+    "fields": {
+      "dimensions": "22.5 m clear span over railway (IABSE paper)",
+      "projectAuthor": "C-Design / bgi",
+      "product": "Ductal, steel fibres",
+      "client": "Commune de Montreux",
+      "completionYear": 2021
+    },
+    "description": "Post-tensioned precast UHPFRC trough elements and staircase form a monolithic lightweight footbridge.",
+    "references": [
+      {
+        "label": "Géhin, Brühwiler, Bertola & Widmer (2022) — Design and construction of the Chaumény footbridge in posttensioned UHPFRC",
+        "url": "https://doi.org/10.2749/prague.2022.0285",
+        "kind": "Lab publication · case study",
+        "research": true
+      },
+      {
+        "label": "EPFL research record — 22.5 m clear span",
+        "url": "https://graphsearch.epfl.ch/en/publication/0f23c7e9-8000-4e69-b27c-d0344ad73fde",
+        "kind": "Technical source"
+      },
+      {
+        "label": "Commune de Montreux — 2021 project and lighting",
+        "url": "https://www.montreux.ch/fileadmin/documents/commune-de-montreux.ch/images/Vivre_a_Montreux/VAM51-fe__vrier2021.pdf#page=7",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-WEB-CRISSIER-RC179": {
+    "fields": {
+      "materialClass": "UB",
+      "thickness": "35 mm structural UB + 8 mm UHPFRC surfacing"
+    },
+    "description": "Steel–UHPFRC composite steel deck with mini-connectors; the UHPFRC also replaces the conventional waterproofing and asphalt surfacing.",
+    "references": [
+      {
+        "label": "Thiriot, Bellanger & Delemont (2025) — Crissier steel–UHPFRC footbridge, cross-section and construction",
+        "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=71",
+        "kind": "Conference paper"
+      }
+    ]
+  },
+  "CH-WEB-BELL": {
+    "fields": {
+      "thickness": "60 mm reinforced UB load-distribution layer",
+      "materialClass": "UB",
+      "client": "Bell Schweiz AG",
+      "contractor": "Pegrila / WALO–Weiss+Appetito"
+    },
+    "description": "The UB layer transfers loads between distribution slabs beside the stainless steel channels.",
+    "references": [
+      {
+        "label": "Pegrila — Bell Oensingen load-distribution slab reference sheet",
+        "url": "https://pegrila.ch/wp-content/uploads/2024/05/03_Referenzen_UHFB-UB_Bell_Oensingen_Schlachtlinie.pdf#page=1",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-438": {
+    "fields": {
+      "dimensions": "30 prefabricated panels in seven sizes; largest approx. 5 × 3 m, 2.8 t",
+      "thickness": "60 mm panels (KIBAG)",
+      "materialClass": "UB",
+      "client": "SOB Südostbahn",
+      "projectAuthor": "AFRY Schweiz AG",
+      "supplier": "KIBAG; precast elements Müller-Steinag Element AG",
+      "quantityNote": "KIBAG reports 13 m³ for the 30-panel walkway. Potential overlap with CH-428 (8.4 m³ inventory entry); no additional volume counted pending reconciliation."
+    },
+    "description": "The supplier and material producer describe the replacement pedestrian walkway next to the railway. Separate rail deck quantity is not established.",
+    "references": [
+      {
+        "label": "Müller-Steinag — prefabricated walkway panels",
+        "url": "https://ms-element.ch/magazin/platten-aus-uhfb-fuer-das-thurviadukt-in-lichtensteig/",
+        "kind": "Technical source"
+      },
+      {
+        "label": "KIBAG — Lichtensteig Thurviadukt, panel and volume data",
+        "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-428": {
+    "fields": {
+      "quantityNote": "Potential overlap with CH-438. KIBAG's current Lichtensteig reference reports 13 m³; inventory reports 8.4 m³. Original inventory quantity retained pending reconciliation."
+    },
+    "description": "",
+    "references": [
+      {
+        "label": "KIBAG — Thurviadukt Lichtensteig, project quantity",
+        "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff",
+        "kind": "Technical source"
+      },
+      {
+        "label": "Müller-Steinag — 30 walkway panels",
+        "url": "https://ms-element.ch/magazin/platten-aus-uhfb-fuer-das-thurviadukt-in-lichtensteig/",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-434": {
+    "fields": {
+      "dimensions": "160.60 m bridge length; 14.70 m design width; spans 65.8 + 40.8 + 54 m"
+    },
+    "description": "INGPHI documents the new mixed road/rail steel–concrete bridge and associated structures; these are total design dimensions, not measured CFUP surface.",
+    "references": [
+      {
+        "label": "INGPHI — bridge and estacades over the Gryonne tributary",
+        "url": "https://ingphi.ch/projets/pont-et-estacades-sur-affluent-de-la-gryonne/",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-LI-VERNIER": {
+    "fields": {
+      "client": "Ville de Vernier",
+      "projectAuthor": "T-Ingénierie / B+S Ingénieurs Conseils",
+      "quantityNote": "Partial opening on 6 May 2026; complete opening planned by end 2026 in the municipal notice."
+    },
+    "description": "The bridge forms the final link between the Étang district and the Blandonnet area.",
+    "references": [
+      {
+        "label": "City of Vernier — partial opening, 6 May 2026",
+        "url": "https://www.vernier.ch/actualites/ouverture-partielle-de-la-passerelle-de-laventure",
+        "kind": "Technical source"
+      },
+      {
+        "label": "Urban Project — project team",
+        "url": "https://urbanproject-sa.ch/projets-realisations/la-passerelle-de-laventure/",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-WEB-MUNOT": {
+    "fields": {
+      "dimensions": "24 m span (as-built engineering project)",
+      "client": "City of Schaffhausen",
+      "projectAuthor": "co-struct AG",
+      "contractor": "Implenia",
+      "completionYear": 2025
+    },
+    "description": "A slender steel bridge with UHPFRC/gravel-matrix surfacing; engineering office describes a 60 mm concrete bearing layer, but its UHPFRC volume is not specified.",
+    "references": [
+      {
+        "label": "co-struct AG — Munot bridge project",
+        "url": "https://co-struct.ch/de/projects/munot",
+        "kind": "Technical source"
+      },
+      {
+        "label": "Implenia — UHPFRC wearing surface",
+        "url": "https://implenia.com/de-de/medien/artikel/neue-munotbruecke-mit-innovativem-uhfb-belag/",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-LI-SCHULHAUS": {
+    "fields": {
+      "dimensions": "22 m bridge length",
+      "projectAuthor": "Edgar Kälin",
+      "client": "Bezirk Einsiedeln",
+      "completionYear": 2026
+    },
+    "description": "A bridge using the Pauli-truss structural concept; inauguration announced for 28 August 2026.",
+    "references": [
+      {
+        "label": "Schulhausbrücke Einsiedeln — project documentary",
+        "url": "https://vimeo.com/1220860673",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-LI-FREZILLON": {
+    "fields": {
+      "dimensions": "Three prefabricated UHPFRC beams",
+      "contractor": "Marti Construction SA",
+      "supplier": "Element AG"
+    },
+    "description": "The replacement span combines three prefabricated UHPFRC beams with a cast-in-place deck.",
+    "references": [
+      {
+        "label": "Marti Construction — Frézillon bridge project",
+        "url": "https://www.martisa.ch/fr/actualites/news/actualite/vallorbe-pont-du-frezillon.php",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-369": {
+    "fields": {
+      "materialClass": "UA",
+      "product": "Vicat SmartUp Structure UA (3.25% steel fibres)",
+      "thickness": "4 mm UHPFRC slurry wearing layer; main repair thickness not published",
+      "client": "SBB Infrastructure",
+      "projectAuthor": "Flückiger + Bosshard AG",
+      "contractor": "Marti AG, Zürich",
+      "completionYear": 2022
+    },
+    "description": "The southern footbridge rehabilitation included ramps and steps; the ramp has a 13% gradient.",
+    "references": [
+      {
+        "label": "Vigier — Thalwil south footbridge reference",
+        "url": "https://www.vigier-ciment.ch/fr/references/passerelle-sud-gare-de-thalwil",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-362": {
+    "fields": {
+      "dimensions": "9.90 m circulation width after work: 5.20 m road + 2 × 2.35 m sidewalks",
+      "thickness": "60–80 mm reinforced layer; 25 mm gravel-matrix surfacing",
+      "quantityNote": "KIBAG's 180 m³ figure repeats the adjacent Schinznach project details and an inconsistent Aargau client; not assigned to this Bern bridge."
+    },
+    "description": "Complete rehabilitation of the 1897 heritage bridge; city press release confirms deck and sidewalk renewal.",
+    "references": [
+      {
+        "label": "City of Bern — Schänzlibrücke rehabilitation and widths",
+        "url": "https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_ptk/die-denkmalgeschuetzte-schaenzlibruecke-wird-umfassend-saniert",
+        "kind": "Technical source"
+      },
+      {
+        "label": "KIBAG — Schänzlibrücke layer thickness (quantity inconsistent)",
+        "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-LI-SEPEY": {
+    "fields": {
+      "dimensions": "150 m overall length; T-shaped junction",
+      "quantityNote": "Documented local longrine/console-head repair with UHPFRC. Total viaduct length is not the treated surface."
+    },
+    "description": "The Canton of Vaud documents the road structure, originally built in 1981.",
+    "references": [
+      {
+        "label": "Canton of Vaud — 2024–2028 road-structures rehabilitation programme",
+        "url": "https://www.vd.ch/fileadmin/user_upload/organisation/gc/fichiers_pdf/2022-2027/23_LEG_67_TexteCE.pdf#page=8",
+        "kind": "Technical source"
+      }
+    ]
+  },
+  "CH-462": {
+    "fields": {
+      "dimensions": "Approx. 300 m combined culvert length; internal diameter 2.0 m",
+      "thickness": "30 mm UHPFRC design option",
+      "quantityNote": "The 2019 conference report describes a recommended abrasion-protection option; executed volume and date not established."
+    },
+    "description": "The project compares rehabilitation methods to protect eroded culvert inverts.",
+    "references": [
+      {
+        "label": "UHFB 2019 proceedings — application of UHPFRC at ASTRA, Gobé culverts",
+        "url": "https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=75",
+        "kind": "Conference paper"
+      }
+    ]
+  },
+  "CH-455": {
+    "fields": {
+      "client": "République et Canton du Jura / armasuisse",
+      "contractor": "Germain Comte SA",
+      "projectAuthor": "OPAN concept"
+    },
+    "description": "The 1966 bridge was converted toward semi-integral behaviour, with UHPFRC overlay and transition slabs; the overlay increases bending resistance and waterproofing.",
+    "references": [
+      {
+        "label": "OPAN — completed Madelon bridge intervention",
+        "url": "https://opan.ch/refection-du-pont-de-la-madelon-a-bure-rc-1524-video-5-5/",
+        "kind": "Technical source"
+      }
+    ]
+  }
+};
+for (const [id, update] of Object.entries(ATLAS_TECHNICAL_ENRICHMENT)) {
+  const d=ATLAS_DETAILS[id]; if(!d) continue;
+  Object.assign(d,update.fields);
+  if(update.description&&!String(d.projectDescription||'').includes(update.description))d.projectDescription=[d.projectDescription,update.description].filter(Boolean).join(' ');
+  for(const ref of update.references){const prior=d.references.findIndex(r=>r.url===ref.url);if(prior<0)d.references.push(ref);else if(ref.research&&!d.references[prior].research)d.references[prior]={...d.references[prior],...ref};}
+}
 ATLAS_META.referenced = Object.values(ATLAS_DETAILS).filter(d=>d.references.length).length;
 const ATLAS_SAVINGS_MODEL=Object.freeze({replacementGwp:1000,interventionGwp:165,replacementCost:10000,interventionCost:2500,equivalentThickness:0.055,url:"https://doi.org/10.1038/s41467-026-69103-x"});
 const ATLAS_SAVINGS_AREAS = {
+  "CH-451": {"area":254.54545454545453,"method":"55 mm equivalent (tender quantity)","basis":"14 m³ specified for the 2024 Genolier deck intervention in ASTRA tender 174789-2024; divided by the 55 mm screening thickness. Final as-built quantity unverified.","url":"https://ted.europa.eu/de/notice/174789-2024/pdfs#page=1"},
   "CH-WEB-BROC": {"area":164.32000000000002,"basis":"31.60 m total bridge length × 5.20 m width; reported 18 m³ UHPFRC in 2025 conference case study, p. 15. Deck plan area used for screening.","url":"https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=27"},
   "CH-LI-PENEY": {"area":2254,"basis":"175 m deck length (Geneva PL 13572) × (7.00 m carriageway + 2.38 m upstream and 3.50 m downstream sidewalks), post-intervention widths supplied by Numa Bertola. Full deck plan area used for screening, not a measured treatment surface.","url":"https://ge.ch/grandconseil/data/texte/PL13572.pdf#page=6"},
   "CH-401": {"area":4500,"method":"40 mm equivalent (provisional)","basis":"180 m³ / 0.040 m nominal UHPFRC layer (CSC, June 2023). Supplier labels 180 m³ in 2023 south–north, but ASTRA and CSC confirm the north–south stage in 2023; assigned provisionally by year. Variable thickness; not a measured area.","url":"https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"},
