@@ -188,6 +188,18 @@ const pages = [
     await metric(page,'#result-count',5,0);
     await page.locator('#paper-search').fill('');
     await metric(page,'#result-count',30,0);
+    const thumbnails=page.locator('#journal-list img.lab-publication-thumbnail');
+    assert.equal(await thumbnails.count(),27,'one original source figure for each publication with an available figure');
+    for (const img of await thumbnails.all()) {
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate(image=>image.decode());
+      assert.ok(await img.evaluate(image=>image.naturalWidth>0),'publication thumbnail loads');
+    }
+    const restoredPaper=await page.request.get(new URL('/papers/data-informed-examination/',page.url()).href);
+    assert.ok(restoredPaper.ok());
+    const restoredHTML=await restoredPaper.text();
+    assert.match(restoredHTML,/<img[^>]+src="[^"]*data-informed-examination-fig1\.webp"/);
+    assert.match(restoredHTML,/<img[^>]+src="[^"]*data-informed-examination-fig13\.webp"/);
   }],['people','/people/',async page => {
     const portraits=page.locator('.lab-member-photo');
     assert.equal(await portraits.count(),6);
@@ -484,6 +496,9 @@ async function main() {
   const imageRights=require('../_data/image_rights.json');
   for(const asset of Object.keys(imageRights.blocked_assets)){
     if(asset.startsWith('/'))assert.ok(!fs.existsSync(path.join(site,asset.slice(1))),'uncleared standalone image not deployed: '+asset);
+  }
+  for(const asset of Object.keys(imageRights.supplied_publication_figures || {})){
+    assert.ok(fs.existsSync(path.join(site,asset.slice(1))),'author-supplied publication figure deployed: '+asset);
   }
   const report = { pages:[], apps:[], sitemap:[], failures:[] };
   async function check(name, route, test, group) {
