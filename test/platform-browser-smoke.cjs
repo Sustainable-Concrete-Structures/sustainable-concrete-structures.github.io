@@ -404,6 +404,13 @@ const apps = [
     assert.equal(await page.locator('#view-statistics').isVisible(),false);
     assert.match(await page.locator('#lca-new-designs').innerText(),/15\.878/);
     assert.match(await page.locator('#lca-strengthening').innerText(),/179\.8/);
+    assert.deepEqual(await page.locator('#view-lca .lca-group').evaluateAll(nodes=>nodes.map(node=>node.id)),['lca-new-designs','lca-strengthening']);
+    assert.equal(await page.locator('#lca-fruttli-2023, #lca-luteren, #lca-riddes, #lca-overpasses, #lca-zurich-airport').count(),0,'no duplicate, potentially overlapping, unrealized or non-strengthening cases');
+    const chart17=page.locator('#lca-17-projects-figure img');
+    await chart17.scrollIntoViewIfNeeded();
+    await chart17.evaluate(img=>img.decode());
+    assert.match(await chart17.getAttribute('alt'),/cases 1 through 17/);
+    assert.equal(await page.locator('#lca-strengthening-17').count(),1);
     const ferpecle=await page.locator('#lca-ferpecle').innerText();
     assert.match(ferpecle,/widening project/i);
     assert.match(ferpecle,/5\.3 m/);
