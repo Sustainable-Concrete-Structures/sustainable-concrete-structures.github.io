@@ -67,6 +67,30 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
         "source": "https://commons.wikimedia.org/wiki/File:Kanderviadukt_I_%C3%BCber_die_Kander%2C_Frutigen_BE_20220712-jag9889.jpg",
         "caption": "2022-07-12 · completed historic Kanderviadukt I"
+      },
+      {
+        "src": "photos/kanderviadukt-scaffolding-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Historic Kanderviadukt in Frutigen during rehabilitation."
+      },
+      {
+        "src": "photos/kanderviadukt-surface-preparation-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "Deck preparation and curb jacketing: hydrojetting, fresh UHPFRC and finished surface."
+      },
+      {
+        "src": "photos/kanderviadukt-casting-curing-bruehwiler.webp",
+        "credit": "Eugen Brühwiler",
+        "licence": "User-supplied project photograph; copyright retained",
+        "licenceURL": null,
+        "source": null,
+        "caption": "UHPFRC placement, vibrating screed and curing with plastic foil."
       }
     ],
     "fields": {
