@@ -91,7 +91,19 @@
               "https://doi.org/10.1016/j.prostr.2026.08.002"
             ]
           ]
-        }
+        },
+        "team": [
+          [
+            "Numa Bertola",
+            "Monitoring research lead, University of Luxembourg",
+            "numa-bertola"
+          ],
+          [
+            "Francesco Fabbricatore",
+            "Doctoral researcher · distributed fibre-optic sensing and bridge monitoring",
+            "francesco-fabbricatore"
+          ]
+        ]
       },
       "research_type": "unfunded",
       "period": {
@@ -117,6 +129,13 @@
           [
             "How should UHPFRC be used in a new bridge?",
             "At the Fruttli crossing, the study compared a reinforced-concrete bridge, a full-UHPFRC bridge and a timber bridge with a UHPFRC deck. The comparison included construction, maintenance and end of life. For the service life and maintenance assumptions studied, the timber–UHPFRC scheme had 34% lower global warming potential than the reinforced-concrete scheme and 6% lower than the full-UHPFRC scheme."
+          ]
+        ],
+        "team": [
+          [
+            "Numa Bertola",
+            "Research group lead",
+            "numa-bertola"
           ]
         ]
       },
@@ -163,7 +182,14 @@
               "/projects/nexus/"
             ]
           ]
-        }
+        },
+        "team": [
+          [
+            "Numa Bertola",
+            "Research group lead",
+            "numa-bertola"
+          ]
+        ]
       },
       "research_type": "theme"
     },
@@ -201,6 +227,13 @@
           [
             "FLO:RE prototype unveiling",
             "14 November 2023 in Fribourg, Switzerland"
+          ]
+        ],
+        "team": [
+          [
+            "Numa Bertola",
+            "Research collaborator on the EPFL FLO:RE study",
+            "numa-bertola"
           ]
         ]
       },
@@ -282,7 +315,8 @@
         "team": [
           [
             "Numa Joy Bertola",
-            "Coordinating principal investigator, Department of Engineering"
+            "Coordinating principal investigator, Department of Engineering",
+            "numa-bertola"
           ],
           [
             "Jan Lagerwall",
@@ -290,7 +324,8 @@
           ],
           [
             "Marco Rampini",
-            "Project team member, University of Luxembourg"
+            "Project team member, University of Luxembourg",
+            "marco-rampini"
           ],
           [
             "Rijeesh Kizhakidathazhath",
@@ -298,7 +333,8 @@
           ],
           [
             "Perla El Boueiz",
-            "Former project team member, University of Luxembourg"
+            "Former project team member, University of Luxembourg",
+            "perla-el-boueiz"
           ]
         ]
       },
@@ -376,11 +412,17 @@
         "team": [
           [
             "Numa Joy Bertola",
-            "University of Luxembourg principal investigator and WP2 lead"
+            "University of Luxembourg principal investigator and WP2 lead",
+            "numa-bertola"
           ],
           [
-            "Joey Hucher and Elias Silva",
-            "Incoming University of Luxembourg team members"
+            "Joey Hucher",
+            "University of Luxembourg project member",
+            "joey-hucher"
+          ],
+          [
+            "Elias Silva",
+            "Incoming University of Luxembourg project member"
           ],
           [
             "Marian Ralbovsky",
@@ -460,11 +502,13 @@
         "team": [
           [
             "Numa Bertola",
-            "Principal investigator, University of Luxembourg"
+            "Principal investigator, University of Luxembourg",
+            "numa-bertola"
           ],
           [
             "Raphael Saraiva",
-            "BRIDGEN project member"
+            "BRIDGEN project member",
+            "raphael-saraiva"
           ],
           [
             "Prof. Luca Sorelli",
@@ -548,6 +592,13 @@
             "Designing with recovered elements",
             "RESCUE will use reliability analysis to develop safety limits and partial factors for second-life design. The intended guidance will also specify what testing an engineer needs to support a design decision."
           ]
+        ],
+        "team": [
+          [
+            "Numa Bertola",
+            "Principal investigator, University of Luxembourg",
+            "numa-bertola"
+          ]
         ]
       },
       "research_type": "funded",
@@ -606,7 +657,14 @@
             ]
           ]
         },
-        "title": "Enhanced Carbon Capture in Concrete"
+        "title": "Enhanced Carbon Capture in Concrete",
+        "team": [
+          [
+            "Numa Bertola",
+            "Research group lead for the University of Luxembourg concrete research strand",
+            "numa-bertola"
+          ]
+        ]
       },
       "url_label": "University of Luxembourg bio-based construction materials research",
       "research_type": "funded",
@@ -697,7 +755,8 @@
           ],
           [
             "Numa Bertola",
-            "Doctoral researcher"
+            "Doctoral researcher",
+            "numa-bertola"
           ]
         ]
       },
@@ -815,7 +874,14 @@
               "/assets/tools/monitoring-value-of-information.html#cost-sensitivity"
             ]
           ]
-        }
+        },
+        "team": [
+          [
+            "Numa Bertola",
+            "Research group lead",
+            "numa-bertola"
+          ]
+        ]
       },
       "additional_publications": [
         {

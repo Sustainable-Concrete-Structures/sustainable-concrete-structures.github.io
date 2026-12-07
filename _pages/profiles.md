@@ -148,7 +148,8 @@ member_groups:
   .lab-member-card h4 { margin: 0 0 .3rem; font-size: 1.2rem; }
   .lab-member-role { font-weight: 600; margin: 0 0 .6rem; }
   .lab-member-card p:last-child { margin-bottom: 0; }
-  .lab-member-links { font-size: .93rem; }
+  .lab-member-links, .lab-member-projects { font-size: .93rem; }
+  .lab-member-projects { margin:.35rem 0; line-height:1.5; }
   @media (max-width: 760px) {
     .lab-portrait-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem .9rem; }
   }
@@ -190,10 +191,28 @@ member_groups:
           <h4>{{ member.name | escape }}</h4>
           <p class="lab-member-role">{{ member.role | escape }}</p>
           <p>{{ member.bio | escape }}</p>
+          {% assign member_key = member.name | slugify %}
+          {% assign linked_projects = '' | split: ',' %}
+          {% assign linked_themes = '' | split: ',' %}
+          {% for project in site.data.lab_research.projects %}
+            {% for person in project.profile.team %}
+              {% if person[2] == member_key %}
+                {% if project.research_type == 'theme' %}
+                  {% assign linked_themes = linked_themes | push: project %}
+                {% else %}
+                  {% assign linked_projects = linked_projects | push: project %}
+                {% endif %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+          {% endfor %}
+          {% if linked_projects.size > 0 %}<p class="lab-member-projects"><strong>Projects:</strong> {% for project in linked_projects %}<a href="{{ '/projects/' | relative_url }}{{ project.slug }}/">{{ project.name | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>{% endif %}
+          {% if linked_themes.size > 0 %}<p class="lab-member-projects"><strong>Research themes:</strong> {% for project in linked_themes %}<a href="{{ '/projects/' | relative_url }}{{ project.slug }}/">{{ project.research_title | default: project.name | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>{% endif %}
           {% assign profile_url = member.profile_url %}
           {% assign profile_prefix = profile_url | slice: 0, 1 %}
           {% if profile_prefix == '/' %}{% assign profile_url = profile_url | relative_url %}{% endif %}
-          <p class="lab-member-links"><a href="{{ profile_url | escape }}">{{ member.profile_label | escape }}</a>{% if member.github %} · <a href="https://github.com/{{ member.github }}">GitHub</a>{% endif %}{% if member.orcid %} · <a href="https://orcid.org/{{ member.orcid }}">ORCID</a>{% endif %}{% if member.photo_source %} · <a href="{{ member.photo_source | escape }}">Photo credit</a>{% endif %}</p>
+          {% assign profile_is_project = false %}{% if member.profile_url contains '/projects/' and linked_projects.size > 0 %}{% assign profile_is_project = true %}{% endif %}
+          {% unless profile_is_project %}<p class="lab-member-links"><a href="{{ profile_url | escape }}">{{ member.profile_label | escape }}</a>{% if member.github %} · <a href="https://github.com/{{ member.github }}">GitHub</a>{% endif %}{% if member.orcid %} · <a href="https://orcid.org/{{ member.orcid }}">ORCID</a>{% endif %}{% if member.photo_source %} · <a href="{{ member.photo_source | escape }}">Photo credit</a>{% endif %}</p>{% endunless %}
         </article>
       {% endfor %}
     </section>

@@ -8,6 +8,14 @@
 {% if project.profile.title %}<h2>{{ project.profile.title | escape }}</h2>{% endif %}
 {% if project.period %}{% include lab_project_period.html period=project.period %}{% endif %}
 <p>{{ project.description | escape }}</p>
+{% if project.profile.team %}
+<section class="lab-project-team" aria-labelledby="project-team">
+  <h2 id="project-team">{% if project.research_type == 'theme' %}Research team{% else %}Project team{% endif %}</h2>
+  <ul>{% for person in project.profile.team %}
+    <li>{% if person[2] %}<strong><a href="{{ '/people/' | relative_url }}#profile-{{ person[2] | escape }}">{{ person[0] | escape }}</a></strong>{% else %}<strong>{{ person[0] | escape }}</strong>{% endif %}{% if person[1] %} · {{ person[1] | escape }}{% endif %}</li>
+  {% endfor %}</ul>
+</section>
+{% endif %}
 {% if project.funding %}
 <section aria-labelledby="funding">
   <h2 id="funding">Funding</h2>
@@ -45,12 +53,7 @@
     {% endif %}
   {% endfor %}
 {% endfor %}
-{% if project.profile.team %}
-<h2>Project team</h2>
-<ul>{% for person in project.profile.team %}
-  <li><strong>{{ person[0] | escape }}</strong> · {{ person[1] | escape }}</li>
-{% endfor %}</ul>
-{% endif %}
+
 {% endif %}
 {% if project.url != empty %}<p><a href="{{ project.url }}">{% if project.slug == 'flore' %}Open the EPFL floor calculator{% else %}{{ project.url_label | default: "Project website" | escape }}{% endif %}</a></p>{% endif %}
 {% if project.slug == 'flore' %}<p><a href="{{ '/assets/tools/reuse-floor-carbon.html' | relative_url }}">Compare floor carbon using your project quantities and haul distances</a></p>{% endif %}

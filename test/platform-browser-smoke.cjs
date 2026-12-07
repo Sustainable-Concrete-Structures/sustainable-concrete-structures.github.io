@@ -206,6 +206,22 @@ const pages = [
       assert.ok(await portrait.evaluate(img=>img.naturalWidth>0 && getComputedStyle(img).objectFit==='contain'),'portraits load without cover cropping');
     }
     assert.equal(await page.locator('.lab-member-bios .lab-member-card').count(),7);
+    const researchers={
+      'francesco-fabbricatore':['ferpecle'],
+      'marco-rampini':['brice'],
+      'raphael-saraiva':['bridgen'],
+      'joey-hucher':['matters'],
+      'perla-el-boueiz':['brice'],
+      'numa-bertola':['ferpecle','brice','bridgen','matters','flore','rescue','nexus','cyber-civil-infrastructure']
+    };
+    for(const [person,projects] of Object.entries(researchers)){
+      for(const slug of projects){
+        assert.equal(await page.locator('#profile-'+person+' .lab-member-projects a[href="/projects/'+slug+'/"]').count(),1,'member profile links to '+slug);
+        const project=await page.request.get(new URL('/projects/'+slug+'/',page.url()).href);
+        assert.ok(project.ok());
+        assert.ok((await project.text()).includes('href="/people/#profile-'+person+'"'),'project links back to '+person);
+      }
+    }
   }],['contact','/reach-out/'],
   ['case-singapore','/case-studies/singapore/'],['case-ferpecle','/case-studies/ferpecle/'],
   ['network-wrapper','/tools/uhpfrc-assessment/'],
