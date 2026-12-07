@@ -66,6 +66,15 @@ member_groups:
           The project develops methods to extend the service life of transport infrastructure and assess reclaimed concrete elements for reuse.
         profile_url: /projects/matters/
         profile_label: MATTERS project
+  - title: Incoming Members
+    members:
+      - name: Elias Silva
+        portrait_role: Incoming PhD
+        role: Incoming Doctoral Researcher
+        bio: >-
+          Elias will join the laboratory as a doctoral researcher on the MATTERS project, which develops methods for extending the service life of transport infrastructure.
+        profile_url: /projects/matters/
+        profile_label: MATTERS project
   - title: Past Members
     members:
       - name: Perla El Boueiz
