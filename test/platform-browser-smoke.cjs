@@ -266,6 +266,19 @@ const apps = [
     await download(page,'#download-example');
     await page.locator('#beam-scenario').selectOption('normal');
     await metric(page,'#metric-entropy',5.132224,0.006);
+    // Simulate a browser which constructs a Worker, but cannot start its script.
+    // The default beam must still load using the same engine in the main page.
+    await page.addInitScript(()=>{
+      window.Worker=class {
+        constructor(){this.terminated=false;}
+        postMessage(){setTimeout(()=>{if(!this.terminated&&this.onerror)this.onerror({message:'Simulated worker startup failure',preventDefault(){}});},0);}
+        terminate(){this.terminated=true;}
+      };
+    });
+    await page.reload();
+    await metric(page,'#metric-entropy',5.132224,0.006);
+    assert.equal(await page.locator('#results').getAttribute('data-execution-mode'),'main-thread','worker startup failure falls back to same engine');
+    await chart(page,'#entropy-chart svg');
     return '#results';
   }],
   ['edmf','/assets/tools/edmf/',async page => {

@@ -167,25 +167,44 @@
       if(opts.budget!==null&&opts.budget>data.sensors.length)throw Error('Maximum selected sensors exceeds '+data.sensors.length+' candidates.');
       if(data.sensors.length>300)throw Error('The browser interface supports up to 300 candidate sensors. Use the Python implementation for larger designs.');
       progress('Preparing uncertainty intervals…',0,data.sensors.length*data.cases.length);
+      let executionMode='worker',startupTimeout=null;
+      function clearStartupTimer(){if(startupTimeout!==null){clearTimeout(startupTimeout);startupTimeout=null;}}
       function onResult(r){
         if(v!==revision)return;
+        clearStartupTimer();
         r.timing.inputSeconds=inputSeconds;r.timing.totalSeconds=(performance.now()-start)/1000;
         result=r;stopRun();render();
+        el('results').dataset.executionMode=executionMode;
+      }
+      function fallback(){
+        // Browser privacy settings, cached assets, or local opening may prevent
+        // the worker from starting. Use the same engine and options in-page.
+        if(v!==revision||executionMode==='main-thread')return;
+        clearStartupTimer();executionMode='main-thread';
+        if(worker){worker.terminate();worker=null;}
+        progress('Background calculation unavailable; running locally…',0,1);
+        setTimeout(()=>{
+          if(v!==revision)return;
+          try{onResult(SensorPlacementEngine.analyse(data,opts,p=>progress(p.phase+' · '+p.done+' / '+p.total,p.done,p.total)));}
+          catch(e){fail(e.message||String(e));}
+        },20);
       }
       try{worker=new Worker('worker.js?v=platform-review-1');}
-      catch(error){
-        // Standalone local file opening may block Worker creation. Computation
-        // remains local; the ordinary GitHub Pages path uses the worker.
-        setTimeout(()=>{if(v!==revision)return;try{onResult(SensorPlacementEngine.analyse(data,opts));}catch(e){fail(e.message);}},20);return;
-      }
+      catch(error){fallback();return;}
       worker.onmessage=event=>{
-        if(v!==revision)return;const msg=event.data;
+        if(v!==revision||executionMode!=='worker')return;
+        clearStartupTimer();const msg=event.data;
         if(msg.kind==='progress')progress(msg.phase+' · '+msg.done+' / '+msg.total,msg.done,msg.total);
         else if(msg.kind==='error')fail(msg.message);
         else if(msg.kind==='result')onResult(msg.result);
       };
-      worker.onerror=event=>{if(v===revision)fail('The calculation worker could not complete. '+(event.message||'Reload the page and try again.'));};
-      worker.postMessage({data,options:opts});
+      worker.onerror=event=>{if(v===revision){if(event.preventDefault)event.preventDefault();fallback();}};
+      worker.onmessageerror=()=>{if(v===revision)fallback();};
+      // The small built-in examples should not remain stuck at startup.
+      // Custom ensembles may legitimately take longer, so do not time them out.
+      if(mode==='example')startupTimeout=setTimeout(fallback,12000);
+      try{worker.postMessage({data,options:opts});}
+      catch(error){fallback();}
     }catch(error){if(v===revision)fail(error.message||String(error));}
   }
   function appendRow(t,values){
