@@ -2420,8 +2420,8 @@ const ATLAS_PHOTO_ENRICHMENT = {
     "photos": [
       {
         "src": "photos/broc-completed-metry-2025.jpg",
-        "credit": "Damien Metry · Journée CFUP 2025",
-        "licence": "Conference proceedings photograph (individual photographer not stated)",
+        "credit": "Damien Metry",
+        "licence": "Photograph credited by atlas maintainer; no public licence stated",
         "source": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=27",
         "caption": "Historic Broc power-station bridge after rehabilitation (Fig. 6)."
       }
