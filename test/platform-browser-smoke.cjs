@@ -203,14 +203,29 @@ const pages = [
   }],['people','/people/',async page => {
     const portraits=page.locator('.lab-member-photo');
     assert.equal(await portraits.count(),6);
-    assert.equal(await page.locator('.lab-portrait-card').count(),8);
+    assert.equal(await page.locator('.lab-portrait-card').count(),13);
     for(let i=0;i<await portraits.count();i++){
       const portrait=portraits.nth(i);
       await portrait.waitFor({state:'visible'});
       await portrait.evaluate(img=>img.decode());
       assert.ok(await portrait.evaluate(img=>img.naturalWidth>0 && getComputedStyle(img).objectFit==='contain'),'portraits load without cover cropping');
     }
-    assert.equal(await page.locator('.lab-member-bios .lab-member-card').count(),8);
+    assert.equal(await page.locator('.lab-member-bios .lab-member-card').count(),13);
+    const newMembers = [
+      ['Seyedali GHAEMMAGHAMI HEZAVEH','Student Assistant','Current Members'],
+      ['Andrea Kiss','MSc Student (2025)','Past Members'],
+      ['Youssef Elkerdany','MSc Student (2025)','Past Members'],
+      ['André Magalhaes','MSc Student (2026)','Past Members'],
+      ['Chioma Omenyi','MSc Student (2026)','Past Members']
+    ];
+    for(const [name,role,group] of newMembers){
+      const entry=page.locator('.lab-member-card').filter({has:page.getByRole('heading',{name,exact:true})});
+      assert.equal(await entry.count(),1);
+      assert.equal(await entry.locator('.lab-member-role').innerText(),role);
+      assert.equal(await entry.locator('p').count(),1,'no description or empty profile link');
+      assert.equal(await entry.locator('a').count(),0,'no empty profile URL');
+      assert.equal(await page.locator('.lab-member-bio-group').filter({has:page.getByRole('heading',{name:group,exact:true,level:3})}).locator('.lab-member-card').filter({has:page.getByRole('heading',{name,exact:true})}).count(),1);
+    }
     const researchers={
       'francesco-fabbricatore':['ferpecle'],
       'marco-rampini':['brice'],
