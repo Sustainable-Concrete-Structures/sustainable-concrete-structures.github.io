@@ -74,7 +74,7 @@ function renderSavings(rows){
   $('savings-count').textContent=fmt(total.count);
   $('savings-coverage').textContent=fmt(total.known)+' / '+fmt(total.count)+' quantified';
   $('savings-area').textContent=total.known?roundedSavings(total.area)+' m²':'—';
-  $('savings-area-note').textContent=total.documented+' documented areas · '+(total.known-total.documented)+' volume-derived';
+  $('savings-area-note').textContent=total.documented+' documented areas · '+(total.known-total.documented)+' equivalent / proxy areas';
   $('savings-carbon').textContent=total.known?roundedSavings(total.carbon)+' tCO₂e':'—';
   $('savings-cost').textContent=total.known?'CHF '+savingAmount(total.cost):'—';
   $('savings-note').textContent=total.missing+' bridge strengthening application(s) lack a reported positive volume or documented area. Only identified road, railway and pedestrian bridges are included; buildings and other infrastructure are excluded. These are model-based screening estimates, not verified project savings. Repeated interventions on the same bridge are not deduplicated.';

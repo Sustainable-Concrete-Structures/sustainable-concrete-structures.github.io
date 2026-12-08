@@ -746,7 +746,7 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
   "CH-LI-SEPEY": {
     "fields": {
       "dimensions": "150 m overall length; T-shaped junction",
-      "quantityNote": "Documented local longrine/console-head repair with UHPFRC. Total viaduct length is not the treated surface."
+      "quantityNote": "160 m³ CFUP reported; 2,300 m² hydrodemolition/pavement renewal and 250 m CFUP-jacketed curbs. Volume / proxy area = 69.6 mm equivalent, not a measured overlay thickness."
     },
     "description": "The Canton of Vaud documents the road structure, originally built in 1981.",
     "references": [
@@ -1200,6 +1200,7 @@ for (const { ids, section, ...source } of ATLAS_CASE_SOURCES) {
 ATLAS_META.referenced = Object.values(ATLAS_DETAILS).filter(d=>d.references.length).length;
 const ATLAS_SAVINGS_MODEL=Object.freeze({replacementGwp:1000,interventionGwp:165,replacementCost:10000,interventionCost:2500,equivalentThickness:0.07,url:"https://doi.org/10.1038/s41467-026-69103-x"});
 const ATLAS_SAVINGS_AREAS = {
+  "CH-LI-SEPEY": {"area":2300,"method":"reported hydrodemolition area (bridge-surface proxy)","basis":"Frutiger SA Vaud reports 2,300 m² of hydrodemolition and 2,300 m² of pavement renovation for the RC 705 rehabilitation. Adopted as a bridge-surface proxy, not independently documented UHPFRC-treated area.","url":"https://www.linkedin.com/posts/r%C3%A9fection-du-viaduc-du-s%C3%A9pey-rc-705-ugcPost-7387476760965296128-2zCu/"},
   "CH-WEB-RIEDSORT": {"area":18/0.06,"method":"60 mm equivalent (documented nominal layer)","basis":"18 m³ reported UHPFRC / 0.06 m documented nominal reinforced deck layer; equivalent surface area, not a measured deck area.","url":"https://www.emchberger.ch/de/referenz/ueberpruefung-und-ertuechtigung-schiefe-bruecke-riedsort?division=73"},
   "CH-084": {"area":440,"basis":"440 m² deck size directly reported in the supplementary UHPFRC intervention case-study table (35 m total length, 16.3 m³ volume).","url":"https://infoscience.epfl.ch/bitstreams/b0b0fdd7-58e1-4327-bec0-0e20b0bc16bb/download#page=24"},
   "CH-451": {"area":14/ATLAS_SAVINGS_MODEL.equivalentThickness,"method":`${ATLAS_SAVINGS_MODEL.equivalentThickness*1000} mm equivalent (tender quantity)`,"basis":`14 m³ specified for the 2024 Genolier deck intervention in ASTRA tender 174789-2024; divided by the ${ATLAS_SAVINGS_MODEL.equivalentThickness*1000} mm screening thickness. Final as-built quantity unverified.`,"url":"https://ted.europa.eu/de/notice/174789-2024/pdfs#page=1"},

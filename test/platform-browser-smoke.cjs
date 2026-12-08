@@ -544,6 +544,15 @@ const apps = [
     assert.ok(chandelarData.old.photos.some(p=>p.credit==='INGPHI SA'));
     assert.equal(chandelarData.current.intervention,'both','2026 motorway viaduct is a separate application');
     assert.equal(chandelarData.newRecord.volume,null,'2014 volume does not transfer to the 2026 viaduct');
+    const sepeyData=await page.evaluate(()=>{
+      const record=PROJECTS.find(p=>p.id==='CH-LI-SEPEY');
+      const detail=ATLAS_DETAILS[record.id];
+      return {record,detail,savings:atlasSavings({...record,intervention:detail.intervention})};
+    });
+    assert.equal(sepeyData.record.volume,160);
+    assert.equal(sepeyData.savings.area,2300,'documented hydrodemolition-area proxy for Sépey');
+    assert.match(sepeyData.savings.method,/proxy/);
+    assert.match(sepeyData.detail.quantityNote,/69\.6 mm equivalent/);
     const annualDownload=page.waitForEvent('download');
     await page.locator('#export').click();
     const annualFile=await annualDownload;
