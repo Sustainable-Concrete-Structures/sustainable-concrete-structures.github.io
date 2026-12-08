@@ -1198,10 +1198,10 @@ for (const { ids, section, ...source } of ATLAS_CASE_SOURCES) {
 }
 
 ATLAS_META.referenced = Object.values(ATLAS_DETAILS).filter(d=>d.references.length).length;
-const ATLAS_SAVINGS_MODEL=Object.freeze({replacementGwp:1000,interventionGwp:165,replacementCost:10000,interventionCost:2500,equivalentThickness:0.055,url:"https://doi.org/10.1038/s41467-026-69103-x"});
+const ATLAS_SAVINGS_MODEL=Object.freeze({replacementGwp:1000,interventionGwp:165,replacementCost:10000,interventionCost:2500,equivalentThickness:0.07,url:"https://doi.org/10.1038/s41467-026-69103-x"});
 const ATLAS_SAVINGS_AREAS = {
   "CH-084": {"area":440,"basis":"440 m² deck size directly reported in the supplementary UHPFRC intervention case-study table (35 m total length, 16.3 m³ volume).","url":"https://infoscience.epfl.ch/bitstreams/b0b0fdd7-58e1-4327-bec0-0e20b0bc16bb/download#page=24"},
-  "CH-451": {"area":254.54545454545453,"method":"55 mm equivalent (tender quantity)","basis":"14 m³ specified for the 2024 Genolier deck intervention in ASTRA tender 174789-2024; divided by the 55 mm screening thickness. Final as-built quantity unverified.","url":"https://ted.europa.eu/de/notice/174789-2024/pdfs#page=1"},
+  "CH-451": {"area":14/ATLAS_SAVINGS_MODEL.equivalentThickness,"method":`${ATLAS_SAVINGS_MODEL.equivalentThickness*1000} mm equivalent (tender quantity)`,"basis":`14 m³ specified for the 2024 Genolier deck intervention in ASTRA tender 174789-2024; divided by the ${ATLAS_SAVINGS_MODEL.equivalentThickness*1000} mm screening thickness. Final as-built quantity unverified.`,"url":"https://ted.europa.eu/de/notice/174789-2024/pdfs#page=1"},
   "CH-WEB-BROC": {"area":164.32000000000002,"basis":"31.60 m total bridge length × 5.20 m width; reported 18 m³ UHPFRC in 2025 conference case study, p. 15. Deck plan area used for screening.","url":"https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=27"},
   "CH-LI-PENEY": {"area":2254,"basis":"175 m deck length (Geneva PL 13572) × (7.00 m carriageway + 2.38 m upstream and 3.50 m downstream sidewalks), post-intervention widths supplied by Numa Bertola. Full deck plan area used for screening, not a measured treatment surface.","url":"https://ge.ch/grandconseil/data/texte/PL13572.pdf#page=6"},
   "CH-401": {"area":4500,"method":"40 mm equivalent (provisional)","basis":"180 m³ / 0.040 m nominal UHPFRC layer (CSC, June 2023). Supplier labels 180 m³ in 2023 south–north, but ASTRA and CSC confirm the north–south stage in 2023; assigned provisionally by year. Variable thickness; not a measured area.","url":"https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"},
@@ -1259,8 +1259,8 @@ function atlasSavings(p){
   const scope=ATLAS_ROAD_BRIDGE_IDS.has(p.id)?"road-bridge":"other-bridge";
   const volume=Number.isFinite(p.volume)&&p.volume>0?p.volume:null;
   const area=documented?.area??(volume===null?null:volume/ATLAS_SAVINGS_MODEL.equivalentThickness);
-  const basis=documented?.basis??(area===null?"No quantity or documented deck area":"Reported UHPFRC volume / 0.055 m; equivalent surface area");
-  return {scope,area,basis,source:documented?.url??ATLAS_SAVINGS_MODEL.url,method:documented?.method??(documented?"documented area":area===null?"not estimated":"55 mm equivalent"),cost:area===null?null:area*(ATLAS_SAVINGS_MODEL.replacementCost-ATLAS_SAVINGS_MODEL.interventionCost),carbon:area===null?null:area*(ATLAS_SAVINGS_MODEL.replacementGwp-ATLAS_SAVINGS_MODEL.interventionGwp)/1000};
+  const basis=documented?.basis??(area===null?"No quantity or documented deck area":`Reported UHPFRC volume / ${ATLAS_SAVINGS_MODEL.equivalentThickness} m; equivalent surface area`);
+  return {scope,area,basis,source:documented?.url??ATLAS_SAVINGS_MODEL.url,method:documented?.method??(documented?"documented area":area===null?"not estimated":`${ATLAS_SAVINGS_MODEL.equivalentThickness*1000} mm equivalent`),cost:area===null?null:area*(ATLAS_SAVINGS_MODEL.replacementCost-ATLAS_SAVINGS_MODEL.interventionCost),carbon:area===null?null:area*(ATLAS_SAVINGS_MODEL.replacementGwp-ATLAS_SAVINGS_MODEL.interventionGwp)/1000};
 }
 function atlasSavingsTotals(rows){
   const results=rows.map(atlasSavings).filter(Boolean), known=results.filter(x=>x.area!==null);
