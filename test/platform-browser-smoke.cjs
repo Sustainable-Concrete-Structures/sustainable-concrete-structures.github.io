@@ -532,6 +532,18 @@ const apps = [
     assert.equal(solothurn.detail.intervention,'protection','Solothurn railway bridge works are protection-only');
     assert.equal(solothurn.savings,null,'protection-only projects are excluded from strengthening savings');
     assert.ok(solothurn.detail.photos.some(p=>p.credit==='Pegrila AG'&&p.src.includes('Solothurn_10_Einblick')));
+    const chandelarData=await page.evaluate(()=>({
+      old:ATLAS_DETAILS['CH-067'],
+      current:ATLAS_DETAILS['CH-LI-CHANDELAR-2026'],
+      oldRecord:PROJECTS.find(p=>p.id==='CH-067'),
+      newRecord:PROJECTS.find(p=>p.id==='CH-LI-CHANDELAR-2026')
+    }));
+    assert.equal(chandelarData.old.intervention,'protection');
+    assert.match(chandelarData.old.dimensions,/81 m length × 10\.50 m width/);
+    assert.equal(chandelarData.oldRecord.volume,20);
+    assert.ok(chandelarData.old.photos.some(p=>p.credit==='INGPHI SA'));
+    assert.equal(chandelarData.current.intervention,'both','2026 motorway viaduct is a separate application');
+    assert.equal(chandelarData.newRecord.volume,null,'2014 volume does not transfer to the 2026 viaduct');
     const annualDownload=page.waitForEvent('download');
     await page.locator('#export').click();
     const annualFile=await annualDownload;
