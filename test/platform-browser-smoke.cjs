@@ -393,6 +393,20 @@ const apps = [
   }],
   ['uhpfrc-map','/assets/tools/uhpfrc-map/',async page => {
     await metric(page,'#total-count',503);
+    assert.equal(await page.locator('#mapped-count').count(),0);
+    const strengthCount=Number((await page.locator('#strengthening-count').innerText()).replace(/[^0-9]/g,''));
+    const countFor=async id=>{
+      await page.locator('#intervention').selectOption(id);
+      return Number((await page.locator('#total-count').innerText()).replace(/[^0-9]/g,''));
+    };
+    const onlyStrength=await countFor('strengthening');
+    await metric(page,'#strengthening-count',onlyStrength);
+    const combined=await countFor('both');
+    await metric(page,'#strengthening-count',combined);
+    await page.locator('#reset').click();
+    await metric(page,'#strengthening-count',onlyStrength+combined);
+    assert.equal(strengthCount,onlyStrength+combined);
+    assert.match(await page.locator('#strengthening-share').innerText(),new RegExp('^'+Math.round(strengthCount/503*100)+'%'));
     const baseMap = await page.locator('#map-base').inputValue();
     const activeMap = baseMap === 'osm' ? '#osm-map' : '#map';
     await page.locator(activeMap+' .cluster').first().waitFor({state:'visible'});
@@ -443,6 +457,15 @@ const apps = [
     await metric(page,'#total-count',57);
     await page.locator('[data-view=statistics]').click();
     assert.equal(await page.locator('#view-statistics').evaluate(section=>{const count=section.querySelector('#count-chart'),volume=section.querySelector('#volume-chart'),savings=section.querySelector('#savings-heading');return Boolean(count.compareDocumentPosition(volume)&Node.DOCUMENT_POSITION_FOLLOWING)&&Boolean(volume.compareDocumentPosition(savings)&Node.DOCUMENT_POSITION_FOLLOWING)}),true,'annual count and volume precede savings');
+    assert.equal(await page.locator('#annual-table').count(),0,'annual data is available only as CSV, not an on-page table');
+    const annualDownload=page.waitForEvent('download');
+    await page.locator('#export').click();
+    const annualFile=await annualDownload;
+    assert.equal(annualFile.suggestedFilename(),'swiss-uhpfrc-annual-statistics.csv');
+    assert.equal(await annualFile.failure(),null);
+    const annualCSV=fs.readFileSync(await annualFile.path(),'utf8');
+    assert.ok(annualCSV.includes('"volume_coverage_percent"'),'CSV preserves volume coverage');
+    assert.match(annualCSV,/"2024","57",/,'CSV respects the selected year filters');
     for(const id of ['count-chart','volume-chart']){
       const labels=await page.locator('#'+id+' text').allTextContents();
       assert.ok(labels.includes('2003')&&labels.includes('2026'));

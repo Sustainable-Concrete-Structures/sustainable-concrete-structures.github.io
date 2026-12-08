@@ -13,7 +13,7 @@
 <script defer src="photo-enrichment.js?v=20261207-11"></script>
 <script defer src="supplied-field-photos.js?v=20261207-1"></script>
 <script defer src="atlas-research.js?v=20261207-6"></script>
-<script defer src="app.js?v=20261207-lca5"></script>
+<script defer src="app.js?v=20261208-summary"></script>
 </head>
 <body>
 <main>
@@ -26,7 +26,7 @@
 <section class="metrics" aria-label="Filtered inventory summary" aria-live="polite">
 <div><span>Applications</span><strong id="total-count">—</strong><small id="period">All documented years</small></div>
 <div><span>UHPFRC volume</span><strong id="total-volume">—</strong><small id="volume-coverage">Reported volumes</small></div>
-<div><span>Mapped applications</span><strong id="mapped-count">—</strong><small id="map-coverage">Location quality</small></div>
+<div><span>Strengthening applications</span><strong id="strengthening-count">—</strong><small id="strengthening-share">Including combined protection</small></div>
 <div><span>Photographed projects</span><strong id="photo-count">—</strong><small>Rights cleared or licensed</small></div>
 </section>
 <section id="atlas-browser">
@@ -77,8 +77,7 @@
 <div class="chart-panel"><h3>UHPFRC volume per year (m³)</h3><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="UHPFRC volume per year"></svg></div></div>
 <p id="annual-note" class="small"></p>
 <div class="breakdowns"><div><h3>Structure types</h3><div id="breakdown"></div></div><div><h3>Intervention functions</h3><div id="intervention-breakdown"></div></div></div>
-<div class="section-bar"><h3>Annual data</h3><button id="export">↓ Annual CSV</button></div>
-<div class="table-wrap"><table><thead><tr><th>Year</th><th>Applications</th><th>Known volume (m³)</th><th>Volumes reported</th><th>Coverage</th></tr></thead><tbody id="annual-table"></tbody></table></div>
+<div class="section-bar"><div><h3>Annual data</h3><p>Export yearly application counts, reported UHPFRC volumes, coverage and category breakdowns for the current filters.</p></div><button id="export" type="button">↓ Download annual CSV</button></div>
 
 <section class="savings-statistics" aria-labelledby="savings-heading">
 <div class="section-bar"><div><div class="eyebrow">NATURE COMMUNICATIONS · 2026</div><h2 id="savings-heading">Indicative savings from bridge strengthening</h2><p>Compared with replacement, using only identified bridge strengthening applications in the filtered inventory. Buildings and other infrastructure are excluded. These are model-based estimates, not measured project results.</p></div><button id="export-savings">↓ Savings CSV</button></div>
