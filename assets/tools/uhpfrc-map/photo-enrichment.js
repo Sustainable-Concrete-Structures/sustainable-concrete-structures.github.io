@@ -3060,7 +3060,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
     "references": [
       {
         "label": "Guignard et al. (2023) — Remise en état de ponts sur la N5 avec du CFUP – Défis techniques et retours d’expérience. Journée CFUP 2023",
-        "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=31",
+        "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=39",
         "kind": "Conference paper · case study"
       }
     ],

@@ -454,6 +454,19 @@ const apps = [
     assert.equal(await page.locator('#project-table tr[data-project="CH-LI-CHANDELAR-2026"]').count(),1,'2026 Chandelar is combined strengthening and waterproofing');
     assert.equal(await page.locator('#project-table tr[data-project="CH-067"]').count(),0,'2014 protection-only record stays separate');
     await page.locator('#reset').click();
+    // Check the register itself, including local deck repairs and non-deck work.
+    for(const [role,ids] of [
+      ['both',['CH-155','CH-196','CH-277','CH-359','CH-360','CH-361','CH-376','CH-380','CH-MUEHL-ST','CH-LI-PORT']],
+      ['strengthening',['CH-170']],
+      ['protection',['CH-386']]
+    ]){
+      await page.locator('#intervention').selectOption(role);
+      for(const id of ids){
+        await page.locator('#search').fill(id);
+        assert.equal(await page.locator('#project-table tr[data-project="'+id+'"]').count(),1,id+' appears under '+role);
+      }
+    }
+    await page.locator('#reset').click();
     await page.locator('#search').fill('Monthey');
     const initial=await page.locator('#total-count').innerText();
     for(const v of ['grid','list']){
