@@ -553,6 +553,9 @@ const apps = [
     assert.equal(sepeyData.savings.area,2300,'documented hydrodemolition-area proxy for Sépey');
     assert.match(sepeyData.savings.method,/proxy/);
     assert.match(sepeyData.detail.quantityNote,/69\.6 mm equivalent/);
+    const madelon=await page.evaluate(()=>ATLAS_DETAILS['CH-455']);
+    assert.ok(madelon.photos.some(p=>p.credit==='OPAN concept SA'&&p.src.includes('Still009')));
+    assert.ok(madelon.references.some(r=>r.url==='https://www.youtube.com/watch?v=c7l3MJSgPbo'),'Madelon project video is attached to the correct profile');
     const annualDownload=page.waitForEvent('download');
     await page.locator('#export').click();
     const annualFile=await annualDownload;
