@@ -523,6 +523,15 @@ const apps = [
     assert.ok(newBridgeData.weggis.photos.length>=2&&newBridgeData.weggis.photos.every(p=>p.credit.includes('Emch+Berger')&&p.source));
     assert.ok(newBridgeData.eichli.photos.some(p=>p.src.includes('Eichli_05')&&p.source),'correctly identified Eichli, not Tottikon, photograph');
     assert.match(newBridgeData.eichli.roleNote,/Tottikonstrasse.*liquid-applied waterproofing/);
+    const solothurn=await page.evaluate(()=>({
+      record:PROJECTS.find(p=>p.id==='CH-SO-2026'),
+      detail:ATLAS_DETAILS['CH-SO-2026'],
+      savings:atlasSavings({...PROJECTS.find(p=>p.id==='CH-SO-2026'),intervention:ATLAS_DETAILS['CH-SO-2026'].intervention})
+    }));
+    assert.equal(solothurn.record.volume,11,'the combined 11 m³ is not double-counted');
+    assert.equal(solothurn.detail.intervention,'protection','Solothurn railway bridge works are protection-only');
+    assert.equal(solothurn.savings,null,'protection-only projects are excluded from strengthening savings');
+    assert.ok(solothurn.detail.photos.some(p=>p.credit==='Pegrila AG'&&p.src.includes('Solothurn_10_Einblick')));
     const annualDownload=page.waitForEvent('download');
     await page.locator('#export').click();
     const annualFile=await annualDownload;
