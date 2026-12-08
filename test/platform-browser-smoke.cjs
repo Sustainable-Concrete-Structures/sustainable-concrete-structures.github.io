@@ -393,6 +393,20 @@ const apps = [
   }],
   ['uhpfrc-map','/assets/tools/uhpfrc-map/',async page => {
     await metric(page,'#total-count',503);
+    assert.equal(await page.locator('#mapped-count').count(),0);
+    const strengthCount=Number((await page.locator('#strengthening-count').innerText()).replace(/[^0-9]/g,''));
+    const countFor=async id=>{
+      await page.locator('#intervention').selectOption(id);
+      return Number((await page.locator('#total-count').innerText()).replace(/[^0-9]/g,''));
+    };
+    const onlyStrength=await countFor('strengthening');
+    await metric(page,'#strengthening-count',onlyStrength);
+    const combined=await countFor('both');
+    await metric(page,'#strengthening-count',combined);
+    await page.locator('#reset').click();
+    await metric(page,'#strengthening-count',onlyStrength+combined);
+    assert.equal(strengthCount,onlyStrength+combined);
+    assert.match(await page.locator('#strengthening-share').innerText(),new RegExp('^'+Math.round(strengthCount/503*100)+'%'));
     const baseMap = await page.locator('#map-base').inputValue();
     const activeMap = baseMap === 'osm' ? '#osm-map' : '#map';
     await page.locator(activeMap+' .cluster').first().waitFor({state:'visible'});
