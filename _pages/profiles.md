@@ -66,6 +66,9 @@ member_groups:
           The project develops methods to extend the service life of transport infrastructure and assess reclaimed concrete elements for reuse.
         profile_url: /projects/matters/
         profile_label: MATTERS project
+      - name: Seyedali GHAEMMAGHAMI HEZAVEH
+        portrait_role: Student assistant
+        role: Student Assistant
   - title: Incoming Members
     members:
       - name: Elias Silva
@@ -85,6 +88,18 @@ member_groups:
           Perla contributed to BriCE and co-authored a study on using colour-changing coatings to detect and track cracks in concrete.
         profile_url: /projects/brice/
         profile_label: BriCE project
+      - name: Andrea Kiss
+        portrait_role: MSc student (2025)
+        role: MSc Student (2025)
+      - name: Youssef Elkerdany
+        portrait_role: MSc student (2025)
+        role: MSc Student (2025)
+      - name: André Magalhaes
+        portrait_role: MSc student (2026)
+        role: MSc Student (2026)
+      - name: Chioma Omenyi
+        portrait_role: MSc student (2026)
+        role: MSc Student (2026)
 ---
 
 
@@ -199,7 +214,7 @@ member_groups:
         <article class="lab-member-card" id="profile-{{ member.name | slugify }}">
           <h4>{{ member.name | escape }}</h4>
           <p class="lab-member-role">{{ member.role | escape }}</p>
-          <p>{{ member.bio | escape }}</p>
+          {% if member.bio %}<p>{{ member.bio | escape }}</p>{% endif %}
           {% assign member_key = member.name | slugify %}
           {% assign linked_projects = '' | split: ',' %}
           {% assign linked_themes = '' | split: ',' %}
@@ -221,7 +236,9 @@ member_groups:
           {% assign profile_prefix = profile_url | slice: 0, 1 %}
           {% if profile_prefix == '/' %}{% assign profile_url = profile_url | relative_url %}{% endif %}
           {% assign profile_is_project = false %}{% if member.profile_url contains '/projects/' and linked_projects.size > 0 %}{% assign profile_is_project = true %}{% endif %}
-          {% unless profile_is_project %}<p class="lab-member-links"><a href="{{ profile_url | escape }}">{{ member.profile_label | escape }}</a>{% if member.github %} · <a href="https://github.com/{{ member.github }}">GitHub</a>{% endif %}{% if member.orcid %} · <a href="https://orcid.org/{{ member.orcid }}">ORCID</a>{% endif %}{% if member.photo_source %} · <a href="{{ member.photo_source | escape }}">Photo credit</a>{% endif %}</p>{% endunless %}
+          {% capture member_links %}{% assign separator = '' %}{% if member.profile_url and profile_is_project == false %}<a href="{{ profile_url | escape }}">{{ member.profile_label | escape }}</a>{% assign separator = ' · ' %}{% endif %}{% if member.github %}{{ separator }}<a href="https://github.com/{{ member.github }}">GitHub</a>{% assign separator = ' · ' %}{% endif %}{% if member.orcid %}{{ separator }}<a href="https://orcid.org/{{ member.orcid }}">ORCID</a>{% assign separator = ' · ' %}{% endif %}{% if member.photo_source %}{{ separator }}<a href="{{ member.photo_source | escape }}">Photo credit</a>{% endif %}{% endcapture %}
+          {% assign member_links = member_links | strip %}
+          {% if member_links != empty %}<p class="lab-member-links">{{ member_links }}</p>{% endif %}
         </article>
       {% endfor %}
     </section>
