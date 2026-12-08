@@ -498,6 +498,21 @@ const apps = [
     await page.locator('[data-view=statistics]').click();
     assert.equal(await page.locator('#view-statistics').evaluate(section=>{const count=section.querySelector('#count-chart'),volume=section.querySelector('#volume-chart'),savings=section.querySelector('#savings-heading');return Boolean(count.compareDocumentPosition(volume)&Node.DOCUMENT_POSITION_FOLLOWING)&&Boolean(volume.compareDocumentPosition(savings)&Node.DOCUMENT_POSITION_FOLLOWING)}),true,'annual count and volume precede savings');
     assert.equal(await page.locator('#annual-table').count(),0,'annual data is available only as CSV, not an on-page table');
+    assert.match(await page.locator('.savings-method').innerText(),/70 mm/);
+    const thicknessChecks=await page.evaluate(()=>({
+      fallback:atlasSavings({id:'CH-023',intervention:'both',volume:7}),
+      tender:atlasSavings({id:'CH-451',intervention:'both',volume:null}),
+      documented:atlasSavings({id:'CH-084',intervention:'both',volume:16.3}),
+      projectSpecific:atlasSavings({id:'CH-401',intervention:'both',volume:180})
+    }));
+    assert.ok(Math.abs(thicknessChecks.fallback.area-100)<1e-7,'volume / 0.07 m gives equivalent area');
+    assert.ok(Math.abs(thicknessChecks.fallback.carbon-83.5)<1e-7);
+    assert.ok(Math.abs(thicknessChecks.fallback.cost-750000)<1e-7);
+    assert.equal(thicknessChecks.fallback.method,'70 mm equivalent');
+    assert.match(thicknessChecks.fallback.basis,/0\.07 m/);
+    assert.ok(Math.abs(thicknessChecks.tender.area-200)<1e-7,'Genolier tender uses the same fallback thickness');
+    assert.equal(thicknessChecks.documented.area,440,'documented areas are preserved');
+    assert.equal(thicknessChecks.projectSpecific.area,4500,'documented 40 mm layer thickness is preserved');
     const annualDownload=page.waitForEvent('download');
     await page.locator('#export').click();
     const annualFile=await annualDownload;
