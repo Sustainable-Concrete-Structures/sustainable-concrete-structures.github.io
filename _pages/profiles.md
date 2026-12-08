@@ -91,15 +91,19 @@ member_groups:
       - name: Andrea Kiss
         portrait_role: MSc student (2025)
         role: MSc Student (2025)
+        thesis: "Advantages of graphene in steel fibre reinforced concrete for industrial flooring"
       - name: Youssef Elkerdany
         portrait_role: MSc student (2025)
         role: MSc Student (2025)
+        thesis: "Finite element modeling and structural assessment of a concrete bridge before and after widening"
       - name: André Magalhaes
         portrait_role: MSc student (2026)
         role: MSc Student (2026)
+        thesis: "Design of a UHPFRC footbridge in Mersch"
       - name: Chioma Omenyi
         portrait_role: MSc student (2026)
         role: MSc Student (2026)
+        thesis: "Design of reused-concrete elements for a building in Luxembourg"
 ---
 
 
@@ -215,6 +219,7 @@ member_groups:
           <h4>{{ member.name | escape }}</h4>
           <p class="lab-member-role">{{ member.role | escape }}</p>
           {% if member.bio %}<p>{{ member.bio | escape }}</p>{% endif %}
+          {% if member.thesis %}<p class="lab-member-thesis"><strong>MSc thesis:</strong> {{ member.thesis | escape }}</p>{% endif %}
           {% assign member_key = member.name | slugify %}
           {% assign linked_projects = '' | split: ',' %}
           {% assign linked_themes = '' | split: ',' %}

@@ -213,16 +213,17 @@ const pages = [
     assert.equal(await page.locator('.lab-member-bios .lab-member-card').count(),13);
     const newMembers = [
       ['Seyedali GHAEMMAGHAMI HEZAVEH','Student Assistant','Current Members'],
-      ['Andrea Kiss','MSc Student (2025)','Past Members'],
-      ['Youssef Elkerdany','MSc Student (2025)','Past Members'],
-      ['André Magalhaes','MSc Student (2026)','Past Members'],
-      ['Chioma Omenyi','MSc Student (2026)','Past Members']
+      ['Andrea Kiss','MSc Student (2025)','Past Members',"Advantages of graphene in steel fibre reinforced concrete for industrial flooring"],
+      ['Youssef Elkerdany','MSc Student (2025)','Past Members',"Finite element modeling and structural assessment of a concrete bridge before and after widening"],
+      ['André Magalhaes','MSc Student (2026)','Past Members',"Design of a UHPFRC footbridge in Mersch"],
+      ['Chioma Omenyi','MSc Student (2026)','Past Members',"Design of reused-concrete elements for a building in Luxembourg"]
     ];
-    for(const [name,role,group] of newMembers){
+    for(const [name,role,group,thesis] of newMembers){
       const entry=page.locator('.lab-member-card').filter({has:page.getByRole('heading',{name,exact:true})});
       assert.equal(await entry.count(),1);
       assert.equal(await entry.locator('.lab-member-role').innerText(),role);
-      assert.equal(await entry.locator('p').count(),1,'no description or empty profile link');
+      assert.equal(await entry.locator('p').count(),thesis?2:1,'only role and provided thesis; no empty description');
+      if(thesis)assert.equal(await entry.locator('.lab-member-thesis').innerText(),'MSc thesis: '+thesis);
       assert.equal(await entry.locator('a').count(),0,'no empty profile URL');
       assert.equal(await page.locator('.lab-member-bio-group').filter({has:page.getByRole('heading',{name:group,exact:true,level:3})}).locator('.lab-member-card').filter({has:page.getByRole('heading',{name,exact:true})}).count(),1);
     }
