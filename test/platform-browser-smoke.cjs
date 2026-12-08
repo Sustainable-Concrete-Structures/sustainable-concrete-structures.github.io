@@ -513,6 +513,16 @@ const apps = [
     assert.ok(Math.abs(thicknessChecks.tender.area-200)<1e-7,'Genolier tender uses the same fallback thickness');
     assert.equal(thicknessChecks.documented.area,440,'documented areas are preserved');
     assert.equal(thicknessChecks.projectSpecific.area,4500,'documented 40 mm layer thickness is preserved');
+    const newBridgeData=await page.evaluate(()=>({
+      weggis:ATLAS_DETAILS['CH-WEB-RIEDSORT'],
+      eichli:ATLAS_DETAILS['CH-WEB-STANS'],
+      riedsortSavings:atlasSavings({id:'CH-WEB-RIEDSORT',intervention:'both',volume:18})
+    }));
+    assert.match(newBridgeData.weggis.thickness,/60 mm/);
+    assert.equal(newBridgeData.riedsortSavings.area,300,'documented 60 mm Weggis layer takes precedence over 70 mm estimate');
+    assert.ok(newBridgeData.weggis.photos.length>=2&&newBridgeData.weggis.photos.every(p=>p.credit.includes('Emch+Berger')&&p.source));
+    assert.ok(newBridgeData.eichli.photos.some(p=>p.src.includes('Eichli_05')&&p.source),'correctly identified Eichli, not Tottikon, photograph');
+    assert.match(newBridgeData.eichli.roleNote,/Tottikonstrasse.*liquid-applied waterproofing/);
     const annualDownload=page.waitForEvent('download');
     await page.locator('#export').click();
     const annualFile=await annualDownload;
