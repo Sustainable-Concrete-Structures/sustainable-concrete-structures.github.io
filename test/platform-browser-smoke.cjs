@@ -244,6 +244,17 @@ const pages = [
         assert.ok((await project.text()).includes('href="/people/#profile-'+person+'"'),'project links back to '+person);
       }
     }
+  }],['recruitment','/recruitment/',async page => {
+    assert.equal(await page.locator('#navbar a[href="/recruitment/"]').count(),1,'recruitment main navigation entry');
+    assert.equal(await page.locator('.lab-recruitment-card').count(),3);
+    const vacancy=page.locator('#rescue-phd');
+    assert.equal(await vacancy.count(),1,'RESCUE PhD vacancy listed');
+    assert.ok((await vacancy.innerText()).includes('3 fully funded PhD positions'));
+    assert.equal(await vacancy.locator('li').count(),3,'three doctoral topics');
+    assert.equal(await vacancy.locator('a[href*="nPostingTargetID=165722"]').count(),1,'supplied recruitment advert');
+    assert.equal(await vacancy.locator('a[href="/projects/rescue/"]').count(),1,'linked to the RESCUE project');
+    assert.equal(await page.locator('a[href="https://www.uni.lu/en/about/work/"]').count(),1,'official university vacancies linked');
+    assert.equal(await page.locator('.lab-recruitment-actions a[href="/reach-out/"]').count(),1,'direct contact link');
   }],['contact','/reach-out/'],
   ['case-singapore','/case-studies/singapore/'],['case-ferpecle','/case-studies/ferpecle/'],
   ['network-wrapper','/tools/uhpfrc-assessment/'],
