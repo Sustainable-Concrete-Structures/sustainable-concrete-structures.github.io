@@ -244,6 +244,11 @@ const pages = [
         assert.ok((await project.text()).includes('href="/people/#profile-'+person+'"'),'project links back to '+person);
       }
     }
+  }],['recruitment','/recruitment/',async page => {
+    assert.equal(await page.locator('#navbar a[href="/recruitment/"]').count(),1,'recruitment main navigation entry');
+    assert.equal(await page.locator('.lab-recruitment-card').count(),3);
+    assert.equal(await page.locator('a[href="https://www.uni.lu/en/about/work/"]').count(),1,'official university vacancies linked');
+    assert.equal(await page.locator('.lab-recruitment-actions a[href="/reach-out/"]').count(),1,'direct contact link');
   }],['contact','/reach-out/'],
   ['case-singapore','/case-studies/singapore/'],['case-ferpecle','/case-studies/ferpecle/'],
   ['network-wrapper','/tools/uhpfrc-assessment/'],
