@@ -1141,13 +1141,7 @@ const ATLAS_COST_CONTEXT = {
 };
 
 // Keep numerical columns individually filterable; group their evidence and provenance.
-const ATLAS_PROJECT_METRIC_COLUMNS = [
-  'lca_gwp_kgco2e_m2','lca_functional_area_m2',
-  'material_cost_chf_m2','uhpfrc_or_partial_works_cost_chf_m2',
-  'total_cost_chf_m2','unclassified_reported_cost_chf_m2',
-  'lca_method_and_source','cost_scope_basis_and_sources'
-];
-function atlasProjectMetricCSV(id) {
+function atlasProjectMetrics(id) {
   const evidence = ATLAS_PROJECT_METRICS[id] || {};
   const number = value => Number.isFinite(value) ? Number(value.toFixed(2)) : null;
   const describe = v => [v.scope, v.basis, v.source].filter(Boolean).join(' | ');

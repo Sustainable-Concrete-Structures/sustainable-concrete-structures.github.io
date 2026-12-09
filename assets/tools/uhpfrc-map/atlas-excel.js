@@ -1,4 +1,4 @@
-// The workbook and the CSV share the same selection, notes and numeric fields.
+// Projects opens in compact form. Its column outline exposes all 30 register fields.
 // Use one row per application in Projects and Details, one per source or finding elsewhere.
 function atlasWorkbookSheets(projects) {
   const sheets = [];
@@ -13,9 +13,13 @@ function atlasWorkbookSheets(projects) {
     };
   }
   const main = sheet('Projects', 'Swiss UHPFRC Atlas  /  '+projects.length+(projects.length===1?' application':' applications'),
-    'Select a project name to open its profile. Blank cells mean no documented value. Cost categories can overlap. See Evidence before comparing rates.',
-    ['Atlas ID','Project','Canton','Year','Structure','Intervention','UHPFRC\nm³','GWP\nkg CO₂e/m²','Material only\nCHF/m²','Partial works\nCHF/m²','Total cost\nCHF/m²','Unclear scope\nCHF/m²'],
-    [16,36,11,10,16,24,14,16,16,17,15,18], {2:'center',3:'center',6:'volume',7:'rate',8:'rate',9:'rate',10:'rate',11:'rate'});
+    'Choose outline level 2 to show all 30 fields. Select a project name to open its profile. Cost categories can overlap. See Evidence for scope and sources.',
+    ['Atlas ID','Project','Canton','Year','Structure','Intervention','UHPFRC\nm³','GWP\nkg CO₂e/m²','Material only\nCHF/m²','Partial works\nCHF/m²','Total cost\nCHF/m²','Unclear scope\nCHF/m²',
+     'Locality','Completion year','Latitude','Longitude','Material class','Product','Layer thickness','Dimensions','Treated surface','Application functions',
+     'LCA area\nm²','LCA method and source','Cost scope, basis and sources','Project team','Additional information','References and provenance','Photo credits and sources','Profile URL'],
+    [16,36,11,10,16,24,14,16,16,17,15,18,23,16,15,15,19,24,22,28,25,34,16,62,72,48,70,72,62,55],
+    {2:'center',3:'center',6:'volume',7:'rate',8:'rate',9:'rate',10:'rate',11:'rate',13:'center',14:'coord',15:'coord',22:'area'});
+  sheets[0].compactColumns = 12;
   const evidence = sheet('Evidence', 'LCA and cost evidence',
     'Filter Use to see rates in Projects or context only. Each area belongs to that row. Amounts may overlap. Published rates can differ from ratios of rounded amounts.',
     ['Atlas ID','Project','Use','Measure','Amount\nCHF','Area\nm²','Cost rate\nCHF/m²','Scope','Calculation basis','Source and links'],
@@ -31,12 +35,20 @@ function atlasWorkbookSheets(projects) {
     'Filter by Atlas ID or source type. Use the links to open the original source or document. Credits and reuse conditions accompany each photograph.',
     ['Atlas ID','Project','Source type','Reference or credit','Link'],[16,33,29,76,19], {});
   const labels = {lca:'GWP',material:'Material only',works:'Partial works',total:'Total cost',unclear:'Unclear scope'};
+  const join = values => [...new Set(values.filter(Boolean))].join(' | ');
   for (const p of projects) {
     const d = p.details, {team, notes:additional, profile} = atlasExportInfo(p);
-    const [gwp,,material,works,total,unclear] = atlasProjectMetricCSV(p.id);
+    const provenance=atlasLabelled([
+      ['Inventory',p.source],['Volume',p.volumeSource],['Classification',p.categorySource],
+      ['References',join(d.references.flatMap(r=>r.pdf?[r.url,r.pdf]:[r.url]))],
+      ['Provenance',join(d.provenance)]
+    ]);
+    const photos=join(d.photos.map(photo=>[photo.credit,photo.licence,photo.source].filter(Boolean).join(' · ')));
+    const [gwp,area,material,works,total,unclear,lcaNote,costNote] = atlasProjectMetrics(p.id);
     const key = [p.id,p.name];
     main([...key,p.canton,p.year,byType[p.type]?.short || p.type,interventionOf(p).name,
-      p.volume,gwp,material,works,total,unclear],profile);
+      p.volume,gwp,material,works,total,unclear,p.place,d.completionYear,p.lat,p.lon,d.materialClass,d.product,
+      d.thickness,d.dimensions,d.treatedSurface,d.application.join('; '),area,lcaNote,costNote,team,additional,provenance,photos,profile],profile);
     details([...key,p.place,p.lat,p.lon,p.approximate?'Approximate':null,d.completionYear,
       [d.materialClass,d.product].filter(Boolean).join('\n'),d.thickness,d.dimensions,d.treatedSurface,d.application.join('\n')]);
     notes([...key,team.replaceAll(' | ','\n'),additional.replaceAll(' | ','\n')]);
@@ -90,7 +102,11 @@ function atlasExcelFile(sheets) {
   };
   // Each body style has a light and white row variant in the workbook template.
   const formats={text:5,link:7,volume:9,rate:11,area:13,coord:15,center:17};
-  const col=i=>String.fromCharCode(65+i);
+  function col(i) {
+    let name='';
+    for(let n=i+1;n>0;n=Math.floor((n-1)/26)) name=String.fromCharCode(65+(n-1)%26)+name;
+    return name;
+  }
   function cell(v,ref,style) {
     const start='<c r="'+ref+'" s="'+style+'"';
     if(v==null || v==='')return start+'/>';
@@ -111,10 +127,16 @@ function atlasExcelFile(sheets) {
   }
   sheets.forEach((s,i)=>{
     const end=col(s.headers.length-1),last=s.rows.length+3;
+    const visible=s.compactColumns || s.headers.length;
+    const titleEnd=col(visible-1);
+    const columns=s.widths.map((w,k)=>{
+      const outline=k>=visible?' hidden="1" outlineLevel="1"':s.compactColumns && k===visible-1?' collapsed="1"':'';
+      return '<col min="'+(k+1)+'" max="'+(k+1)+'" width="'+w+'" customWidth="1"'+outline+'/>';
+    }).join('');
     const linkCells=new Set(s.links.map(h=>col(h.column)+h.row));
     const row=(n,h,values)=>'<row r="'+n+'" ht="'+h+'" customHeight="1">'+values+'</row>';
     const body=s.rows.map((values,j)=>{
-      const h=7+15*Math.max(1,...values.map((v,k)=>lines(v,s.widths[k])));
+      const h=7+15*Math.max(1,...values.slice(0,visible).map((v,k)=>lines(v,s.widths[k])));
       return row(j+4,Math.min(409,h),values.map((v,k)=>{
         const ref=col(k)+(j+4);
         const type=linkCells.has(ref)?'link':s.formats[k]||'text';
@@ -127,14 +149,15 @@ function atlasExcelFile(sheets) {
       hyperlinks='<hyperlinks>'+s.links.map((h,n)=>'<hyperlink ref="'+col(h.column)+h.row+'" r:id="rId'+(n+1)+'"/>').join('')+'</hyperlinks>';
     }
     files['xl/'+paths[i]]='<worksheet xmlns="'+ns+'" xmlns:r="'+office+'">'+
-      '<sheetPr><tabColor rgb="'+(i<2?'FF14675B':'FF456679')+'"/></sheetPr><dimension ref="A1:'+end+last+'"/>'+
+      '<sheetPr><tabColor rgb="'+(i<2?'FF14675B':'FF456679')+'"/>'+(s.compactColumns?'<outlinePr summaryRight="0" showOutlineSymbols="1"/>':'')+'</sheetPr><dimension ref="A1:'+end+last+'"/>'+
       '<sheetViews><sheetView workbookViewId="0" showGridLines="0" zoomScale="85">'+
       '<pane xSplit="2" ySplit="3" topLeftCell="C4" activePane="bottomRight" state="frozen"/>'+
       '<selection pane="bottomRight" activeCell="C4" sqref="C4"/></sheetView></sheetViews>'+
-      '<cols>'+s.widths.map((w,k)=>'<col min="'+(k+1)+'" max="'+(k+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols>'+
+      (s.compactColumns?'<sheetFormatPr defaultRowHeight="15" outlineLevelCol="1"/>':'')+
+      '<cols>'+columns+'</cols>'+
       '<sheetData>'+row(1,32,cell(s.title,'A1',1))+row(2,31,cell(s.note,'A2',2))+
-      row(3,40,s.headers.map((v,k)=>cell(v,col(k)+3,i===0&&k>=7?4:3)).join(''))+body.join('')+'</sheetData>'+
-      '<autoFilter ref="A3:'+end+last+'"/><mergeCells count="2"><mergeCell ref="A1:'+end+'1"/><mergeCell ref="A2:'+end+'2"/></mergeCells>'+
+      row(3,40,s.headers.map((v,k)=>cell(v,col(k)+3,i===0&&k>=7&&k<visible?4:3)).join(''))+body.join('')+'</sheetData>'+
+      '<autoFilter ref="A3:'+end+last+'"/><mergeCells count="2"><mergeCell ref="A1:'+titleEnd+'1"/><mergeCell ref="A2:'+titleEnd+'2"/></mergeCells>'+
       hyperlinks+'<pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
   });
   return atlasZip(files,mime+'sheet');

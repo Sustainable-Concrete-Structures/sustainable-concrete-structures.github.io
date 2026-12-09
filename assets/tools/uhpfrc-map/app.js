@@ -149,10 +149,9 @@ function renderActive(){
  document.querySelectorAll('[data-view]').forEach(b=>{const a=b.dataset.view===activeView;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))});
  document.querySelector('.filter-panel').hidden=activeView==='lca';
  document.querySelector('.metrics').hidden=activeView==='lca';
- $('export-projects').hidden=activeView==='lca';
  $('export-excel').textContent=activeView==='lca'?'↓ All projects · Excel':'↓ Excel';
  $('export-excel').disabled=activeView!=='lca'&&!current.length;
- $('export-excel').title=activeView==='lca'?'Download the full Atlas, including all documented LCA results':'Download '+current.length+' matching applications with costs, LCA, notes and sources';
+ $('export-excel').title=activeView==='lca'?'Download one Excel workbook with all projects, LCA, costs and sources':'Download '+current.length+' matching applications with costs, LCA, notes and sources';
  for(const v of ['map','grid','list','statistics','lca'])$('view-'+v).hidden=v!==activeView;
  if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics')renderAnnual(current);
 }
@@ -302,21 +301,6 @@ function atlasExportInfo(p){
   ]);
   return {team,notes,profile:u.href};
 }
-$('export-projects').onclick=()=>{
-  const header = ['id','name','canton','locality','application_year','completion_year','structure_type','intervention','volume_m3','latitude','longitude','material_class','material_product','layer_thickness','dimensions','treated_surface','application_functions',...ATLAS_PROJECT_METRIC_COLUMNS,'project_team','additional_information','references_and_provenance','photo_credits_and_sources','profile_url'];
-  const join = values => [...new Set(values.filter(Boolean))].join(' | ');
-  const rows = sorted().map(p=>{
-    const d=p.details,{team,notes,profile}=atlasExportInfo(p);
-    const sources=atlasLabelled([
-      ['Inventory',p.source],['Volume',p.volumeSource],['Classification',p.categorySource],
-      ['References',join(d.references.flatMap(r=>r.pdf?[r.url,r.pdf]:[r.url]))],
-      ['Provenance',join(d.provenance)]
-    ]);
-    const photos=join(d.photos.map(photo=>[photo.credit,photo.licence,photo.source].filter(Boolean).join(' · ')));
-    return [p.id,p.name,p.canton,p.place,p.year,d.completionYear,p.type,p.intervention,p.volume,p.lat,p.lon,d.materialClass,d.product,d.thickness,d.dimensions,d.treatedSurface,d.application.join('; '),...atlasProjectMetricCSV(p.id),team||null,notes||null,sources||null,photos||null,profile];
-  });
-  downloadCSV('swiss-uhpfrc-atlas-filtered.csv',[header,...rows]);
-};
 $('export-excel').onclick=()=>{
   const projects=activeView==='lca'?records:sorted();
   if(!projects.length)return;
