@@ -495,9 +495,9 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
     "description": "Contractor reports phased deck waterproofing during the Locle bypass construction.",
     "references": [
       {
-        "label": "Marti arc jura — deck area and layer thickness",
-        "url": "https://ch.linkedin.com/company/martiarcjura",
-        "kind": "Technical source"
+        "label": "OFROU · Le Locle eastern bypass and viaduct works (project context)",
+        "url": "https://a20-contournementdulocle.ofrou.ch/actualites/a-l-est-du-locle-le-chantier-est-en-route/",
+        "kind": "Project context"
       }
     ]
   },
@@ -2149,7 +2149,7 @@ const ATLAS_STRUCTURE_HISTORY = {
   "CH-LI-KAWEDE": {"constructionYear":1933,"sources":[["Stadt Bern, Projektdokumentation Ka-We-De","https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_ptk/die-ka-we-de-soll-gesamtsaniert-werden/dokumente/projektdokumentation-zu-gesamtsanierung-und.pdf/%40%40download/file/Projektdokumentation%20zu%20Gesamtsanierung%20und%20Erneuerung%20der%20K.pdf#page=4"]]},
   "CH-LI-PENEY": {"constructionYear":1942,"sources":[["Pont de Peney, Geneva roadworks announcement","https://www.tcs.ch/fr/le-tcs/sections/geneve/news/pont-peney.php"]]},
   "CH-LI-PORT": {"constructionYear":1938,"sources":[["B+S, Wehrbrücke Port","https://www.bs-ing.ch/dienstleistungen/fachkompetenzen/projekt-2409"]]},
-  "CH-LI-SCHULHAUS": {"constructionYear":2026,"maxSpan":22,"sources":[["mageba, Schulhausbrücke Einsiedeln, structural data","https://www.linkedin.com/company/mageba-sa"]],"note":"Main span as specified for the Pauli truss."},
+  "CH-LI-SCHULHAUS": {"constructionYear":2026,"maxSpan":22,"sources":[["Jasmin Morgan via mageba, Schulhausbrücke Einsiedeln, structural data","https://www.linkedin.com/posts/mageba-sa_schulhausbr%C3%BCcke-einsiedeln-activity-7498372401085296640-oOcI"]],"note":"Main span as specified for the Pauli truss."},
   "CH-LI-SEPEY": {"constructionYear":1981,"sources":[["Canton de Vaud, viaduc du Sépey","https://www.vd.ch/fileadmin/user_upload/organisation/gc/fichiers_pdf/2022-2027/23_LEG_67_TexteCE.pdf#page=8"]]},
   "CH-LI-UNITH": {"constructionYear":1982,"note":"Building put into service in 1983.","sources":[["Canton de Vaud, extension de l’Unithèque","https://www.vd.ch/fileadmin/user_upload/organisation/gc/Compil_OJ_GC/compil_oj_gc_17sept19.pdf#page=58"]]},
   "CH-LI-VERNIER": {"sources":[["Ville de Vernier, Ouverture partielle de la passerelle de l’Aventure","https://www.vernier.ch/actualites/ouverture-partielle-de-la-passerelle-de-laventure"]],"note":"Phased opening. A programme date for the last section cannot establish completion of all sections."},

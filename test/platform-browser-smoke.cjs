@@ -422,6 +422,11 @@ const apps = [
     // The inventory is maintained independently of this browser test. Compute the expected
     // total directly from the checked-in published dataset, rather than hard-coding a stale sum.
     const atlasSource=fs.readFileSync(path.join(__dirname,'../assets/tools/uhpfrc-map/data.js'),'utf8');
+    // Each LinkedIn citation must identify an individual post, even in the static source list.
+    for(const file of ['data.js','atlas-details.js','atlas-research.js','photo-enrichment.js','supplied-field-photos.js','code-and-papers.html']){
+      const content=fs.readFileSync(path.join(__dirname,'../assets/tools/uhpfrc-map',file),'utf8');
+      assert.doesNotMatch(content,/linkedin\.com\/(?:company|in|school|showcase)\//i,file+' must link to the cited post');
+    }
     const projectData=atlasSource.match(/^const PROJECTS\s*=\s*(\[.*\]);\s*$/m);
     assert.ok(projectData,'published atlas inventory is readable as JSON');
     const atlasRows=JSON.parse(projectData[1]);
@@ -585,6 +590,10 @@ const apps = [
     const xlsx=fs.readFileSync(await excelFile.path());
     assert.equal(xlsx.readUInt32LE(0),0x04034b50);
     assert.ok(xlsx.includes('xl/worksheets/sheet5.xml'));
+    assert.doesNotMatch(xlsx.toString('utf8'),/linkedin\.com\/(?:company|in|school|showcase)\//i,'no generic LinkedIn sources in Excel');
+    const citations=await page.evaluate(()=>atlasWorkbookSheets(records).find(s=>s.name==='Sources').links.map(l=>l.url));
+    assert.equal(citations.filter(u=>u.includes('7491070691660767232')).length,4,'Stettler identifies four projects in one post');
+    assert.ok(citations.some(u=>u.includes('7442922305317437441')),'Uerikon has its own post');
     assert.equal(await page.locator('#export-projects').count(),0,'One project download');
     assert.ok(xlsx.includes('autoFilter ref="A3:AF506"'),'Filter covers all 32 project fields');
     // The Atlas writes uncompressed XLSX entries. Check the actual saved sheet and column outline.
