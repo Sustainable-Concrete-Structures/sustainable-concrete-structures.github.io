@@ -72,6 +72,14 @@
 <p class="muted">New builds show the same year for construction and intervention. For existing structures, intervention year records the UHPFRC work. Open a project for date sources and provisional estimates.</p><div class="table-wrap"><table><thead><tr><th>Project</th><th>Canton</th><th>Construction year</th><th>Intervention year</th><th>Inventory year</th><th>Max span (m)</th><th>Structure</th><th>Intervention</th><th>Volume (m³)</th><th>Location</th></tr></thead><tbody id="project-table"></tbody></table></div><div id="list-pagination" class="pagination"></div>
 </section>
 <section class="view" id="view-statistics" hidden aria-label="Statistics">
+<div class="section-bar"><div><h2>Annual applications and UHPFRC volumes</h2><p>All Atlas applications with a recorded inventory year. Volume totals include reported quantities only.</p></div><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
+<div id="chart-legend" class="legend"></div>
+<div class="chart-panel"><h3>Applications per year</h3><div class="chart-scroll"><svg id="count-chart" viewBox="0 0 1100 265" role="img" aria-label="Applications per year"></svg></div></div>
+<div class="chart-panel"><h3>UHPFRC volume per year (m³)</h3><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="UHPFRC volume per year"></svg></div></div>
+<p id="annual-note" class="small"></p>
+<div class="breakdowns"><div><h3>Structure types</h3><div id="breakdown"></div></div><div><h3>Intervention functions</h3><div id="intervention-breakdown"></div></div></div>
+<div class="section-bar"><div><h3>Annual data</h3><p>Export yearly application counts, reported UHPFRC volumes, coverage and category breakdowns for the full Atlas.</p></div><button id="export" type="button">↓ Download annual CSV</button></div>
+
 <section class="cantonal" id="cantons" aria-labelledby="canton-heading">
   <div class="section-bar">
     <div><h2 id="canton-heading">Applications by canton</h2>
@@ -98,14 +106,6 @@
   </div>
   <p class="small" id="canton-guide">Select a canton on the map or in the table for its area and volume coverage. Density counts recorded applications per 100 km² of total canton area. A zero means no application is recorded in the Atlas. <a href="https://www.agvchapp.bfs.admin.ch/fr/kennzahlen/results?IncArea=True&amp;SnapshotDate=01.01.2025&amp;Unit=Cantons" target="_blank" rel="noopener noreferrer">Canton areas · Swiss Federal Statistical Office, 2025 ↗</a></p>
 </section>
-
-<div class="section-bar"><div><h2>Annual applications and UHPFRC volumes</h2><p>All Atlas applications with a recorded inventory year. Volume totals include reported quantities only.</p></div><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
-<div id="chart-legend" class="legend"></div>
-<div class="chart-panel"><h3>Applications per year</h3><div class="chart-scroll"><svg id="count-chart" viewBox="0 0 1100 265" role="img" aria-label="Applications per year"></svg></div></div>
-<div class="chart-panel"><h3>UHPFRC volume per year (m³)</h3><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="UHPFRC volume per year"></svg></div></div>
-<p id="annual-note" class="small"></p>
-<div class="breakdowns"><div><h3>Structure types</h3><div id="breakdown"></div></div><div><h3>Intervention functions</h3><div id="intervention-breakdown"></div></div></div>
-<div class="section-bar"><div><h3>Annual data</h3><p>Export yearly application counts, reported UHPFRC volumes, coverage and category breakdowns for the full Atlas.</p></div><button id="export" type="button">↓ Download annual CSV</button></div>
 
 <section class="savings-statistics" aria-labelledby="savings-heading">
 <div class="section-bar"><div><div class="eyebrow">NATURE COMMUNICATIONS · 2026</div><h2 id="savings-heading">Indicative savings from bridge strengthening</h2><p>These estimates compare strengthening with replacement for road and railway bridges in the full Atlas. Both use the same cost and carbon assumptions.</p></div><button id="export-savings">↓ Savings CSV</button></div>
