@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Swiss UHPFRC Atlas: a searchable research inventory of structural applications in Switzerland since 2003, with maps, photographs, project profiles and annual statistics.">
 <title>Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory</title>
-<link rel="stylesheet" href="styles.css?v=20261209-excel">
+<link rel="stylesheet" href="styles.css?v=20261209-cantons">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261209-year-review"></script>
@@ -15,7 +15,7 @@
 <script defer src="atlas-research.js?v=20261209-bridge-years"></script>
 <script defer src="atlas-project-metrics.js?v=20261209-history"></script>
 <script defer src="atlas-excel.js?v=20261209-bridge-years"></script>
-<script defer src="app.js?v=20261209-bridge-years"></script>
+<script defer src="app.js?v=20261209-cantons"></script>
 </head>
 <body>
 <main>
@@ -25,7 +25,7 @@
 <div class="provenance-top">Philippe Schiltz, ENAC IT for Research, and Prof. Eugen Brühwiler (EPFL, MCS) originally developed the Atlas. Prof. Numa Bertola and Philippe Schiltz continue to develop it.</div>
 </header>
 <noscript><p>Enable JavaScript to explore the atlas.</p></noscript>
-<section class="metrics" aria-label="Filtered inventory summary" aria-live="polite">
+<section class="metrics" aria-label="Inventory summary" aria-live="polite">
 <div><span>Applications</span><strong id="total-count">—</strong><small id="period">All documented years</small></div>
 <div><span>UHPFRC volume</span><strong id="total-volume">—</strong><small id="volume-coverage">Reported volumes</small></div>
 <div><span>Strengthening applications</span><strong id="strengthening-count">—</strong><small id="strengthening-share">Including combined protection</small></div>
@@ -64,25 +64,51 @@
 </div>
 </section>
 <section class="view" id="view-grid" hidden aria-label="Project atlas">
-<div class="section-bar"><div><h2>Project atlas</h2><p>Browse every application. Photographed landmark cases appear first; projects without a photograph remain in the same atlas.</p></div><label class="inline-label">Sort by <select id="sort-grid"><option value="photo">Photographs first · landmark cases</option><option value="year">Inventory year (newest first)</option><option value="year-asc">Inventory year (oldest first)</option><option value="built">Construction year (oldest first)</option><option value="updated">Intervention year (newest first)</option><option value="span">Maximum span (largest first)</option><option value="intervention">Intervention type</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
+<div class="section-bar"><div><h2>Project atlas</h2><p>Browse every application. Photographed landmark cases appear first; projects without a photograph remain in the same atlas.</p></div><label class="inline-label">Sort by <select id="sort-grid"><option value="photo">Photographs first · landmark cases</option><option value="built">Construction year (oldest first)</option><option value="updated">Intervention year (newest first)</option><option value="updated-asc">Intervention year (oldest first)</option><option value="span">Maximum span (largest first)</option><option value="intervention">Intervention type</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
 <div id="project-grid" class="project-grid"></div><div id="grid-pagination" class="pagination"></div>
 </section>
 <section class="view" id="view-list" hidden aria-label="Project register">
-<div class="section-bar"><div><h2>Project register</h2><p id="results-count"></p></div><label class="inline-label">Sort by <select id="sort-list"><option value="photo">Photographs first · landmark cases</option><option value="year">Inventory year (newest first)</option><option value="year-asc">Inventory year (oldest first)</option><option value="built">Construction year (oldest first)</option><option value="updated">Intervention year (newest first)</option><option value="span">Maximum span (largest first)</option><option value="intervention">Intervention type</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
+<div class="section-bar"><div><h2>Project register</h2><p id="results-count"></p></div><label class="inline-label">Sort by <select id="sort-list"><option value="photo">Photographs first · landmark cases</option><option value="built">Construction year (oldest first)</option><option value="updated">Intervention year (newest first)</option><option value="updated-asc">Intervention year (oldest first)</option><option value="span">Maximum span (largest first)</option><option value="intervention">Intervention type</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
 <p class="muted">New builds show the same year for construction and intervention. For existing structures, intervention year records the UHPFRC work. Open a project for date sources and provisional estimates.</p><div class="table-wrap"><table><thead><tr><th>Project</th><th>Canton</th><th>Construction year</th><th>Intervention year</th><th>Inventory year</th><th>Max span (m)</th><th>Structure</th><th>Intervention</th><th>Volume (m³)</th><th>Location</th></tr></thead><tbody id="project-table"></tbody></table></div><div id="list-pagination" class="pagination"></div>
 </section>
 <section class="view" id="view-statistics" hidden aria-label="Statistics">
+<section class="cantonal" id="cantons" aria-labelledby="canton-heading">
+  <div class="section-bar">
+    <div><h2 id="canton-heading">Applications by canton</h2>
+      <p id="canton-summary"></p>
+    </div>
+    <div class="canton-actions">
+      <div role="group" aria-label="Map and ranking measure" class="canton-toggle">
+        <button type="button" id="canton-density" aria-pressed="true">Per 100 km²</button>
+        <button type="button" id="canton-count" aria-pressed="false">Project count</button>
+      </div>
+      <button type="button" id="export-cantons">↓ Canton CSV</button>
+    </div>
+  </div>
+  <div class="canton-layout">
+    <div class="canton-display">
+      <div class="canton-legend" id="canton-legend"></div>
+      <svg id="canton-map" viewBox="28 0 1056 700" role="group" aria-labelledby="canton-heading" aria-describedby="canton-guide"></svg>
+      <div id="canton-detail" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <div class="canton-ranking" id="canton-ranking" role="region" aria-label="Canton ranking" tabindex="0">
+      <table><thead><tr><th scope="col">Canton</th><th scope="col" id="canton-projects-head">Projects</th><th scope="col" id="canton-density-head">Per 100 km²</th><th scope="col">Volume (m³)</th></tr></thead>
+      <tbody id="canton-rows"></tbody></table>
+    </div>
+  </div>
+  <p class="small" id="canton-guide">Select a canton on the map or in the table for its area and volume coverage. Density counts recorded applications per 100 km² of total canton area. A zero means no application is recorded in the Atlas. <a href="https://www.agvchapp.bfs.admin.ch/fr/kennzahlen/results?IncArea=True&amp;SnapshotDate=01.01.2025&amp;Unit=Cantons" target="_blank" rel="noopener noreferrer">Canton areas · Swiss Federal Statistical Office, 2025 ↗</a></p>
+</section>
 
-<div class="section-bar"><div><h2>Annual applications and UHPFRC volumes</h2><p>Calculated from the filtered inventory. Missing volumes are excluded, never assumed to be zero.</p></div><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
+<div class="section-bar"><div><h2>Annual applications and UHPFRC volumes</h2><p>All Atlas applications with a recorded inventory year. Volume totals include reported quantities only.</p></div><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
 <div id="chart-legend" class="legend"></div>
 <div class="chart-panel"><h3>Applications per year</h3><div class="chart-scroll"><svg id="count-chart" viewBox="0 0 1100 265" role="img" aria-label="Applications per year"></svg></div></div>
 <div class="chart-panel"><h3>UHPFRC volume per year (m³)</h3><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="UHPFRC volume per year"></svg></div></div>
 <p id="annual-note" class="small"></p>
 <div class="breakdowns"><div><h3>Structure types</h3><div id="breakdown"></div></div><div><h3>Intervention functions</h3><div id="intervention-breakdown"></div></div></div>
-<div class="section-bar"><div><h3>Annual data</h3><p>Export yearly application counts, reported UHPFRC volumes, coverage and category breakdowns for the current filters.</p></div><button id="export" type="button">↓ Download annual CSV</button></div>
+<div class="section-bar"><div><h3>Annual data</h3><p>Export yearly application counts, reported UHPFRC volumes, coverage and category breakdowns for the full Atlas.</p></div><button id="export" type="button">↓ Download annual CSV</button></div>
 
 <section class="savings-statistics" aria-labelledby="savings-heading">
-<div class="section-bar"><div><div class="eyebrow">NATURE COMMUNICATIONS · 2026</div><h2 id="savings-heading">Indicative savings from bridge strengthening</h2><p>These estimates compare strengthening with replacement for road and railway bridges in the current selection. Both use the same cost and carbon assumptions.</p></div><button id="export-savings">↓ Savings CSV</button></div>
+<div class="section-bar"><div><div class="eyebrow">NATURE COMMUNICATIONS · 2026</div><h2 id="savings-heading">Indicative savings from bridge strengthening</h2><p>These estimates compare strengthening with replacement for road and railway bridges in the full Atlas. Both use the same cost and carbon assumptions.</p></div><button id="export-savings">↓ Savings CSV</button></div>
 <div class="savings-metrics">
 <div><span>Road and railway bridge applications</span><strong id="savings-count">—</strong><small id="savings-coverage">—</small></div>
 <div><span>Documented / equivalent area</span><strong id="savings-area">—</strong><small id="savings-area-note">—</small></div>
