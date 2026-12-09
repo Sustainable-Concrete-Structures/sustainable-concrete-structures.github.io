@@ -48,3 +48,7 @@
 
 /* LCA scope separation and lower-confidence appendix. */
 .lca-strengthening-subgroup{scroll-margin-top:20px;margin:4px 0 25px}.lca-subgroup-heading{padding:12px 0 15px;border-top:1px solid var(--line)}.lca-subgroup-heading h3{margin:4px 0 5px;font-size:21px;color:var(--ink)}.lca-subgroup-heading p{margin:0;color:var(--muted);font-size:13px;max-width:920px}.lca-scope-tag strong{color:#365e50;font-size:11px;font-weight:650}.lca-estimate-chart-scope{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.3}.lca-screening-appendix{margin:12px 0;background:#fffefa}.lca-screening-appendix summary{padding:4px 0}.lca-screening-appendix .lca-note{margin:10px 0}.lca-screening-appendix .lca-sources{margin:10px 0 0}
+
+.project-downloads{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.project-downloads button{padding:8px 7px}
+@media(max-width:980px){.toolbar{flex-wrap:wrap}.project-downloads{margin-left:auto}}
