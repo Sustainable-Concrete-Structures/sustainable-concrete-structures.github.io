@@ -52,3 +52,53 @@
 .project-downloads{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .project-downloads button{padding:8px 7px}
 @media(max-width:980px){.toolbar{flex-wrap:wrap}.project-downloads{margin-left:auto}}
+
+/* Canton comparison */
+.cantonal{padding:0 0 18px;margin-bottom:23px;border-bottom:1px solid var(--line)}
+.cantonal .section-bar,.canton-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.canton-actions{gap:8px}
+.canton-toggle{display:inline-flex;padding:3px;background:#e6eeeb;border-radius:8px}
+.canton-toggle button{background:transparent;border:none;padding:7px 12px;color:#415c55}
+.canton-toggle button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #153c3021;color:var(--accent)}
+.canton-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(430px,1fr);gap:14px}
+.canton-display,.canton-ranking{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:white;overflow:hidden}
+.canton-display{display:flex;flex-direction:column;justify-content:space-between}
+.canton-legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 13px;padding:14px 18px 4px;color:#4e605d;font-size:12px}
+.canton-legend strong{color:var(--ink)}
+.canton-legend span{display:inline-flex;align-items:center;gap:5px}
+.cantonal i{display:inline-block;width:12px;height:12px;border-radius:3px;box-shadow:inset 0 0 0 1px #163f3514;flex:none}
+#canton-map{display:block;width:100%;height:auto;max-height:424px;margin:4px auto}
+#canton-map path{cursor:pointer;stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke}
+#canton-map path[aria-pressed=true],#canton-map path:hover,#canton-map path:focus-visible{stroke:#1a3333;stroke-width:2.8;outline:none}
+#canton-map path:focus-visible{stroke:#c3661a;stroke-width:4}
+.canton-labels line{stroke:var(--ink);stroke-width:1.7;pointer-events:none}
+.canton-labels text{fill:var(--ink);font-size:20px;font-weight:730;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round;cursor:pointer}
+#canton-detail{display:grid;grid-template-columns:1.2fr 1fr 1fr;background:#f1f6f3;border-top:1px solid var(--line);padding:14px 19px;gap:10px}
+#canton-detail strong,#canton-detail span{display:block;font-variant-numeric:tabular-nums}
+#canton-detail strong{font-size:16px;letter-spacing:-.025em}
+#canton-detail span{font-size:12px;color:#526961}
+.canton-ranking{position:relative;overflow:auto;max-height:548px}
+.canton-ranking table{font-variant-numeric:tabular-nums;border-collapse:separate;border-spacing:0}
+.canton-ranking th{position:sticky;top:0;z-index:1;background:#f0f4f1}
+.canton-ranking th,.canton-ranking td{text-align:right;padding:10px 11px;vertical-align:middle}
+.canton-ranking th:first-child,.canton-ranking td:first-child{text-align:left;min-width:0}
+.canton-ranking td:first-child{display:flex;align-items:center;gap:8px}
+.canton-ranking td button{font-size:13px;white-space:normal;text-align:left;padding:0;border:0;background:transparent;justify-content:start}
+.canton-ranking [aria-sort=descending],.canton-value{color:var(--accent);font-weight:750}
+.canton-ranking [aria-sort=descending]::after{content:' ↓'}
+.canton-ranking tbody tr{cursor:pointer}
+.canton-ranking tbody tr:hover,.canton-ranking tr.selected{background:#ecf6f2}
+.canton-ranking tr.selected td:first-child{box-shadow:inset 3px 0 var(--accent)}
+#canton-guide{margin:10px 0 0;font-size:12px;color:var(--muted)}
+@media(min-width:951px){.canton-ranking{contain:size;max-height:none}}
+@media(max-width:950px){.canton-layout{grid-template-columns:minmax(0,1fr)}.canton-ranking{max-height:385px}.cantonal .section-bar{align-items:flex-start}}
+@media(max-width:560px){
+ .canton-toggle button,.canton-actions>button{font-size:12px;padding:7px 8px}
+ .canton-legend{padding:12px 10px 4px;gap:5px 9px;font-size:11px}.canton-legend strong{width:100%}
+ #canton-detail{padding:10px;gap:8px;grid-template-columns:1fr 1fr 1fr}
+ #canton-detail span,.canton-ranking th{font-size:11px;white-space:normal}
+ #canton-detail strong{font-size:13px;overflow-wrap:anywhere}
+ .canton-ranking th,.canton-ranking td{padding:9px 5px}.canton-ranking td,.canton-ranking td button{font-size:12px}
+ .canton-ranking td:first-child{gap:5px}.canton-ranking i{width:8px;height:8px}
+ .canton-labels text{font-size:26px;stroke-width:5px}
+}
