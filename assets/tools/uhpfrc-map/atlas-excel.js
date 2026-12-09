@@ -17,9 +17,9 @@ function atlasWorkbookSheets(projects) {
     ['Atlas ID','Project','Canton','Year','Structure','Intervention','UHPFRC\nm³','GWP\nkg CO₂e/m²','Material only\nCHF/m²','Partial works\nCHF/m²','Total cost\nCHF/m²','Unclear scope\nCHF/m²'],
     [16,36,11,10,16,24,14,16,16,17,15,18], {2:'center',3:'center',6:'volume',7:'rate',8:'rate',9:'rate',10:'rate',11:'rate'});
   const evidence = sheet('Evidence', 'LCA and cost evidence',
-    'Each row documents one result in Projects. Cost rates use nominal CHF. The LCA area applies only to GWP. Cost denominators are shown separately.',
-    ['Atlas ID','Project','Measure','LCA area (m²)','Scope','Calculation basis','Source and links'],
-    [16,29,18,16,47,37,48], {3:'area'});
+    'Filter Use to see rates in Projects or context only. Each area belongs to that row. Amounts may overlap. Published rates can differ from ratios of rounded amounts.',
+    ['Atlas ID','Project','Use','Measure','Amount\nCHF','Area\nm²','Cost rate\nCHF/m²','Scope','Calculation basis','Source and links'],
+    [16,28,16,19,19,15,16,43,38,44], {4:'rate',5:'area',6:'rate'});
   const details = sheet('Details', 'Application details',
     'Coordinates are in decimal degrees. Check the location precision before using them. The application year appears in Projects.',
     ['Atlas ID','Project','Locality','Latitude','Longitude','Precision','Completion year','Material and product','Layer thickness','Dimensions','Treated surface','Functions'],
@@ -41,13 +41,16 @@ function atlasWorkbookSheets(projects) {
       [d.materialClass,d.product].filter(Boolean).join('\n'),d.thickness,d.dimensions,d.treatedSurface,d.application.join('\n')]);
     notes([...key,team.replaceAll(' | ','\n'),additional.replaceAll(' | ','\n')]);
     const ref = (type,description,url) => sources([...key,type,description,url?'Open source':null],url,4);
-    for (const [k,v] of Object.entries(ATLAS_PROJECT_METRICS[p.id] || {})) {
+    const selected = Object.entries(ATLAS_PROJECT_METRICS[p.id] || {}).map(([k,v])=>[labels[k],v,'Projects']);
+    const context = (ATLAS_COST_CONTEXT[p.id] || []).map(v=>[v.label,v,'Context only']);
+    for (const [measure,v,use] of [...selected,...context]) {
       const urls = v.source.match(/https?:\/\/[^\s;|]+/g) || [];
       let source = v.source;
       for (const url of urls) source = source.replace(url,'').replace(/ *\| *(?=;|$)/g,'');
       source = source.replace(/(?: *\| *)+$/,'').replace(/\s+\| +\|/g,'');
-      evidence([...key,labels[k],k==='lca'?v.area:null,v.scope,v.basis,source],urls[0],6);
-      urls.forEach(url=>ref(labels[k],source,url));
+      const rate = measure==='GWP' || v.value==null ? null : Number(v.value.toFixed(2));
+      evidence([...key,use,measure,v.amount,v.area,rate,v.scope,v.basis,source],urls[0],9);
+      urls.forEach(url=>ref(use==='Projects' ? measure : 'Context · '+measure,source,url));
     }
     const inventory = [['Inventory',p.source],['Volume',p.volumeSource],['Classification',p.categorySource]]
       .filter(([,v])=>v).map(([label,v])=>label+' · '+v);
@@ -168,7 +171,7 @@ const atlasExcelStyles=`<styleSheet xmlns="http://schemas.openxmlformats.org/spr
 <numFmts count="4">
 <numFmt numFmtId="200" formatCode="#,##0.0####" />
 <numFmt numFmtId="201" formatCode="#,##0.00" />
-<numFmt numFmtId="202" formatCode="#,##0.00#" />
+<numFmt numFmtId="202" formatCode="#,##0.00###" />
 <numFmt numFmtId="203" formatCode="0.000000" />
 </numFmts>
 <fonts count="6">
