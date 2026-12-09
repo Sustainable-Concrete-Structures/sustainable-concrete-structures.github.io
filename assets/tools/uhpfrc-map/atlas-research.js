@@ -377,7 +377,7 @@ for (const [id, additions] of Object.entries(ATLAS_RESEARCH_REFERENCES)) {
   if(specificCase)for(const photo of d.photos)if(photo.source==="/case-studies/")photo.source=specificCase.url;
   d.references=[...additions,...d.references.filter(r=>!keys.has(atlasReferenceKey(r.url))&&!(specificCase&&r.url==="/case-studies/"))];
 }
-for (const [id, refs] of Object.entries({"CH-366":[{"label":"ASTRA — completion of Campaccio rehabilitation and phase chronology","url":"https://www.astra.admin.ch/it/a2-campaccio-terminati-i-lavori-di-risanamento-3","kind":"Project source"},{"label":"CSC — 40 mm UHPFRC deck strengthening","url":"https://csc-sa.ch/novita-comunicati/campaccio-getto-calcestruzzo-fibrorinforzato-su-piattabanda-viadotto-fase-3e","kind":"Project source"}],"CH-401":[{"label":"KIBAG — 2023 Campaccio UHPFRC quantity (carriageway label conflicts with chronology)","url":"https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff","kind":"Project source"},{"label":"CSC — north–south deck strengthening, 290 m viaduct and 40 mm nominal layer","url":"https://csc-sa.ch/novita-comunicati/campaccio-getto-calcestruzzo-fibrorinforzato-su-piattabanda-viadotto-fase-3e","kind":"Project source"},{"label":"ASTRA — completion and direction chronology","url":"https://www.astra.admin.ch/it/a2-campaccio-terminati-i-lavori-di-risanamento-3","kind":"Project source"}],"CH-WEB-BROC":[{"label":"UHFB 2025 proceedings — Broc bridge, section 6: quantities and geometry","url":"https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=27","kind":"Project source"}],"CH-LI-PENEY":[{"label":"Grand Conseil Geneva — PL 13572, 175 m deck length and intervention scope","url":"https://ge.ch/grandconseil/data/texte/PL13572.pdf#page=6","kind":"Project source"}],"CH-362":[{"label":"City of Bern — deck renewal and carriageway/sidewalk widths","url":"https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_ptk/die-denkmalgeschuetzte-schaenzlibruecke-wird-umfassend-saniert","kind":"Project source"}],"CH-451":[{"label":"ASTRA — existing and proposed Genolier overpass cross-sections","url":"https://www.astra.admin.ch/dam/astra/fr/dokumente/fachdokumente_fuernationalstrassen/erhaltungsprojekte_velowege_finanzielle_beteiligung.pdf.download.pdf/Projets_entretien_mobilite_cyclable_Participation_financiere_passages_superieurs_inferieurs.pdf#page=7","kind":"Project source"},{"label":"N01 rehabilitation tender — Genolier and Prés Carrés UHFB interventions","url":"https://ted.europa.eu/de/notice/174789-2024/pdfs#page=3","kind":"Project source"}],"CH-LI-SEPEY":[{"label":"Canton of Vaud — 150 m viaduct and rehabilitation programme","url":"https://www.vd.ch/fileadmin/user_upload/organisation/gc/fichiers_pdf/2022-2027/23_LEG_67_TexteCE.pdf#page=8","kind":"Project source"}],"CH-455":[{"label":"OPAN — strengthening of Madelon deck and edges using UHPFRC","url":"https://opan.ch/refection-du-pont-de-la-madelon-a-bure-rc-1524-video-5-5/","kind":"Project source"}]})) {
+for (const [id, refs] of Object.entries({"CH-366":[{"label":"ASTRA — completion of Campaccio rehabilitation and phase chronology","url":"https://www.astra.admin.ch/it/a2-campaccio-terminati-i-lavori-di-risanamento-3","kind":"Project source"},{"label":"CSC — 40 mm UHPFRC deck strengthening","url":"https://csc-sa.ch/novita-comunicati/campaccio-getto-calcestruzzo-fibrorinforzato-su-piattabanda-viadotto-fase-3e","kind":"Project source"}],"CH-401":[{"label":"KIBAG — 2023 Campaccio UHPFRC quantity (carriageway label conflicts with chronology)","url":"https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Viadotto%20del%20Campaggio%2C%20Mendrisio","kind":"Project source"},{"label":"CSC — north–south deck strengthening, 290 m viaduct and 40 mm nominal layer","url":"https://csc-sa.ch/novita-comunicati/campaccio-getto-calcestruzzo-fibrorinforzato-su-piattabanda-viadotto-fase-3e","kind":"Project source"},{"label":"ASTRA — completion and direction chronology","url":"https://www.astra.admin.ch/it/a2-campaccio-terminati-i-lavori-di-risanamento-3","kind":"Project source"}],"CH-WEB-BROC":[{"label":"UHFB 2025 proceedings — Broc bridge, section 6: quantities and geometry","url":"https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=27","kind":"Project source"}],"CH-LI-PENEY":[{"label":"Grand Conseil Geneva — PL 13572, 175 m deck length and intervention scope","url":"https://ge.ch/grandconseil/data/texte/PL13572.pdf#page=6","kind":"Project source"}],"CH-362":[{"label":"City of Bern — deck renewal and carriageway/sidewalk widths","url":"https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_ptk/die-denkmalgeschuetzte-schaenzlibruecke-wird-umfassend-saniert","kind":"Project source"}],"CH-451":[{"label":"ASTRA — existing and proposed Genolier overpass cross-sections","url":"https://www.astra.admin.ch/dam/astra/fr/dokumente/fachdokumente_fuernationalstrassen/erhaltungsprojekte_velowege_finanzielle_beteiligung.pdf.download.pdf/Projets_entretien_mobilite_cyclable_Participation_financiere_passages_superieurs_inferieurs.pdf#page=7","kind":"Project source"},{"label":"N01 rehabilitation tender — Genolier and Prés Carrés UHFB interventions","url":"https://ted.europa.eu/de/notice/174789-2024/pdfs#page=3","kind":"Project source"}],"CH-LI-SEPEY":[{"label":"Canton of Vaud — 150 m viaduct and rehabilitation programme","url":"https://www.vd.ch/fileadmin/user_upload/organisation/gc/fichiers_pdf/2022-2027/23_LEG_67_TexteCE.pdf#page=8","kind":"Project source"}],"CH-455":[{"label":"OPAN — strengthening of Madelon deck and edges using UHPFRC","url":"https://opan.ch/refection-du-pont-de-la-madelon-a-bure-rc-1524-video-5-5/","kind":"Project source"}]})) {
   const d=ATLAS_DETAILS[id]; if(d) for(const ref of refs) if(!d.references.some(r=>r.url===ref.url))d.references.push(ref);
 }
 /* Verified technical project information; unknown and estimated quantities are not promoted to as-built volumes. */
@@ -595,7 +595,7 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
       },
       {
         "label": "KIBAG — Lichtensteig Thurviadukt, panel and volume data",
-        "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff",
+        "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Thurviadukt%20SOB%2C%20Lichtensteig",
         "kind": "Technical source"
       }
     ]
@@ -608,7 +608,7 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
     "references": [
       {
         "label": "KIBAG — Thurviadukt Lichtensteig, project quantity",
-        "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff",
+        "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Thurviadukt%20SOB%2C%20Lichtensteig",
         "kind": "Technical source"
       },
       {
@@ -738,7 +738,7 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
       },
       {
         "label": "KIBAG — Schänzlibrücke layer thickness (quantity inconsistent)",
-        "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff",
+        "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Sanierung%20Sch%C3%A4nzlibr%C3%BCcke%2C%20Bern",
         "kind": "Technical source"
       }
     ]
@@ -897,7 +897,7 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
       },
       {
         "label": "JPF Construction — Pont Rose-Marie, La Tine",
-        "url": "https://www.jpf.ch/renovation-batiment/",
+        "url": "https://www.jpf.ch/renovation-batiment/#:~:text=Pont%20Rose%2DMarie%2C%20La%20Tine",
         "kind": "Contractor project reference"
       }
     ]
@@ -1129,7 +1129,7 @@ const ATLAS_CASE_SOURCES = [
     url: "https://www.uhfb-fertigbelag.ch/assets/lbwp-cdn/uhfb/files/1623936832/210329_boebe_pegrila_westside_uhfb_2s_web.pdf" },
   { ids: ["CH-268"], section: "project",
     label: "Station V-Bahn, Eigergletscher — UHFB-Fertigbelag", kind: "Contractor reference list · station entry",
-    url: "https://www.uhfb-fertigbelag.ch/referenzen/" },
+    url: "https://www.uhfb-fertigbelag.ch/referenzen/#:~:text=Eigergletscher" },
   { ids: ["CH-283"], section: "project",
     label: "Le remplacement de la passerelle du Rosel à Martigny", kind: "Project documentation · Canton of Valais",
     url: "https://www.vs.ch/documents/20440636/20440801/Le%2Bremplacement%2Bde%2Bla%2Bpasserelle%2Bdu%2BRosel%2B%C3%A0%2BMartigny.pdf/03693b90-9469-63eb-cf7e-354dd35fe262?t=1646929867194&v=1.0#page=21" },
@@ -1162,7 +1162,7 @@ const ATLAS_CASE_SOURCES = [
     url: "https://pegrila.ch/de/instandsetzung-bruecken-streckenabschnitt-merjen-kalpetran/" },
   { ids: ["CH-ERSTFELD"], section: "project",
     label: "Pegrila — Schlossbergstrasse underpass in Erstfeld", kind: "Contractor project report",
-    url: "https://pegrila.ch/de/uhfb-technologie" },
+    url: "https://pegrila.ch/de/uhfb-technologie#:~:text=Unterf%C3%BChrung%20Schlossbergstrasse" },
   { ids: ["CH-411"], section: "research",
     label: "Mölter & Brühwiler (2024) — Wipkinger Viadukt, Zürich", kind: "ZIB Forum · historic steel bridge rehabilitation",
     url: "https://www.deutschebahn.com/resource/blob/13191892/24c9819ccdef1dd40cd4f53228ab1727/ZIB-Forum-20-11-24_Vortrag-Baustoffe-der-Zukunft-data.pdf#page=16" },
@@ -1174,7 +1174,7 @@ const ATLAS_CASE_SOURCES = [
     url: "https://www.astra.admin.ch/dam/astra/de/dokumente/autobahnschweiz_-filialezofingen/A4%20K%C3%BCssnacht%20Brunnen%20Info3.pdf.download.pdf/A4%20K%C3%BCssnacht%20Brunnen%20Info3.pdf#page=3" },
   { ids: ["CH-331"], section: "press",
     label: "WALO — Im Gespräch mit Mathias Müller", kind: "Contractor interview · UHPFRC placement on the Grenzbrücke · German",
-    url: "https://www.walo.ch/de-ch/wer-wir-sind/news-stories/interview-mathias-mueller" },
+    url: "https://www.walo.ch/de-ch/wer-wir-sind/news-stories/interview-mathias-mueller#:~:text=Grenzbr%C3%BCcke" },
   { ids: ["CH-023","CH-068","CH-085","CH-146","CH-192","CH-233","CH-239","CH-241","CH-247","CH-307","CH-331","CH-332"], section: "research",
     label: "Bertola, Küpfer & Brühwiler (2026) — Environmental and economic benefits of UHPFRC intervention in bridge management for the Swiss network", kind: "Nature Communications · Bridge intervention case studies",
     url: "https://doi.org/10.1038/s41467-026-69103-x" },
@@ -1235,6 +1235,20 @@ const ATLAS_BRIDGE_GEOMETRY = {
     "basis": "Carriageway width only. The adjoining pedestrian areas are excluded from this width.",
     "source": "Kanton Aargau, Ersatz Rheinquerung Waldshut–Koblenz, phase 1",
     "url": "https://www.ag.ch/media/kanton-aargau/bvu/mobilitaet-und-verkehr/gesamtverkehrsplanung/gvk-raum-zurzibiet/04-ersatz-rheinquerung-waldshut-koblenz-phase-1-250603.pdf#page=12"
+  },
+  "CH-230": {
+    "length": 40,
+    "width": 8.5,
+    "area": 340,
+    "basis": "OPAN reports a 40 m overpass with an 8.50 m carriageway and 340 m² total area. Its project sheet uses Uetendorf. The inventory uses Uttigen.",
+    "source": "OPAN concept, Neumattbrücke, RC 221R1A, 2020",
+    "url": "https://opan.ch/references/assainissement-du-ps-neumattbrucke-avec-un-composite-cimentaire-fibre-ultra-performantcfup/"
+  },
+  "CH-379": {
+    "length": 19,
+    "basis": "Overall bridge length. The maximum span is unconfirmed.",
+    "source": "KIBAG, Isentobelbrücke, Oberiberg",
+    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Instandsetzung%20imd%20Verst%C3%A4rkung%20Isentobelbr%C3%BCcke%2C%20Oberiberg"
   },
   "CH-382": {
     "length": 128,
@@ -1305,7 +1319,7 @@ const ATLAS_BRIDGE_GEOMETRY = {
     "length": 40,
     "basis": "Three-span pedestrian structure. Length rounded in the contractor report.",
     "source": "KIBAG, Sanierung Jonabrücke Pilgersteg, Rüti",
-    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"
+    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Sanierung%20Jonabr%C3%BCcke%20Pilgersteg%2C%20R%C3%BCti%20(ZH)"
   },
   "CH-371": {
     "length": 60,
@@ -1321,7 +1335,7 @@ const ATLAS_BRIDGE_GEOMETRY = {
     "area": 808,
     "basis": "Nominal deck area from reported overall length and width.",
     "source": "KIBAG, Heitersberg Ost, SU Landstrasse",
-    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"
+    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Instandsetzung%20Br%C3%BCcken%20SBB%20Heitersberg%20Ost"
   },
   "CH-403": {
     "length": 216,
@@ -1329,7 +1343,13 @@ const ATLAS_BRIDGE_GEOMETRY = {
     "area": 2084.4,
     "basis": "Nominal deck area from reported overall length and width.",
     "source": "KIBAG, Heitersberg Ost, VIF Fislisbach",
-    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"
+    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Instandsetzung%20Br%C3%BCcken%20SBB%20Heitersberg%20Ost"
+  },
+  "CH-406": {
+    "length": 170,
+    "basis": "Approximate underpass length including the groundwater trough. This is not a span.",
+    "source": "KIBAG, SBB-Unterführung Gäustrasse, Hägendorf",
+    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Instandsetzung%20SBB%2DUnterf%C3%BChrung%20Grundwasserwanne%20G%C3%A4ustrasse%2C%20H%C3%A4gendorf"
   },
   "CH-420": {
     "length": 50,
@@ -1438,7 +1458,7 @@ const ATLAS_BRIDGE_GEOMETRY = {
     "area": 2200,
     "basis": "Approximate total length and full width with both sidewalks. Nominal deck area.",
     "source": "KIBAG, Instandsetzung Peter-Merian-Brücke, Basel",
-    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"
+    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Instandsetzung%20Peter%2DMerian%2DBr%C3%BCcke%2C%20Basel"
   },
   "CH-148": {
     "length": 826,
@@ -1874,14 +1894,25 @@ const ATLAS_BRIDGE_GEOMETRY = {
     "source": "Barboleuse project dimensions in the Atlas inventory"
   },
   "CH-439": {
-    "width": 3.6,
-    "basis": "Reported length is just under 10 m. No precise length was published.",
-    "source": "Müller-Steinag, Löwenbrücke Bad Ragaz, 12 April 2024"
+    "length": 15.6,
+    "width": 3.5,
+    "area": 54.6,
+    "basis": "KIBAG gives the truss dimensions. Nominal area is 15.60 × 3.50 = 54.60 m². Müller-Steinag describes a precast assembly just under 10 m long and 3.60 m wide.",
+    "source": "KIBAG, Löwenbrücke, Bad Ragaz",
+    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=L%C3%B6wenbr%C3%BCcke%2C%20Bad%20Ragaz"
   },
   "CH-451": {
     "width": 9.95,
     "basis": "Existing overpass width. The proposed future cross-section is excluded.",
     "source": "ASTRA, Genolier overpass, existing cross-section"
+  },
+  "CH-WEB-TAMINA": {
+    "length": 33.2,
+    "width": 11,
+    "area": 365.2,
+    "basis": "The 6.60 m carriageway and two 2.20 m footways give a usable width of 11.00 m. The calculated area is 33.20 × 11.00 = 365.20 m².",
+    "source": "KIBAG, Taminabrücke, Bad Ragaz",
+    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Taminabr%C3%BCcke%2C%20Bad%20Ragaz"
   },
   "CH-WEB-WURENLINGEN": {
     "length": 55,
@@ -1955,7 +1986,7 @@ const ATLAS_SAVINGS_AREAS = {
     "area": 4500,
     "method": "40 mm equivalent (provisional)",
     "basis": "180 m³ / 0.040 m nominal UHPFRC layer (CSC, June 2023). Supplier labels 180 m³ in 2023 south–north, but ASTRA and CSC confirm the north–south stage in 2023; assigned provisionally by year. Variable thickness; not a measured area.",
-    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"
+    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Viadotto%20del%20Campaggio%2C%20Mendrisio"
   },
   "CH-016": {
     "area": 67.5,
@@ -1988,7 +2019,7 @@ function atlasSavingsTotals(rows){
 
 // Dates are structure-specific. The raw inventory year continues to drive the annual series.
 // Only use an application date for construction when the record concerns a new structure.
-const ATLAS_NEW_STRUCTURES = new Set(["CH-205","CH-316","CH-426","CH-083","CH-117","CH-145","CH-147","CH-156","CH-208","CH-244","CH-263","CH-282","CH-285","CH-303","CH-329","CH-346","CH-350","CH-354","CH-355","CH-388","CH-390","CH-391","CH-392","CH-393","CH-408","CH-424","CH-439","CH-GLUR","CH-WEB-BUEHLGRABEN","CH-WEB-CRISSIER-RC179","CH-LI-SCHULHAUS","CH-LI-FREZILLON","CH-LI-UERIKON","CH-LI-WETZIKON","CH-LI-KAEMMI"]);
+const ATLAS_NEW_STRUCTURES = new Set(["CH-205","CH-316","CH-426","CH-083","CH-117","CH-145","CH-147","CH-156","CH-208","CH-244","CH-263","CH-282","CH-285","CH-303","CH-329","CH-346","CH-350","CH-354","CH-355","CH-388","CH-390","CH-391","CH-392","CH-393","CH-408","CH-424","CH-GLUR","CH-WEB-BUEHLGRABEN","CH-WEB-CRISSIER-RC179","CH-LI-SCHULHAUS","CH-LI-FREZILLON","CH-LI-UERIKON","CH-LI-WETZIKON","CH-LI-KAEMMI"]);
 const ATLAS_CROSSING_REVIEW = new Set(["CH-009","CH-010","CH-012","CH-014","CH-015","CH-016","CH-017","CH-018","CH-019","CH-020","CH-021","CH-022","CH-023","CH-024","CH-025","CH-026","CH-027","CH-028","CH-029","CH-030","CH-032","CH-033","CH-034","CH-035","CH-036","CH-037","CH-038","CH-039","CH-040","CH-041","CH-042","CH-043","CH-044","CH-045","CH-047","CH-049","CH-050","CH-051","CH-052","CH-053","CH-054","CH-055","CH-056","CH-058","CH-059","CH-060","CH-061","CH-062","CH-063","CH-064","CH-065","CH-066","CH-067","CH-068","CH-070","CH-072","CH-073","CH-074","CH-075","CH-076","CH-078","CH-079","CH-080","CH-081","CH-082","CH-083","CH-084","CH-085","CH-087","CH-089","CH-090","CH-091","CH-092","CH-093","CH-096","CH-097","CH-098","CH-100","CH-101","CH-102","CH-103","CH-104","CH-105","CH-107","CH-108","CH-110","CH-111","CH-112","CH-113","CH-114","CH-117","CH-118","CH-120","CH-122","CH-123","CH-125","CH-128","CH-129","CH-130","CH-131","CH-132","CH-134","CH-135","CH-136","CH-137","CH-140","CH-141","CH-142","CH-143","CH-144","CH-145","CH-146","CH-147","CH-148","CH-149","CH-150","CH-151","CH-152","CH-153","CH-154","CH-155","CH-157","CH-158","CH-159","CH-160","CH-161","CH-162","CH-163","CH-164","CH-165","CH-167","CH-170","CH-172","CH-173","CH-174","CH-175","CH-176","CH-177","CH-179","CH-180","CH-181","CH-182","CH-183","CH-184","CH-185","CH-187","CH-188","CH-189","CH-190","CH-191","CH-192","CH-193","CH-195","CH-196","CH-197","CH-198","CH-201","CH-203","CH-204","CH-205","CH-206","CH-208","CH-209","CH-210","CH-211","CH-212","CH-217","CH-218","CH-220","CH-222","CH-223","CH-226","CH-228","CH-229","CH-230","CH-232","CH-233","CH-234","CH-236","CH-237","CH-238","CH-239","CH-241","CH-242","CH-243","CH-244","CH-245","CH-246","CH-247","CH-253","CH-256","CH-257","CH-258","CH-260","CH-261","CH-262","CH-263","CH-264","CH-265","CH-266","CH-267","CH-268","CH-269","CH-272","CH-273","CH-276","CH-277","CH-278","CH-282","CH-283","CH-285","CH-287","CH-288","CH-290","CH-291","CH-292","CH-293","CH-294","CH-295","CH-296","CH-297","CH-298","CH-299","CH-300","CH-303","CH-306","CH-307","CH-308","CH-309","CH-312","CH-315","CH-316","CH-317","CH-318","CH-319","CH-320","CH-321","CH-322","CH-323","CH-324","CH-326","CH-328","CH-329","CH-330","CH-331","CH-332","CH-333","CH-334","CH-338","CH-339","CH-340","CH-341","CH-342","CH-343","CH-344","CH-345","CH-346","CH-347","CH-349","CH-350","CH-351","CH-352","CH-353","CH-354","CH-355","CH-356","CH-358","CH-359","CH-360","CH-361","CH-362","CH-366","CH-368","CH-369","CH-370","CH-371","CH-372","CH-373","CH-374","CH-375","CH-376","CH-379","CH-380","CH-382","CH-384","CH-385","CH-386","CH-387","CH-388","CH-389","CH-390","CH-391","CH-392","CH-393","CH-394","CH-401","CH-402","CH-403","CH-406","CH-407","CH-408","CH-409","CH-410","CH-411","CH-412","CH-413","CH-414","CH-415","CH-416","CH-417","CH-418","CH-420","CH-424","CH-426","CH-428","CH-430","CH-432","CH-433","CH-434","CH-435","CH-436","CH-437","CH-438","CH-439","CH-440","CH-441","CH-442","CH-443","CH-444","CH-445","CH-446","CH-447","CH-448","CH-449","CH-450","CH-451","CH-452","CH-453","CH-454","CH-455","CH-457","CH-458","CH-459","CH-462","CH-ERSTFELD","CH-GLUR","CH-HIRSCH","CH-LI-A6-SPIEZ-THUN","CH-LI-BIEL-METT","CH-LI-CHANDELAR-2026","CH-LI-FREZILLON","CH-LI-KAEMMI","CH-LI-LIMPACH","CH-LI-PENEY","CH-LI-PIED-CRET","CH-LI-PORT","CH-LI-SCHULHAUS","CH-LI-SEPEY","CH-LI-VERNIER","CH-LI-WETZIKON","CH-MUEHL-ST","CH-ROCHE","CH-SO-2026","CH-WEB-BROC","CH-WEB-BUEHLGRABEN","CH-WEB-CRISSIER-RC179","CH-WEB-MERIAN","CH-WEB-MUNOT","CH-WEB-RIEDSORT","CH-WEB-SCHEEREN","CH-WEB-STANS","CH-WEB-TAMINA","CH-WEB-WILDENWEG","CH-WEB-WURENLINGEN"]);
 const ATLAS_CROSSING_UNCLEAR = new Set(["CH-020","CH-030","CH-098","CH-110","CH-111","CH-128","CH-130","CH-193","CH-204","CH-218","CH-268","CH-315","CH-324","CH-338","CH-341","CH-358","CH-359","CH-360","CH-361","CH-389","CH-417","CH-418","CH-LI-A6-SPIEZ-THUN","CH-WEB-WILDENWEG","CH-058","CH-373","CH-316"]);
 const ATLAS_STRUCTURE_HISTORY = {
@@ -2096,7 +2127,7 @@ const ATLAS_STRUCTURE_HISTORY = {
   "CH-331": {"constructionYear":1979,"sources":[["Bertola, Küpfer & Brühwiler, supplementary case-study table, p. 24","https://infoscience.epfl.ch/bitstreams/b0b0fdd7-58e1-4327-bec0-0e20b0bc16bb/download#page=24"],["Grenzbrücke Weil am Rhein–Basel, structural data","https://de.wikipedia.org/wiki/Grenzbr%C3%BCcke_Weil_am_Rhein%E2%80%93Basel"]],"maxSpan":35.4,"note":"Maximum for the full viaduct. The trial is a separate application on the same structure."},
   "CH-332": {"constructionYear":1953,"sources":[["Bertola, Küpfer & Brühwiler, supplementary case-study table, p. 24","https://infoscience.epfl.ch/bitstreams/b0b0fdd7-58e1-4327-bec0-0e20b0bc16bb/download#page=24"],["Bänziger Partner, Aarebrücke B-028","https://www.bp-ing.ch/projekte-sammlung/aarebruecke-schinznach"]],"maxSpan":48.6,"note":"Spans of 34, 48.60 and 34 m."},
   "CH-333": {"constructionYear":1975,"sources":[["Commune de Belmont, Pont sur la Paudèze","https://www.belmont.ch/media/589774/02-2021-04-00-pa-travaux_burenoz_chaffeises-version-finale-sign%C3%A9e-avec-annexe.pdf#page=6"]],"note":"Local road crossing between Pully and Belmont. The A9 motorway decks have a separate record."},
-  "CH-334": {"constructionYear":1933,"sources":[["KIBAG, Sanierung Jonabrücke Pilgersteg, Rüti","https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"]],"note":"The footbridge added in 1933 is the subject of the application. The adjoining road arch dates to 1846."},
+  "CH-334": {"constructionYear":1933,"sources":[["KIBAG, Sanierung Jonabrücke Pilgersteg, Rüti","https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Sanierung%20Jonabr%C3%BCcke%20Pilgersteg%2C%20R%C3%BCti%20(ZH)"]],"note":"The footbridge added in 1933 is the subject of the application. The adjoining road arch dates to 1846."},
   "CH-342": {"constructionYear":1912,"maxSpan":68.25,"sources":[["Equi Bridges, Maillartbrücke Aarburg, arch data","https://equibridges.ch/wp-content/uploads/2021/11/Referenzblatt_Equi_Bridges_Aarburg.pdf#page=1"]]},
   "CH-343": {"constructionYear":1844,"maxSpan":9,"note":"The 9 m span is measured between pier axes. The clear opening is 7.20 m.","sources":[["TRACÉS, Remise en état du Grand-Pont à Lausanne","https://www.espazium.ch/fr/actualites/remise-en-etat-du-grand-pont-lausanne"]]},
   "CH-344": {"constructionYear":1965,"sources":[["Stadt Wil, Georg-Rennerstrasse, Unterführung Friedhof-/Thuraustrasse","https://www.stadtwil.ch/storage/26504913e3896cdf2f0328d49958b69fdcdc04efc0bd8619b460878c030a89ce?return-to=.eJw1yr0KwjAQAOB3KcTlIK0p-AdFrDi76OIWLkdzkCY1d5DXd_Kbvy6qbnLp-9aaFfVBGyeLsRfyFeN18wtNzu2-U2DBUgMERoJaUqIK5jGa02DOw0yiMD9fIKxkxhvcC2fJvES1WNb_22M-HNGJfef10_0AZAoowA.iioLBj2EEGF0NVdy3sm0jNSV2Bk#page=2"]]},
@@ -2115,9 +2146,9 @@ const ATLAS_STRUCTURE_HISTORY = {
   "CH-385": {"constructionYear":1972,"maxSpan":31,"note":"Four spans ranging from 23 to 31 m.","sources":[["Journée CFUP 2023, PDF p. 36","https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=36"]]},
   "CH-386": {"constructionYear":1972,"maxSpan":8,"sources":[["Journée CFUP 2023, PDF p. 38","https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=38"]]},
   "CH-389": {"constructionYear":1933,"sources":[["Ville de Vevey, landing stage rehabilitation","https://www.vevey.ch/conseilcommunal/download.asp?d=4806#page=1"]],"note":"Constructed in 1932–33."},
-  "CH-402": {"sources":[["KIBAG, Heitersberg Ost, SU Landstrasse","https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"]]},
-  "CH-403": {"sources":[["KIBAG, Heitersberg Ost, VIF Fislisbach","https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"]]},
-  "CH-410": {"constructionYear":1959,"maxSpan":100,"note":"Approximate arch span.","sources":[["Gesellschaft für Ingenieurbaukunst, Brückendorf Stalden","https://ingbaukunst.ch/fr/aktuelles/veranstaltungen/brueckendorf-stalden-vs"]]},
+  "CH-402": {"sources":[["KIBAG, Heitersberg Ost, SU Landstrasse","https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Instandsetzung%20Br%C3%BCcken%20SBB%20Heitersberg%20Ost"]]},
+  "CH-403": {"sources":[["KIBAG, Heitersberg Ost, VIF Fislisbach","https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Instandsetzung%20Br%C3%BCcken%20SBB%20Heitersberg%20Ost"]]},
+  "CH-410": {"constructionYear":1959,"maxSpan":100,"note":"Approximate arch span.","sources":[["Gesellschaft für Ingenieurbaukunst, Brückendorf Stalden","https://ingbaukunst.ch/fr/aktuelles/veranstaltungen/brueckendorf-stalden-vs#:~:text=Killerhofbr%C3%BCcke"]]},
   "CH-411": {"constructionYear":1896,"note":"The published length of one steel crossing does not establish the maximum across the whole viaduct.","sources":[["Journée CFUP 2025, PDF p. 13","https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=13"]]},
   "CH-412": {"constructionYear":2024,"maxSpan":31,"note":"Replacement bridge with spans of 12, 31 and 12 m. The former bridge dated to 1972.","sources":[["Journée CFUP 2025, PDF p. 145","https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=145"]]},
   "CH-413": {"constructionYear":2023,"maxSpan":42,"note":"Opened in October 2023. The inventory records 2024.","sources":[["Journée CFUP 2025, PDF p. 152","https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=152"]]},
@@ -2127,10 +2158,11 @@ const ATLAS_STRUCTURE_HISTORY = {
   "CH-424": {"constructionYear":2024,"sources":[["Gemeinde Steinen, Rechnung 2024, p. 37","https://www.steinen.ch/_docn/5631733/Rechnung_2024_DEF.pdf#page=37"],["Journée CFUP 2023, Stauffacher-Brücke Steinen, §4.2","https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=17"]],"maxSpan":21.6,"note":"Published design span for the footbridge over the Steiner Aa."},
   "CH-428": {"constructionYear":1910,"maxSpan":42.8,"sources":[["Schweizerische Südostbahn, Thurviadukt Lichtensteig, technical report p. 7","https://www.lichtensteig.ch/_docn/4586065/04_Technischer_Bericht.pdf#page=7"]],"note":"Built in 1908–10. Measured clear opening of the parent viaduct. The pedestrian panels were replaced in 2024."},
   "CH-430": {"constructionYear":1914,"maxSpan":40,"sources":[["Journée CFUP 2025, PDF p. 29","https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=29"]]},
-  "CH-432": {"maxSpan":24,"note":"The new elements are part of an existing railway crossing. The line register rounds overall lengths to whole metres.","sources":[["WALO, Projects CFUP 2023–2024, Faulkinnbrücke 1"],["Visp–Zermatt railway, Faulkinnbrücken, line register","https://www.trainticket.org/bvz-zermatt-bahn"]]},
-  "CH-433": {"maxSpan":26,"note":"The new elements are part of an existing railway crossing. The line register rounds overall lengths to whole metres.","sources":[["WALO, Projects CFUP 2023–2024, Faulkinnbrücke 2"],["Visp–Zermatt railway, Faulkinnbrücken, line register","https://www.trainticket.org/bvz-zermatt-bahn"]]},
+  "CH-432": {"maxSpan":24,"note":"The new elements are part of an existing railway crossing. The line register rounds overall lengths to whole metres.","sources":[["WALO, Projects CFUP 2023–2024, Faulkinnbrücke 1"],["Visp–Zermatt railway, Faulkinnbrücken, line register","https://www.trainticket.org/bvz-zermatt-bahn#:~:text=Faulkinnbr%C3%BCcke%20I"]]},
+  "CH-433": {"maxSpan":26,"note":"The new elements are part of an existing railway crossing. The line register rounds overall lengths to whole metres.","sources":[["WALO, Projects CFUP 2023–2024, Faulkinnbrücke 2"],["Visp–Zermatt railway, Faulkinnbrücken, line register","https://www.trainticket.org/bvz-zermatt-bahn#:~:text=Faulkinnbr%C3%BCcke%20II"]]},
   "CH-434": {"maxSpan":65.8,"note":"Design spans of 65.8, 40.8 and 54 m. Completion year unconfirmed.","sources":[["INGPHI, Pont et estacade de la Barboleuse","https://ingphi.ch/projets/pont-et-estacades-sur-affluent-de-la-gryonne/"]]},
   "CH-438": {"constructionYear":1910,"maxSpan":42.8,"sources":[["Schweizerische Südostbahn, Thurviadukt Lichtensteig, technical report p. 7","https://www.lichtensteig.ch/_docn/4586065/04_Technischer_Bericht.pdf#page=7"]],"note":"Built in 1908–10. Measured clear opening of the parent viaduct. The pedestrian panels were replaced in 2024."},
+  "CH-439": {"constructionYear":1878,"interventionYear":2024,"note":"The 1878 steel truss was rehabilitated in 2024. The inventory records the new precast UHPFRC deck.","sources":[["KIBAG, Löwenbrücke, Bad Ragaz","https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=L%C3%B6wenbr%C3%BCcke%2C%20Bad%20Ragaz"],["Gemeinde Bad Ragaz, Geschäftsbericht 2024, p. 27","https://www.badragaz.ch/_docn/5561569/Gesch%C3%A4ftsbericht_2024.pdf#page=27"]]},
   "CH-440": {"constructionYear":1897,"sources":[["SBB, Luzern–Immensee, ten masonry underpasses, via SWI","https://www.swissinfo.ch/ger/sbb-saniert-zehn-wegunterf%C3%BChrungen-zwischen-luzern-und-immensee/73323705"],["Tschümperlin et al., Journée CFUP 2025, p. 47","https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=47"]],"note":"The arches have clear openings of 3 or 4 m. The paper does not assign a dimension to each crossing."},
   "CH-441": {"constructionYear":1897,"sources":[["SBB, Luzern–Immensee, ten masonry underpasses, via SWI","https://www.swissinfo.ch/ger/sbb-saniert-zehn-wegunterf%C3%BChrungen-zwischen-luzern-und-immensee/73323705"],["Tschümperlin et al., Journée CFUP 2025, p. 47","https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=47"]],"note":"The arches have clear openings of 3 or 4 m. The paper does not assign a dimension to each crossing."},
   "CH-442": {"constructionYear":1897,"sources":[["SBB, Luzern–Immensee, ten masonry underpasses, via SWI","https://www.swissinfo.ch/ger/sbb-saniert-zehn-wegunterf%C3%BChrungen-zwischen-luzern-und-immensee/73323705"],["Tschümperlin et al., Journée CFUP 2025, p. 47","https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=47"]],"note":"The arches have clear openings of 3 or 4 m. The paper does not assign a dimension to each crossing."},
@@ -2158,18 +2190,18 @@ const ATLAS_STRUCTURE_HISTORY = {
   "CH-SO-2026": {"constructionYear":1857,"sources":[["SBB, Aarebrücke Solothurn, notice of rehabilitation","https://sbbdata.prospective.ch/251131AnwohnerschreibenSoWest.pdf#page=3"]],"note":"First in service in 1857. Widened in 1926–27."},
   "CH-WEB-BROC": {"constructionYear":1920,"maxSpan":21.5,"note":"The source dates construction to 1919–20. Arch span on PDF p. 27. The year of UHPFRC casting remains uncertain.","sources":[["Journée CFUP 2025, PDF p. 21","https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=21"]]},
   "CH-WEB-BUEHLGRABEN": {"constructionYear":2025,"sources":[["Brückenersatz Bühlgraben, Sigriswil, October 2025","https://www.weissappetito.com/einblicke/brueckenersatz-buehlgraben-sigriswil/"]],"note":"Replacement of an earlier crossing."},
-  "CH-WEB-CRISSIER-RC179": {"constructionYear":2024,"maxSpan":36,"sources":[["Commune de Crissier, passerelle RC 179","https://www.crissier.ch/crissier-officiel/services-communaux/urbanisme-police-des-constructions/projets-durbanisme/"]],"note":"Published design span."},
-  "CH-WEB-MERIAN": {"constructionYear":1901,"sources":[["KIBAG, Instandsetzung Peter-Merian-Brücke, Basel","https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"]]},
+  "CH-WEB-CRISSIER-RC179": {"constructionYear":2024,"maxSpan":36,"sources":[["Commune de Crissier, passerelle RC 179","https://www.crissier.ch/crissier-officiel/services-communaux/urbanisme-police-des-constructions/projets-durbanisme/#:~:text=Passerelle%20%E2%80%93%20RC%20179"]],"note":"Published design span."},
+  "CH-WEB-MERIAN": {"constructionYear":1901,"sources":[["KIBAG, Instandsetzung Peter-Merian-Brücke, Basel","https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Instandsetzung%20Peter%2DMerian%2DBr%C3%BCcke%2C%20Basel"]]},
   "CH-WEB-MUNOT": {"constructionYear":2025,"maxSpan":24,"sources":[["Munotbrücke, as-built project record","https://implenia.com/de-de/medien/artikel/neue-munotbruecke-mit-innovativem-uhfb-belag/"]]},
   "CH-WEB-RIEDSORT": {"constructionYear":1977,"sources":[["Emch+Berger, Riedsort harbour entrance","https://www.emchberger.ch/de/nachhaltige-ertuechtigung-der-bruecke-schiffshafen-riedsort-weggis?division=73"]]},
   "CH-WEB-SCHEEREN": {"constructionYear":1916,"maxSpan":52,"sources":[["Kanton Schwyz, Bauinventar 28.026, Scheerenbrücke","https://data.geo.sz.ch/public/Themen/A133a/28.026.pdf#page=2"]],"note":"Built in 1915–16. Twin fixed concrete arches."},
-  "CH-WEB-TAMINA": {"constructionYear":1843,"note":"Approximate original year.","sources":[["KIBAG, Tamina bridge, Bad Ragaz","https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"]]},
+  "CH-WEB-TAMINA": {"constructionYear":1843,"maxSpan":19.8,"note":"The stone arch dates to about 1843. The reinforced concrete deck dates to 1964.","sources":[["KIBAG, Tamina bridge, Bad Ragaz","https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Taminabr%C3%BCcke%2C%20Bad%20Ragaz"]]},
   "CH-WEB-WURENLINGEN": {"constructionYear":1974,"sources":[["Gemeinde Würenlingen, Brücke Industriestrasse, technical report","https://www.wuerenlingen.ch/fileadmin/00_website/06_Politik/GV_2024/November/9__EWGV_14.11.2024__technischer_Bericht.pdf#page=7"]]}
 };
 function atlasStructureHistory(p) {
   const h=ATLAS_STRUCTURE_HISTORY[p.id] || {};
   const newStructure=ATLAS_NEW_STRUCTURES.has(p.id);
-  const component=['CH-046','CH-169','CH-198','CH-207','CH-428','CH-432','CH-433','CH-438','CH-373'].includes(p.id);
+  const component=['CH-046','CH-169','CH-198','CH-207','CH-428','CH-432','CH-433','CH-438','CH-439','CH-373'].includes(p.id);
   const newBuild=(p.intervention==='new' && !component) || ['CH-102','CH-150','CH-237','CH-276','CH-205','CH-316'].includes(p.id);
   const completion=p.details.completionYear;
   const constructionYear=h.constructionYear ?? (newStructure ? completion ?? p.year : null);

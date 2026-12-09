@@ -278,7 +278,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       },
       {
         "label": "Specogna Bau – UHPFRC project reference, Hochbrücke Baden",
-        "url": "https://specogna-bau.ch/leistungen/uhfb/",
+        "url": "https://specogna-bau.ch/leistungen/uhfb/#:~:text=Instandsetzung%20der%20Hochbr%C3%BCcke%20Baden",
         "kind": "Contractor project; photo permission not established"
       },
       {
@@ -340,7 +340,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       },
       {
         "label": "KIBAG – exact historic Taminabrücke project and technical scope",
-        "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff",
+        "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Taminabr%C3%BCcke%2C%20Bad%20Ragaz",
         "kind": "Material supplier; photo permission not established"
       }
     ],
@@ -355,8 +355,8 @@ const ATLAS_PHOTO_ENRICHMENT = {
       }
     ],
     "fields": {
-      "projectDescription": "KIBAG identifies the historic 33.20 m crossing linking Pfäferserstrasse and Bernhard-Simon-Strasse in Bad Ragaz, originally built around 1843. A 30–50 mm non-metallic-fibre U0 waterproofing layer was installed on the sidewalks. This is distinct from the modern Tamina gorge bridge.",
-      "thickness": "30–50 mm (U0 sidewalk layer)"
+      "projectDescription": "KIBAG identifies the historic 33.20 m crossing linking Pfäferserstrasse and Bernhard-Simon-Strasse in Bad Ragaz, originally built around 1843. The footways received 30–50 mm of U0 with nonmetallic fibres and a 25 mm wearing course. The carriageway received 40–70 mm of U0. This is distinct from the modern Tamina gorge bridge.",
+      "thickness": "30–50 mm on footways plus a 25 mm wearing course, 40–70 mm on the carriageway"
     }
   },
   "CH-039": {
@@ -535,7 +535,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       },
       {
         "label": "INGPHI – panoramic and drone images, credits INGPHI and Adrien Pilet",
-        "url": "https://ingphi.ch/2021/12/24/ingphi-vous-souhaite-de-joyeuses-fetes/",
+        "url": "https://ingphi.ch/2021/12/24/ingphi-vous-souhaite-de-joyeuses-fetes/#:~:text=remise%20en%20%C3%A9tat%20du%20viaduc%20de%20Riddes",
         "kind": "Photo source; permission required"
       },
       {
@@ -928,7 +928,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       },
       {
         "label": "KIBAG AHADUR UHPFRC technical brochure – Wipkingerbrücke reference",
-        "url": "https://www.kibag.ch/fr/groupe/telechargements.html?_hash=Ukct%2B%2F8vLATyYKt1xvolILS42qTs3TGQJfUGz6kYyvo%3D&cid=2925&ctx=a%3A1%3A%7Bs%3A2%3A%22id%22%3Bi%3A11001%3B%7D&d=attachment&f=AHADUR+UHFB.pdf&file=files%2Fpdf%2Ffr%2FKIBAG+Environnement.pdf&p=pdf%2Fde%2Fbaustoffprodukte%2FAHADUR+UHFB.pdf#page=10",
+        "url": "https://kibag.ch/documents/AHADUR-UHFB.pdf#page=10",
         "kind": "Supplier project brochure"
       }
     ],
@@ -2013,15 +2013,15 @@ const ATLAS_PHOTO_ENRICHMENT = {
   "CH-166": {
     "references": [
       {
-        "label": "Project or photographic source",
-        "url": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "label": "KIBAG · Obersee Center, Lachen, AHADUR brochure, p. 11",
+        "url": "https://kibag.ch/documents/AHADUR-UHFB.pdf#page=11",
         "kind": "Project source"
       }
     ],
     "photos": [
       {
         "src": "photos/obersee-center-column.jpg",
-        "source": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "source": "https://kibag.ch/documents/AHADUR-UHFB.pdf#page=11",
         "credit": "KIBAG / AHADUR project archive",
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
@@ -2089,15 +2089,15 @@ const ATLAS_PHOTO_ENRICHMENT = {
   "CH-225": {
     "references": [
       {
-        "label": "Project or photographic source",
-        "url": "https://www.ingware.com/fr/r%C3%A9f%C3%A9rences/analyse-structurelle/sd-ingenierie-deneriaz-et-pralong-sion-sa/",
+        "label": "SD Ingénierie · Golf Club Sion, UHPFRC roof",
+        "url": "https://www.ingware.com/fr/r%C3%A9f%C3%A9rences/analyse-structurelle/sd-ingenierie-deneriaz-et-pralong-sion-sa/#:~:text=Golf%20Club%20Sion",
         "kind": "Project source"
       }
     ],
     "photos": [
       {
         "src": "photos/golf-sion-roof.jpg",
-        "source": "https://www.ingware.com/fr/r%C3%A9f%C3%A9rences/analyse-structurelle/sd-ingenierie-deneriaz-et-pralong-sion-sa/",
+        "source": "https://www.ingware.com/fr/r%C3%A9f%C3%A9rences/analyse-structurelle/sd-ingenierie-deneriaz-et-pralong-sion-sa/#:~:text=Golf%20Club%20Sion",
         "credit": "Supplied building project archive (photographer not stated)",
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
@@ -2109,15 +2109,15 @@ const ATLAS_PHOTO_ENRICHMENT = {
   "CH-250": {
     "references": [
       {
-        "label": "Project or photographic source",
-        "url": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "label": "KIBAG · Parking garage in Blitzingen, AHADUR brochure, p. 11",
+        "url": "https://kibag.ch/documents/AHADUR-UHFB.pdf#page=11",
         "kind": "Project source"
       }
     ],
     "photos": [
       {
         "src": "photos/chastebiel-parking-repair.jpg",
-        "source": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "source": "https://kibag.ch/documents/AHADUR-UHFB.pdf#page=11",
         "credit": "KIBAG / AHADUR project archive",
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
@@ -2256,14 +2256,14 @@ const ATLAS_PHOTO_ENRICHMENT = {
     "references": [
       {
         "label": "Project or photographic source",
-        "url": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "url": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux#:~:text=Assainissement%20du%20garage%20Emil%20Frey%2C%20Zurich%20Altstetten",
         "kind": "Project source"
       }
     ],
     "photos": [
       {
         "src": "photos/emil-frey-garage-casting.jpg",
-        "source": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "source": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux#:~:text=Assainissement%20du%20garage%20Emil%20Frey%2C%20Zurich%20Altstetten",
         "credit": "KIBAG / AHADUR project archive",
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
@@ -2271,7 +2271,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       },
       {
         "src": "photos/emil-frey-garage-finished-layer.jpg",
-        "source": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux",
+        "source": "https://kibag.ch/fr/materiaux/materiaux-ultra-performants/uhnyt-cfup-materiaux#:~:text=Assainissement%20du%20garage%20Emil%20Frey%2C%20Zurich%20Altstetten",
         "credit": "KIBAG / AHADUR project archive",
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
@@ -2283,8 +2283,8 @@ const ATLAS_PHOTO_ENRICHMENT = {
   "CH-310": {
     "references": [
       {
-        "label": "Project or photographic source",
-        "url": "https://www.uhfb-fertigbelag.ch/",
+        "label": "UHFB Fertigbelag · IKEA Lyssach, open parking deck",
+        "url": "https://www.uhfb-fertigbelag.ch/#:~:text=IKEA%20Lyssach",
         "kind": "Project source"
       },
       {
@@ -2296,7 +2296,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
     "photos": [
       {
         "src": "photos/lyssach-ikea-completed.jpg",
-        "source": "https://www.uhfb-fertigbelag.ch/",
+        "source": "https://www.uhfb-fertigbelag.ch/#:~:text=IKEA%20Lyssach",
         "credit": "KIBAG",
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
@@ -2304,7 +2304,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       },
       {
         "src": "photos/lyssach-ikea-casting.jpg",
-        "source": "https://www.uhfb-fertigbelag.ch/",
+        "source": "https://www.uhfb-fertigbelag.ch/#:~:text=IKEA%20Lyssach",
         "credit": "KIBAG",
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
