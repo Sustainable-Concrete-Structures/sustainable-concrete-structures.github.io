@@ -43,7 +43,7 @@
 
 /* OpenStreetMap basemap and atlas marker overlay */
 #osm-map{width:100%;height:auto;aspect-ratio:1120/720;min-height:360px;background:#e8e8e8;isolation:isolate}
-#osm-map .leaflet-tile-pane{filter:grayscale(1)}
+#osm-map .leaflet-tile-pane{filter:grayscale(1);opacity:.82}
 #osm-map[hidden],#map[hidden]{display:none!important}
 .map-controls{z-index:1000;box-shadow:0 1px 6px #233a3550}
 #map-tip{z-index:1001;bottom:30px;pointer-events:none}
