@@ -659,7 +659,7 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
       "contractor": "Implenia",
       "completionYear": 2025
     },
-    "description": "A slender steel bridge with UHPFRC/gravel-matrix surfacing; engineering office describes a 60 mm concrete bearing layer, but its UHPFRC volume is not specified.",
+    "description": "The steel footbridge crosses the Munot moat in Schaffhausen. Implenia used a UHPFRC and aggregate surface coloured to match the fortress masonry.",
     "references": [
       {
         "label": "co-struct AG — Munot bridge project",
