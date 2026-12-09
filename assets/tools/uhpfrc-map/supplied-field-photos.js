@@ -1,6 +1,16 @@
 // Original project photographs supplied by Numa Bertola; individual credits below.
 // This file adds only the supplied photographs; other atlas data remains unchanged.
 const ATLAS_SUPPLIED_FIELD_PHOTOS = {
+  "CH-343": [
+    {
+      "src": "photos/grand-pont-lausanne-numa-bertola.webp",
+      "credit": "Numa Bertola",
+      "licence": "User-supplied project photograph · copyright retained",
+      "licenceURL": null,
+      "source": null,
+      "caption": "Placing and finishing the UHPFRC layer on the Grand-Pont deck in Lausanne."
+    }
+  ],
   "CH-434": [
     {
       "src": "photos/barboleuse-ingphi.jpg",
