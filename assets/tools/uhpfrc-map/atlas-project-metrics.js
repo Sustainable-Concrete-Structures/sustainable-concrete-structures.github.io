@@ -1162,7 +1162,7 @@ function atlasProjectMetrics(id) {
   }
   const costNotes = [...selected,...context].join(' || ');
   return [
-    number(lca.value), number(lca.area),
+    number(lca.value),
     ...costTypes.map(([key]) => number(evidence[key]?.value)),
     describe(lca) || null, costNotes || null
   ];

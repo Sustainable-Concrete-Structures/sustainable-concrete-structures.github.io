@@ -13,21 +13,21 @@ function atlasWorkbookSheets(projects) {
     };
   }
   const main = sheet('Projects', 'Swiss UHPFRC Atlas  /  '+projects.length+(projects.length===1?' application':' applications'),
-    'Choose outline level 2 to show all 30 fields. Select a project name to open its profile. Cost categories can overlap. See Evidence for scope and sources.',
-    ['Atlas ID','Project','Canton','Year','Structure','Intervention','UHPFRC\nm³','GWP\nkg CO₂e/m²','Material only\nCHF/m²','Partial works\nCHF/m²','Total cost\nCHF/m²','Unclear scope\nCHF/m²',
-     'Locality','Completion year','Latitude','Longitude','Material class','Product','Layer thickness','Dimensions','Treated surface','Application functions',
-     'LCA area\nm²','LCA method and source','Cost scope, basis and sources','Project team','Additional information','References and provenance','Photo credits and sources','Profile URL'],
-    [16,36,11,10,16,24,14,16,16,17,15,18,23,16,15,15,19,24,22,28,25,34,16,62,72,48,70,72,62,55],
-    {2:'center',3:'center',6:'volume',7:'rate',8:'rate',9:'rate',10:'rate',11:'rate',13:'center',14:'coord',15:'coord',22:'area'});
-  sheets[0].compactColumns = 12;
+    'Bridge area is the LCA denominator where GWP is shown. See Details for dimension notes. Choose outline level 2 for all 30 fields. Cost categories can overlap.',
+    ['Atlas ID','Project','Canton','Year','Structure','Intervention','Length\nm','Width\nm','Bridge area\nm²','UHPFRC\nm³','GWP\nkg CO₂e/m²','Material only\nCHF/m²','Partial works\nCHF/m²','Total cost\nCHF/m²','Unclear scope\nCHF/m²',
+     'Locality','Completion year','Latitude','Longitude','Material class','Product','Layer thickness','Application functions',
+     'LCA method and source','Cost scope, basis and sources','Project team','Additional information','References and provenance','Photo credits and sources','Profile URL'],
+    [16,34,11,10,15,24,13,12,16,14,16,16,17,15,18,23,16,15,15,19,24,22,34,62,72,48,70,72,62,55],
+    {2:'center',3:'center',6:'area',7:'area',8:'area',9:'volume',10:'rate',11:'rate',12:'rate',13:'rate',14:'rate',16:'center',17:'coord',18:'coord'});
+  sheets[0].compactColumns = 15;
   const evidence = sheet('Evidence', 'LCA and cost evidence',
-    'Filter Use to see rates in Projects or context only. Each area belongs to that row. Amounts may overlap. Published rates can differ from ratios of rounded amounts.',
-    ['Atlas ID','Project','Use','Measure','Amount\nCHF','Area\nm²','Cost rate\nCHF/m²','Scope','Calculation basis','Source and links'],
+    'GWP uses the bridge area in Projects. Cost areas apply only to the stated work package and may differ from the bridge area. Amounts can overlap.',
+    ['Atlas ID','Project','Use','Measure','Amount\nCHF','Cost area\nm²','Cost rate\nCHF/m²','Scope','Calculation basis','Source and links'],
     [16,28,16,19,19,15,16,43,38,44], {4:'rate',5:'area',6:'rate'});
   const details = sheet('Details', 'Application details',
-    'Coordinates are in decimal degrees. Check the location precision before using them. The application year appears in Projects.',
-    ['Atlas ID','Project','Locality','Latitude','Longitude','Precision','Completion year','Material and product','Layer thickness','Dimensions','Treated surface','Functions'],
-    [16,33,23,14,14,16,15,26,22,28,25,32], {3:'coord',4:'coord'});
+    'Coordinates are in decimal degrees. See Projects for numeric dimensions. A span alone does not establish total length. Treatment scope can differ from the full deck.',
+    ['Atlas ID','Project','Locality','Latitude','Longitude','Precision','Completion year','Material and product','Layer thickness','Dimension notes','Treatment scope','Functions'],
+    [16,33,23,14,14,16,15,26,22,55,33,32], {3:'coord',4:'coord'});
   const notes = sheet('Notes', 'Project teams and additional information',
     'Filter by Atlas ID to find the project team, quantity basis, classification evidence and any uncertainties.',
     ['Atlas ID','Project','Project team','Additional information'],[16,34,52,79], {});
@@ -38,21 +38,25 @@ function atlasWorkbookSheets(projects) {
   const join = values => [...new Set(values.filter(Boolean))].join(' | ');
   for (const p of projects) {
     const d = p.details, {team, notes:additional, profile} = atlasExportInfo(p);
+    const geometry=atlasBridgeGeometry(p.id);
+    const dimensionNotes=[geometry?.basis,d.dimensions].filter(Boolean).join('\n');
     const provenance=atlasLabelled([
+      ['Bridge dimensions',[geometry?.source,geometry?.url].filter(Boolean).join(' · ')],
       ['Inventory',p.source],['Volume',p.volumeSource],['Classification',p.categorySource],
       ['References',join(d.references.flatMap(r=>r.pdf?[r.url,r.pdf]:[r.url]))],
       ['Provenance',join(d.provenance)]
     ]);
     const photos=join(d.photos.map(photo=>[photo.credit,photo.licence,photo.source].filter(Boolean).join(' · ')));
-    const [gwp,area,material,works,total,unclear,lcaNote,costNote] = atlasProjectMetrics(p.id);
+    const [gwp,material,works,total,unclear,lcaNote,costNote] = atlasProjectMetrics(p.id);
     const key = [p.id,p.name];
     main([...key,p.canton,p.year,byType[p.type]?.short || p.type,interventionOf(p).name,
-      p.volume,gwp,material,works,total,unclear,p.place,d.completionYear,p.lat,p.lon,d.materialClass,d.product,
-      d.thickness,d.dimensions,d.treatedSurface,d.application.join('; '),area,lcaNote,costNote,team,additional,provenance,photos,profile],profile);
+      geometry?.length,geometry?.width,geometry?.area,p.volume,gwp,material,works,total,unclear,p.place,d.completionYear,p.lat,p.lon,d.materialClass,d.product,
+      d.thickness,d.application.join('; '),lcaNote,costNote,team,[additional,dimensionNotes,d.treatedSurface].filter(Boolean).join(' | '),provenance,photos,profile],profile);
     details([...key,p.place,p.lat,p.lon,p.approximate?'Approximate':null,d.completionYear,
-      [d.materialClass,d.product].filter(Boolean).join('\n'),d.thickness,d.dimensions,d.treatedSurface,d.application.join('\n')]);
+      [d.materialClass,d.product].filter(Boolean).join('\n'),d.thickness,dimensionNotes,d.treatedSurface,d.application.join('\n')]);
     notes([...key,team.replaceAll(' | ','\n'),additional.replaceAll(' | ','\n')]);
     const ref = (type,description,url) => sources([...key,type,description,url?'Open source':null],url,4);
+    if(geometry?.source)ref('Bridge dimensions',geometry.source,geometry.url);
     const selected = Object.entries(ATLAS_PROJECT_METRICS[p.id] || {}).map(([k,v])=>[labels[k],v,'Projects']);
     const context = (ATLAS_COST_CONTEXT[p.id] || []).map(v=>[v.label,v,'Context only']);
     for (const [measure,v,use] of [...selected,...context]) {
@@ -61,7 +65,7 @@ function atlasWorkbookSheets(projects) {
       for (const url of urls) source = source.replace(url,'').replace(/ *\| *(?=;|$)/g,'');
       source = source.replace(/(?: *\| *)+$/,'').replace(/\s+\| +\|/g,'');
       const rate = measure==='GWP' || v.value==null ? null : Number(v.value.toFixed(2));
-      evidence([...key,use,measure,v.amount,v.area,rate,v.scope,v.basis,source],urls[0],9);
+      evidence([...key,use,measure,v.amount,measure==='GWP'?null:v.area,rate,v.scope,v.basis,source],urls[0],9);
       urls.forEach(url=>ref(use==='Projects' ? measure : 'Context · '+measure,source,url));
     }
     const inventory = [['Inventory',p.source],['Volume',p.volumeSource],['Classification',p.categorySource]]
@@ -156,7 +160,7 @@ function atlasExcelFile(sheets) {
       (s.compactColumns?'<sheetFormatPr defaultRowHeight="15" outlineLevelCol="1"/>':'')+
       '<cols>'+columns+'</cols>'+
       '<sheetData>'+row(1,32,cell(s.title,'A1',1))+row(2,31,cell(s.note,'A2',2))+
-      row(3,40,s.headers.map((v,k)=>cell(v,col(k)+3,i===0&&k>=7&&k<visible?4:3)).join(''))+body.join('')+'</sheetData>'+
+      row(3,40,s.headers.map((v,k)=>cell(v,col(k)+3,i===0&&k>=10&&k<visible?4:3)).join(''))+body.join('')+'</sheetData>'+
       '<autoFilter ref="A3:'+end+last+'"/><mergeCells count="2"><mergeCell ref="A1:'+titleEnd+'1"/><mergeCell ref="A2:'+titleEnd+'2"/></mergeCells>'+
       hyperlinks+'<pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
   });

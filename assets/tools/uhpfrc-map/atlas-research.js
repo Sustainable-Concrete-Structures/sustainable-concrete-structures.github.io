@@ -1199,53 +1199,498 @@ for (const { ids, section, ...source } of ATLAS_CASE_SOURCES) {
 
 ATLAS_META.referenced = Object.values(ATLAS_DETAILS).filter(d=>d.references.length).length;
 const ATLAS_SAVINGS_MODEL=Object.freeze({replacementGwp:1000,interventionGwp:165,replacementCost:10000,interventionCost:2500,equivalentThickness:0.07,url:"https://doi.org/10.1038/s41467-026-69103-x"});
+// Length and width follow the documented project boundary.
+// Assessed bridges use the full-precision LCA denominator as their single area.
+const ATLAS_BRIDGE_GEOMETRY = {
+  "CH-307": {
+    "length": 3300,
+    "width": 8.6,
+    "basis": "Combined intervention length and mean carriageway width. The contractor’s work package has a different extent.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E5:G5",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-085": {
+    "length": 2120,
+    "width": 12,
+    "basis": "Functional width between kerbs for the Lac deck.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E6:G6",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-068": {
+    "length": 2046.666667,
+    "width": 12,
+    "basis": "Equivalent length derived from the residual share of the 50,000 m² combined area divided by 12 m. The physical viaduct is about 2,120 m long.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E7:G7",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-084": {
+    "length": 44,
+    "width": 10,
+    "basis": "Workbook intervention dimensions. The separate structural description gives 35 m overall and a 28 m clear arch span.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E8:G8",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-233": {
+    "length": 32.2,
+    "width": 2.74,
+    "basis": "Length and mean width adopted for the functional bridge deck.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E9:G9",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-184": {
+    "length": 152,
+    "width": 8.9,
+    "basis": "Length and mean width adopted for the functional bridge deck.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E10:G10",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-185": {
+    "length": 536,
+    "width": 8.9,
+    "basis": "Length and mean width adopted for the functional bridge deck.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E11:G11",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-183": {
+    "length": 332,
+    "width": 8.9,
+    "basis": "Length and mean width adopted for the functional bridge deck.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E12:G12",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-146": {
+    "length": 78,
+    "width": 10,
+    "basis": "Length and mean width adopted for the functional bridge deck.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E13:G13",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-247": {
+    "length": 330,
+    "width": 10.25,
+    "basis": "Length and mean width adopted for the functional bridge deck.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E14:G14",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-192": {
+    "length": 331.5,
+    "width": 9.15,
+    "basis": "Functional deck between kerbs. The overall dimensions in the engineer’s profile include other surfaces.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E15:G15",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-223": {
+    "length": 121.5,
+    "width": 19.5,
+    "basis": "Length and mean width adopted for the functional bridge deck.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E16:G16",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-241": {
+    "length": 105,
+    "width": 5.8,
+    "basis": "Length and mean width adopted for the functional bridge deck.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E17:G17",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-239": {
+    "length": 55,
+    "width": 5.8,
+    "basis": "Workbook carriageway dimensions. The contractor’s 520 m² includes a different treatment scope.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E18:G18",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-332": {
+    "length": 116.6,
+    "width": 9.15,
+    "basis": "Length and mean width adopted for the functional bridge deck.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E19:G19",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-023": {
+    "length": 38.12,
+    "width": 10.5,
+    "basis": "Length and mean width adopted for the functional bridge deck.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E20:G20",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-331": {
+    "length": 1476,
+    "width": 10.55,
+    "basis": "Combined length and average width for the bridge sections in the study.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E21:G21",
+    "url": "https://doi.org/10.1038/s41467-026-69103-x"
+  },
+  "CH-413": {
+    "length": 62,
+    "width": 7.5,
+    "basis": "Workbook extent including end zones. The central structural span is 42 m.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E41:G41"
+  },
+  "CH-222": {
+    "length": 10,
+    "width": 3.5,
+    "basis": "Functional dimensions in the life-cycle study. The detailed cost account uses external dimensions of 10.45 × 3.51 m.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E37:G37",
+    "url": "https://doi.org/10.3390/su132212399"
+  },
+  "CH-430": {
+    "length": 86.8,
+    "width": 3,
+    "basis": "Use the published functional area, rounded to 260 m². The nominal length and width give 260.4 m².",
+    "source": "Kälin, Brühwiler & Bertola, Journée CFUP 2025, pp. 29, 36",
+    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=29"
+  },
+  "CH-375": {
+    "length": 58.14,
+    "width": 7.9,
+    "area": 459.306,
+    "basis": "Post-intervention extent including the end zones. The workbook calculates 2 × 26.57 + 5 = 58.14 m. The 34.5 m support span is often rounded to 35 m. The clear width increased from 5.30 to 7.90 m.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E38:G38 and Bertola & Brühwiler (2025), Fig. 6",
+    "url": "https://doi.org/10.1061/JBENF2.BEENG-7234"
+  },
+  "CH-278": {
+    "length": 16.3,
+    "width": 3.6,
+    "area": 58.68,
+    "basis": "Deck dimensions used in the project workbook.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E39:G39"
+  },
+  "CH-350": {
+    "length": 11.2,
+    "width": 5.88,
+    "area": 65.856,
+    "basis": "Functional dimensions adopted for the Clarive crossing in Saint-Gingolph.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E40:G40",
+    "url": "https://www.hta-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=121"
+  },
+  "CH-435": {
+    "length": 180,
+    "width": 12.64,
+    "area": 2275.2,
+    "basis": "Illarsaz design dimensions in the workbook. As-built geometry unverified.",
+    "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation E32:G32"
+  },
+  "CH-244": {
+    "length": 25.6,
+    "width": 5.98,
+    "area": 153,
+    "basis": "Published superstructure area excluding transition slabs, rounded to whole m².",
+    "source": "Journée CFUP 2023, PDF p. 82",
+    "url": "https://www.hta-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=82"
+  },
+  "CH-010": {
+    "length": 10,
+    "basis": "Overall length. The published cross section distinguishes the widened deck from the original crossing.",
+    "source": "Pont sur la Morge (Sion), 2004, Fig. 6"
+  },
+  "CH-016": {
+    "width": 2.5,
+    "basis": "Carriageway width. The 27 m dimension is a span. The span-based cost calculation is retained separately.",
+    "source": "Vetsch Klosters, Landquartbrücke Dalvazza, 2008, p. 1"
+  },
+  "CH-038": {
+    "length": 24.6,
+    "width": 10.7,
+    "area": 263.22,
+    "basis": "Rectangular deck of the Vuarrens overpass.",
+    "source": "Moreillon et al., Vuarrens bridge, Fig. 1, pp. 127–136"
+  },
+  "CH-040": {
+    "length": 50.15,
+    "width": 4.05,
+    "area": 203.1075,
+    "basis": "Total length from the technical data on PDF p. 125 and clear roadway width from Fig. 2 on p. 119.",
+    "source": "Metry & Brühwiler, Journée CFUP 2015, Fig. 2 and technical data",
+    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=125"
+  },
+  "CH-063": {
+    "length": 200,
+    "width": 12.5,
+    "area": 2500,
+    "basis": "Whole deck. Only part of the surface was waterproofed with UHPFRC.",
+    "source": "Brühwiler, Update 3/2014, p. 8",
+    "url": "https://www.zement.at/downloads/update_3_14.pdf#page=8"
+  },
+  "CH-067": {
+    "length": 81,
+    "width": 10.5,
+    "area": 850.5,
+    "basis": "Overall deck length and width.",
+    "source": "INGPHI, Pont sur la Chandelar",
+    "url": "https://ingphi.ch/projets/pont-sur-la-chandelar/"
+  },
+  "CH-070": {
+    "length": 62,
+    "width": 18.5,
+    "area": 1160,
+    "basis": "Reported bridge area. Rounded overall dimensions give 1,147 m². The same crossing also appears in CH-081.",
+    "source": "Feller & Hartenbach, Journée CFUP 2015, pp. 105 and 114",
+    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=105"
+  },
+  "CH-083": {
+    "length": 15.7,
+    "width": 2.5,
+    "area": 39.25,
+    "basis": "Overall length and clear width. The support span is 15.30 m.",
+    "source": "Journée CFUP 2015, PDF p. 86",
+    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=86"
+  },
+  "CH-090": {
+    "length": 84,
+    "basis": "Width varies from 9.50 to 12.50 m. No weighted mean available.",
+    "source": "RC 422 Cronay–Menthue, engineering project sheet 10100"
+  },
+  "CH-101": {
+    "length": 443,
+    "width": 9.5,
+    "area": 4208.5,
+    "basis": "Adopted length rounded from the published 443.4 m. Nominal deck plan area.",
+    "source": "Viaduc de Cudrex, Atlas project documentation and author clarification"
+  },
+  "CH-118": {
+    "length": 274,
+    "area": 1500,
+    "basis": "Project sheet gives length. The proceedings report an approximate bridge area and round the length to about 280 m.",
+    "source": "Kanderviadukt Frutigen, 2017 project sheet and Journée CFUP 2019, p. 31",
+    "url": "https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=31"
+  },
+  "CH-140": {
+    "length": 40,
+    "width": 3,
+    "area": 120,
+    "basis": "Bridge length including approaches and usable width.",
+    "source": "Journée CFUP 2019, PDF p. 157",
+    "url": "https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=157"
+  },
+  "CH-145": {
+    "width": 2,
+    "basis": "Clear width. The 26.52 m dimension is the structural span.",
+    "source": "Journée CFUP 2019, PDF p. 180",
+    "url": "https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=180"
+  },
+  "CH-155": {
+    "length": 374,
+    "basis": "Variable width from 9 to 44 m. Local repairs cover only part of the deck.",
+    "source": "Aegerter & Bosshardt, Erhaltungsprojekt Osttangente Basel, technical data"
+  },
+  "CH-189": {
+    "length": 700,
+    "area": 5000,
+    "basis": "Reported bridge length and area for the Lavapesson project.",
+    "source": "Pont sur le Lavapesson, 2019 UHFB project sheet"
+  },
+  "CH-237": {
+    "area": 40,
+    "basis": "Contractor reports the full structural slab and wearing surface. The 16 m clear span is not an overall length.",
+    "source": "Pegrila, Fussgängerbrücke Oberkirch, p. 2"
+  },
+  "CH-276": {
+    "length": 19.4,
+    "width": 6.5,
+    "area": 126.1,
+    "basis": "Nominal deck area from the plan dimensions. Crossing skew about 46°.",
+    "source": "Emch+Berger, Fabrikkanalbrücke Biberist",
+    "url": "https://www.emchberger.ch/de/referenz/umbau-bahnhoefe-biberist-ost-und-gerlafingen-fabrikkanalbruecke?division=78"
+  },
+  "CH-283": {
+    "length": 74,
+    "width": 2.6,
+    "area": 192,
+    "basis": "Reported SIA 416 area. The total length and usable width give 192.4 m². Overall width including parapets is 3.60 m.",
+    "source": "Prix Béton 2025, entry 1306 and Journée CFUP 2023, p. 88",
+    "url": "https://2025.prixbeton.ch/fr/projets-d-infrastructure/1306/Passerelle-du-Rosel"
+  },
+  "CH-287": {
+    "length": 6.6,
+    "width": 5.7,
+    "area": 37.62,
+    "basis": "Overall trough length and width. The span is 6.10 m.",
+    "source": "Journée CFUP 2023, PDF p. 64",
+    "url": "https://www.hta-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=64"
+  },
+  "CH-320": {
+    "length": 100.1,
+    "area": 840,
+    "basis": "Reported surface. Width varies between 9.64 and 10.52 m.",
+    "source": "DIC, Pont des Fenils, project sheet 11902, p. 1"
+  },
+  "CH-321": {
+    "length": 88.1,
+    "width": 7,
+    "area": 616.7,
+    "basis": "Approximate carriageway width and nominal area.",
+    "source": "DIC, Pont sur le Vélard et mur n° 273, p. 1"
+  },
+  "CH-330": {
+    "length": 293,
+    "width": 17.05,
+    "area": 4995.65,
+    "basis": "Overall dimensions of Weinlandbrücke West. The intervention was local.",
+    "source": "DSP / INGE Wy+, Doku VoMa Brücke Weinland West, 18 November 2022, structure data"
+  },
+  "CH-342": {
+    "length": 71.9,
+    "width": 9.5,
+    "area": 683.05,
+    "basis": "Nominal deck dimensions.",
+    "source": "Brückenbau 1/2, 2024, p. 151",
+    "url": "https://www.verlagsgruppewiederspahn.eu/wp-content/uploads/Brueckenbau_1_2_2024_web.pdf#page=151"
+  },
+  "CH-343": {
+    "length": 172,
+    "area": 2500,
+    "basis": "Reported deck area. The width varies, reaching 15.30 m on the typical section.",
+    "source": "INGPHI, Grand-Pont, Construire, 2022, and TRACÉS",
+    "url": "https://ingphi.ch/wp-content/uploads/2022/12/2212_Grand-Pont_Article_Revue_Construire.pdf#page=7"
+  },
+  "CH-354": {
+    "width": 2,
+    "area": 50,
+    "basis": "Reported SIA 416 area. INGPHI gives the clear width and a span of 22 m. Overall length unconfirmed.",
+    "source": "INGPHI, Pont Rouge and Prix Béton 2025, entry 1088",
+    "url": "https://ingphi.ch/projets/passerelle-sur-la-venoge/"
+  },
+  "CH-362": {
+    "width": 9.9,
+    "basis": "Circulation width after the works, including both sidewalks.",
+    "source": "Schänzlibrücke, project cross section"
+  },
+  "CH-372": {
+    "length": 160,
+    "width": 13.65,
+    "area": 4368,
+    "basis": "Approximate dimensions per deck. Combined area covers two parallel decks, 2 × 160 × 13.65 m.",
+    "source": "Engineering Group project sheet and ASTRA tender 7979, 2022"
+  },
+  "CH-407": {
+    "length": 90,
+    "width": 12,
+    "area": 1080,
+    "basis": "Overall dimensions from the project engineer. The municipal account also includes roadworks outside the bridge.",
+    "source": "Equi Bridges, Brücke Flugplatzstrasse, Winterthur, technical data"
+  },
+  "CH-410": {
+    "length": 130,
+    "basis": "Reported overall length.",
+    "source": "Volken Group, Gerüstbau Killerhofbrücke",
+    "url": "https://www.volken-group.ch/de/allgemein/aktuelles/hier-sind-spezialisten-gefragt-geruestbau-killerhofbruecke-2327"
+  },
+  "CH-411": {
+    "length": 800,
+    "basis": "Approximate length of the double-track masonry viaduct.",
+    "source": "Journée CFUP 2025, PDF p. 13",
+    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=13"
+  },
+  "CH-412": {
+    "length": 55,
+    "area": 550,
+    "basis": "Three spans of 12, 31 and 12 m. Area from the Prix Béton SIA 416 record.",
+    "source": "Journée CFUP 2025, Fig. 4 and Prix Béton 2025, entry 1359",
+    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=146"
+  },
+  "CH-414": {
+    "length": 55.4,
+    "width": 2.3,
+    "area": 127.42,
+    "basis": "Overall length and approximate clear roadway width.",
+    "source": "Pont Rose-Marie, project article, 2026"
+  },
+  "CH-434": {
+    "length": 160.6,
+    "width": 14.7,
+    "area": 2360.82,
+    "basis": "Design dimensions for the bridge. The adjoining viaduct is excluded.",
+    "source": "Barboleuse project dimensions in the Atlas inventory"
+  },
+  "CH-439": {
+    "width": 3.6,
+    "basis": "Reported length is just under 10 m. No precise length was published.",
+    "source": "Müller-Steinag, Löwenbrücke Bad Ragaz, 12 April 2024"
+  },
+  "CH-451": {
+    "width": 9.95,
+    "basis": "Existing overpass width. The proposed future cross-section is excluded.",
+    "source": "ASTRA, Genolier overpass, existing cross-section"
+  },
+  "CH-WEB-WURENLINGEN": {
+    "length": 55,
+    "width": 10,
+    "area": 550,
+    "basis": "Approximate overall dimensions.",
+    "source": "F. Preisig, 2024 technical report, §1.5"
+  },
+  "CH-WEB-BROC": {
+    "length": 31.6,
+    "width": 5.2,
+    "area": 164.32,
+    "basis": "Overall dimensions. The arch span is 21.50 m.",
+    "source": "Journée CFUP 2025, PDF p. 27",
+    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=27"
+  },
+  "CH-LI-PENEY": {
+    "length": 175,
+    "width": 12.88,
+    "area": 2254,
+    "basis": "Post-intervention width includes the 7.00 m roadway and 2.38 and 3.50 m sidewalks.",
+    "source": "Geneva PL 13572, p. 6 and author-supplied cross-section",
+    "url": "https://ge.ch/grandconseil/data/texte/PL13572.pdf#page=6"
+  },
+  "CH-LI-SEPEY": {
+    "length": 150,
+    "basis": "T-shaped junction. The hydrodemolition surface is not used as a bridge area.",
+    "source": "RC 705, Viaduc du Sépey project documentation"
+  },
+  "CH-LI-SCHULHAUS": {
+    "length": 22,
+    "basis": "Published bridge length.",
+    "source": "Schulhausbrücke, project documentation"
+  },
+  "CH-HIRSCH": {
+    "length": 60,
+    "width": 3,
+    "area": 180,
+    "basis": "Total length and usable width. Cost rates use the source’s separate construction scope.",
+    "source": "Journée CFUP 2025, PDF p. 81",
+    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=81"
+  }
+};
+function atlasBridgeGeometry(id) {
+  const geometry=ATLAS_BRIDGE_GEOMETRY[id];
+  const area=ATLAS_PROJECT_METRICS[id]?.lca?.area ?? geometry?.area;
+  return geometry || area!=null ? {...geometry,area} : null;
+}
+
+// Surface estimates apply to indicative savings only.
 const ATLAS_SAVINGS_AREAS = {
-  "CH-LI-SEPEY": {"area":2300,"method":"reported hydrodemolition area (bridge-surface proxy)","basis":"Frutiger SA Vaud reports 2,300 m² of hydrodemolition and 2,300 m² of pavement renovation for the RC 705 rehabilitation. Adopted as a bridge-surface proxy, not independently documented UHPFRC-treated area.","url":"https://www.linkedin.com/posts/r%C3%A9fection-du-viaduc-du-s%C3%A9pey-rc-705-ugcPost-7387476760965296128-2zCu/"},
-  "CH-WEB-RIEDSORT": {"area":18/0.06,"method":"60 mm equivalent (documented nominal layer)","basis":"18 m³ reported UHPFRC / 0.06 m documented nominal reinforced deck layer; equivalent surface area, not a measured deck area.","url":"https://www.emchberger.ch/de/referenz/ueberpruefung-und-ertuechtigung-schiefe-bruecke-riedsort?division=73"},
-  "CH-084": {"area":440,"basis":"440 m² deck size directly reported in the supplementary UHPFRC intervention case-study table (35 m total length, 16.3 m³ volume).","url":"https://infoscience.epfl.ch/bitstreams/b0b0fdd7-58e1-4327-bec0-0e20b0bc16bb/download#page=24"},
-  "CH-451": {"area":14/ATLAS_SAVINGS_MODEL.equivalentThickness,"method":`${ATLAS_SAVINGS_MODEL.equivalentThickness*1000} mm equivalent (tender quantity)`,"basis":`14 m³ specified for the 2024 Genolier deck intervention in ASTRA tender 174789-2024; divided by the ${ATLAS_SAVINGS_MODEL.equivalentThickness*1000} mm screening thickness. Final as-built quantity unverified.`,"url":"https://ted.europa.eu/de/notice/174789-2024/pdfs#page=1"},
-  "CH-WEB-BROC": {"area":164.32000000000002,"basis":"31.60 m total bridge length × 5.20 m width; reported 18 m³ UHPFRC in 2025 conference case study, p. 15. Deck plan area used for screening.","url":"https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=27"},
-  "CH-LI-PENEY": {"area":2254,"basis":"175 m deck length (Geneva PL 13572) × (7.00 m carriageway + 2.38 m upstream and 3.50 m downstream sidewalks), post-intervention widths supplied by Numa Bertola. Full deck plan area used for screening, not a measured treatment surface.","url":"https://ge.ch/grandconseil/data/texte/PL13572.pdf#page=6"},
-  "CH-401": {"area":4500,"method":"40 mm equivalent (provisional)","basis":"180 m³ / 0.040 m nominal UHPFRC layer (CSC, June 2023). Supplier labels 180 m³ in 2023 south–north, but ASTRA and CSC confirm the north–south stage in 2023; assigned provisionally by year. Variable thickness; not a measured area.","url":"https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"},
+  "CH-LI-SEPEY": {
+    "area": 2300,
+    "method": "reported hydrodemolition area (bridge-surface proxy)",
+    "basis": "Frutiger SA Vaud reports 2,300 m² of hydrodemolition and 2,300 m² of pavement renovation for the RC 705 rehabilitation. Adopted as a bridge-surface proxy, not independently documented UHPFRC-treated area.",
+    "url": "https://www.linkedin.com/posts/r%C3%A9fection-du-viaduc-du-s%C3%A9pey-rc-705-ugcPost-7387476760965296128-2zCu/"
+  },
+  "CH-WEB-RIEDSORT": {
+    "area": 300,
+    "method": "60 mm equivalent (documented nominal layer)",
+    "basis": "18 m³ reported UHPFRC / 0.06 m documented nominal reinforced deck layer; equivalent surface area, not a measured deck area.",
+    "url": "https://www.emchberger.ch/de/referenz/ueberpruefung-und-ertuechtigung-schiefe-bruecke-riedsort?division=73"
+  },
+  "CH-451": {
+    "area": 199.99999999999997,
+    "method": "70 mm equivalent (tender quantity)",
+    "basis": "14 m³ specified for the 2024 Genolier deck intervention in ASTRA tender 174789-2024; divided by the 70 mm screening thickness. Final as-built quantity unverified.",
+    "url": "https://ted.europa.eu/de/notice/174789-2024/pdfs#page=1"
+  },
+  "CH-401": {
+    "area": 4500,
+    "method": "40 mm equivalent (provisional)",
+    "basis": "180 m³ / 0.040 m nominal UHPFRC layer (CSC, June 2023). Supplier labels 180 m³ in 2023 south–north, but ASTRA and CSC confirm the north–south stage in 2023; assigned provisionally by year. Variable thickness; not a measured area.",
+    "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff"
+  },
   "CH-016": {
     "area": 67.5,
     "basis": "27.0 m span × 2.50 m carriageway width; Vetsch Klosters supplied Dalvazza 2008 contractor record.",
     "url": "https://doi.org/10.3389/fbuil.2021.769686"
-  },
-  "CH-068": {
-    "area": 27560,
-    "basis": "2,120 m × 13 m approximate deck plan area for one Chillon viaduct; Bertola et al. (2021), Fig. 9.",
-    "url": "https://doi.org/10.3389/fbuil.2021.769686"
-  },
-  "CH-085": {
-    "area": 27560,
-    "basis": "2,120 m × 13 m approximate deck plan area for one Chillon viaduct; Bertola et al. (2021), Fig. 9.",
-    "url": "https://doi.org/10.3389/fbuil.2021.769686"
-  },
-  "CH-192": {
-    "area": 3430.93,
-    "basis": "333.10 m × 10.30 m deck plan area; Schällibaum project documentation.",
-    "url": "https://www.schaellibaum.ch/bauingenieurwesen/instandsetzungen/bruecke-rhein"
-  },
-  "CH-239": {
-    "area": 520,
-    "basis": "Contractor-reported treated deck surface (approximately 520 m²).",
-    "url": "https://pegrila.ch/de/bruecke-ueber-die-eisenbahn-gamsen/"
-  },
-  "CH-307": {
-    "area": 22000,
-    "basis": "INGPHI-reported approximately 22,000 m² of deck treated in 2021.",
-    "url": "https://ingphi.ch/projets/viaduc-de-riddes/"
-  },
-  "CH-375": {
-    "area": 276.5,
-    "basis": "35 m span × widened 7.9 m deck; Bertola & Brühwiler (2025).",
-    "url": "https://doi.org/10.1061/JBENF2.BEENG-7234"
-  },
-  "CH-430": {
-    "area": 260,
-    "basis": "Published 260 m² Nutzfläche in the project LCA; Kälin et al. (2025).",
-    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=36"
   }
 };
 const ATLAS_ROAD_BRIDGE_IDS = new Set(["CH-016","CH-023","CH-032","CH-040","CH-059","CH-062","CH-063","CH-068","CH-070","CH-073","CH-084","CH-085","CH-141","CH-142","CH-143","CH-146","CH-155","CH-170","CH-174","CH-183","CH-184","CH-185","CH-192","CH-196","CH-203","CH-223","CH-233","CH-239","CH-241","CH-243","CH-247","CH-277","CH-290","CH-295","CH-296","CH-307","CH-312","CH-326","CH-332","CH-344","CH-347","CH-359","CH-360","CH-361","CH-362","CH-366","CH-368","CH-370","CH-372","CH-375","CH-376","CH-379","CH-401","CH-407","CH-410","CH-430","CH-435","CH-436","CH-451","CH-455","CH-WEB-WURENLINGEN","CH-WEB-STANS","CH-WEB-RIEDSORT","CH-WEB-BROC","CH-LI-SEPEY","CH-LI-PENEY","CH-LI-CHANDELAR-2026","CH-LI-PORT","CH-414"]);
@@ -1257,7 +1702,8 @@ const ATLAS_SAVINGS_GROUPS = [
 function atlasSavings(p){
   if(!["strengthening","both"].includes(p.intervention))return null;
   if(!ATLAS_ROAD_BRIDGE_IDS.has(p.id)&&!ATLAS_OTHER_BRIDGE_IDS.has(p.id))return null;
-  const documented=ATLAS_SAVINGS_AREAS[p.id];
+  const bridge=atlasBridgeGeometry(p.id);
+  const documented=bridge?.area!=null ? {...bridge,basis:bridge.basis+' '+bridge.source} : ATLAS_SAVINGS_AREAS[p.id];
   const scope=ATLAS_ROAD_BRIDGE_IDS.has(p.id)?"road-bridge":"other-bridge";
   const volume=Number.isFinite(p.volume)&&p.volume>0?p.volume:null;
   const area=documented?.area??(volume===null?null:volume/ATLAS_SAVINGS_MODEL.equivalentThickness);
