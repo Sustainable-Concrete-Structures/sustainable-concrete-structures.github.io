@@ -611,6 +611,31 @@ const apps = [
     assert.ok(subset[4][1]>0&&subset[4][2]);
     await download(page,'#export-excel');
     await page.locator('#reset').click();
+    const rateFields=['material_cost_chf_m2','uhpfrc_or_partial_works_cost_chf_m2','total_cost_chf_m2','unclassified_reported_cost_chf_m2'];
+    const priced=[...rows.values()].filter(r=>rateFields.some(k=>r[k]!==''));
+    assert.equal(priced.length,47);
+    assert.equal(priced.reduce((n,r)=>n+rateFields.filter(k=>r[k]!=='').length,0),61);
+    for(const [id,works,total] of [
+      ['CH-070','200','2150'],['CH-118','','1600'],['CH-042','2300',''],['CH-307','227.27','972.52'],
+      ['CH-239','576.92',''],['CH-222','1123.65','4238.42'],['CH-343','','3600'],['CH-354','','11000'],
+      ['CH-412','','8000'],['CH-355','',''],['CH-407','',''],['CH-413','',''],['CH-101','','']
+    ]){
+      assert.equal(rows.get(id)[rateFields[1]],works,id+' works');
+      assert.equal(rows.get(id)[rateFields[2]],total,id+' total');
+    }
+    assert.equal(rows.get('CH-239')[rateFields[3]],'1667.71');
+    assert.match(rows.get('CH-407').cost_scope_basis_and_sources,/2,438,258.95/);
+    const evidenceRows=await page.evaluate(()=>atlasWorkbookSheets(sorted()).find(s=>s.name==='Evidence').rows);
+    const contextRows=evidenceRows.filter(r=>r[2]==='Context only');
+    assert.equal(contextRows.filter(r=>r[4]===4650000).length,1,'Merged tender recorded once');
+    assert.equal(evidenceRows.filter(r=>r[4]===68000000).length,1,'Chillon amount recorded once');
+    assert.ok(contextRows.some(r=>r[0]==='CH-222'&&r[4]===78900&&r[5]===35&&r[6]===2254.29));
+    assert.ok(evidenceRows.some(r=>r[0]==='CH-222'&&r[3]==='Total cost'&&r[4]===155463&&r[5]===36.6795));
+    assert.ok(evidenceRows.every(r=>r[3]!=='GWP'||r[6]===null));
+    for(const id of ['CH-141','CH-142','CH-143','CH-183','CH-184','CH-185']){
+      assert.ok(rateFields.every(k=>rows.get(id)[k]===''));
+      assert.match(rows.get(id).cost_scope_basis_and_sources,/Shared tender/);
+    }
     const exportPhotos=await page.evaluate(()=>({croix:ATLAS_DETAILS['CH-456'].photos,sepey:ATLAS_DETAILS['CH-LI-SEPEY'].photos}));
     assert.ok(exportPhotos.croix.some(p=>p.credit==='Ingphi'&&p.src.includes('croix-dor-ingphi')));
     assert.equal(exportPhotos.sepey.filter(p=>p.credit==='Frutiger').length,2);
