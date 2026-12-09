@@ -775,8 +775,8 @@ const apps = [
     assert.doesNotMatch(xlsx.toString('utf8'),/inventory (?:year|date)/i);
     const newBuildIds=new Set(await page.evaluate(()=>records.filter(p=>atlasStructureHistory(p).newBuild).map(p=>p.id)));
     const builds=projectRows.filter(r=>newBuildIds.has(r[0]));
-    assert.equal(builds.length,71);
-    assert.equal(builds.filter(r=>r[3]).length,68);
+    assert.equal(builds.length,newBuildIds.size);
+    assert.deepEqual(builds.filter(r=>!r[3]).map(r=>r[0]).sort(),['CH-460','CH-461','CH-WEB-SCHILTHORN-GOODS'],'Only the three known undated new builds lack a year');
     for(const r of builds)assert.equal(r[3],r[4],r[0]+' new build shares construction and intervention year');
     assert.equal(projectRows.filter(r=>!r[4]).length,8);
     for(const [id,built,finished] of [
