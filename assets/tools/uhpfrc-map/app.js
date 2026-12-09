@@ -215,20 +215,25 @@ function renderAnnual(rows){renderSavings(rows);const legend=$('chart-legend');l
 }
 const checkboxFields=new Set(['photos-only','missing-year']);
 const fieldIds=['search','canton','structure','intervention','from','to',...checkboxFields];
+const interventionYears=new Map(records.map(p=>[p.id,atlasStructureHistory(p).interventionYear]));
 function missingInterventionYear(p){
- return atlasStructureHistory(p).interventionYear==null;
+ return interventionYears.get(p.id)==null;
 }
 const urlKeys={search:'q',canton:'canton',structure:'type',intervention:'intervention',from:'from',to:'to','photos-only':'photos','missing-year':'missingInterventionYear'};
 for(const c of Object.keys(cantonNames).sort())$('canton').append(option(c,c+' · '+cantonNames[c]));
-for(const y of years){$('from').append(option(y,y));$('to').append(option(y,y))}
+const datedYears=[...interventionYears.values()].filter(Number.isFinite);
+const firstYear=Math.min(...datedYears);
+const filterYears=Array.from({length:Math.max(...datedYears)-firstYear+1},(_,i)=>firstYear+i);
+for(const y of filterYears){$('from').append(option(y,y));$('to').append(option(y,y))}
 for(const t of TYPES)$('structure').append(option(t.id,t.name));
 for(const t of INTERVENTIONS)$('intervention').append(option(t.id,t.name));
 const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function filtered(){
  const q=normalize($('search').value).trim().split(/\s+/).filter(Boolean),from=+$('from').value,to=+$('to').value;
  return records.filter(p=>{
+ const year=interventionYears.get(p.id);
  const d=p.details,hay=normalize([p.name,p.id,p.place,p.canton,cantonNames[p.canton],p.note,p.interventionNote,d.archiveNote,d.projectAuthor,d.contractor,d.supplier,d.client,d.product,d.materialClass].filter(Boolean).join(' '));
- return q.every(w=>hay.includes(w))&&(!$('canton').value||p.canton===$('canton').value)&&(!$('structure').value||p.type===$('structure').value)&&(!$('intervention').value||p.intervention===$('intervention').value)&&(!from||(p.year!==null&&p.year>=from))&&(!to||(p.year!==null&&p.year<=to))&&(!$('photos-only').checked||d.photos.length)&&(!$('missing-year').checked||missingInterventionYear(p));
+ return q.every(w=>hay.includes(w))&&(!$('canton').value||p.canton===$('canton').value)&&(!$('structure').value||p.type===$('structure').value)&&(!$('intervention').value||p.intervention===$('intervention').value)&&(!from||(year!=null&&year>=from))&&(!to||(year!=null&&year<=to))&&(!$('photos-only').checked||d.photos.length)&&(!$('missing-year').checked||missingInterventionYear(p));
  });
 }
 function urlFor(id=null){const u=new URL(location.href);u.search='';u.hash='';if(activeView!=='map')u.searchParams.set('view',activeView);for(const field of fieldIds){const v=checkboxFields.has(field)?($(field).checked?'1':''):$(field).value;if(v)u.searchParams.set(urlKeys[field],v)}if(sort!=='photo')u.searchParams.set('sort',sort);if(id)u.searchParams.set('project',id);return u}
