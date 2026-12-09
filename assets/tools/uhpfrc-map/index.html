@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Swiss UHPFRC Atlas: a searchable research inventory of structural applications in Switzerland since 2003, with maps, photographs, project profiles and annual statistics.">
 <title>Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory</title>
-<link rel="stylesheet" href="styles.css?v=20261209-grey-map">
+<link rel="stylesheet" href="styles.css?v=20261209-project-dots">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261209-intervention-years-v1"></script>
@@ -15,7 +15,7 @@
 <script defer src="atlas-research.js?v=20261209-intervention-years-v1"></script>
 <script defer src="atlas-project-metrics.js?v=20261209-intervention-years-v1"></script>
 <script defer src="atlas-excel.js?v=20261209-intervention-years-v1"></script>
-<script defer src="app.js?v=20261209-intervention-years-v1"></script>
+<script defer src="app.js?v=20261209-project-dots"></script>
 </head>
 <body>
 <main>
@@ -57,7 +57,7 @@
 <div class="map-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset" aria-label="Reset map extent">⌂</button></div>
 <div id="map-tip" hidden role="status"></div>
 </div>
-<div class="map-bottom"><span id="map-caption"></span><span>Click a cluster to zoom · dashed markers = approximate location · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report a basemap issue ↗</a></span></div>
+<div class="map-bottom"><span id="map-caption"></span><span>Dashed dots show approximate locations · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report a basemap issue ↗</a></span></div>
 <div id="map-legend" class="legend"></div>
 </div>
 <aside id="preview" class="preview" aria-label="Project preview"></aside>
