@@ -448,11 +448,11 @@ const apps = [
     assert.equal(await page.locator('#sort-list').inputValue(),'intervention');
     assert.ok(page.url().includes('sort=intervention'));
     await page.locator('#missing-year').check();
-    await metric(page,'#total-count',11);
+    await metric(page,'#total-count',8);
     assert.ok(page.url().includes('missingInterventionYear=1'));
     await page.reload();
-    assert.deepEqual(await page.locator('#project-table tr td:nth-child(4)').allTextContents(),Array(11).fill('Unknown'));
-    assert.equal(await page.evaluate(()=>atlasWorkbookSheets(sorted())[0].rows.length),11);
+    assert.deepEqual(await page.locator('#project-table tr td:nth-child(4)').allTextContents(),Array(8).fill('Unknown'));
+    assert.equal(await page.evaluate(()=>atlasWorkbookSheets(sorted())[0].rows.length),8);
     await page.locator('#missing-year').uncheck();
     const firstInterventions=await page.locator('#project-table tr td:nth-child(8)').allTextContents();
     assert.ok(firstInterventions.length>0&&firstInterventions.every(v=>v.trim()==='Strengthening'),'intervention sorting groups like applications together');
@@ -606,6 +606,21 @@ const apps = [
     await page.locator('#reset').click();
     await metric(page,'#total-count',503);
     await download(page,'#export');
+    await metric(page,'#savings-count',75);
+    assert.match(await page.locator('#savings-total').innerText(),/Road and railway bridges\s+67 \/ 75/);
+    const bridgeStats=await page.evaluate(()=>({
+      totals:atlasSavingsTotals(records),
+      footbridges:records.filter(p=>p.type==='footbridge'&&atlasSavings(p)).length,
+      rail:records.filter(p=>p.type==='rail'&&atlasSavings(p)).length
+    }));
+    assert.equal(bridgeStats.footbridges,0);
+    assert.equal(bridgeStats.rail,7);
+    assert.equal(Math.round(bridgeStats.totals.area),149367);
+    const savingsFile=page.waitForEvent('download');
+    await page.locator('#export-savings').click();
+    const savingsCSV=fs.readFileSync(await (await savingsFile).path(),'utf8');
+    assert.equal((savingsCSV.match(/"road-and-rail"/g)||[]).length,75);
+    assert.doesNotMatch(savingsCSV,/"footbridge"|"CH-188"|"CH-334"|"CH-389"/);
     const excelDownload=page.waitForEvent('download');
     await page.locator('#export-excel').click();
     const excelFile=await excelDownload;
@@ -622,7 +637,7 @@ const apps = [
     assert.ok(citations.some(u=>u.endsWith('AHADUR-UHFB.pdf#page=10')),'Wipkingerbrücke has a direct brochure page');
     assert.ok(citations.some(u=>u.includes('7442922305317437441')),'Uerikon has its own post');
     assert.equal(await page.locator('#export-projects').count(),0,'One project download');
-    assert.ok(xlsx.includes('autoFilter ref="A3:AG506"'),'Filter covers all 33 project fields');
+    assert.ok(xlsx.includes('autoFilter ref="A3:AF506"'),'Filter covers all 32 project fields');
     // The Atlas writes uncompressed XLSX entries. Check the actual saved sheet and column outline.
     const xmlStart=xlsx.indexOf('<worksheet '),xmlEnd=xlsx.indexOf('</worksheet>',xmlStart);
     assert.ok(xmlStart>=0 && xmlEnd>xmlStart);
@@ -634,38 +649,44 @@ const apps = [
         Array.from(row.querySelectorAll('c'),c=>c.textContent));
       return {values,hidden:columns.filter(c=>c.getAttribute('hidden')==='1'&&c.getAttribute('outlineLevel')==='1').map(c=>+c.getAttribute('min'))};
     },xlsx.toString('utf8',xmlStart,xmlEnd+'</worksheet>'.length));
-    assert.deepEqual(projectSheet.hidden,Array.from({length:15},(_,i)=>19+i));
+    assert.deepEqual(projectSheet.hidden,Array.from({length:15},(_,i)=>18+i));
     const [fields,...projectRows]=projectSheet.values;
-    assert.ok(projectRows.every(r=>r.length===33 && r[32].includes('project='+r[0])));
-    assert.deepEqual(fields.slice(29),['Additional information','References and provenance','Photo credits and sources','Profile URL']);
-    assert.deepEqual(fields.slice(3,6),['Construction\nyear','Intervention\nyear','Inventory\nyear']);
-    assert.deepEqual(fields.slice(8,12),['Length\nm','Width\nm','Max span\nm','Bridge area\nm²']);
-    const historyById=new Map(projectRows.map(r=>[r[0],[r[3],r[4],r[10]]]));
+    assert.ok(projectRows.every(r=>r.length===32 && r[31].includes('project='+r[0])));
+    assert.deepEqual(fields.slice(28),['Additional information','References and provenance','Photo credits and sources','Profile URL']);
+    assert.deepEqual(fields.slice(3,5),['Construction\nyear','Intervention\nyear']);
+    assert.deepEqual(fields.slice(7,11),['Length\nm','Width\nm','Max span\nm','Bridge area\nm²']);
+    const historyById=new Map(projectRows.map(r=>[r[0],[r[3],r[4],r[9]]]));
     assert.deepEqual(historyById.get('CH-375'),['1958','2023','34.5']);
     assert.deepEqual(historyById.get('CH-287'),['1978','2021','6.1']);
+    assert.ok(!fields.some(f=>/inventory\s+year/i.test(f)));
     assert.deepEqual(historyById.get('CH-413'),['2023','2023','42']);
-    assert.equal(projectRows.find(r=>r[0]==='CH-413')[5],'2024','Inventory and construction years differ');
+    const detailsYears=await page.evaluate(()=>atlasWorkbookSheets(records).find(s=>s.name==='Details').rows.map(r=>[r[0],r[6]]));
+    const inventoryById=new Map(detailsYears);
+    assert.equal(detailsYears.filter(r=>r[1]!=null).length,492);
+    assert.equal(inventoryById.get('CH-413'),2024);
+    assert.equal(inventoryById.get('CH-085'),2015);
+    assert.equal(projectRows.filter(r=>/carte test, projets réalisés, G\d+ · inventory year/.test(r[29])).length,370);
     const newBuildIds=new Set(await page.evaluate(()=>records.filter(p=>atlasStructureHistory(p).newBuild).map(p=>p.id)));
     const builds=projectRows.filter(r=>newBuildIds.has(r[0]));
     assert.equal(builds.length,71);
-    assert.equal(builds.filter(r=>r[3]).length,67);
+    assert.equal(builds.filter(r=>r[3]).length,68);
     for(const r of builds)assert.equal(r[3],r[4],r[0]+' new build shares construction and intervention year');
-    assert.equal(projectRows.filter(r=>!r[4]).length,11);
-    assert.deepEqual(historyById.get('CH-240').slice(0,2),['2020','2020']);
-    assert.deepEqual(historyById.get('CH-460').slice(0,2),['','']);
-    assert.equal(projectRows.filter(r=>r[5]).length,492);
-    assert.equal(projectRows.filter(r=>/carte test, projets réalisés, G\d+ · inventory year/.test(r[30])).length,370);
-    assert.equal(projectRows.find(r=>r[0]==='CH-085')[5],'2015','Keep the original year alongside the verified intervention date');
+    assert.equal(projectRows.filter(r=>!r[4]).length,8);
+    for(const [id,built,finished] of [
+      ['CH-240','2020','2020'],['CH-460','',''],['CH-326','1910','2022'],['CH-354','2023','2023'],
+      ['CH-084','1921','2016'],['CH-223','1977','2020'],['CH-LI-PORT','1938','2022'],
+      ['CH-LI-BIEL-METT','','2022'],['CH-LI-UNITH','1982','2026'],['CH-LI-VERNIER','2025','2025']
+    ])assert.deepEqual(historyById.get(id).slice(0,2),[built,finished],id+' end of works');
     assert.deepEqual(historyById.get('CH-085'),['1969','2014','104']);
     assert.deepEqual(historyById.get('CH-068'),['1969','2015','104']);
     assert.deepEqual(historyById.get('CH-384'),['1972','2023','8']);
     assert.equal(historyById.get('CH-241')[2],'','Do not substitute deck length for an unknown span');
     for(const r of projectRows){
       if(r[3]&&r[4])assert.ok(+r[3]<=+r[4],r[0]+' chronology');
-      if(r[8]&&r[10])assert.ok(+r[8]>=+r[10],r[0]+' maximum span within total length');
+      if(r[7]&&r[9])assert.ok(+r[7]>=+r[9],r[0]+' maximum span within total length');
     }
     assert.equal(fields.filter(f=>/area/i.test(f)).length,1);
-    const dimensions=new Map(projectRows.map(r=>[r[0],[r[8],r[9],r[11]]]));
+    const dimensions=new Map(projectRows.map(r=>[r[0],[r[7],r[8],r[10]]]));
     assert.deepEqual(dimensions.get('CH-WEB-TAMINA'),['33.2','11','365.2']);
     assert.deepEqual(dimensions.get('CH-379'),['19','','']);
     assert.deepEqual(dimensions.get('CH-375'),['58.14','7.9','459.306']);
@@ -678,12 +699,12 @@ const apps = [
     for(const [id,area] of assessedAreas)assert.equal(Number(dimensions.get(id)[2]),area,id+' LCA denominator');
     assert.equal(await page.evaluate(()=>atlasSavings(records.find(p=>p.id==='CH-375')).area),459.306);
     const rows=new Map(projectRows.map(r=>[r[0],{
-      lca_gwp_kgco2e_m2:r[13],material_cost_chf_m2:r[14],uhpfrc_or_partial_works_cost_chf_m2:r[15],
-      total_cost_chf_m2:r[16],unclassified_reported_cost_chf_m2:r[17],cost_scope_basis_and_sources:r[27]
+      lca_gwp_kgco2e_m2:r[12],material_cost_chf_m2:r[13],uhpfrc_or_partial_works_cost_chf_m2:r[14],
+      total_cost_chf_m2:r[15],unclassified_reported_cost_chf_m2:r[16],cost_scope_basis_and_sources:r[26]
     }]));
     assert.equal(rows.size,503);
-    assert.equal(fields.length,33,'Register includes a separate inventory year');
-    assert.equal(fields[27],'Cost scope, basis and sources');
+    assert.equal(fields.length,32,'Condensed project register keeps 32 columns');
+    assert.equal(fields[26],'Cost scope, basis and sources');
     assert.equal(rows.get('CH-307').lca_gwp_kgco2e_m2,'130.41');
     assert.equal(rows.get('CH-413').lca_gwp_kgco2e_m2,'1087.14');
     assert.equal(rows.get('CH-083').material_cost_chf_m2,'496.82');
