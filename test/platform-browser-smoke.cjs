@@ -409,16 +409,31 @@ const apps = [
     assert.match(await page.locator('#strengthening-share').innerText(),new RegExp('^'+Math.round(strengthCount/503*100)+'%'));
     const baseMap = await page.locator('#map-base').inputValue();
     const activeMap = baseMap === 'osm' ? '#osm-map' : '#map';
-    await page.locator(activeMap+' .cluster').first().waitFor({state:'visible'});
+    const checkProjectDots = async selector => {
+      const dots = page.locator(selector+' .marker[data-project]');
+      await dots.first().waitFor({state:'visible'});
+      assert.equal(await dots.count(),503);
+      assert.equal(await dots.evaluateAll(nodes => new Set(nodes.map(n => n.dataset.project)).size),503);
+      assert.equal(await page.locator(selector+' .cluster').count(),0);
+      // Different applications can have exactly the same recorded coordinates.
+      const pair = page.locator(selector+' .marker:is([data-project="CH-058"],[data-project="CH-187"])');
+      const centres = await pair.evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().x));
+      assert.equal(centres.length,2);
+      assert.ok(Math.abs(centres[0]-centres[1])>5);
+      await page.locator(selector+' .marker[data-project="CH-058"]').press('Enter');
+      await page.locator('#preview .nearby-list a').first().waitFor({state:'visible'});
+      assert.match(await page.locator('#preview').innerText(),/CH-058/);
+      assert.ok(await page.locator('#preview .nearby-list a[href*="CH-187"]').count());
+    };
+    await checkProjectDots(activeMap);
     if (baseMap === 'osm') {
       const mapFilter = selector => page.locator('#osm-map ' + selector).evaluate(el => getComputedStyle(el).filter);
       assert.equal(await mapFilter('.leaflet-tile-pane'), 'grayscale(1)');
       assert.equal(await mapFilter('.leaflet-marker-pane'), 'none');
     }
-    assert.equal(await page.locator(activeMap+' [data-count]').evaluateAll(nodes=>nodes.reduce((sum,n)=>sum+Number(n.dataset.count),0)),503);
     await page.locator('#map-base').selectOption('outline');
-    await page.locator('#map .cluster').first().waitFor({state:'visible'});
-    assert.equal(await page.locator('#map [data-count]').evaluateAll(nodes=>nodes.reduce((sum,n)=>sum+Number(n.dataset.count),0)),503);
+    await checkProjectDots('#map');
+    await page.locator('#reset').click();
     if(baseMap==='osm') await page.locator('#map-base').selectOption('osm');
     const photographed = Number(await page.locator('#photo-count').innerText());
     assert.ok(photographed >= 32 && photographed <= 503, 'verified photograph coverage retained');
