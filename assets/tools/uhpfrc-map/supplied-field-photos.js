@@ -1,6 +1,16 @@
 // Original project photographs supplied by Numa Bertola; individual credits below.
 // This file adds only the supplied photographs; other atlas data remains unchanged.
 const ATLAS_SUPPLIED_FIELD_PHOTOS = {
+  "CH-434": [
+    {
+      "src": "photos/barboleuse-ingphi.jpg",
+      "credit": "© INGPHI",
+      "licence": "Project photograph · copyright retained",
+      "licenceURL": null,
+      "source": "https://ingphi.ch/projets/pont-et-estacades-sur-affluent-de-la-gryonne/",
+      "caption": "Aerial view of the Barboleuse bridge during construction in Gryon."
+    }
+  ],
   "CH-456": [
     {
       "src": "photos/croix-dor-ingphi.webp",

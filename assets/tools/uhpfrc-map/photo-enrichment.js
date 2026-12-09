@@ -2042,7 +2042,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       {
         "src": "photos/metropole-slab-rebar.jpg",
         "source": "https://hdl.handle.net/10993/64819",
-        "credit": "Supplied building project archive (photographer not stated)",
+        "credit": "© Philippe Schiltz",
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
         "caption": "Reinforcement arrangement around the column during slab punching-shear strengthening. Source: supplied Métropole 2000 project archive; related intervention documented in Bertola et al. (2024), Fig. 5."
@@ -2050,7 +2050,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       {
         "src": "photos/metropole-uhpfrc-finishing.jpg",
         "source": "https://hdl.handle.net/10993/64819",
-        "credit": "Supplied building project archive (photographer not stated)",
+        "credit": "© Philippe Schiltz",
         "licence": "Supplied project archive photograph · copyright retained",
         "licenceURL": null,
         "caption": "Finishing the UHPFRC layer around the column. Source: supplied Métropole 2000 archive and case study in Bertola et al. (2024), Fig. 5."
