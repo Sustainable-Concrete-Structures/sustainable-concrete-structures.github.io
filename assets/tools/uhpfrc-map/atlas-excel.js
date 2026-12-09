@@ -13,7 +13,7 @@ function atlasWorkbookSheets(projects) {
     };
   }
   const main = sheet('Projects', 'Swiss UHPFRC Atlas  /  '+projects.length+(projects.length===1?' application':' applications'),
-    'Use the final year of each construction or intervention period. New builds show the same year in D and E. Details lists original inventory years and date sources.',
+    'Use the final year of each construction or intervention period. New builds show the same year in D and E. Details lists intervention years and date sources.',
     ['Atlas ID','Project','Canton','Construction\nyear','Intervention\nyear','Structure','Intervention','Length\nm','Width\nm','Max span\nm','Bridge area\nm²','UHPFRC\nm³','GWP\nkg CO₂e/m²','Material only\nCHF/m²','Partial works\nCHF/m²','Total cost\nCHF/m²','Unclear scope\nCHF/m²',
      'Locality','Completion year','Latitude','Longitude','Material class','Product','Layer thickness','Application functions',
      'LCA method and source','Cost scope, basis and sources','Project team','Additional information','References and provenance','Photo credits and sources','Profile URL'],
@@ -25,8 +25,8 @@ function atlasWorkbookSheets(projects) {
     ['Atlas ID','Project','Use','Measure','Amount\nCHF','Cost area\nm²','Cost rate\nCHF/m²','Scope','Calculation basis','Source and links'],
     [16,28,16,19,19,15,16,43,38,44], {4:'rate',5:'area',6:'rate'});
   const details = sheet('Details', 'Application details',
-    'Inventory year drives the annual series. Completion refers to the project. Filter Bridge review for missing spans, construction years and uncertain cases.',
-    ['Atlas ID','Project','Locality','Latitude','Longitude','Precision','Inventory year','Completion year','Material and product','Layer thickness','Date and span notes','Dimension notes','Treatment scope','Functions','Bridge review'],
+    'Annual statistics use the intervention year. Completion refers to the project. Filter Bridge review for missing spans, construction years and uncertain cases.',
+    ['Atlas ID','Project','Locality','Latitude','Longitude','Precision','Intervention year','Completion year','Material and product','Layer thickness','Date and span notes','Dimension notes','Treatment scope','Functions','Bridge review'],
     [16,33,23,14,14,16,16,17,26,22,54,55,33,32,31], {3:'coord',4:'coord',6:'center',7:'center'});
   const notes = sheet('Notes', 'Project teams and additional information',
     'Filter by Atlas ID to find the project team, quantity basis, classification evidence and any uncertainties.',
@@ -58,7 +58,7 @@ function atlasWorkbookSheets(projects) {
       : history.estimatedYear ? (history.maxSpan==null?'Year provisional, span missing':'Year provisional, span recorded')
       : history.constructionYear==null ? (history.maxSpan==null?'Build year and span missing':'Build year missing')
       : history.maxSpan==null ? 'Span missing' : 'Build year and span recorded';
-    details([...key,p.place,p.lat,p.lon,p.approximate?'Approximate':null,p.year,d.completionYear,
+    details([...key,p.place,p.lat,p.lon,p.approximate?'Approximate':null,history.interventionYear,d.completionYear,
       [d.materialClass,d.product].filter(Boolean).join('\n'),d.thickness,history.note,dimensionNotes,d.treatedSurface,d.application.join('\n'),bridgeReview]);
     notes([...key,team.replaceAll(' | ','\n'),additional.replaceAll(' | ','\n')]);
     const ref = (type,description,url) => sources([...key,type,description,url?'Open source':null],url,4);

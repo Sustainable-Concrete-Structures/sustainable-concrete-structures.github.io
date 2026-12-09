@@ -42,7 +42,7 @@ const ATLAS_PROJECT_METRICS = {
     "lca": {
       "value": 122.22796672797121,
       "area": 25440,
-      "scope": "Realized bridge strengthening; intervention GWP (production, site works, transport and removal), workbook Summary; existing atlas/workbook matching retained; FEDRO phase schedule identifies Lac in 2014 and Montagne in 2015 (inventory labels/years require reconciliation)",
+      "scope": "Realized bridge strengthening; intervention GWP (production, site works, transport and removal), workbook Summary; existing atlas/workbook matching retained; FEDRO phase schedule identifies Lac in 2014 and Montagne in 2015",
       "source": "Bertola, UHPFRC_sustainability.xlsx, Summary; 17 realized strengthening cases | https://doi.org/10.1038/s41467-026-69103-x"
     },
     "total": {
@@ -64,7 +64,7 @@ const ATLAS_PROJECT_METRICS = {
     "lca": {
       "value": 120.15504169892051,
       "area": 24560,
-      "scope": "Realized bridge strengthening; intervention GWP (production, site works, transport and removal), workbook Summary; existing atlas/workbook matching retained; FEDRO phase schedule identifies Lac in 2014 and Montagne in 2015 (inventory labels/years require reconciliation)",
+      "scope": "Realized bridge strengthening; intervention GWP (production, site works, transport and removal), workbook Summary; existing atlas/workbook matching retained; FEDRO phase schedule identifies Lac in 2014 and Montagne in 2015",
       "source": "Bertola, UHPFRC_sustainability.xlsx, Summary; 17 realized strengthening cases | https://doi.org/10.1038/s41467-026-69103-x"
     },
     "total": {
@@ -712,7 +712,7 @@ const ATLAS_COST_CONTEXT = {
       "value": 1375.7861635220127,
       "amount": 35000000,
       "area": 25440,
-      "scope": "Allocation in the workbook. The two rows sum to CHF 70m. FEDRO reports CHF 68m jointly. Phase years differ between the inventory and the traffic schedule.",
+      "scope": "Allocation in the workbook. The two rows sum to CHF 70m. FEDRO reports CHF 68m jointly. The FEDRO schedule dates Lac to 2014 and Montagne to 2015.",
       "basis": "CHF 35,000,000 / 25,440 m²",
       "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation, row 6, P–Q"
     }
@@ -723,7 +723,7 @@ const ATLAS_COST_CONTEXT = {
       "value": 1425.0814332247558,
       "amount": 35000000,
       "area": 24560,
-      "scope": "Allocation in the workbook. The two rows sum to CHF 70m. FEDRO reports CHF 68m jointly. Phase years differ between the inventory and the traffic schedule.",
+      "scope": "Allocation in the workbook. The two rows sum to CHF 70m. FEDRO reports CHF 68m jointly. The FEDRO schedule dates Lac to 2014 and Montagne to 2015.",
       "basis": "CHF 35,000,000 / 24,560 m²",
       "source": "Bertola, UHPFRC_sustainability.xlsx, Calculation, row 7, P–Q"
     }
@@ -1082,7 +1082,7 @@ const ATLAS_COST_CONTEXT = {
     {
       "label": "Shared contract",
       "amount": 540000,
-      "scope": "Includes culvert works. Contractor reference dated 2013, inventory dated 2014. No separate structure sum.",
+      "scope": "Includes culvert works. The contractor reference is dated 2013. The intervention year is 2014. No separate structure sum.",
       "basis": "CHF 540,000",
       "source": "Marti, Unterführung Karrengasse, 2013, p. 1"
     }

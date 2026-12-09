@@ -824,7 +824,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       }
     ],
     "fields": {
-      "projectDescription": "The city records a 2022–2024 rehabilitation programme for the upper and lower Zähringen bridge structures, including waterproofing, renewal of deck surfacing and concrete repairs. The inventory records the 20 m³ UHPFRC application in 2024.",
+      "projectDescription": "The city records a 2022–2024 rehabilitation programme for the upper and lower Zähringen bridge structures, including waterproofing, renewal of deck surfacing and concrete repairs. The 2024 intervention used 20 m³ of UHPFRC.",
       "client": "City of Fribourg"
     }
   },
@@ -943,7 +943,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       }
     ],
     "fields": {
-      "projectDescription": "The road bridge over the Limmat is separate from the railway Wipkinger Viadukt. The historic inventory identifies a 2020 class UA UHPFRC deck-sealing application."
+      "projectDescription": "The road bridge over the Limmat is separate from the railway Wipkinger Viadukt. The 2020 intervention used class UA UHPFRC to seal the deck."
     }
   },
   "CH-149": {
@@ -997,7 +997,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       }
     ],
     "fields": {
-      "projectDescription": "This record refers to the Koblenz–Waldshut road bridge over the Rhine, not the neighbouring railway bridge. The historic inventory records distinct 2015 and 2023 applications; the shared photograph was taken between these interventions."
+      "projectDescription": "This record refers to the Koblenz–Waldshut road bridge over the Rhine, not the neighbouring railway bridge. The photograph was taken between the 2015 and 2023 interventions."
     }
   },
   "CH-382": {
@@ -1024,7 +1024,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       }
     ],
     "fields": {
-      "projectDescription": "This record refers to the Koblenz–Waldshut road bridge over the Rhine, not the neighbouring railway bridge. The historic inventory records distinct 2015 and 2023 applications; the shared photograph was taken between these interventions."
+      "projectDescription": "This record refers to the Koblenz–Waldshut road bridge over the Rhine, not the neighbouring railway bridge. The photograph was taken between the 2015 and 2023 interventions."
     }
   },
   "CH-420": {
