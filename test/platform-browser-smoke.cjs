@@ -410,6 +410,11 @@ const apps = [
     const baseMap = await page.locator('#map-base').inputValue();
     const activeMap = baseMap === 'osm' ? '#osm-map' : '#map';
     await page.locator(activeMap+' .cluster').first().waitFor({state:'visible'});
+    if (baseMap === 'osm') {
+      const mapFilter = selector => page.locator('#osm-map ' + selector).evaluate(el => getComputedStyle(el).filter);
+      assert.equal(await mapFilter('.leaflet-tile-pane'), 'grayscale(1)');
+      assert.equal(await mapFilter('.leaflet-marker-pane'), 'none');
+    }
     assert.equal(await page.locator(activeMap+' [data-count]').evaluateAll(nodes=>nodes.reduce((sum,n)=>sum+Number(n.dataset.count),0)),503);
     await page.locator('#map-base').selectOption('outline');
     await page.locator('#map .cluster').first().waitFor({state:'visible'});
