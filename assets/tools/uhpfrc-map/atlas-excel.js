@@ -1,4 +1,4 @@
-// Projects opens in compact form. Its column outline exposes all 32 register fields.
+// Projects opens in compact form. Its column outline exposes all 33 register fields.
 // Use one row per application in Projects and Details, one per source or finding elsewhere.
 function atlasWorkbookSheets(projects) {
   const sheets = [];
@@ -13,13 +13,13 @@ function atlasWorkbookSheets(projects) {
     };
   }
   const main = sheet('Projects', 'Swiss UHPFRC Atlas  /  '+projects.length+(projects.length===1?' application':' applications'),
-    'Intervention year covers work on existing structures. See Details for date and span evidence. Bridge area is the LCA denominator. Expand level 2 for all 32 fields.',
-    ['Atlas ID','Project','Canton','Construction\nyear','Intervention\nyear','Structure','Intervention','Length\nm','Width\nm','Max span\nm','Bridge area\nm²','UHPFRC\nm³','GWP\nkg CO₂e/m²','Material only\nCHF/m²','Partial works\nCHF/m²','Total cost\nCHF/m²','Unclear scope\nCHF/m²',
+    'New builds use the same year in D and E. For existing structures, D is original construction and E is the UHPFRC intervention. See Details for provisional dates.',
+    ['Atlas ID','Project','Canton','Construction\nyear','Intervention\nyear','Inventory\nyear','Structure','Intervention','Length\nm','Width\nm','Max span\nm','Bridge area\nm²','UHPFRC\nm³','GWP\nkg CO₂e/m²','Material only\nCHF/m²','Partial works\nCHF/m²','Total cost\nCHF/m²','Unclear scope\nCHF/m²',
      'Locality','Completion year','Latitude','Longitude','Material class','Product','Layer thickness','Application functions',
      'LCA method and source','Cost scope, basis and sources','Project team','Additional information','References and provenance','Photo credits and sources','Profile URL'],
-    [16,34,11,16,16,15,24,13,12,14,16,14,16,16,17,15,18,23,17,15,15,19,24,22,34,62,72,48,70,72,62,55],
-    {2:'center',3:'center',4:'center',7:'area',8:'area',9:'area',10:'area',11:'volume',12:'rate',13:'rate',14:'rate',15:'rate',16:'rate',18:'center',19:'coord',20:'coord'});
-  sheets[0].compactColumns = 17;
+    [16,34,11,16,17,16,15,24,13,12,14,16,14,16,16,17,15,18,23,17,15,15,19,24,22,34,62,72,48,70,72,62,55],
+    {2:'center',3:'center',4:'center',5:'center',8:'area',9:'area',10:'area',11:'area',12:'volume',13:'rate',14:'rate',15:'rate',16:'rate',17:'rate',19:'center',20:'coord',21:'coord'});
+  sheets[0].compactColumns = 18;
   const evidence = sheet('Evidence', 'LCA and cost evidence',
     'GWP uses the bridge area in Projects. Cost areas apply only to the stated work package and may differ from the bridge area. Amounts can overlap.',
     ['Atlas ID','Project','Use','Measure','Amount\nCHF','Cost area\nm²','Cost rate\nCHF/m²','Scope','Calculation basis','Source and links'],
@@ -50,7 +50,7 @@ function atlasWorkbookSheets(projects) {
     const photos=join(d.photos.map(photo=>[photo.credit,photo.licence,photo.source].filter(Boolean).join(' · ')));
     const [gwp,material,works,total,unclear,lcaNote,costNote] = atlasProjectMetrics(p.id);
     const key = [p.id,p.name];
-    main([...key,p.canton,history.constructionYear,history.interventionYear,byType[p.type]?.short || p.type,interventionOf(p).name,
+    main([...key,p.canton,history.constructionYear,history.interventionYear,p.year,byType[p.type]?.short || p.type,interventionOf(p).name,
       geometry?.length,geometry?.width,history.maxSpan,geometry?.area,p.volume,gwp,material,works,total,unclear,p.place,d.completionYear,p.lat,p.lon,d.materialClass,d.product,
       d.thickness,d.application.join('; '),lcaNote,costNote,team,[additional,history.note,dimensionNotes,d.treatedSurface].filter(Boolean).join(' | '),provenance,photos,profile],profile);
     const bridgeReview=!ATLAS_CROSSING_REVIEW.has(p.id) ? null
