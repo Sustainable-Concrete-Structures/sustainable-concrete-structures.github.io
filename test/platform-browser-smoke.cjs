@@ -455,9 +455,12 @@ const apps = [
     assert.deepEqual(await page.locator('#project-table tr td:nth-child(4)').allTextContents(),Array(8).fill('Unknown'));
     assert.equal(await page.evaluate(()=>atlasWorkbookSheets(sorted())[0].rows.length),8);
     await page.locator('#missing-year').uncheck();
-    const firstInterventions=await page.locator('#project-table tr td:nth-child(8)').allTextContents();
+    const registerHeaders=await page.locator('#view-list thead th').allTextContents();
+    assert.deepEqual(registerHeaders,['Project','Canton','Construction year','Intervention year','Max span (m)','Structure','Intervention','Volume (m³)','Location']);
+    assert.equal(await page.locator('#project-table tr').first().locator('td').count(),registerHeaders.length);
+    const firstInterventions=await page.locator('#project-table tr td:nth-child(7)').allTextContents();
     assert.ok(firstInterventions.length>0&&firstInterventions.every(v=>v.trim()==='Strengthening'),'intervention sorting groups like applications together');
-    for(const [key,column,direction] of [['built',3,1],['updated',4,-1],['span',6,-1]]){
+    for(const [key,column,direction] of [['built',3,1],['updated',4,-1],['span',5,-1]]){
       await page.locator('#sort-list').selectOption(key);
       const values=(await page.locator('#project-table tr td:nth-child('+column+')').allTextContents()).map(Number);
       assert.ok(values.length>0&&values.every(Number.isFinite));
@@ -513,7 +516,7 @@ const apps = [
     await page.locator('#reset').click();
     await page.locator('#from').selectOption('2024');
     await page.locator('#to').selectOption('2024');
-    await metric(page,'#total-count',57);
+    await metric(page,'#total-count',56);
     await page.locator('[data-view=statistics]').click();
     const statsOrder=await page.locator('#view-statistics').evaluate(section=>
       Array.from(section.querySelectorAll('#count-chart, #volume-chart, #export, #cantons, #savings-heading'),node=>node.id));
@@ -601,9 +604,17 @@ const apps = [
     assert.equal(await annualFile.failure(),null);
     const annualCSV=fs.readFileSync(await annualFile.path(),'utf8');
     assert.ok(annualCSV.includes('"volume_coverage_percent"'),'CSV preserves volume coverage');
-    assert.match(annualCSV,/"2024","57",/);
-    assert.match(annualCSV,/"2003","1",/,'Annual data ignores the hidden 2024 filter');
-    assert.equal(await page.locator('.filter-panel').isVisible(),false);
+    assert.match(annualCSV,/"2024","56",/);
+    assert.match(annualCSV,/"2003","0",/,'The active intervention-year filter applies to annual statistics');
+    assert.equal(await page.locator('.filter-panel').isVisible(),true);
+    await metric(page,'#total-count',56);
+    assert.match(await page.locator('#canton-summary').innerText(),/56 matching applications/);
+    await page.locator('[data-view=list]').click();
+    assert.equal(await page.locator('#from').inputValue(),'2024');
+    assert.equal(await page.locator('#to').inputValue(),'2024');
+    await metric(page,'#total-count',56);
+    await page.locator('#reset').click();
+    await page.locator('[data-view=statistics]').click();
     await metric(page,'#total-count',503);
     assert.equal(await page.locator('#canton-map path').count(),26);
     assert.equal(await page.locator('#canton-rows tr').count(),26);
@@ -679,6 +690,7 @@ const apps = [
     assert.deepEqual(fields.slice(28),['Additional information','References and provenance','Photo credits and sources','Profile URL']);
     assert.deepEqual(fields.slice(3,5),['Construction\nyear','Intervention\nyear']);
     assert.deepEqual(fields.slice(7,11),['Length\nm','Width\nm','Max span\nm','Bridge area\nm²']);
+    assert.equal(projectRows.find(r=>r[0]==='CH-WEB-TAMINA')[1],'Taminabrücke (Bad Ragaz)');
     const historyById=new Map(projectRows.map(r=>[r[0],[r[3],r[4],r[9]]]));
     assert.deepEqual(historyById.get('CH-375'),['1958','2023','34.5']);
     assert.deepEqual(historyById.get('CH-287'),['1978','2021','6.1']);
@@ -743,10 +755,7 @@ const apps = [
     assert.equal(rows.get('CH-357').material_cost_chf_m2,'');
     await page.locator('[data-view=list]').click();
     assert.equal(await page.locator('.filter-panel').isVisible(),true);
-    assert.equal(await page.locator('#from').inputValue(),'2024');
-    assert.equal(await page.locator('#to').inputValue(),'2024');
-    await metric(page,'#total-count',57);
-    await page.locator('#reset').click();
+    await metric(page,'#total-count',503);
     await page.locator('#search').fill('CH-357');
     const subset=await page.evaluate(()=>atlasWorkbookSheets(sorted()).map(s=>[s.name,s.rows.length,s.rows.every(r=>r[0]==='CH-357')]));
     assert.deepEqual(subset.slice(0,4),[['Projects',1,true],['Evidence',1,true],['Details',1,true],['Notes',1,true]]);
@@ -790,6 +799,13 @@ const apps = [
     assert.match(await page.locator('#lca-strengthening').innerText(),/179\.8/);
     assert.deepEqual(await page.locator('#view-lca .lca-group').evaluateAll(nodes=>nodes.map(node=>node.id)),['lca-strengthening','lca-new-designs']);
     assert.equal(await page.locator('#lca-fruttli-2023, #lca-luteren, #lca-riddes, #lca-overpasses, #lca-zurich-airport').count(),0,'no duplicate, potentially overlapping, unrealized or non-strengthening cases');
+    assert.equal(await page.locator('#view-lca details[open]').count(),0);
+    assert.equal(await page.locator('#view-lca .lca-method').count(),5);
+    const method=page.locator('#lca-ferpecle .lca-method');
+    await method.locator('summary').click();
+    assert.ok(await method.locator('a').first().isVisible());
+    await method.locator('summary').click();
+    assert.ok(await page.locator('#lca-ferpecle a[href*="CH-375"]').isVisible());
     const chart17=page.locator('#lca-17-projects-plot .lca-data-row');
     assert.equal(await chart17.count(),17,'all 17 realized interventions have individual named bars');
     const plotData=await chart17.evaluateAll(rows=>rows.map(row=>({name:row.dataset.project,total:Number(row.dataset.total),componentSum:[...row.querySelectorAll('[data-value]')].reduce((sum,segment)=>sum+Number(segment.dataset.value),0),components:row.querySelectorAll('[data-value]').length})));
@@ -820,7 +836,7 @@ const apps = [
     await page.reload();
     await page.locator('#view-lca').waitFor({state:'visible'});
     await page.locator('[data-view=statistics]').click();
-    assert.equal(await page.locator('.filter-panel').isVisible(),false);
+    assert.equal(await page.locator('.filter-panel').isVisible(),true);
     await page.locator('[data-view=lca]').click();
     return '#lca-new-designs';
   }],
