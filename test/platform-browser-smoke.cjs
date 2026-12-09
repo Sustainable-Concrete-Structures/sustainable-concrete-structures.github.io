@@ -592,7 +592,10 @@ const apps = [
     assert.ok(xlsx.includes('xl/worksheets/sheet5.xml'));
     assert.doesNotMatch(xlsx.toString('utf8'),/linkedin\.com\/(?:company|in|school|showcase)\//i,'no generic LinkedIn sources in Excel');
     const citations=await page.evaluate(()=>atlasWorkbookSheets(records).find(s=>s.name==='Sources').links.map(l=>l.url));
-    assert.equal(citations.filter(u=>u.includes('7491070691660767232')).length,4,'Stettler identifies four projects in one post');
+    assert.equal(citations.filter(u=>u.includes('7511772223217582080')).length,5,'All five projects in the Stettler photo series cite the same post');
+    assert.equal(citations.filter(u=>u.includes('7491070691660767232')).length,1,'The construction start post concerns only the Limpachkanal bridge');
+    assert.ok(!citations.some(u=>/\/(?:www\.)?(?:mapcarta\.com|geonames\.org|getty\.edu)\//i.test(u)),'Exclude generic locality lookups from project sources');
+    assert.ok(citations.some(u=>u.endsWith('AHADUR-UHFB.pdf#page=10')),'Wipkingerbrücke has a direct brochure page');
     assert.ok(citations.some(u=>u.includes('7442922305317437441')),'Uerikon has its own post');
     assert.equal(await page.locator('#export-projects').count(),0,'One project download');
     assert.ok(xlsx.includes('autoFilter ref="A3:AF506"'),'Filter covers all 32 project fields');
@@ -627,6 +630,8 @@ const apps = [
     }
     assert.equal(fields.filter(f=>/area/i.test(f)).length,1);
     const dimensions=new Map(projectRows.map(r=>[r[0],[r[7],r[8],r[10]]]));
+    assert.deepEqual(dimensions.get('CH-WEB-TAMINA'),['33.2','11','365.2']);
+    assert.deepEqual(dimensions.get('CH-379'),['19','','']);
     assert.deepEqual(dimensions.get('CH-375'),['58.14','7.9','459.306']);
     assert.deepEqual(dimensions.get('CH-287'),['6.6','5.7','37.62']);
     assert.deepEqual(dimensions.get('CH-101'),['443','9.5','4208.5']);
