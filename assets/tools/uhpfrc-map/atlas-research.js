@@ -897,7 +897,7 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
       },
       {
         "label": "JPF Construction — Pont Rose-Marie, La Tine",
-        "url": "https://www.jpf.ch/renovation-batiment/#:~:text=Pont%20Rose%2DMarie%2C%20La%20Tine",
+        "url": "https://www.jpf.ch/wp-content/uploads/2025/10/jpf-construction-revetement-CFUP-la-tine-pont-rose-marie-fiche-technique_web.pdf",
         "kind": "Contractor project reference"
       }
     ]
@@ -1159,10 +1159,7 @@ const ATLAS_CASE_SOURCES = [
     url: "https://www.vernier.ch/sites/default/files/council-object/2023-05/DA%20254%20Projet.pdf#page=11" },
   { ids: ["CH-MUEHL-ST"], section: "project",
     label: "Pegrila — Mühlebachbrücke, Merjen–Kalpetran, 2025 intervention and quantities", kind: "Contractor project report",
-    url: "https://pegrila.ch/de/instandsetzung-bruecken-streckenabschnitt-merjen-kalpetran/" },
-  { ids: ["CH-ERSTFELD"], section: "project",
-    label: "Pegrila — Schlossbergstrasse underpass in Erstfeld", kind: "Contractor project report",
-    url: "https://pegrila.ch/de/uhfb-technologie#:~:text=Unterf%C3%BChrung%20Schlossbergstrasse" },
+    url: "https://pegrila.ch/fr/instandsetzung-bruecken-streckenabschnitt-merjen-kalpetran/" },
   { ids: ["CH-411"], section: "research",
     label: "Mölter & Brühwiler (2024) — Wipkinger Viadukt, Zürich", kind: "ZIB Forum · historic steel bridge rehabilitation",
     url: "https://www.deutschebahn.com/resource/blob/13191892/24c9819ccdef1dd40cd4f53228ab1727/ZIB-Forum-20-11-24_Vortrag-Baustoffe-der-Zukunft-data.pdf#page=16" },

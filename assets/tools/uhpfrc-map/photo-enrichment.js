@@ -701,7 +701,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
     "references": [
       {
         "label": "Marti – Grenzbrücke Basel, 2022 placement and construction details",
-        "url": "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&referenceID=552",
+        "url": "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=552",
         "kind": "Contractor project; photo permission not established"
       },
       {

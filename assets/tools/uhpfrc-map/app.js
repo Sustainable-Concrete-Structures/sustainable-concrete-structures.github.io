@@ -270,15 +270,16 @@ function renderProfile(p){
  ...(d.dimensions?[['Structure details',d.dimensions]]:[]),...(d.treatedSurface?[['Documented / planned surface',d.treatedSurface]]:[]),...(d.quantityNote?[['Quantity note',d.quantityNote]]:[]),['Material class',d.materialClass||null],['Material / product',d.product||null],['Layer thickness',d.thickness||null],['Client',d.client||null],['Engineering office / project author',d.projectAuthor||null],['Contractor',d.contractor||null],['Supplier',d.supplier||null]
  ]));const notes=[p.approximate?'Location estimated or locality-level; do not interpret as exact site coordinates.':null,d.yearNote,p.year==null?'Application year unknown.':null,!hasVolume(p)?'Volume not reported; excluded from summed volumes.':null,p.intervention==='unknown'?'Intervention classification not established.':null,d.uncertainApplications?.length?'Uncertain application flags: '+d.uncertainApplications.join('; '):null,d.materialUncertain?'Material classification uncertain: '+d.materialUncertain:null,!desc.length?'Description incomplete.':null].filter(Boolean);if(notes.length)facts.append(el('div','quality-note',notes.join(' ')));const saving=savingsProfile(p);if(saving)facts.append(saving);layout.append(gallery,facts);root.append(layout);
  const refs=el('section','profile-references');refs.append(el('h3','','References and data provenance'));
- const papers=[],press=[],other=[];
+ const papers=[],press=[],other=[],locations=[];
  for(const ref of d.references){
-  if(ref.press || ref.url.includes('espazium.ch/') || ref.url.includes('/Vivre_a_Montreux/')) press.push(ref);
+  if(ref.kind==="Location source" || ref.kind==="Location map") locations.push(ref);
+  else if(ref.press || ref.url.includes('espazium.ch/') || ref.url.includes('/Vivre_a_Montreux/')) press.push(ref);
   else if(ref.research || /^(Conference (paper|case study|proceedings)|Research publication|Scientific paper)/i.test(ref.kind)) papers.push(ref);
   else other.push(ref);
  }
- for(const [title,items] of [['Research publications and case studies',papers],['Press and magazine articles',press],['Other project references',other]]){
+ for(const [title,items] of [['Research publications and case studies',papers],['Press and magazine articles',press],['Project references',other],['Location only',locations]]){
   if(!items.length) continue;
-  if(items!==other || papers.length || press.length) refs.append(el('h4','research-reference-heading',title));
+  if(items!==other || papers.length || press.length || locations.length) refs.append(el('h4','research-reference-heading',title));
   const list=el('ul',items===papers?'ref-list research-ref-list':'ref-list');
   for(const r of items){
    const li=el('li','');
