@@ -448,6 +448,20 @@ const apps = [
       await page.locator('#preview .nearby-list a').first().waitFor({state:'visible'});
       assert.match(await page.locator('#preview').innerText(),/CH-058/);
       assert.ok(await page.locator('#preview .nearby-list a[href*="CH-187"]').count());
+      // Panning must leave the preview open. A background click restores the list in place.
+      const surface=page.locator(selector);
+      await surface.scrollIntoViewIfNeeded();
+      const bounds=await surface.boundingBox();
+      await page.mouse.move(bounds.x+120,bounds.y+28);
+      await page.mouse.down();
+      await page.mouse.move(bounds.x+145,bounds.y+28,{steps:5});
+      await page.mouse.up();
+      assert.equal(await page.locator(selector+' .marker.selected').count(),1);
+      await surface.click({position:{x:120,y:28}});
+      await page.locator('#preview .featured').first().waitFor({state:'visible'});
+      assert.equal(await page.locator(selector+' .marker.selected').count(),0);
+      assert.deepEqual(await highlights.evaluateAll(rows=>rows.map(a=>new URL(a.href).searchParams.get('project'))),highlightIds);
+      assert.equal(await dots.count(),503);
     };
     await checkProjectDots(activeMap);
     if (baseMap === 'osm') {
