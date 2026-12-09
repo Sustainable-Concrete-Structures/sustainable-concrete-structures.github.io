@@ -1,5 +1,5 @@
-// Verified photographic and project-source enrichment, 6 December 2026.
-// Original inventory and coordinates are not changed. Render licensed source thumbnails; keep rights-unclear images as references only.
+// Photographs from project websites, publications and supplied archives.
+// The credit identifies the photographer or, where unnamed, the source.
 const ATLAS_PHOTO_ENRICHMENT = {
   "CH-366": {
     "references": [
@@ -710,7 +710,16 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "kind": "Conference paper"
       }
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/grenzbruecke-cfup-2023.jpg",
+        "credit": "Laurent Boiron and Daniel Hardegger",
+        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=111",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Grooved surface on the Grenzbrücke in Basel (Journée CFUP 2023, Fig. 6)."
+      }
+    ],
     "fields": {
       "projectDescription": "The 2022 project on the N02 cross-border viaduct comprised production and placement of UHPFRC on three bridge sections; high layer thickness required casting in two lifts.",
       "client": "FEDRO (ASTRA)"
@@ -3165,7 +3174,16 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "kind": "Conference paper · case study"
       }
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/rainhof-basler-hofmann.jpg",
+        "credit": "Basler & Hofmann AG",
+        "source": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=47",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Rainhof underpass before the works, photographed in 2018 (Journée CFUP 2025, Fig. 1)."
+      }
+    ],
     "fields": {}
   },
   "CH-441": {
@@ -3302,6 +3320,804 @@ const ATLAS_PHOTO_ENRICHMENT = {
     ],
     "fields": {},
     "preferredPhoto": "photos/cfup-2025-0503.jpg"
+  },
+  "CH-032": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.giajo.ch/wp-content/uploads/2018/12/1-13.jpg",
+        "credit": "Giacomini & Jolliet SA",
+        "source": "https://www.giajo.ch/ouvrage-art-lausanne-canton-de-vaud/#:~:text=les%20Evo%C3%ABttes",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Les Evoëttes on the RC 706b, seen from below the roadway."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-035": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.giajo.ch/wp-content/uploads/2018/12/1-12.jpg",
+        "credit": "Giacomini & Jolliet SA",
+        "source": "https://www.giajo.ch/ouvrage-art-lausanne-canton-de-vaud/#:~:text=Les%20Bovets",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Work on the deck edge at Les Bovets, Ormont-Dessus."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-061": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.martin-co.ch/wp/wp-content/uploads/2020/12/11-9494-Ste-Croix-assainissement-de-lestacade-de-Noirvaux.jpg",
+        "credit": "Martin & Co SA",
+        "source": "https://www.martin-co.ch/chantiers/assainissement-de-l-estacade-de-noirvaux/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "The resurfaced roadway at the Estacade de Noirvaux, Sainte-Croix."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-066": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://ingphi.ch/wp-content/uploads/2017/10/41204_Estacades-du-FLon-et-PI-du-Funiculaire-_Réalisation.jpg",
+        "credit": "INGPHI SA",
+        "source": "https://ingphi.ch/projets/estacades-flon-passage-inferieur/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "The concrete widening along the masonry structure at Le Flon, Montreux."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-102": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.witschibau.ch/public/_processed_/d/4/csm_161102_010_28908f0aa0.jpg",
+        "credit": "Witschi AG",
+        "source": "https://www.witschibau.ch/referenzen/detail/ultrahochleistungs-faserbeton-beim-brueckenbau",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Placing the surface layer on the Altache bridge at Thörigen."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-112": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://static.wixstatic.com/media/cb3b60_7706394dc48742debbf3d98dce1f746a~mv2_d_3359_2239_s_2.jpg/v1/fill/w_569,h_421,q_90,enc_avif,quality_auto/cb3b60_7706394dc48742debbf3d98dce1f746a~mv2_d_3359_2239_s_2.jpg",
+        "credit": "Aeschbacher & Partner AG",
+        "source": "https://www.aeschbacher-partner.ch/bruecke-herrengasse",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "One of the Herrengasse bridges over the Lyssbach in Lyss."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-125": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.ne.ch/sites/default/files/migration/170615_GareCorcellesPeseux.jpg",
+        "credit": "Canton de Neuchâtel",
+        "source": "https://www.ne.ch/communiques-de-presse/passage-superieur-gare-corcelles-peseux-assainissement-de-louvrage-et-remplacement-de-la-couche-de-roulement",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Roadway on the Corcelles-Peseux station overpass before rehabilitation."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-134": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://lb-ing.ch/wp-content/uploads/2018/07/3146-Pont-sur-la-Dranse-au-Plamproz-3.jpg",
+        "credit": "Lattion Bruchez Ingénieurs SA",
+        "source": "https://lb-ing.ch/project/pont-sur-la-dranse-au-plamproz/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Deck edge and abutment of the Plamproz bridge over the Dranse."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-139": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.witschibau.ch/public/_processed_/c/4/csm_170614_012_79eb9186cb.jpg",
+        "credit": "Witschi AG",
+        "source": "https://www.witschibau.ch/baukurier/detail/kanalsanierung-dank-innovativem-beton",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Work inside the canal in Langenthal."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-147": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.deneriaz.ch/wp-content/uploads/2020/03/img_4045-1024x768.jpg",
+        "credit": "Michel Bovay / Dénériaz SA",
+        "source": "https://www.deneriaz.ch/?cpt_portfolio=passerelle-champ-barby-bfup-a-la-tour-de-treme",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Champ-Barby footbridge during assembly at La Tour-de-Trême."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-151": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://espazium.s3.eu-central-1.amazonaws.com/files/styles/espazium_280px_height/public/migration/images/5a6870108df82.png?itok=wW08jLgn",
+        "credit": "Rémy Gindroz / espazium",
+        "source": "https://www.espazium.ch/fr/actualites/chemin-de-fer-montreux-oberland-bernois-renovation-dune-ligne-ferroviaire-centenaire",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "MOB train crossing the Viaduc des Riz before rehabilitation."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-152": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://espazium.s3.eu-central-1.amazonaws.com/files/styles/espazium_280px_height/public/migration/images/5a6870959171b.png?itok=lTOvTAm-",
+        "credit": "Rémy Gindroz / espazium",
+        "source": "https://www.espazium.ch/fr/actualites/chemin-de-fer-montreux-oberland-bernois-renovation-dune-ligne-ferroviaire-centenaire",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Pont de la Frasse before rehabilitation on the MOB line."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-174": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://lb-ing.ch/wp-content/uploads/2018/07/3160-Pont-des-Adziettes-2.jpg",
+        "credit": "Lattion Bruchez Ingénieurs SA",
+        "source": "https://lb-ing.ch/project/pont-des-adziettes/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Exposed deck of the Pont des Adziettes during rehabilitation."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-188": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://ingphi.ch/wp-content/uploads/2025/04/Passerelle_des_Sports_Realise.jpg",
+        "credit": "INGPHI SA",
+        "source": "https://ingphi.ch/projets/rehabilitation-de-la-passerelle-des-sports/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Passerelle des Sports leading to the Stade de Genève."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-189": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://ingphi.ch/wp-content/uploads/2017/11/41409_Pont-sur-le-Lavapesson_Exécution.jpg",
+        "credit": "INGPHI SA",
+        "source": "https://ingphi.ch/projets/pont-sur-le-lavapesson-ingphi/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Scaffolding and temporary supports at the Pont sur le Lavapesson."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-193": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.uhfb-fertigbelag.ch/assets/lbwp-cdn/uhfb/files/1623934799/wa_bls_hasle_rueegsau_b2018_0009-670x447.jpg",
+        "credit": "Weiss+Appetito AG / Pegrila AG",
+        "source": "https://www.uhfb-fertigbelag.ch/referenzen/#:~:text=Regionalst%C3%BCtzpunkt%20BLS",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Surface works at the BLS regional base in Hasle bei Burgdorf."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-201": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.vigier-ciment.ch/sites/default/files/styles/large/public/2021-06/Einbau%20UHFB-%20Neue%20Bru%CC%88cke%203.JPG?itok=8udmkCFV",
+        "credit": "Vigier Ciment",
+        "source": "https://www.vigier-ciment.ch/fr/references/bls-netz-ag-remplacement-du-viaduc-de-wolhusen",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Placing UHPFRC on the replacement BLS railway bridge in Wolhusen."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-217": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://waelchlipartner.ch/application/files/9315/7684/5536/20191219_143014.jpg",
+        "credit": "Wälchli & Partner AG",
+        "source": "https://waelchlipartner.ch/aktuell/indstandsetzung-bruecke-aarwangenstrasse",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "The Aarwangenstrasse railway underpass in Langenthal."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-230": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://opan.ch/wp-content/uploads/2025/07/Image3-3.jpg",
+        "credit": "OPAN concept SA",
+        "source": "https://opan.ch/references/assainissement-du-ps-neumattbrucke-avec-un-composite-cimentaire-fibre-ultra-performantcfup/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Deck preparation during the rehabilitation of the Neumattbrücke."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-234": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.zindel-united.swiss/wp-content/uploads/Jenisberg-gross_Tag-2c.jpg",
+        "credit": "Zindel United",
+        "source": "https://www.zindel-united.swiss/jenisberg-bruecke-so-beschleunigt-uhfb-die-brueckensanierung/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Finishing the surface of the Jenisberg stone arch bridge."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-237": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://kost-partner.ch/wp-content/uploads/2024/12/I_Fussgaengerbruecke-Sure-Oberkirch_03-1-scaled-1.jpg",
+        "credit": "Kost + Partner AG",
+        "source": "https://kost-partner.ch/projekte/neubau-fussgaengersteg-ueber-die-sure-oberkirch/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Deck edge and timber structure of the footbridge over the Suhre at Oberkirch."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-268": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.uhfb-fertigbelag.ch/assets/lbwp-cdn/uhfb/files/1622797557/wa_baustelle_eigergletscher_b2020_0055_small_bearb-670x447.jpg",
+        "credit": "Weiss+Appetito AG / Pegrila AG",
+        "source": "https://www.uhfb-fertigbelag.ch/referenzen/#:~:text=Eigergletscher",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Floor construction inside the Eigergletscher station."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-276": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.emchberger.ch/sites/default/files/styles/social_share/public/media/image/bild2_14.jpg?itok=LDaZAFL6",
+        "credit": "Emch+Berger AG Bern",
+        "source": "https://www.emchberger.ch/de/referenz/umbau-bahnhoefe-biberist-ost-und-gerlafingen-fabrikkanalbruecke?division=78",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Fabrikkanalbrücke beside Biberist Ost station."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-279": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.groupe-grisoni.ch/wp-content/uploads/2021/04/bfup_9-1-1024x768.jpg",
+        "credit": "Groupe Grisoni",
+        "source": "https://www.groupe-grisoni.ch/chantiers/galexis-ag-modernise-son-site-decublens-vd/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Slab rehabilitation inside the Galexis facility in Ecublens."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-306": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://pegrila.ch/wp-content/uploads/2024/08/03_Referenzen_UHFB_UA_Splitt-Matrix_Fussgaengerbruecke-Weinbergliweg_Luzern-1-scaled.jpeg",
+        "credit": "Pegrila AG",
+        "source": "https://pegrila.ch/de/fussgaengerbruecke-weinbergliweg-luzern",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "The Weinbergliweg footbridge in Lucerne."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-315": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://pegrila.ch/wp-content/uploads/2024/08/03_Referenzen_UHFB_UA_Sanierung-Gehweg_Stuetzmauer-Weggis-2-768x1024.jpg",
+        "credit": "Pegrila AG",
+        "source": "https://pegrila.ch/de/sanierung-gehweg/stuetzmauer",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Steps and retaining wall along the footway at Weggis."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-322": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.vigier-ciment.ch/sites/default/files/styles/large/public/2022-03/20211019%20Passerelle%20Nord_2_Bauarbeiten.jpg?itok=99ukOsGo",
+        "credit": "Vigier Ciment",
+        "source": "https://www.vigier-ciment.ch/fr/references/gare-de-thalwil-passerelle-nord",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "The north footbridge at Thalwil station during renovation."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-346": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://pegrila.ch/wp-content/uploads/2024/05/IMG_8152-scaled.jpg",
+        "credit": "Pegrila AG",
+        "source": "https://pegrila.ch/de/suhrebruecke-moosleerau-attelwil/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Deck works on the Suhre bridge between Moosleerau and Attelwil."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-362": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_ptk/die-denkmalgeschuetzte-schaenzlibruecke-wird-umfassend-saniert/ftw-simplelayout-textblock/@@images/b7f1f92b-4538-461a-b600-424c2696e6ee.jpeg",
+        "credit": "Stadt Bern",
+        "source": "https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_ptk/die-denkmalgeschuetzte-schaenzlibruecke-wird-umfassend-saniert",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "The Schänzlibrücke in Bern before the 2022 rehabilitation."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-363": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://pegrila.ch/wp-content/uploads/2024/08/03_Referenzen_UHFB_UA_Splitt-Matrix_Rampe-Anlieferung-Emmi-Schweiz-AG-3-768x1024.jpg",
+        "credit": "Pegrila AG",
+        "source": "https://pegrila.ch/de/rampe-anlieferung-emmi-schweiz-ag",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Delivery ramp at the Emmi facility in Ostermundigen."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-369": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.vigier-ciment.ch/sites/default/files/styles/large/public/2023-03/20220808_084035.jpg?itok=wTnBCKHk",
+        "credit": "Vigier Ciment",
+        "source": "https://www.vigier-ciment.ch/fr/references/passerelle-sud-gare-de-thalwil",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Work on the ramp of the south footbridge at Thalwil station."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-404": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://pegrila.ch/wp-content/uploads/2024/05/rastplatz-eggberg-e1716470133547.jpg",
+        "credit": "Pegrila AG",
+        "source": "https://pegrila.ch/de/rastplatz-eggberg-und-teufengraben/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Truck parking area at the Eggberg rest stop."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-428": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://images.ctfassets.net/dc8uzqsf0fg9/75C3ZoslHnEBAKlpSSkVgz/f0221f154cf69286121dcabc195f84a5/240910-produktion-uhfb-thurviadukt-5.jpg",
+        "credit": "MÜLLER-STEINAG ELEMENT AG",
+        "source": "https://ms-element.ch/magazin/platten-aus-uhfb-fuer-das-thurviadukt-in-lichtensteig/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Precast walkway panels beside the railway on the Thur viaduct in Lichtensteig."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-438": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://images.ctfassets.net/dc8uzqsf0fg9/6Jmk9WDHGP1oRduZxKiRO/d5124b560686a0067fee2d509b0d754e/240910-produktion-uhfb-thurviadukt-4.jpg?w=800&h=550",
+        "credit": "MÜLLER-STEINAG ELEMENT AG",
+        "source": "https://ms-element.ch/magazin/platten-aus-uhfb-fuer-das-thurviadukt-in-lichtensteig/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Factory production of UHPFRC panels for the Thur viaduct in Lichtensteig."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-439": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://images.ctfassets.net/dc8uzqsf0fg9/r0uu8WxhJF3Go1pLV0JZ6/6daefdf503e4cd12caf63ce0cfb0e140/240718-loewenbruecke-bad-ragaz-uhfb.jpg",
+        "credit": "MÜLLER-STEINAG ELEMENT AG",
+        "source": "https://ms-element.ch/magazin/loewenbruecke-bad-ragaz/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "The Löwenbrücke in Bad Ragaz."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-ERSTFELD": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.emchberger.ch/sites/default/files/styles/gallery/public/media/image/bild_1_5.jpg.webp?itok=J7OiyHnH",
+        "credit": "Emch+Berger",
+        "source": "https://www.emchberger.ch/de/referenz/ersatzneubau-unterfuehrung-schlossbergstrasse-erstfeld?division=73",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "View through the rebuilt Schlossbergstrasse underpass in Erstfeld."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-WEB-BUEHLGRABEN": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://pegrila.ch/wp-content/uploads/2025/10/UHFB_Buehlgrabenbruecke_3_Einblick.jpg",
+        "credit": "Pegrila AG",
+        "source": "https://pegrila.ch/de/brueckenersatz-buehlgraben/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Finishing the deck of the new Bühlgraben bridge in Sigriswil."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-WEB-BIRG": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://pegrila.ch/wp-content/uploads/2025/09/Weitwinkel2_UHFB_Einblick-e1758624149889.jpg",
+        "credit": "Pegrila AG",
+        "source": "https://pegrila.ch/de/uhfb-zwischenstation-birg/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Placing UHPFRC on the terrace at Birg intermediate station."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-WEB-SCHILTHORN-GOODS": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://pegrila.ch/wp-content/uploads/2025/04/Warenumschlag_Stechelberg-einblick-1024x683.jpg",
+        "credit": "Pegrila AG",
+        "source": "https://pegrila.ch/de/uhfb-stechelberg-muerren/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "The goods-transfer area of the Stechelberg–Mürren cableway."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-WEB-BELL": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://pegrila.ch/wp-content/uploads/2024/05/bell2-1024x576.jpg",
+        "credit": "Pegrila AG",
+        "source": "https://pegrila.ch/de/druckverteilerplatte-bell-rinderschlachthof/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Floor construction at the Bell facility in Oensingen."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-WEB-RESAG": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://pegrila.ch/wp-content/uploads/2026/09/PEGR_RESAG_UHFB_21_Einblick-1024x683.jpg",
+        "credit": "A. Delley / Pegrila AG",
+        "source": "https://pegrila.ch/de/265-m%C2%B2-uhfb-boden-fuer-einen-anspruchsvollen-arbeitsalltag-bei-der-resag-ag/",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Finishing the reinforced industrial floor at RESAG."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-LI-MAGGLINGEN": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.stettlerag.ch/sites/default/files/styles/primer_slick_scale/public/2024-09/whatsapp_bild_2024-09-27_um_10.54.56_b40ddc7b.jpg.webp?itok=jmlyBkcV",
+        "credit": "Stettler AG Biel Studen",
+        "source": "https://www.stettlerag.ch/aktuelles/baustellen/2024-09-30/magglingen-treppen-und-brueckensanierung-baspo-end-der-welt",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Stair rehabilitation at the End der Welt sports facility in Magglingen."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-LI-VERNIER": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.vernier.ch/sites/default/files/styles/og_image/public/2026-05/2026%2005%2005_Passerelle-de-lAvenir.jpg?h=a1e1a043&itok=ODIdyg1E",
+        "credit": "DR / Ville de Vernier",
+        "source": "https://www.vernier.ch/actualites/ouverture-partielle-de-la-passerelle-de-laventure",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "The Passerelle de l’Aventure at its partial opening in Vernier."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-LI-KAWEDE": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://www.sbm-mp.at/fileadmin/_processed_/f/5/csm_Pegrila_Aufmacher_b44e32f383.jpg",
+        "credit": "SBM Mineral Processing",
+        "source": "https://www.sbm-mp.at/aktuelles/news/detail/hochleistungs-beton-fuer-jede-baustelle#:~:text=Berner%20Ka%2DWe%2DDe%20Freizeitanlagen",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Mobile mixing plant at the Ka-We-De renovation site in Bern."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-LI-LUZERN-BAHNHOF": {
+    "references": [],
+    "photos": [
+      {
+        "src": "https://pcdn1.i-web.ch/uVcZhO7_iffEx8AGMWtDWtjD0jU=/1420x490/smart/filters:strip_exif()/g340/0/0/6ae0813bb0564",
+        "credit": "Stadt Luzern",
+        "source": "https://www.stadtluzern.ch/aktuelles/newslist/3031861",
+        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "The replanted Bahnhofstrasse in Lucerne after the street works."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-018": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/cornallaz-cfup-2015.jpg",
+        "credit": "Philippe Menétrey / INGPHI SA",
+        "source": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=136",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Placing UHPFRC at a deck joint on the Cornallaz bridges (Journée CFUP 2015, Fig. 1)."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-063": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/moudon-bruehwiler-2014.jpg",
+        "credit": "Eugen Brühwiler",
+        "source": "https://www.beton.org/fileadmin/beton-org/media/Dokumente/PDF/Service/Update/update_2014-3_DE_ES.pdf#page=8",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Side view of the Moudon road viaduct (Update 3/2014, Fig. 10)."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-069": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/versoix-cfup-2015.jpg",
+        "credit": "Kerstin Wassmann / Holcim (Schweiz) AG",
+        "source": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=130",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Strengthening the parking deck beneath the esplanade at Versoix (Journée CFUP 2015, Fig. 3)."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-168": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/kiesen-cfup-2019.jpg",
+        "credit": "Laurent Boiron / Walo Bertschinger AG",
+        "source": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=138",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Completed UHPFRC protection on the retaining wall at Kiesen (Journée CFUP 2019, Fig. 11)."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-170": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/gsteigstrasse-ribuna.jpg",
+        "credit": "Ribuna AG",
+        "source": "https://www.ribuna.ch/download/pictures/f0/mltz6uaxrsgq1inn3kc006px76t5qi/7002_117_bruecke_b1_a4_20240705.pdf#page=1",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Gsteigstrasse overpass at Interlaken, seen from the motorway."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-422": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/college-parcs-opan.jpg",
+        "credit": "OPAN concept SA",
+        "source": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=114",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Placing UHPFRC on the ribbed slab of the Collège des Parcs, Neuchâtel (Journée CFUP 2025, Fig. 13)."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-MAST-SO": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/solothurn-radio-mast-cfup-2025.jpg",
+        "credit": "Michael Baur et al. / Journée CFUP 2025",
+        "source": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=128",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Worksite beside the railway during the SBB radio mast strengthening pilot in Solothurn (Fig. 9)."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-243": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/witibach-bruehwiler-adso.jpg",
+        "credit": "Eugen Brühwiler",
+        "source": "https://so.ch/fileadmin/internet/bjd/bjd-ada/pdf/ADSO2022/11_de_bettlach_grenchen_bruecke_witi_adso_2022.pdf#page=1",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "The restored stone arch over the Witibach in 2021 (ADSO 27, Fig. 1)."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-295": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/schraehbach-schwyz.jpg",
+        "credit": "Kanton Schwyz, Denkmalpflege",
+        "source": "https://data.geo.sz.ch/public/Themen/A133a/21.006.pdf#page=1",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Schrähbachbrücke at Innerthal, shown in cantonal heritage record 21.006."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-379": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/isentobel-geoinfra.jpg",
+        "credit": "GEOINFRA",
+        "source": "https://www.geoinfra.ch/pdf/80860520-sanierung_isentobelbr%C3%BCcke%2C_schwyz.pdf?lang=d#page=1",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "The rehabilitated Isentobelbrücke in Schwyz."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-WEB-WURENLINGEN": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/wuerenlingen-preisig.jpg",
+        "credit": "F. Preisig AG / Gemeinde Würenlingen",
+        "source": "https://www.wuerenlingen.ch/fileadmin/00_website/06_Politik/GV_2024/November/9__EWGV_14.11.2024__technischer_Bericht.pdf#page=1",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Industriestrasse bridge before rehabilitation, from the cover of the project report."
+      }
+    ],
+    "fields": {}
+  },
+  "CH-WEB-MUERREN-BLM": {
+    "references": [],
+    "photos": [
+      {
+        "src": "photos/muerren-blm-pegrila.jpg",
+        "credit": "Pegrila AG",
+        "source": "https://pegrila.ch/wp-content/uploads/2024/08/03_Referenzen_UHFB_UA_Bahnstation-BLM-Muerren.pdf#page=1",
+        "licence": "Project publication photograph · copyright retained, reuse licence unverified",
+        "licenceURL": null,
+        "caption": "Placing the waterproof floor at the BLM railway station in Mürren."
+      }
+    ],
+    "fields": {}
   }
 };
 for (const [id, update] of Object.entries(ATLAS_PHOTO_ENRICHMENT)) {
