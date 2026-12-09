@@ -582,6 +582,8 @@ const apps = [
     const fields=parseCSVLine(exported[0]);
     const rows=new Map(exported.slice(1).map(line=>{const v=parseCSVLine(line);return [v[0],Object.fromEntries(fields.map((name,i)=>[name,v[i]]))];}));
     assert.equal(rows.size,503);
+    assert.equal(fields.length,30,'Condensed project register keeps 30 columns');
+    assert.ok(fields.includes('additional_information')&&fields.includes('references_and_provenance')&&fields.includes('cost_scope_basis_and_sources'));
     assert.equal(rows.get('CH-307').lca_gwp_kgco2e_m2,'130.41');
     assert.equal(rows.get('CH-413').lca_gwp_kgco2e_m2,'1087.14');
     assert.equal(rows.get('CH-083').material_cost_chf_m2,'496.82');

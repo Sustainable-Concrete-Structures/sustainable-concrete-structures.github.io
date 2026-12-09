@@ -459,14 +459,23 @@ const ATLAS_PROJECT_METRICS = {
     }
   }
 };
-const ATLAS_PROJECT_METRIC_COLUMNS = ["lca_gwp_kgco2e_m2","lca_functional_area_m2","lca_scope","lca_source","material_cost_chf_m2","material_cost_scope","material_cost_basis","material_cost_source","uhpfrc_or_partial_works_cost_chf_m2","uhpfrc_or_partial_works_cost_scope","uhpfrc_or_partial_works_cost_basis","uhpfrc_or_partial_works_cost_source","total_cost_chf_m2","total_cost_scope","total_cost_basis","total_cost_source","unclassified_reported_cost_chf_m2","unclassified_cost_scope","unclassified_cost_basis","unclassified_cost_source"];
+// Keep numerical columns individually filterable; group their evidence and provenance.
+const ATLAS_PROJECT_METRIC_COLUMNS = [
+  'lca_gwp_kgco2e_m2','lca_functional_area_m2',
+  'material_cost_chf_m2','uhpfrc_or_partial_works_cost_chf_m2',
+  'total_cost_chf_m2','unclassified_reported_cost_chf_m2',
+  'lca_method_and_source','cost_scope_basis_and_sources'
+];
 function atlasProjectMetricCSV(id) {
   const evidence = ATLAS_PROJECT_METRICS[id] || {};
   const number = value => Number.isFinite(value) ? Number(value.toFixed(2)) : null;
+  const describe = v => [v.scope, v.basis, v.source].filter(Boolean).join(' | ');
   const lca = evidence.lca || {};
-  const costs = ['material','works','total','unclear'].flatMap(key => {
-    const v = evidence[key] || {};
-    return [number(v.value), v.scope ?? null, v.basis ?? null, v.source ?? null];
-  });
-  return [number(lca.value), number(lca.area), lca.scope ?? null, lca.source ?? null, ...costs];
+  const costTypes = [['material','Material only'],['works','Partial works'],['total','Total'],['unclear','Scope unclear']];
+  const costNotes = costTypes.flatMap(([key,label]) => evidence[key] ? [label + ': ' + describe(evidence[key])] : []).join(' || ');
+  return [
+    number(lca.value), number(lca.area),
+    ...costTypes.map(([key]) => number(evidence[key]?.value)),
+    describe(lca) || null, costNotes || null
+  ];
 }
