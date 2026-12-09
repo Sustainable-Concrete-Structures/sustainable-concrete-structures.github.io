@@ -567,6 +567,23 @@ const apps = [
     const madelon=await page.evaluate(()=>ATLAS_DETAILS['CH-455']);
     assert.ok(madelon.photos.some(p=>p.credit==='OPAN concept SA'&&p.src.includes('Still009')));
     assert.ok(madelon.references.some(r=>r.url==='https://www.youtube.com/watch?v=c7l3MJSgPbo'),'Madelon project video is attached to the correct profile');
+    const linkErrors=await page.evaluate(()=>{
+      const errors=[];
+      const sources=atlasWorkbookSheets(records).find(sheet=>sheet.name==='Sources');
+      const exported=new Set(sources.links.map(link=>sources.rows[link.row-4][0]+' '+link.url));
+      for(const p of records){
+        const seen=new Set();
+        for(const ref of p.details.references){
+          const url=new URL(ref.url,location.href);
+          if(url.origin!==location.origin && url.protocol!=='https:') errors.push(p.id+' insecure '+url.href);
+          if(seen.has(url.href)) errors.push(p.id+' duplicate '+url.href);
+          if(!exported.has(p.id+' '+url.href)) errors.push(p.id+' missing in Excel '+url.href);
+          seen.add(url.href);
+        }
+      }
+      return errors;
+    });
+    assert.deepEqual(linkErrors,[],'Atlas project links are distinct and included in the Excel sources');
     const annualDownload=page.waitForEvent('download');
     await page.locator('#export').click();
     const annualFile=await annualDownload;
