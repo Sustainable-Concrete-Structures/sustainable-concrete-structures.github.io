@@ -4,6 +4,14 @@
 // Costs for partial works (e.g. UHPFRC supply + placement or precast elements)
 // are deliberately not classified as material-only or the total project cost.
 const ATLAS_PROJECT_METRICS = {
+  "CH-357": {
+    "total": {
+      "value": 120000 / (5 / 0.025),
+      "scope": "Net construction sum for resurfacing the south parking area, including removal, both layers, joints, wheel stops and markings. The area is derived from nominal thicknesses.",
+      "basis": "CHF 120,000 / 200 m². Each of the two layers covers 5 m³ / 0.025 m = 200 m². The same area is counted once.",
+      "source": "Implenia Schweiz AG, Stadt Zürich, Belagssanierung Amtshaus 1, Parkplätze Süd, 2022, p. 1"
+    }
+  },
   "CH-307": {
     "lca": {
       "value": 130.4094177695611,

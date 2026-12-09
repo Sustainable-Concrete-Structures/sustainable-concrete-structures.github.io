@@ -150,6 +150,9 @@ function renderActive(){
  document.querySelector('.filter-panel').hidden=activeView==='lca';
  document.querySelector('.metrics').hidden=activeView==='lca';
  $('export-projects').hidden=activeView==='lca';
+ $('export-excel').textContent=activeView==='lca'?'↓ All projects · Excel':'↓ Excel';
+ $('export-excel').disabled=activeView!=='lca'&&!current.length;
+ $('export-excel').title=activeView==='lca'?'Download the full Atlas, including all documented LCA results':'Download '+current.length+' matching applications with costs, LCA, notes and sources';
  for(const v of ['map','grid','list','statistics','lca'])$('view-'+v).hidden=v!==activeView;
  if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics')renderAnnual(current);
 }
@@ -283,32 +286,43 @@ function renderProfile(p){
 }
 function escapeCSV(v){if(v===null||v===undefined)return '';let s=typeof v==='number'?String(v):String(v);if(typeof v!=='number'&&/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function downloadCSV(name,lines){const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(r=>r.map(escapeCSV).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+const atlasLabelled = items => items.filter(([,v])=>v !== null && v !== undefined && v !== '').map(([label,v])=>label+': '+v).join(' | ');
+function atlasExportInfo(p){
+  const d=p.details,u=new URL(location.href);
+  u.search='';u.hash='';u.searchParams.set('project',p.id);
+  const original=PROJECTS.find(x=>x.id===p.id)?.intervention;
+  const team=atlasLabelled([['Client',d.client],['Engineer',d.projectAuthor],['Contractor',d.contractor],['Supplier',d.supplier]]);
+  const notes=atlasLabelled([
+    ['Location accuracy',p.approximate?'Approximate':null],
+    ['Quantity',d.quantityNote],['Volume basis',d.volumeBasis],['Inventory note',p.note],
+    ['Original intervention',original!==p.intervention?original:null],['Intervention note',p.interventionNote],
+    ['Archive note',d.archiveNote],['Role evidence',d.roleEvidence],['Role note',d.roleNote],
+    ['Uncertain applications',d.uncertainApplications?.join('; ')],
+    ['Material uncertain',d.materialUncertain?'Yes':null],['Year note',d.yearNote]
+  ]);
+  return {team,notes,profile:u.href};
+}
 $('export-projects').onclick=()=>{
   const header = ['id','name','canton','locality','application_year','completion_year','structure_type','intervention','volume_m3','latitude','longitude','material_class','material_product','layer_thickness','dimensions','treated_surface','application_functions',...ATLAS_PROJECT_METRIC_COLUMNS,'project_team','additional_information','references_and_provenance','photo_credits_and_sources','profile_url'];
-  const labelled = items => items.filter(([,v])=>v !== null && v !== undefined && v !== '').map(([label,v])=>label+': '+v).join(' | ');
   const join = values => [...new Set(values.filter(Boolean))].join(' | ');
   const rows = sorted().map(p=>{
-    const d=p.details,u=new URL(location.href);
-    u.search='';u.hash='';u.searchParams.set('project',p.id);
-    const original=PROJECTS.find(x=>x.id===p.id)?.intervention;
-    const team=labelled([['Client',d.client],['Engineer',d.projectAuthor],['Contractor',d.contractor],['Supplier',d.supplier]]);
-    const notes=labelled([
-      ['Location accuracy',p.approximate?'Approximate':null],
-      ['Quantity',d.quantityNote],['Volume basis',d.volumeBasis],['Inventory note',p.note],
-      ['Original intervention',original!==p.intervention?original:null],['Intervention note',p.interventionNote],
-      ['Archive note',d.archiveNote],['Role evidence',d.roleEvidence],['Role note',d.roleNote],
-      ['Uncertain applications',d.uncertainApplications?.join('; ')],
-      ['Material uncertain',d.materialUncertain?'Yes':null],['Year note',d.yearNote]
-    ]);
-    const sources=labelled([
+    const d=p.details,{team,notes,profile}=atlasExportInfo(p);
+    const sources=atlasLabelled([
       ['Inventory',p.source],['Volume',p.volumeSource],['Classification',p.categorySource],
       ['References',join(d.references.flatMap(r=>r.pdf?[r.url,r.pdf]:[r.url]))],
       ['Provenance',join(d.provenance)]
     ]);
     const photos=join(d.photos.map(photo=>[photo.credit,photo.licence,photo.source].filter(Boolean).join(' · ')));
-    return [p.id,p.name,p.canton,p.place,p.year,d.completionYear,p.type,p.intervention,p.volume,p.lat,p.lon,d.materialClass,d.product,d.thickness,d.dimensions,d.treatedSurface,d.application.join('; '),...atlasProjectMetricCSV(p.id),team||null,notes||null,sources||null,photos||null,u.href];
+    return [p.id,p.name,p.canton,p.place,p.year,d.completionYear,p.type,p.intervention,p.volume,p.lat,p.lon,d.materialClass,d.product,d.thickness,d.dimensions,d.treatedSurface,d.application.join('; '),...atlasProjectMetricCSV(p.id),team||null,notes||null,sources||null,photos||null,profile];
   });
   downloadCSV('swiss-uhpfrc-atlas-filtered.csv',[header,...rows]);
+};
+$('export-excel').onclick=()=>{
+  const projects=activeView==='lca'?records:sorted();
+  if(!projects.length)return;
+  const url=URL.createObjectURL(atlasExcelFile(atlasWorkbookSheets(projects)));
+  const link=el('a');link.href=url;link.download='swiss-uhpfrc-atlas.xlsx';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
 };
 $('export-savings').onclick=()=>{const rows=[['id','project','year','intervention','structure','benchmark_scope','reported_uhpfrc_volume_m3','surface_area_m2','surface_method','area_basis','area_source','estimated_avoided_tCO2e','estimated_avoided_cost_CHF','replacement_GWP_kgCO2e_m2','intervention_GWP_kgCO2e_m2','replacement_cost_CHF_m2','intervention_cost_CHF_m2','benchmark_source']];for(const p of current){const t=atlasSavings(p);if(!t)continue;rows.push([p.id,p.name,p.year,p.intervention,p.type,t.scope,p.volume,t.area===null?null:+t.area.toFixed(3),t.method,t.basis,t.source,t.carbon===null?null:+t.carbon.toFixed(3),t.cost===null?null:+t.cost.toFixed(2),ATLAS_SAVINGS_MODEL.replacementGwp,ATLAS_SAVINGS_MODEL.interventionGwp,ATLAS_SAVINGS_MODEL.replacementCost,ATLAS_SAVINGS_MODEL.interventionCost,ATLAS_SAVINGS_MODEL.url])}downloadCSV('swiss-uhpfrc-indicative-bridge-savings.csv',rows)};
 $('export').onclick=()=>{const header=['year','applications','recorded_volume_m3','volume_known','volume_missing','volume_coverage_percent',...TYPES.flatMap(t=>[t.id+'_applications',t.id+'_recorded_m3',t.id+'_volume_known']),...INTERVENTIONS.flatMap(t=>['intervention_'+t.id+'_applications','intervention_'+t.id+'_recorded_m3','intervention_'+t.id+'_volume_known'])];const rows=summarize(current),undated=current.filter(p=>p.year===null);if(undated.length)rows.push({year:'Unknown',count:undated.length,known:undated.filter(hasVolume).length,volume:sumVolume(undated),byType:groupStats(undated,TYPES,p=>p.type),byIntervention:groupStats(undated,INTERVENTIONS,p=>p.intervention)});downloadCSV('swiss-uhpfrc-annual-statistics.csv',[header,...rows.map(a=>[a.year,a.count,a.known?+a.volume.toFixed(6):'',a.known,a.count-a.known,a.count?+(100*a.known/a.count).toFixed(2):'',...a.byType.flatMap(t=>[t.count,t.known?+t.volume.toFixed(6):'',t.known]),...a.byIntervention.flatMap(t=>[t.count,t.known?+t.volume.toFixed(6):'',t.known])])])};
