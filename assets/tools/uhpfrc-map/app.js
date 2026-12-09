@@ -70,20 +70,22 @@ function roundedSavings(v){return fmt(Math.round(v))}
 function savingMoney(v){return 'CHF '+roundedSavings(v)}
 function savingAmount(v){return v>=1000000?fmt(v/1e6)+' million':roundedSavings(v)}
 function renderSavings(rows){
-  const total=atlasSavingsTotals(rows),groups=$('savings-group-table'),annualBody=$('savings-annual-table');
+  const total=atlasSavingsTotals(rows),summary=$('savings-total'),annualBody=$('savings-annual-table');
   $('savings-count').textContent=fmt(total.count);
   $('savings-coverage').textContent=fmt(total.known)+' / '+fmt(total.count)+' quantified';
   $('savings-area').textContent=total.known?roundedSavings(total.area)+' m²':'—';
   $('savings-area-note').textContent=total.documented+' documented areas · '+(total.known-total.documented)+' equivalent / proxy areas';
   $('savings-carbon').textContent=total.known?roundedSavings(total.carbon)+' tCO₂e':'—';
   $('savings-cost').textContent=total.known?'CHF '+savingAmount(total.cost):'—';
-  $('savings-note').textContent=total.missing+' bridge strengthening application(s) lack a reported positive volume or documented area. Only identified road, railway and pedestrian bridges are included; buildings and other infrastructure are excluded. These are model-based screening estimates, not verified project savings. Repeated interventions on the same bridge are not deduplicated.';
-  groups.replaceChildren();
-  for(const g of ATLAS_SAVINGS_GROUPS){
-    const rr=rows.filter(p=>atlasSavings(p)?.scope===g.id),t=atlasSavingsTotals(rr),tr=el('tr','');
-    const name=el('td','');name.append(el('b','',g.name),el('small','saving-scope-note',g.note));tr.append(name);
-    for(const a of [t.known+' / '+t.count,t.known?roundedSavings(t.area):'—',t.known?roundedSavings(t.carbon):'—',t.known?savingMoney(t.cost):'—'])tr.append(el('td','',a));
-    groups.append(tr);
+  const missing=total.missing===1?'1 application lacks':fmt(total.missing)+' applications lack';
+  $('savings-note').textContent=total.count
+    ? (total.missing?missing+' sufficient area or volume data for an estimate. ':'')+'Each strengthening intervention is counted separately, including repeat work on the same bridge.'
+    : 'No eligible road or railway bridge strengthening applications match the current filters.';
+  summary.replaceChildren();
+  if(total.count){
+    const tr=el('tr','');
+    for(const value of [ATLAS_SAVINGS_SCOPE.name,total.known+' / '+total.count,total.known?roundedSavings(total.area):'—',total.known?roundedSavings(total.carbon):'—',total.known?savingMoney(total.cost):'—'])tr.append(el('th','',value));
+    summary.append(tr);
   }
   const datasets=years.map(year=>({year,...atlasSavingsTotals(rows.filter(p=>p.year===year))}));
   const undated=atlasSavingsTotals(rows.filter(p=>p.year===null));
@@ -91,7 +93,7 @@ function renderSavings(rows){
   for(const d of [...datasets.filter(x=>x.count>0),...(undated.count?[{year:'Unknown',...undated}]:[])]){
     const tr=el('tr','');for(const a of [d.year,d.known+' / '+d.count,d.known?roundedSavings(d.area):'—',d.known?roundedSavings(d.carbon):'—',d.known?savingMoney(d.cost):'—'])tr.append(el('td','',a));annualBody.append(tr);
   }
-  if(!annualBody.children.length){const tr=el('tr','');const td=el('td','muted','No bridge strengthening applications in the selected inventory.');td.setAttribute('colspan','5');tr.append(td);annualBody.append(tr)}
+  if(!annualBody.children.length){const tr=el('tr','');const td=el('td','muted','No eligible road or railway bridges in this selection.');td.setAttribute('colspan','5');tr.append(td);annualBody.append(tr)}
   const s=$('savings-chart');s.replaceChildren();
   const w=1100,h=265,left=76,right=16,top=18,bottom=42,plotH=h-top-bottom,plotW=w-left-right,step=plotW/datasets.length,barW=Math.min(step*.72,43),max=niceMax(Math.max(0,...datasets.map(d=>d.carbon)));
   for(let i=0;i<=4;i++){const v=max*i/4,y=top+plotH*(1-i/4);s.append(svgEl('line',{x1:left,y1:y,x2:w-right,y2:y,class:'gridline'}),svgEl('text',{x:left-8,y:y+4,'text-anchor':'end'},fmt(v)))}
@@ -102,10 +104,10 @@ function savingsProfile(p){
   const panel=el('section','profile-savings');panel.append(el('h3','','Indicative avoided replacement'));
   if(t.area===null){panel.append(el('p','muted','No quantitative estimate: neither positive UHPFRC volume nor documented deck area available.'))}
   else{
-    const g=ATLAS_SAVINGS_GROUPS.find(x=>x.id===t.scope);
+    const g=ATLAS_SAVINGS_SCOPE;
     panel.append(factGrid([['Screening scope',g.name],['Estimated / documented surface',fmt(t.area)+' m²'],['Avoided carbon',roundedSavings(t.carbon)+' tCO₂e'],['Avoided construction cost',savingMoney(t.cost)]]),el('p','small',t.basis));
     if(t.source!==ATLAS_SAVINGS_MODEL.url)panel.append(external(t.source,'Area source ↗'));
-    panel.append(el('p','small',g.note+'. These are scenario estimates, not observed project results. For a project-specific LCA or LCC, consult its publications.'));
+    panel.append(el('p','small','The same replacement assumptions apply to road and railway bridges. For a project-specific LCA or LCC, consult the project publications.'));
   }
   panel.append(external(ATLAS_SAVINGS_MODEL.url,'Bertola, Küpfer & Brühwiler (2026) · Nature Communications ↗'));
   return panel;
@@ -274,7 +276,7 @@ function renderProfile(p){
  ...(geometry?.area!=null?[['Bridge area',dimension(geometry.area)+' m²']]:[]),
  ...(geometry?.basis?[['Dimension basis',geometry.basis]]:[]),
  ...(d.dimensions?[['Structure details',d.dimensions]]:[]),...(d.treatedSurface?[['Documented / planned surface',d.treatedSurface]]:[]),...(d.quantityNote?[['Quantity note',d.quantityNote]]:[]),['Material class',d.materialClass||null],['Material / product',d.product||null],['Layer thickness',d.thickness||null],['Client',d.client||null],['Engineering office / project author',d.projectAuthor||null],['Contractor',d.contractor||null],['Supplier',d.supplier||null]
- ]));const notes=[p.approximate?'Location estimated or locality-level; do not interpret as exact site coordinates.':null,d.yearNote,p.year==null?'Application year unknown.':null,!hasVolume(p)?'Volume not reported; excluded from summed volumes.':null,p.intervention==='unknown'?'Intervention classification not established.':null,d.uncertainApplications?.length?'Uncertain application flags: '+d.uncertainApplications.join('; '):null,d.materialUncertain?'Material classification uncertain: '+d.materialUncertain:null,!desc.length?'Description incomplete.':null].filter(Boolean);if(notes.length)facts.append(el('div','quality-note',notes.join(' ')));const saving=savingsProfile(p);if(saving)facts.append(saving);layout.append(gallery,facts);root.append(layout);
+ ]));const notes=[p.approximate?'Location estimated or locality-level; do not interpret as exact site coordinates.':null,d.yearNote,p.year==null?'Original inventory year unknown.':null,!hasVolume(p)?'Volume not reported; excluded from summed volumes.':null,p.intervention==='unknown'?'Intervention classification not established.':null,d.uncertainApplications?.length?'Uncertain application flags: '+d.uncertainApplications.join('; '):null,d.materialUncertain?'Material classification uncertain: '+d.materialUncertain:null,!desc.length?'Description incomplete.':null].filter(Boolean);if(notes.length)facts.append(el('div','quality-note',notes.join(' ')));const saving=savingsProfile(p);if(saving)facts.append(saving);layout.append(gallery,facts);root.append(layout);
  const refs=el('section','profile-references');refs.append(el('h3','','References and data provenance'));
  const papers=[],press=[],other=[],locations=[];
  for(const ref of d.references){
