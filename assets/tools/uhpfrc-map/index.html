@@ -8,14 +8,14 @@
 <link rel="stylesheet" href="styles.css?v=20261209-excel">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script defer src="data.js?v=20261209-project-sources"></script>
-<script defer src="atlas-details.js?v=20261209-linked-sources"></script>
+<script defer src="data.js?v=20261209-year-review"></script>
+<script defer src="atlas-details.js?v=20261209-year-review"></script>
 <script defer src="photo-enrichment.js?v=20261209-linked-sources"></script>
 <script defer src="supplied-field-photos.js?v=20261209-croix-sepey"></script>
-<script defer src="atlas-research.js?v=20261209-linked-sources"></script>
+<script defer src="atlas-research.js?v=20261209-year-review"></script>
 <script defer src="atlas-project-metrics.js?v=20261209-history"></script>
-<script defer src="atlas-excel.js?v=20261209-history"></script>
-<script defer src="app.js?v=20261209-linked-sources"></script>
+<script defer src="atlas-excel.js?v=20261209-year-review"></script>
+<script defer src="app.js?v=20261209-year-review"></script>
 </head>
 <body>
 <main>
@@ -45,7 +45,7 @@
 <label>Intervention<select id="intervention"><option value="">All functions</option></select></label>
 <label>Inventory from<select id="from"><option value="">Any year</option></select></label>
 <label>Inventory to<select id="to"><option value="">Any year</option></select></label>
-<div class="filter-footer"><label class="check"><input type="checkbox" id="photos-only"> Photographs only (optional)</label><span id="filter-count" role="status"></span><button id="reset" class="text-button">Reset filters</button></div>
+<div class="filter-footer"><label class="check"><input type="checkbox" id="photos-only"> Photographs only</label><label class="check"><input type="checkbox" id="missing-year"> Missing intervention year</label><span id="filter-count" role="status"></span><button id="reset" class="text-button">Reset filters</button></div>
 </div>
 <section class="view" id="view-map" aria-label="Geographic view">
 <div class="map-layout">
@@ -69,7 +69,7 @@
 </section>
 <section class="view" id="view-list" hidden aria-label="Project register">
 <div class="section-bar"><div><h2>Project register</h2><p id="results-count"></p></div><label class="inline-label">Sort by <select id="sort-list"><option value="photo">Photographs first · landmark cases</option><option value="year">Inventory year (newest first)</option><option value="year-asc">Inventory year (oldest first)</option><option value="built">Construction year (oldest first)</option><option value="updated">Intervention year (newest first)</option><option value="span">Maximum span (largest first)</option><option value="intervention">Intervention type</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
-<p class="muted">Intervention year applies to work on existing structures. A dash means unknown or inapplicable. Open a project for date and span sources.</p><div class="table-wrap"><table><thead><tr><th>Project</th><th>Canton</th><th>Construction year</th><th>Intervention year</th><th>Max span (m)</th><th>Structure</th><th>Intervention</th><th>Volume (m³)</th><th>Location</th></tr></thead><tbody id="project-table"></tbody></table></div><div id="list-pagination" class="pagination"></div>
+<p class="muted">New builds show the same year for construction and intervention. For existing structures, intervention year records the UHPFRC work. Open a project for date sources and provisional estimates.</p><div class="table-wrap"><table><thead><tr><th>Project</th><th>Canton</th><th>Construction year</th><th>Intervention year</th><th>Inventory year</th><th>Max span (m)</th><th>Structure</th><th>Intervention</th><th>Volume (m³)</th><th>Location</th></tr></thead><tbody id="project-table"></tbody></table></div><div id="list-pagination" class="pagination"></div>
 </section>
 <section class="view" id="view-statistics" hidden aria-label="Statistics">
 
