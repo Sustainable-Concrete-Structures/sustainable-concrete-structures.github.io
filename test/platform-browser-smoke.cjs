@@ -410,6 +410,11 @@ const apps = [
     const baseMap = await page.locator('#map-base').inputValue();
     const activeMap = baseMap === 'osm' ? '#osm-map' : '#map';
     await page.locator(activeMap+' .cluster').first().waitFor({state:'visible'});
+    if (baseMap === 'osm') {
+      const mapFilter = selector => page.locator('#osm-map ' + selector).evaluate(el => getComputedStyle(el).filter);
+      assert.equal(await mapFilter('.leaflet-tile-pane'), 'grayscale(1)');
+      assert.equal(await mapFilter('.leaflet-marker-pane'), 'none');
+    }
     assert.equal(await page.locator(activeMap+' [data-count]').evaluateAll(nodes=>nodes.reduce((sum,n)=>sum+Number(n.dataset.count),0)),503);
     await page.locator('#map-base').selectOption('outline');
     await page.locator('#map .cluster').first().waitFor({state:'visible'});
@@ -604,6 +609,8 @@ const apps = [
     assert.equal(await annualFile.failure(),null);
     const annualCSV=fs.readFileSync(await annualFile.path(),'utf8');
     assert.ok(annualCSV.includes('"volume_coverage_percent"'),'CSV preserves volume coverage');
+    assert.ok(annualCSV.includes('"intervention_year"'));
+    assert.doesNotMatch(await page.locator('main').innerText(),/inventory (?:year|date)/i);
     assert.match(annualCSV,/"2024","56",/);
     assert.match(annualCSV,/"2003","0",/,'The active intervention-year filter applies to annual statistics');
     assert.equal(await page.locator('.filter-panel').isVisible(),true);
@@ -640,6 +647,10 @@ const apps = [
       assert.ok(labels.includes('2003')&&labels.includes('2026'));
     }
     await metric(page,'#total-count',503);
+    const series=await page.evaluate(()=>summarize(records).map(d=>[d.year,d.count]));
+    assert.equal(series.reduce((sum,[,n])=>sum+n,0),495);
+    assert.equal(new Map(series).get(2024),56);
+    for(const [year,n] of series)assert.equal(n,atlasRows.filter(p=>p.year===year).length,'Intervention count for '+year);
     await download(page,'#export');
     await metric(page,'#savings-count',75);
     assert.match(await page.locator('#savings-total').innerText(),/Road and railway bridges\s+67 \/ 75/);
@@ -654,6 +665,7 @@ const apps = [
     const savingsFile=page.waitForEvent('download');
     await page.locator('#export-savings').click();
     const savingsCSV=fs.readFileSync(await (await savingsFile).path(),'utf8');
+    assert.ok(savingsCSV.includes('"intervention_year"'));
     assert.equal((savingsCSV.match(/"road-and-rail"/g)||[]).length,75);
     assert.doesNotMatch(savingsCSV,/"footbridge"|"CH-188"|"CH-334"|"CH-389"/);
     const excelDownload=page.waitForEvent('download');
@@ -697,11 +709,13 @@ const apps = [
     assert.ok(!fields.some(f=>/inventory\s+year/i.test(f)));
     assert.deepEqual(historyById.get('CH-413'),['2023','2023','42']);
     const detailsYears=await page.evaluate(()=>atlasWorkbookSheets(records).find(s=>s.name==='Details').rows.map(r=>[r[0],r[6]]));
-    const inventoryById=new Map(detailsYears);
-    assert.equal(detailsYears.filter(r=>r[1]!=null).length,492);
-    assert.equal(inventoryById.get('CH-413'),2024);
-    assert.equal(inventoryById.get('CH-085'),2015);
-    assert.equal(projectRows.filter(r=>/carte test, projets réalisés, G\d+ · inventory year/.test(r[29])).length,370);
+    const interventionById=new Map(detailsYears);
+    assert.equal(detailsYears.filter(r=>r[1]!=null).length,495);
+    assert.equal(interventionById.get('CH-413'),2023);
+    assert.equal(interventionById.get('CH-085'),2014);
+    for(const [id,year] of detailsYears)assert.equal(String(year??''),historyById.get(id)[1],id+' dates match on both sheets');
+    assert.equal(projectRows.filter(r=>/carte test, projets réalisés, G\d+/.test(r[29])).length,370);
+    assert.doesNotMatch(xlsx.toString('utf8'),/inventory (?:year|date)/i);
     const newBuildIds=new Set(await page.evaluate(()=>records.filter(p=>atlasStructureHistory(p).newBuild).map(p=>p.id)));
     const builds=projectRows.filter(r=>newBuildIds.has(r[0]));
     assert.equal(builds.length,71);

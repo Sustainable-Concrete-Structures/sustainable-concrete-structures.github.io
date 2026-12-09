@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Swiss UHPFRC Atlas: a searchable research inventory of structural applications in Switzerland since 2003, with maps, photographs, project profiles and annual statistics.">
 <title>Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory</title>
-<link rel="stylesheet" href="styles.css?v=20261209-compact-lca">
+<link rel="stylesheet" href="styles.css?v=20261209-grey-map">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script defer src="data.js?v=20261209-tamina"></script>
-<script defer src="atlas-details.js?v=20261209-geissfusssteg"></script>
-<script defer src="photo-enrichment.js?v=20261209-metropole"></script>
+<script defer src="data.js?v=20261209-intervention-years-v1"></script>
+<script defer src="atlas-details.js?v=20261209-intervention-years-v1"></script>
+<script defer src="photo-enrichment.js?v=20261209-intervention-years-v1"></script>
 <script defer src="supplied-field-photos.js?v=20261209-barboleuse"></script>
-<script defer src="atlas-research.js?v=20261209-bridge-years"></script>
-<script defer src="atlas-project-metrics.js?v=20261209-history"></script>
-<script defer src="atlas-excel.js?v=20261209-bridge-years"></script>
-<script defer src="app.js?v=20261209-compact-lca"></script>
+<script defer src="atlas-research.js?v=20261209-intervention-years-v1"></script>
+<script defer src="atlas-project-metrics.js?v=20261209-intervention-years-v1"></script>
+<script defer src="atlas-excel.js?v=20261209-intervention-years-v1"></script>
+<script defer src="app.js?v=20261209-intervention-years-v1"></script>
 </head>
 <body>
 <main>
@@ -25,8 +25,8 @@
 <div class="provenance-top">Developed by Numa Bertola, Philippe Schiltz and Eugen Brühwiler.</div>
 </header>
 <noscript><p>Enable JavaScript to explore the atlas.</p></noscript>
-<section class="metrics" aria-label="Inventory summary" aria-live="polite">
-<div><span>Applications</span><strong id="total-count">—</strong><small id="period">All documented years</small></div>
+<section class="metrics" aria-label="Atlas summary" aria-live="polite">
+<div><span>Applications</span><strong id="total-count">—</strong><small id="period">All intervention years</small></div>
 <div><span>UHPFRC volume</span><strong id="total-volume">—</strong><small id="volume-coverage">Reported volumes</small></div>
 <div><span>Strengthening applications</span><strong id="strengthening-count">—</strong><small id="strengthening-share">Including combined protection</small></div>
 <div><span>Photographed projects</span><strong id="photo-count">—</strong><small>Source credited</small></div>
@@ -72,10 +72,10 @@
 <p class="muted">New builds show the same year for construction and intervention. For existing structures, intervention year records the UHPFRC work. Open a project for date sources and provisional estimates.</p><div class="table-wrap"><table><thead><tr><th>Project</th><th>Canton</th><th>Construction year</th><th>Intervention year</th><th>Max span (m)</th><th>Structure</th><th>Intervention</th><th>Volume (m³)</th><th>Location</th></tr></thead><tbody id="project-table"></tbody></table></div><div id="list-pagination" class="pagination"></div>
 </section>
 <section class="view" id="view-statistics" hidden aria-label="Statistics">
-<div class="section-bar"><div><h2>Annual applications and UHPFRC volumes</h2><p>Charts group matching projects by inventory year. The date filters use intervention year. Volumes include reported quantities only.</p></div><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
+<div class="section-bar"><div><h2>Annual applications and UHPFRC volumes</h2><p>Charts use the intervention year and include reported volumes only.</p></div><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
 <div id="chart-legend" class="legend"></div>
-<div class="chart-panel"><h3>Applications per year</h3><div class="chart-scroll"><svg id="count-chart" viewBox="0 0 1100 265" role="img" aria-label="Applications per year"></svg></div></div>
-<div class="chart-panel"><h3>UHPFRC volume per year (m³)</h3><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="UHPFRC volume per year"></svg></div></div>
+<div class="chart-panel"><h3>Applications per intervention year</h3><div class="chart-scroll"><svg id="count-chart" viewBox="0 0 1100 265" role="img" aria-label="Applications per intervention year"></svg></div></div>
+<div class="chart-panel"><h3>UHPFRC volume per intervention year (m³)</h3><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="UHPFRC volume per intervention year"></svg></div></div>
 <p id="annual-note" class="small"></p>
 <div class="breakdowns"><div><h3>Structure types</h3><div id="breakdown"></div></div><div><h3>Intervention functions</h3><div id="intervention-breakdown"></div></div></div>
 <div class="section-bar"><div><h3>Annual data</h3><p>Export yearly application counts, reported UHPFRC volumes, coverage and category breakdowns for the current selection.</p></div><button id="export" type="button">↓ Download annual CSV</button></div>
@@ -118,8 +118,8 @@
 <p id="savings-note" class="quality-note"></p>
 <div class="savings-method"><h3>Calculation assumptions</h3><div class="savings-rates"><div><strong>1,000 → 165 kgCO₂e/m²</strong><small>replacement → intervention</small></div><div><strong>10,000 → 2,500 CHF/m²</strong><small>replacement → intervention</small></div><div><strong>70 mm</strong><small>Equivalent UHPFRC thickness when only volume is known</small></div></div>
 <p>Estimates cover road and railway bridges strengthened with UHPFRC, including combined strengthening and protection. The calculation uses the documented area, an area proxy or the reported volume divided by the layer thickness. Where thickness is unknown, it uses 70 mm. Both bridge types use the study’s conservative road-bridge benchmark. Estimates exclude future maintenance, discounting and indirect impacts. <a href="https://doi.org/10.1038/s41467-026-69103-x" target="_blank" rel="noopener noreferrer">Bertola, Küpfer &amp; Brühwiler (2026), Nature Communications, bridge-scale analysis and Fig. 4 ↗</a></p></div>
-<div class="chart-panel"><h3>Indicative avoided carbon per application year (tCO₂e)</h3><div class="chart-scroll"><svg id="savings-chart" viewBox="0 0 1100 265" role="img" aria-label="Indicative carbon savings per application year"></svg></div></div>
-<h3>Annual estimates for road and railway bridges</h3><div class="table-wrap"><table><thead><tr><th>Application year</th><th>Quantified / all</th><th>Surface (m²)</th><th>Avoided carbon (tCO₂e)</th><th>Avoided cost (CHF)</th></tr></thead><tbody id="savings-annual-table"></tbody><tfoot id="savings-total"></tfoot></table></div>
+<div class="chart-panel"><h3>Indicative avoided carbon per intervention year (tCO₂e)</h3><div class="chart-scroll"><svg id="savings-chart" viewBox="0 0 1100 265" role="img" aria-label="Indicative carbon savings per intervention year"></svg></div></div>
+<h3>Annual estimates for road and railway bridges</h3><div class="table-wrap"><table><thead><tr><th>Intervention year</th><th>Quantified / all</th><th>Surface (m²)</th><th>Avoided carbon (tCO₂e)</th><th>Avoided cost (CHF)</th></tr></thead><tbody id="savings-annual-table"></tbody><tfoot id="savings-total"></tfoot></table></div>
 </section>
 </section>
 <section class="view" id="view-lca" hidden aria-label="Life-cycle assessment">
@@ -149,14 +149,14 @@
 <div class="section-bar"><div><div class="eyebrow">COMMUNITY CONTRIBUTION</div><h2>Submit a project or correction</h2><p>Help complete the Swiss inventory. Submissions open a prepared email for review; nothing is sent automatically.</p></div><button id="close-contribute">Close</button></div>
 <form id="submission-form"><div class="form-grid">
 <label>Project name or existing ID*<input name="project" required></label>
-<label>Location / canton<input name="location"></label><label>Application year<input name="year" type="number" min="1900" max="2100"></label>
+<label>Location / canton<input name="location"></label><label>Intervention year<input name="Intervention year" type="number" min="1900" max="2100"></label>
 <label>Structure type<input name="structure"></label><label>Intervention<select name="intervention"><option value="">Not specified</option><option>Strengthening</option><option>Protective layer</option><option>Both</option><option>New construction</option><option>Unknown</option></select></label>
 <label>UHPFRC volume (m³)<input name="volume" type="number" min="0" step="any"></label><label>Material class / layer thickness<input name="material"></label><label>Client / engineer / contractor / supplier<input name="organisations"></label>
 <label class="wide">Public source URL<input name="reference" type="url"></label><label class="wide">Description or correction*<textarea name="description" required rows="4"></textarea></label>
 <label class="wide">Photograph URL, author and reuse permission / licence (optional)<textarea name="photo" rows="2"></textarea></label><label class="wide">Your contact details (optional)<input name="contact"></label>
 </div><div class="form-actions"><button id="send-submission" class="primary" type="submit">Open email draft</button><button id="copy-submission" type="button">Copy submission text</button><span id="submission-status" role="status"></span></div></form>
 </section>
-<footer><div><strong>Swiss UHPFRC Atlas</strong><p>The Sustainable Concrete Structures Laboratory expanded the original MCS–EPFL inventory using archived application sheets and public sources. Coverage is incomplete. Year filters and annual charts use inventory dates. The register distinguishes original construction and UHPFRC work on existing structures. Project status, quantities and location accuracy vary.</p></div><div><a href="code-and-papers.html#atlas-provenance">Data provenance &amp; method ↗</a><a href="#contribute" class="open-contribute">Contribute a project ↗</a><a href="/case-studies/">Laboratory case studies ↗</a></div></footer>
+<footer><div><strong>Swiss UHPFRC Atlas</strong><p>The Sustainable Concrete Structures Laboratory expanded the original MCS–EPFL inventory using archived application sheets and public sources. Coverage is incomplete. Filters, charts and downloads use the intervention year. The register also shows the original construction year. Project status, quantities and location accuracy vary.</p></div><div><a href="code-and-papers.html#atlas-provenance">Data provenance &amp; method ↗</a><a href="#contribute" class="open-contribute">Contribute a project ↗</a><a href="/case-studies/">Laboratory case studies ↗</a></div></footer>
 </main>
 </body>
 </html>
