@@ -3937,20 +3937,6 @@ const ATLAS_PHOTO_ENRICHMENT = {
     ],
     "fields": {}
   },
-  "CH-LI-LUZERN-BAHNHOF": {
-    "references": [],
-    "photos": [
-      {
-        "src": "https://pcdn1.i-web.ch/uVcZhO7_iffEx8AGMWtDWtjD0jU=/1420x490/smart/filters:strip_exif()/g340/0/0/6ae0813bb0564",
-        "credit": "Stadt Luzern",
-        "source": "https://www.stadtluzern.ch/aktuelles/newslist/3031861",
-        "licence": "Source-hosted project photograph · copyright retained, reuse licence unverified",
-        "licenceURL": null,
-        "caption": "The replanted Bahnhofstrasse in Lucerne after the street works."
-      }
-    ],
-    "fields": {}
-  },
   "CH-018": {
     "references": [],
     "photos": [
