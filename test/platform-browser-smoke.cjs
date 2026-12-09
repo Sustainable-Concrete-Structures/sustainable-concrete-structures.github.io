@@ -579,20 +579,30 @@ const apps = [
     const xlsx=fs.readFileSync(await excelFile.path());
     assert.equal(xlsx.readUInt32LE(0),0x04034b50);
     assert.ok(xlsx.includes('xl/worksheets/sheet5.xml'));
-    assert.ok(xlsx.includes('autoFilter ref="A3:L506"'),'Workbook contains all 503 projects in 12 columns');
-    const projectDownload=page.waitForEvent('download');
-    await page.locator('#export-projects').click();
-    const projectFile=await projectDownload;
-    assert.equal(projectFile.suggestedFilename(),'swiss-uhpfrc-atlas-filtered.csv');
-    assert.equal(await projectFile.failure(),null);
-    const projectCSV=fs.readFileSync(await projectFile.path(),'utf8');
-    const exported=projectCSV.replace(/^\uFEFF/,'').split('\r\n');
-    const parseCSVLine=line=>Array.from(line.matchAll(/(?:^|,)(?:"((?:""|[^"])*)"|([^,]*))/g),m=>(m[1]??m[2]).replace(/""/g,'"'));
-    const fields=parseCSVLine(exported[0]);
-    const rows=new Map(exported.slice(1).map(line=>{const v=parseCSVLine(line);return [v[0],Object.fromEntries(fields.map((name,i)=>[name,v[i]]))];}));
+    assert.equal(await page.locator('#export-projects').count(),0,'One project download');
+    assert.ok(xlsx.includes('autoFilter ref="A3:AD506"'),'Filter covers all 30 project fields');
+    // The Atlas writes uncompressed XLSX entries. Check the actual saved sheet and column outline.
+    const xmlStart=xlsx.indexOf('<worksheet '),xmlEnd=xlsx.indexOf('</worksheet>',xmlStart);
+    assert.ok(xmlStart>=0 && xmlEnd>xmlStart);
+    const projectSheet=await page.evaluate(xml=>{
+      const doc=new DOMParser().parseFromString(xml,'application/xml');
+      if(doc.querySelector('parsererror'))throw Error('Invalid project sheet XML');
+      const columns=Array.from(doc.querySelectorAll('cols col'));
+      const values=Array.from(doc.querySelectorAll('sheetData row')).slice(2).map(row=>
+        Array.from(row.querySelectorAll('c'),c=>c.textContent));
+      return {values,hidden:columns.filter(c=>c.getAttribute('hidden')==='1'&&c.getAttribute('outlineLevel')==='1').map(c=>+c.getAttribute('min'))};
+    },xlsx.toString('utf8',xmlStart,xmlEnd+'</worksheet>'.length));
+    assert.deepEqual(projectSheet.hidden,Array.from({length:18},(_,i)=>13+i));
+    const [fields,...projectRows]=projectSheet.values;
+    assert.ok(projectRows.every(r=>r.length===30 && r[29].includes('project='+r[0])));
+    assert.deepEqual(fields.slice(26),['Additional information','References and provenance','Photo credits and sources','Profile URL']);
+    const rows=new Map(projectRows.map(r=>[r[0],{
+      lca_gwp_kgco2e_m2:r[7],material_cost_chf_m2:r[8],uhpfrc_or_partial_works_cost_chf_m2:r[9],
+      total_cost_chf_m2:r[10],unclassified_reported_cost_chf_m2:r[11],cost_scope_basis_and_sources:r[24]
+    }]));
     assert.equal(rows.size,503);
     assert.equal(fields.length,30,'Condensed project register keeps 30 columns');
-    assert.ok(fields.includes('additional_information')&&fields.includes('references_and_provenance')&&fields.includes('cost_scope_basis_and_sources'));
+    assert.equal(fields[24],'Cost scope, basis and sources');
     assert.equal(rows.get('CH-307').lca_gwp_kgco2e_m2,'130.41');
     assert.equal(rows.get('CH-413').lca_gwp_kgco2e_m2,'1087.14');
     assert.equal(rows.get('CH-083').material_cost_chf_m2,'496.82');
