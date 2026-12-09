@@ -15,7 +15,7 @@
 <script defer src="atlas-research.js?v=20261209-bridge-years"></script>
 <script defer src="atlas-project-metrics.js?v=20261209-history"></script>
 <script defer src="atlas-excel.js?v=20261209-bridge-years"></script>
-<script defer src="app.js?v=20261209-cantons"></script>
+<script defer src="app.js?v=20261209-intervention-range"></script>
 </head>
 <body>
 <main>
@@ -38,13 +38,13 @@
 </div>
 <div class="project-downloads"><button id="export-excel" class="subtle">↓ Excel</button></div>
 </div>
-<div class="filter-panel" aria-label="Shared project filters">
+<div class="filter-panel" style="align-items:end" aria-label="Shared project filters">
 <label class="search-label">Search projects<input id="search" type="search" placeholder="Name, location, office, ID…" autocomplete="off"></label>
 <label>Canton<select id="canton"><option value="">All cantons</option></select></label>
 <label>Structure<select id="structure"><option value="">All types</option></select></label>
 <label>Intervention<select id="intervention"><option value="">All functions</option></select></label>
-<label>Inventory from<select id="from"><option value="">Any year</option></select></label>
-<label>Inventory to<select id="to"><option value="">Any year</option></select></label>
+<label>Intervention year (from)<select id="from"><option value="">Any year</option></select></label>
+<label>Intervention year (to)<select id="to"><option value="">Any year</option></select></label>
 <div class="filter-footer"><label class="check"><input type="checkbox" id="photos-only"> Photographs only</label><label class="check"><input type="checkbox" id="missing-year"> Missing intervention year</label><span id="filter-count" role="status"></span><button id="reset" class="text-button">Reset filters</button></div>
 </div>
 <section class="view" id="view-map" aria-label="Geographic view">
