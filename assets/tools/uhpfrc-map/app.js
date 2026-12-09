@@ -123,12 +123,15 @@ const cantonLabels={
   GR:[884,388],AG:[546,148],TG:[732,102],TI:[673,496],VD:[187,411],VS:[446,549],
   NE:[244,290],GE:[105,533,65,573],JU:[320,173]
 };
-const cantonStats=CANTONS.map(({canton:code,polygons})=>{
-  const projects=records.filter(p=>p.canton===code);
+const cantonShapes=CANTONS.map(({canton:code,polygons})=>({code,path:pathFor(polygons)}));
+function cantonStats(rows){
+ return cantonShapes.map(({code,path})=>{
+  const projects=rows.filter(p=>p.canton===code);
   const count=projects.length,area=cantonAreaHa[code]/100,known=projects.filter(hasVolume).length;
-  return {code,name:cantonNames[code],path:pathFor(polygons),count,area,density:count*100/area,
+  return {code,name:cantonNames[code],path,count,area,density:count*100/area,
     known,volume:known?sumVolume(projects):null};
-});
+ });
+}
 const cantonColours=['#edf0ef','#d6ede7','#aeddd2','#78c4b6','#389d92','#146e68','#073f43'];
 const cantonMeasures={
   density:{name:'Projects per 100 km²',limits:[0,0.5,1,2,4,8],labels:['0','≤0.5','≤1','≤2','≤4','≤8','>8']},
@@ -159,9 +162,9 @@ function selectCanton(d,fromMap=false){
 }
 function renderCantons(){
   const measure=cantonMeasures[cantonMeasure],byDensity=cantonMeasure==='density';
-  const list=[...cantonStats].sort((a,b)=>b[cantonMeasure]-a[cantonMeasure]||a.name.localeCompare(b.name));
+  const list=cantonStats(current).sort((a,b)=>b[cantonMeasure]-a[cantonMeasure]||a.name.localeCompare(b.name));
   const area=list.reduce((s,d)=>s+d.area,0),covered=list.filter(d=>d.count>0).length;
-  $('canton-summary').textContent=fmt(records.length)+' recorded applications in '+covered+' of '+list.length+' cantons · Swiss average '+cantonRate(records.length*100/area)+' per 100 km²';
+  $('canton-summary').textContent=fmt(current.length)+' matching applications in '+covered+' of '+list.length+' cantons · Swiss average '+cantonRate(current.length*100/area)+' per 100 km²';
   $('canton-density').setAttribute('aria-pressed',String(byDensity));
   $('canton-count').setAttribute('aria-pressed',String(!byDensity));
   $('canton-projects-head').setAttribute('aria-sort',byDensity?'none':'descending');
@@ -195,7 +198,7 @@ function renderCantons(){
     body.append(row);cantonControls.set(d.code,{shape,row,button});
   }
   map.append(labels);
-  selectCanton(list.find(d=>d.code===activeCanton)||list[0]);
+  selectCanton(list.find(d=>d.code===$('canton').value)||list.find(d=>d.code===activeCanton&&d.count)||list[0]);
 }
 for(const mode of Object.keys(cantonMeasures)){
   $('canton-'+mode).onclick=()=>{
@@ -206,7 +209,7 @@ for(const mode of Object.keys(cantonMeasures)){
 }
 $('export-cantons').onclick=()=>downloadCSV('swiss-uhpfrc-cantons.csv',[
   ['code','canton','projects','area_km2_2025','projects_per_100_km2','reported_volume_m3','volumes_reported','volumes_missing'],
-  ...[...cantonStats].sort((a,b)=>a.code.localeCompare(b.code)).map(d=>[d.code,d.name,d.count,d.area,+d.density.toFixed(6),
+  ...cantonStats(current).sort((a,b)=>a.code.localeCompare(b.code)).map(d=>[d.code,d.name,d.count,d.area,+d.density.toFixed(6),
     d.known?+d.volume.toFixed(6):'',d.known,d.count-d.known])
 ]);
 
@@ -253,7 +256,7 @@ function photoBox(p,photo=p.details.photos[0],credit=true){const box=el('div','p
  if(!photo){placeholder();return box}const img=el('img','');img.alt=photo.caption+' — '+p.name;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=placeholder;img.onload=()=>{if(img.naturalHeight>img.naturalWidth)img.classList.add('portrait')};img.src=photo.src;box.append(img);if(credit)box.append(el('span','photo-source-mini','Source: '+photoDisplayCredit(photo)));return box}
 function showBrowser(){profileId=null;$('profile').hidden=true;$('atlas-browser').hidden=false;document.title='Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory';renderActive()}
 function switchView(v,push=true){activeView=v;showBrowser();if(push)syncUrl(true)}
-function useFullInventory(){return activeView==='statistics'||activeView==='lca'}
+function useFullInventory(){return activeView==='lca'}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 function renderActive(){
  document.querySelectorAll('[data-view]').forEach(b=>{const a=b.dataset.view===activeView;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))});
@@ -264,13 +267,13 @@ function renderActive(){
  $('export-excel').disabled=!useFullInventory()&&!current.length;
  $('export-excel').title=useFullInventory()?'Download one Excel workbook with all projects, LCA, costs and sources':'Download '+current.length+' matching applications with costs, LCA, notes and sources';
  for(const v of ['map','grid','list','statistics','lca'])$('view-'+v).hidden=v!==activeView;
- if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){if(!cantonControls.size)renderCantons();renderAnnual(records)}
+ if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
 }
 function refresh(updateURL=true){current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications'+($('photos-only').checked?' · photographs-only filter active':'');if(!profileId)renderActive();if(updateURL)syncUrl();}
 for(const id of fieldIds)$(id).addEventListener(id==='search'?'input':'change',()=>{if(+$('from').value>+$('to').value&&$('from').value&&$('to').value){if(id==='from')$('to').value=$('from').value;else $('from').value=$('to').value}refresh()});
 $('reset').onclick=()=>{for(const id of fieldIds){if(checkboxFields.has(id))$(id).checked=false;else $(id).value=''}selected=null;resetMap();refresh()};
 for(const id of ['sort-grid','sort-list'])$(id).onchange=()=>{sort=$(id).value;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};renderActive();syncUrl()};
-$('group-by').onchange=()=>renderAnnual(records);
+$('group-by').onchange=()=>renderAnnual(current);
 // Editorial photo ordering: landmark case studies from Bertola et al. (2021), DOI 10.3389/fbuil.2021.769686, the 2024 building review (hdl:10993/64819), and subsequent laboratory case studies. Unranked projects retain year/name ordering.
 const photoPriorityIds = ["CH-010","CH-068","CH-016","CH-084","CH-083","CH-222","CH-244","CH-117","CH-145","CH-375","CH-307","CH-430","CH-046","CH-221","CH-202","CH-310","CH-305","CH-287","CH-411","CH-085","CH-071","CH-HIRSCH","CH-343","CH-192","CH-239","CH-GLUR","CH-MUEHL-ST","CH-141","CH-142","CH-143","CH-183","CH-184","CH-185"];
 const photoPriority = new Map(photoPriorityIds.map((id,i)=>[id,i]));
@@ -438,8 +441,8 @@ $('export-excel').onclick=()=>{
   const link=el('a');link.href=url;link.download='swiss-uhpfrc-atlas.xlsx';link.click();
   setTimeout(()=>URL.revokeObjectURL(url),10000);
 };
-$('export-savings').onclick=()=>{const rows=[['id','project','year','intervention','structure','benchmark_scope','reported_uhpfrc_volume_m3','surface_area_m2','surface_method','area_basis','area_source','estimated_avoided_tCO2e','estimated_avoided_cost_CHF','replacement_GWP_kgCO2e_m2','intervention_GWP_kgCO2e_m2','replacement_cost_CHF_m2','intervention_cost_CHF_m2','benchmark_source']];for(const p of records){const t=atlasSavings(p);if(!t)continue;rows.push([p.id,p.name,p.year,p.intervention,p.type,t.scope,p.volume,t.area===null?null:+t.area.toFixed(3),t.method,t.basis,t.source,t.carbon===null?null:+t.carbon.toFixed(3),t.cost===null?null:+t.cost.toFixed(2),ATLAS_SAVINGS_MODEL.replacementGwp,ATLAS_SAVINGS_MODEL.interventionGwp,ATLAS_SAVINGS_MODEL.replacementCost,ATLAS_SAVINGS_MODEL.interventionCost,ATLAS_SAVINGS_MODEL.url])}downloadCSV('swiss-uhpfrc-indicative-bridge-savings.csv',rows)};
-$('export').onclick=()=>{const header=['year','applications','recorded_volume_m3','volume_known','volume_missing','volume_coverage_percent',...TYPES.flatMap(t=>[t.id+'_applications',t.id+'_recorded_m3',t.id+'_volume_known']),...INTERVENTIONS.flatMap(t=>['intervention_'+t.id+'_applications','intervention_'+t.id+'_recorded_m3','intervention_'+t.id+'_volume_known'])];const rows=summarize(records),undated=records.filter(p=>p.year===null);if(undated.length)rows.push({year:'Unknown',count:undated.length,known:undated.filter(hasVolume).length,volume:sumVolume(undated),byType:groupStats(undated,TYPES,p=>p.type),byIntervention:groupStats(undated,INTERVENTIONS,p=>p.intervention)});downloadCSV('swiss-uhpfrc-annual-statistics.csv',[header,...rows.map(a=>[a.year,a.count,a.known?+a.volume.toFixed(6):'',a.known,a.count-a.known,a.count?+(100*a.known/a.count).toFixed(2):'',...a.byType.flatMap(t=>[t.count,t.known?+t.volume.toFixed(6):'',t.known]),...a.byIntervention.flatMap(t=>[t.count,t.known?+t.volume.toFixed(6):'',t.known])])])};
+$('export-savings').onclick=()=>{const rows=[['id','project','year','intervention','structure','benchmark_scope','reported_uhpfrc_volume_m3','surface_area_m2','surface_method','area_basis','area_source','estimated_avoided_tCO2e','estimated_avoided_cost_CHF','replacement_GWP_kgCO2e_m2','intervention_GWP_kgCO2e_m2','replacement_cost_CHF_m2','intervention_cost_CHF_m2','benchmark_source']];for(const p of current){const t=atlasSavings(p);if(!t)continue;rows.push([p.id,p.name,p.year,p.intervention,p.type,t.scope,p.volume,t.area===null?null:+t.area.toFixed(3),t.method,t.basis,t.source,t.carbon===null?null:+t.carbon.toFixed(3),t.cost===null?null:+t.cost.toFixed(2),ATLAS_SAVINGS_MODEL.replacementGwp,ATLAS_SAVINGS_MODEL.interventionGwp,ATLAS_SAVINGS_MODEL.replacementCost,ATLAS_SAVINGS_MODEL.interventionCost,ATLAS_SAVINGS_MODEL.url])}downloadCSV('swiss-uhpfrc-indicative-bridge-savings.csv',rows)};
+$('export').onclick=()=>{const header=['year','applications','recorded_volume_m3','volume_known','volume_missing','volume_coverage_percent',...TYPES.flatMap(t=>[t.id+'_applications',t.id+'_recorded_m3',t.id+'_volume_known']),...INTERVENTIONS.flatMap(t=>['intervention_'+t.id+'_applications','intervention_'+t.id+'_recorded_m3','intervention_'+t.id+'_volume_known'])];const rows=summarize(current),undated=current.filter(p=>p.year===null);if(undated.length)rows.push({year:'Unknown',count:undated.length,known:undated.filter(hasVolume).length,volume:sumVolume(undated),byType:groupStats(undated,TYPES,p=>p.type),byIntervention:groupStats(undated,INTERVENTIONS,p=>p.intervention)});downloadCSV('swiss-uhpfrc-annual-statistics.csv',[header,...rows.map(a=>[a.year,a.count,a.known?+a.volume.toFixed(6):'',a.known,a.count-a.known,a.count?+(100*a.known/a.count).toFixed(2):'',...a.byType.flatMap(t=>[t.count,t.known?+t.volume.toFixed(6):'',t.known]),...a.byIntervention.flatMap(t=>[t.count,t.known?+t.volume.toFixed(6):'',t.known])])])};
 function openContribution(p){$('contribute').hidden=false;if(p)$('submission-form').elements.project.value=p.id+' · '+p.name;$('contribute').scrollIntoView({block:'start'})}
 $('submit-link').onclick=e=>{e.preventDefault();openContribution(profileId?index.get(profileId):null)};document.querySelectorAll('.open-contribute').forEach(a=>a.onclick=e=>{e.preventDefault();openContribution()});$('close-contribute').onclick=()=>{$('contribute').hidden=true};
 const form=$('submission-form');function submissionText(){return 'Swiss UHPFRC Atlas — project or correction\n\n'+Array.from(new FormData(form).entries()).filter(([,v])=>String(v).trim()).map(([k,v])=>k+': '+v).join('\n\n')+'\n\nPlease review and verify before publication.'}
