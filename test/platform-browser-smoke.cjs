@@ -741,7 +741,7 @@ const apps = [
     assert.ok(citations.some(u=>u.endsWith('AHADUR-UHFB.pdf#page=10')),'Wipkingerbrücke has a direct brochure page');
     assert.ok(citations.some(u=>u.includes('7442922305317437441')),'Uerikon has its own post');
     assert.equal(await page.locator('#export-projects').count(),0,'One project download');
-    assert.ok(xlsx.includes('autoFilter ref="A3:AF506"'),'Filter covers all 32 project fields');
+    assert.ok(xlsx.includes('autoFilter ref="A3:AF'+(atlasRows.length+3)+'"'),'Filter covers all 32 project fields');
     // The Atlas writes uncompressed XLSX entries. Check the actual saved sheet and column outline.
     const xmlStart=xlsx.indexOf('<worksheet '),xmlEnd=xlsx.indexOf('</worksheet>',xmlStart);
     assert.ok(xmlStart>=0 && xmlEnd>xmlStart);
