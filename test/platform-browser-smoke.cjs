@@ -515,7 +515,9 @@ const apps = [
     await page.locator('#to').selectOption('2024');
     await metric(page,'#total-count',57);
     await page.locator('[data-view=statistics]').click();
-    assert.equal(await page.locator('#view-statistics').evaluate(section=>{const count=section.querySelector('#count-chart'),volume=section.querySelector('#volume-chart'),savings=section.querySelector('#savings-heading');return Boolean(count.compareDocumentPosition(volume)&Node.DOCUMENT_POSITION_FOLLOWING)&&Boolean(volume.compareDocumentPosition(savings)&Node.DOCUMENT_POSITION_FOLLOWING)}),true,'annual count and volume precede savings');
+    const statsOrder=await page.locator('#view-statistics').evaluate(section=>
+      Array.from(section.querySelectorAll('#count-chart, #volume-chart, #export, #cantons, #savings-heading'),node=>node.id));
+    assert.deepEqual(statsOrder,['count-chart','volume-chart','export','cantons','savings-heading'],'Annual statistics precede the canton comparison and savings');
     assert.equal(await page.locator('#annual-table').count(),0,'annual data is available only as CSV, not an on-page table');
     assert.match(await page.locator('.savings-method').innerText(),/70 mm/);
     const thicknessChecks=await page.evaluate(()=>({
