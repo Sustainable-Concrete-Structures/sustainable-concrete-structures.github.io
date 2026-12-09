@@ -349,6 +349,8 @@ function initOsm(){
  if(osmMap)return;
  const L=window.L;
  osmMap=L.map(osmContainer,{zoomControl:false,scrollWheelZoom:false,minZoom:5,maxZoom:19,zoomSnap:1,preferCanvas:false});
+ // Set the initial view before zoom events can try to access marker elements.
+ fitSwitzerland();
  osmMarkers=L.layerGroup().addTo(osmMap);
  osmTiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
    maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
@@ -357,7 +359,6 @@ function initOsm(){
  osmTiles.on('tileload',()=>{tileFailures=0;$('map-tip').hidden=true});
  L.control.scale({position:'bottomleft',imperial:false}).addTo(osmMap);
  osmMap.on('zoomend',()=>{if(osmActive()&&activeView==='map'&&!profileId)renderOsmMarkers()});
- fitSwitzerland();
 }
 function renderOsmMarkers(){
  if(!osmMap||!osmMarkers)return;
@@ -389,7 +390,49 @@ function renderMap(){
   const mapped=current.filter(hasLocation);$('map-caption').textContent=fmt(mapped.length)+' mapped applications · '+fmt(mapped.filter(p=>p.approximate).length)+' approximate';const legend=$('map-legend');legend.replaceChildren();for(const t of $('map-color').value==='type'?TYPES:INTERVENTIONS){const a=el('span');a.append(dot(t),document.createTextNode(t.name));legend.append(a)}
 }
 mapBase.onchange=()=>{$('map-tip').hidden=true;renderMap()};
-function renderPreview(){const panel=$('preview');panel.replaceChildren();if(!selected){panel.append(el('div','eyebrow','EXPLORE THE ATLAS'),el('h2','','Select a project'),el('p','','Each dot represents one application. Select a dot to see project details, or zoom in to explore busy areas.'));const browse=el('button','primary','Browse all '+fmt(records.length)+' applications');browse.onclick=()=>{for(const field of fieldIds){if(checkboxFields.has(field))$(field).checked=false;else $(field).value=''}refresh(false);switchView('grid')};panel.append(browse);const featured=el('div','preview-projects');for(const p of sorted().filter(p=>p.details.photos.length).slice(0,3)){const link=makeLink(p,'','featured');link.append(photoBox(p,undefined,false),el('span','',p.name+' · '+yearText(p)));featured.append(link)}panel.append(featured);return}
+// Compact names for the map sidebar. Profiles keep their full register names.
+const mapHighlights=new Map([
+ ['CH-068','Viaduc de Chillon'],
+ ['CH-222','Fruttli Brücke'],
+ ['CH-411','Wipkingerviadukt'],
+ ['CH-273','Passerelle Chaumény'],
+ ['CH-HIRSCH','Hirschen footbridge'],
+ ['CH-375','Pont de Ferpècle'],
+ ['CH-GLUR','Gluringen railway bridge'],
+ ['CH-221','DuPont Zürich']
+]);
+function renderHighlights(panel){
+ panel.append(el('div','eyebrow','EXPLORE THE ATLAS'),el('h2','','Select a project'));
+ const list=el('div','preview-projects');
+ const matching=new Map(sorted().filter(p=>p.details.photos.length).map(p=>[p.id,p]));
+ const usedPhotos=new Set();
+ // Keep the curated order, then fill gaps from the filtered results.
+ for(const id of new Set([...mapHighlights.keys(),...matching.keys()])){
+   const p=matching.get(id);
+   if(!p)continue;
+   const photo=p.details.photos[0];
+   if(usedPhotos.has(photo.src))continue;
+   const link=makeLink(p,'','featured');
+   const name=mapHighlights.get(id)||p.name;
+   link.title=p.name+' · '+yearText(p);
+   link.setAttribute('aria-label',name+' · '+p.canton+' · '+yearText(p));
+   const label=el('span','featured-label');
+   label.append(el('strong','',name),el('small','',p.canton+' · '+(p.interventionYear??'Year unknown')));
+   link.append(photoBox(p,photo,false),label);
+   list.append(link);
+   usedPhotos.add(photo.src);
+   if(usedPhotos.size===mapHighlights.size)break;
+ }
+ if(!usedPhotos.size)list.append(el('p','','No photographed projects match these filters.'));
+ const browse=el('button','primary','Browse all '+fmt(records.length)+' applications');
+ browse.onclick=()=>{for(const field of fieldIds){if(checkboxFields.has(field))$(field).checked=false;else $(field).value=''}refresh(false);switchView('grid')};
+ panel.append(list,browse);
+}
+function renderPreview(){
+ const panel=$('preview');
+ panel.replaceChildren();
+ panel.classList.toggle('exploring',!selected);
+ if(!selected){renderHighlights(panel);return}
  const p=selected;panel.append(photoBox(p),el('div','eyebrow',p.id),el('h2','',p.name),el('p','',locationText(p)+' · '+yearText(p)),tag(p),el('p','',byType[p.type]?.name),el('p','',hasVolume(p)?fmt(p.volume)+' m³ recorded':'Volume not reported'));if(p.approximate)panel.append(el('p','quality-note','Approximate recorded location'));panel.append(makeLink(p,'Open project profile →','button primary'));appendNearby(panel,p)}
 // Keep every overlapping dot accessible without moving projects from their sites.
 function appendNearby(panel,p){

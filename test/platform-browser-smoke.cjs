@@ -409,6 +409,30 @@ const apps = [
     assert.match(await page.locator('#strengthening-share').innerText(),new RegExp('^'+Math.round(strengthCount/503*100)+'%'));
     const baseMap = await page.locator('#map-base').inputValue();
     const activeMap = baseMap === 'osm' ? '#osm-map' : '#map';
+    const highlights = page.locator('#preview .featured');
+    const highlightIds = ['CH-068','CH-222','CH-411','CH-273','CH-HIRSCH','CH-375','CH-GLUR','CH-221'];
+    assert.deepEqual(await highlights.evaluateAll(rows=>rows.map(a=>new URL(a.href).searchParams.get('project'))),highlightIds);
+    assert.equal(await highlights.locator('img').evaluateAll(imgs=>new Set(imgs.map(img=>img.src)).size),8);
+    if(await page.evaluate(()=>!!window.L))assert.equal(baseMap,'osm','Leaflet must open on the greyscale basemap');
+    const verifySidebar = async () => {
+      const layout = await page.locator('.map-layout').evaluate(root=>{
+        const map=root.querySelector('.map-main').getBoundingClientRect();
+        const panel=root.querySelector('#preview').getBoundingClientRect();
+        const list=root.querySelector('.preview-projects');
+        const rows=[...list.querySelectorAll('.featured')];
+        return {heightDelta:Math.abs(panel.height-map.height),gap:panel.left-map.right,
+          overflow:list.scrollHeight-list.clientHeight,
+          lastGap:list.getBoundingClientRect().bottom-rows.at(-1).getBoundingClientRect().bottom};
+      });
+      assert.ok(layout.heightDelta<2 && layout.gap>=0 && layout.overflow<=1 && layout.lastGap<12,JSON.stringify(layout));
+    };
+    await verifySidebar();
+    await page.setViewportSize({width:1024,height:820});
+    await verifySidebar();
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await page.locator('.preview-projects').evaluate(list=>list.scrollWidth<=list.clientWidth+1));
+    await page.setViewportSize({width:1440,height:900});
+
     const checkProjectDots = async selector => {
       const dots = page.locator(selector+' .marker[data-project]');
       await dots.first().waitFor({state:'visible'});
@@ -430,6 +454,8 @@ const apps = [
       const mapFilter = selector => page.locator('#osm-map ' + selector).evaluate(el => getComputedStyle(el).filter);
       assert.equal(await mapFilter('.leaflet-tile-pane'), 'grayscale(1)');
       assert.equal(await mapFilter('.leaflet-marker-pane'), 'none');
+      assert.equal(await page.locator('#osm-map .osm-point').count(),503);
+      assert.ok(await page.locator('#osm-map .osm-point').evaluateAll(dots=>new Set(dots.map(dot=>getComputedStyle(dot).backgroundColor)).size>1));
     }
     await page.locator('#map-base').selectOption('outline');
     await checkProjectDots('#map');
