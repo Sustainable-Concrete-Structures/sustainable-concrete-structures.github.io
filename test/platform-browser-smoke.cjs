@@ -500,7 +500,7 @@ const apps = [
     assert.equal(await page.locator('#annual-table').count(),0,'annual data is available only as CSV, not an on-page table');
     assert.match(await page.locator('.savings-method').innerText(),/70 mm/);
     const thicknessChecks=await page.evaluate(()=>({
-      fallback:atlasSavings({id:'CH-023',intervention:'both',volume:7}),
+      fallback:atlasSavings({id:'CH-059',intervention:'both',volume:7}),
       tender:atlasSavings({id:'CH-451',intervention:'both',volume:null}),
       documented:atlasSavings({id:'CH-084',intervention:'both',volume:16.3}),
       projectSpecific:atlasSavings({id:'CH-401',intervention:'both',volume:180})
@@ -592,13 +592,25 @@ const apps = [
         Array.from(row.querySelectorAll('c'),c=>c.textContent));
       return {values,hidden:columns.filter(c=>c.getAttribute('hidden')==='1'&&c.getAttribute('outlineLevel')==='1').map(c=>+c.getAttribute('min'))};
     },xlsx.toString('utf8',xmlStart,xmlEnd+'</worksheet>'.length));
-    assert.deepEqual(projectSheet.hidden,Array.from({length:18},(_,i)=>13+i));
+    assert.deepEqual(projectSheet.hidden,Array.from({length:15},(_,i)=>16+i));
     const [fields,...projectRows]=projectSheet.values;
     assert.ok(projectRows.every(r=>r.length===30 && r[29].includes('project='+r[0])));
     assert.deepEqual(fields.slice(26),['Additional information','References and provenance','Photo credits and sources','Profile URL']);
+    assert.deepEqual(fields.slice(6,9),['Length\nm','Width\nm','Bridge area\nm²']);
+    assert.equal(fields.filter(f=>/area/i.test(f)).length,1);
+    const dimensions=new Map(projectRows.map(r=>[r[0],r.slice(6,9)]));
+    assert.deepEqual(dimensions.get('CH-375'),['58.14','7.9','459.306']);
+    assert.deepEqual(dimensions.get('CH-287'),['6.6','5.7','37.62']);
+    assert.deepEqual(dimensions.get('CH-101'),['443','9.5','4208.5']);
+    assert.equal(dimensions.get('CH-273')[0],'','A clear span does not establish length');
+    assert.equal(dimensions.get('CH-WEB-RIEDSORT')[2],'','Screening proxies stay out of bridge geometry');
+    const assessedAreas=await page.evaluate(()=>Object.entries(ATLAS_PROJECT_METRICS).filter(([,v])=>v.lca).map(([id,v])=>[id,v.lca.area]));
+    assert.equal(assessedAreas.length,20);
+    for(const [id,area] of assessedAreas)assert.equal(Number(dimensions.get(id)[2]),area,id+' LCA denominator');
+    assert.equal(await page.evaluate(()=>atlasSavings(records.find(p=>p.id==='CH-375')).area),459.306);
     const rows=new Map(projectRows.map(r=>[r[0],{
-      lca_gwp_kgco2e_m2:r[7],material_cost_chf_m2:r[8],uhpfrc_or_partial_works_cost_chf_m2:r[9],
-      total_cost_chf_m2:r[10],unclassified_reported_cost_chf_m2:r[11],cost_scope_basis_and_sources:r[24]
+      lca_gwp_kgco2e_m2:r[10],material_cost_chf_m2:r[11],uhpfrc_or_partial_works_cost_chf_m2:r[12],
+      total_cost_chf_m2:r[13],unclassified_reported_cost_chf_m2:r[14],cost_scope_basis_and_sources:r[24]
     }]));
     assert.equal(rows.size,503);
     assert.equal(fields.length,30,'Condensed project register keeps 30 columns');
@@ -641,7 +653,7 @@ const apps = [
     assert.equal(evidenceRows.filter(r=>r[4]===68000000).length,1,'Chillon amount recorded once');
     assert.ok(contextRows.some(r=>r[0]==='CH-222'&&r[4]===78900&&r[5]===35&&r[6]===2254.29));
     assert.ok(evidenceRows.some(r=>r[0]==='CH-222'&&r[3]==='Total cost'&&r[4]===155463&&r[5]===36.6795));
-    assert.ok(evidenceRows.every(r=>r[3]!=='GWP'||r[6]===null));
+    assert.ok(evidenceRows.every(r=>r[3]!=='GWP'||(r[6]===null&&r[5]===null)));
     for(const id of ['CH-141','CH-142','CH-143','CH-183','CH-184','CH-185']){
       assert.ok(rateFields.every(k=>rows.get(id)[k]===''));
       assert.match(rows.get(id).cost_scope_basis_and_sources,/Shared tender/);
