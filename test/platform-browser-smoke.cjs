@@ -429,7 +429,7 @@ const apps = [
     assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-recordedVolume)<0.11,'rendered volume equals sum of recorded inventory volumes');
     await page.locator('[data-view=list]').click();
     await page.locator('#sort-list').selectOption('year-asc');
-    const visibleYears=(await page.locator('#project-table tr td:nth-child(3)').allTextContents()).map(Number);
+    const visibleYears=await page.locator('#project-table tr').evaluateAll(rows=>rows.map(r=>Number(r.dataset.year)));
     assert.equal(visibleYears[0],2003,'oldest documented application comes first');
     assert.deepEqual(visibleYears,[...visibleYears].sort((a,b)=>a-b),'register is sorted oldest first');
     assert.ok(page.url().includes('sort=year-asc'),'sort is saved in the URL');
@@ -442,8 +442,14 @@ const apps = [
     await page.locator('[data-view=list]').click();
     assert.equal(await page.locator('#sort-list').inputValue(),'intervention');
     assert.ok(page.url().includes('sort=intervention'));
-    const firstInterventions=await page.locator('#project-table tr td:nth-child(5)').allTextContents();
+    const firstInterventions=await page.locator('#project-table tr td:nth-child(7)').allTextContents();
     assert.ok(firstInterventions.length>0&&firstInterventions.every(v=>v.trim()==='Strengthening'),'intervention sorting groups like applications together');
+    for(const [key,column,direction] of [['built',3,1],['updated',4,-1],['span',5,-1]]){
+      await page.locator('#sort-list').selectOption(key);
+      const values=(await page.locator('#project-table tr td:nth-child('+column+')').allTextContents()).map(Number);
+      assert.ok(values.length>0&&values.every(Number.isFinite));
+      assert.deepEqual(values,[...values].sort((a,b)=>direction*(a-b)));
+    }
     await page.locator('#sort-list').selectOption('photo');
     await page.locator('[data-view=list]').click();
     await page.locator('#search').fill('Pont de Peney');
@@ -580,7 +586,7 @@ const apps = [
     assert.equal(xlsx.readUInt32LE(0),0x04034b50);
     assert.ok(xlsx.includes('xl/worksheets/sheet5.xml'));
     assert.equal(await page.locator('#export-projects').count(),0,'One project download');
-    assert.ok(xlsx.includes('autoFilter ref="A3:AD506"'),'Filter covers all 30 project fields');
+    assert.ok(xlsx.includes('autoFilter ref="A3:AF506"'),'Filter covers all 32 project fields');
     // The Atlas writes uncompressed XLSX entries. Check the actual saved sheet and column outline.
     const xmlStart=xlsx.indexOf('<worksheet '),xmlEnd=xlsx.indexOf('</worksheet>',xmlStart);
     assert.ok(xmlStart>=0 && xmlEnd>xmlStart);
@@ -592,13 +598,26 @@ const apps = [
         Array.from(row.querySelectorAll('c'),c=>c.textContent));
       return {values,hidden:columns.filter(c=>c.getAttribute('hidden')==='1'&&c.getAttribute('outlineLevel')==='1').map(c=>+c.getAttribute('min'))};
     },xlsx.toString('utf8',xmlStart,xmlEnd+'</worksheet>'.length));
-    assert.deepEqual(projectSheet.hidden,Array.from({length:15},(_,i)=>16+i));
+    assert.deepEqual(projectSheet.hidden,Array.from({length:15},(_,i)=>18+i));
     const [fields,...projectRows]=projectSheet.values;
-    assert.ok(projectRows.every(r=>r.length===30 && r[29].includes('project='+r[0])));
-    assert.deepEqual(fields.slice(26),['Additional information','References and provenance','Photo credits and sources','Profile URL']);
-    assert.deepEqual(fields.slice(6,9),['Length\nm','Width\nm','Bridge area\nm²']);
+    assert.ok(projectRows.every(r=>r.length===32 && r[31].includes('project='+r[0])));
+    assert.deepEqual(fields.slice(28),['Additional information','References and provenance','Photo credits and sources','Profile URL']);
+    assert.deepEqual(fields.slice(3,5),['Construction\nyear','Intervention\nyear']);
+    assert.deepEqual(fields.slice(7,11),['Length\nm','Width\nm','Max span\nm','Bridge area\nm²']);
+    const historyById=new Map(projectRows.map(r=>[r[0],[r[3],r[4],r[9]]]));
+    assert.deepEqual(historyById.get('CH-375'),['1958','2023','34.5']);
+    assert.deepEqual(historyById.get('CH-287'),['1978','2021','6.1']);
+    assert.deepEqual(historyById.get('CH-413'),['2023','','42']);
+    assert.deepEqual(historyById.get('CH-085'),['1969','2014','104']);
+    assert.deepEqual(historyById.get('CH-068'),['1969','2015','104']);
+    assert.deepEqual(historyById.get('CH-384'),['1972','2023','8']);
+    assert.equal(historyById.get('CH-241')[2],'','Do not substitute deck length for an unknown span');
+    for(const r of projectRows){
+      if(r[3]&&r[4])assert.ok(+r[3]<=+r[4],r[0]+' chronology');
+      if(r[7]&&r[9])assert.ok(+r[7]>=+r[9],r[0]+' maximum span within total length');
+    }
     assert.equal(fields.filter(f=>/area/i.test(f)).length,1);
-    const dimensions=new Map(projectRows.map(r=>[r[0],r.slice(6,9)]));
+    const dimensions=new Map(projectRows.map(r=>[r[0],[r[7],r[8],r[10]]]));
     assert.deepEqual(dimensions.get('CH-375'),['58.14','7.9','459.306']);
     assert.deepEqual(dimensions.get('CH-287'),['6.6','5.7','37.62']);
     assert.deepEqual(dimensions.get('CH-101'),['443','9.5','4208.5']);
@@ -609,12 +628,12 @@ const apps = [
     for(const [id,area] of assessedAreas)assert.equal(Number(dimensions.get(id)[2]),area,id+' LCA denominator');
     assert.equal(await page.evaluate(()=>atlasSavings(records.find(p=>p.id==='CH-375')).area),459.306);
     const rows=new Map(projectRows.map(r=>[r[0],{
-      lca_gwp_kgco2e_m2:r[10],material_cost_chf_m2:r[11],uhpfrc_or_partial_works_cost_chf_m2:r[12],
-      total_cost_chf_m2:r[13],unclassified_reported_cost_chf_m2:r[14],cost_scope_basis_and_sources:r[24]
+      lca_gwp_kgco2e_m2:r[12],material_cost_chf_m2:r[13],uhpfrc_or_partial_works_cost_chf_m2:r[14],
+      total_cost_chf_m2:r[15],unclassified_reported_cost_chf_m2:r[16],cost_scope_basis_and_sources:r[26]
     }]));
     assert.equal(rows.size,503);
-    assert.equal(fields.length,30,'Condensed project register keeps 30 columns');
-    assert.equal(fields[24],'Cost scope, basis and sources');
+    assert.equal(fields.length,32,'Condensed project register keeps 32 columns');
+    assert.equal(fields[26],'Cost scope, basis and sources');
     assert.equal(rows.get('CH-307').lca_gwp_kgco2e_m2,'130.41');
     assert.equal(rows.get('CH-413').lca_gwp_kgco2e_m2,'1087.14');
     assert.equal(rows.get('CH-083').material_cost_chf_m2,'496.82');

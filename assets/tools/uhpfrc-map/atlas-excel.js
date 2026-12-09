@@ -1,4 +1,4 @@
-// Projects opens in compact form. Its column outline exposes all 30 register fields.
+// Projects opens in compact form. Its column outline exposes all 32 register fields.
 // Use one row per application in Projects and Details, one per source or finding elsewhere.
 function atlasWorkbookSheets(projects) {
   const sheets = [];
@@ -13,21 +13,21 @@ function atlasWorkbookSheets(projects) {
     };
   }
   const main = sheet('Projects', 'Swiss UHPFRC Atlas  /  '+projects.length+(projects.length===1?' application':' applications'),
-    'Bridge area is the LCA denominator where GWP is shown. See Details for dimension notes. Choose outline level 2 for all 30 fields. Cost categories can overlap.',
-    ['Atlas ID','Project','Canton','Year','Structure','Intervention','Length\nm','Width\nm','Bridge area\nm²','UHPFRC\nm³','GWP\nkg CO₂e/m²','Material only\nCHF/m²','Partial works\nCHF/m²','Total cost\nCHF/m²','Unclear scope\nCHF/m²',
+    'Intervention year covers work on existing structures. See Details for date and span evidence. Bridge area is the LCA denominator. Expand level 2 for all 32 fields.',
+    ['Atlas ID','Project','Canton','Construction\nyear','Intervention\nyear','Structure','Intervention','Length\nm','Width\nm','Max span\nm','Bridge area\nm²','UHPFRC\nm³','GWP\nkg CO₂e/m²','Material only\nCHF/m²','Partial works\nCHF/m²','Total cost\nCHF/m²','Unclear scope\nCHF/m²',
      'Locality','Completion year','Latitude','Longitude','Material class','Product','Layer thickness','Application functions',
      'LCA method and source','Cost scope, basis and sources','Project team','Additional information','References and provenance','Photo credits and sources','Profile URL'],
-    [16,34,11,10,15,24,13,12,16,14,16,16,17,15,18,23,16,15,15,19,24,22,34,62,72,48,70,72,62,55],
-    {2:'center',3:'center',6:'area',7:'area',8:'area',9:'volume',10:'rate',11:'rate',12:'rate',13:'rate',14:'rate',16:'center',17:'coord',18:'coord'});
-  sheets[0].compactColumns = 15;
+    [16,34,11,16,16,15,24,13,12,14,16,14,16,16,17,15,18,23,17,15,15,19,24,22,34,62,72,48,70,72,62,55],
+    {2:'center',3:'center',4:'center',7:'area',8:'area',9:'area',10:'area',11:'volume',12:'rate',13:'rate',14:'rate',15:'rate',16:'rate',18:'center',19:'coord',20:'coord'});
+  sheets[0].compactColumns = 17;
   const evidence = sheet('Evidence', 'LCA and cost evidence',
     'GWP uses the bridge area in Projects. Cost areas apply only to the stated work package and may differ from the bridge area. Amounts can overlap.',
     ['Atlas ID','Project','Use','Measure','Amount\nCHF','Cost area\nm²','Cost rate\nCHF/m²','Scope','Calculation basis','Source and links'],
     [16,28,16,19,19,15,16,43,38,44], {4:'rate',5:'area',6:'rate'});
   const details = sheet('Details', 'Application details',
-    'Coordinates are in decimal degrees. See Projects for numeric dimensions. A span alone does not establish total length. Treatment scope can differ from the full deck.',
-    ['Atlas ID','Project','Locality','Latitude','Longitude','Precision','Completion year','Material and product','Layer thickness','Dimension notes','Treatment scope','Functions'],
-    [16,33,23,14,14,16,15,26,22,55,33,32], {3:'coord',4:'coord'});
+    'Inventory year drives the annual series. Completion refers to the project. Filter Bridge review for missing spans, construction years and uncertain cases.',
+    ['Atlas ID','Project','Locality','Latitude','Longitude','Precision','Inventory year','Completion year','Material and product','Layer thickness','Date and span notes','Dimension notes','Treatment scope','Functions','Bridge review'],
+    [16,33,23,14,14,16,16,17,26,22,54,55,33,32,31], {3:'coord',4:'coord',6:'center',7:'center'});
   const notes = sheet('Notes', 'Project teams and additional information',
     'Filter by Atlas ID to find the project team, quantity basis, classification evidence and any uncertainties.',
     ['Atlas ID','Project','Project team','Additional information'],[16,34,52,79], {});
@@ -38,9 +38,10 @@ function atlasWorkbookSheets(projects) {
   const join = values => [...new Set(values.filter(Boolean))].join(' | ');
   for (const p of projects) {
     const d = p.details, {team, notes:additional, profile} = atlasExportInfo(p);
-    const geometry=atlasBridgeGeometry(p.id);
+    const geometry=atlasBridgeGeometry(p.id), history=atlasStructureHistory(p);
     const dimensionNotes=[geometry?.basis,d.dimensions].filter(Boolean).join('\n');
     const provenance=atlasLabelled([
+      ['Dates and span',join(history.sources.map(parts=>parts.join(' · ')))],
       ['Bridge dimensions',[geometry?.source,geometry?.url].filter(Boolean).join(' · ')],
       ['Inventory',p.source],['Volume',p.volumeSource],['Classification',p.categorySource],
       ['References',join(d.references.flatMap(r=>r.pdf?[r.url,r.pdf]:[r.url]))],
@@ -49,13 +50,19 @@ function atlasWorkbookSheets(projects) {
     const photos=join(d.photos.map(photo=>[photo.credit,photo.licence,photo.source].filter(Boolean).join(' · ')));
     const [gwp,material,works,total,unclear,lcaNote,costNote] = atlasProjectMetrics(p.id);
     const key = [p.id,p.name];
-    main([...key,p.canton,p.year,byType[p.type]?.short || p.type,interventionOf(p).name,
-      geometry?.length,geometry?.width,geometry?.area,p.volume,gwp,material,works,total,unclear,p.place,d.completionYear,p.lat,p.lon,d.materialClass,d.product,
-      d.thickness,d.application.join('; '),lcaNote,costNote,team,[additional,dimensionNotes,d.treatedSurface].filter(Boolean).join(' | '),provenance,photos,profile],profile);
-    details([...key,p.place,p.lat,p.lon,p.approximate?'Approximate':null,d.completionYear,
-      [d.materialClass,d.product].filter(Boolean).join('\n'),d.thickness,dimensionNotes,d.treatedSurface,d.application.join('\n')]);
+    main([...key,p.canton,history.constructionYear,history.interventionYear,byType[p.type]?.short || p.type,interventionOf(p).name,
+      geometry?.length,geometry?.width,history.maxSpan,geometry?.area,p.volume,gwp,material,works,total,unclear,p.place,d.completionYear,p.lat,p.lon,d.materialClass,d.product,
+      d.thickness,d.application.join('; '),lcaNote,costNote,team,[additional,history.note,dimensionNotes,d.treatedSurface].filter(Boolean).join(' | '),provenance,photos,profile],profile);
+    const bridgeReview=!ATLAS_CROSSING_REVIEW.has(p.id) ? null
+      : ATLAS_CROSSING_UNCLEAR.has(p.id) ? 'Check crossing scope'
+      : history.estimatedYear ? (history.maxSpan==null?'Year provisional, span missing':'Year provisional, span recorded')
+      : history.constructionYear==null ? (history.maxSpan==null?'Build year and span missing':'Build year missing')
+      : history.maxSpan==null ? 'Span missing' : 'Build year and span recorded';
+    details([...key,p.place,p.lat,p.lon,p.approximate?'Approximate':null,p.year,d.completionYear,
+      [d.materialClass,d.product].filter(Boolean).join('\n'),d.thickness,history.note,dimensionNotes,d.treatedSurface,d.application.join('\n'),bridgeReview]);
     notes([...key,team.replaceAll(' | ','\n'),additional.replaceAll(' | ','\n')]);
     const ref = (type,description,url) => sources([...key,type,description,url?'Open source':null],url,4);
+    for(const [source,url] of history.sources)ref('Dates and span',source,url);
     if(geometry?.source)ref('Bridge dimensions',geometry.source,geometry.url);
     const selected = Object.entries(ATLAS_PROJECT_METRICS[p.id] || {}).map(([k,v])=>[labels[k],v,'Projects']);
     const context = (ATLAS_COST_CONTEXT[p.id] || []).map(v=>[v.label,v,'Context only']);
@@ -160,7 +167,7 @@ function atlasExcelFile(sheets) {
       (s.compactColumns?'<sheetFormatPr defaultRowHeight="15" outlineLevelCol="1"/>':'')+
       '<cols>'+columns+'</cols>'+
       '<sheetData>'+row(1,32,cell(s.title,'A1',1))+row(2,31,cell(s.note,'A2',2))+
-      row(3,40,s.headers.map((v,k)=>cell(v,col(k)+3,i===0&&k>=10&&k<visible?4:3)).join(''))+body.join('')+'</sheetData>'+
+      row(3,40,s.headers.map((v,k)=>cell(v,col(k)+3,i===0&&k>=12&&k<visible?4:3)).join(''))+body.join('')+'</sheetData>'+
       '<autoFilter ref="A3:'+end+last+'"/><mergeCells count="2"><mergeCell ref="A1:'+titleEnd+'1"/><mergeCell ref="A2:'+titleEnd+'2"/></mergeCells>'+
       hyperlinks+'<pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
   });

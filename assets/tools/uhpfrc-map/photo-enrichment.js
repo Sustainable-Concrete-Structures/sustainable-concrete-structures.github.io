@@ -383,7 +383,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
       }
     ],
     "fields": {
-      "projectDescription": "Robert Maillart's 1924 stiffened arch bridge at Donat was restored in 2013 using a 30 mm UHPFRC waterproofing layer with embedded chippings for a slip-resistant surface. The project retains its historic geometry. The published project reference identifies Holcim 710, whereas the archived inventory lists H707; product designation requires reconciliation.",
+      "projectDescription": "Robert Maillart's 1926 stiffened arch bridge at Donat was restored in 2013 using a 30 mm UHPFRC waterproofing layer with embedded chippings for a slip-resistant surface. The project retains its historic geometry. The published project reference identifies Holcim 710, whereas the archived inventory lists H707; product designation requires reconciliation.",
       "thickness": "30 mm",
       "client": "Municipality of Donat / Naturpark Beverin"
     }
