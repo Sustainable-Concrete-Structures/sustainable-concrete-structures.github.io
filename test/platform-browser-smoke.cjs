@@ -472,6 +472,13 @@ const apps = [
       assert.ok(await page.locator('#osm-map .osm-point').evaluateAll(dots=>new Set(dots.map(dot=>getComputedStyle(dot).backgroundColor)).size>1));
     }
     await page.locator('#map-base').selectOption('outline');
+    const borders=page.locator('#map #neighbour-borders path');
+    assert.equal(await borders.count(),5);
+    assert.ok(await borders.evaluateAll(paths=>paths.every(p=>{
+      const style=getComputedStyle(p);
+      return p.getTotalLength()>0 && style.pointerEvents==='none' && style.vectorEffect==='non-scaling-stroke'
+        && style.fill==='none' && style.stroke!=='none' && +style.strokeOpacity>0 && +style.strokeOpacity<0.7;
+    })));
     await checkProjectDots('#map');
     await page.locator('#reset').click();
     if(baseMap==='osm') await page.locator('#map-base').selectOption('osm');
