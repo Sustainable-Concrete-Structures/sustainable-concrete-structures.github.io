@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Swiss UHPFRC Atlas: a searchable research inventory of structural applications in Switzerland since 2003, with maps, photographs, project profiles and annual statistics.">
 <title>Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory</title>
-<link rel="stylesheet" href="styles.css?v=20261210-canton-population">
+<link rel="stylesheet" href="styles.css?v=20261210-outline-borders">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261210-structures"></script>
@@ -15,7 +15,7 @@
 <script defer src="atlas-research.js?v=20261210-kallematt"></script>
 <script defer src="atlas-project-metrics.js?v=20261209-intervention-years-v1"></script>
 <script defer src="atlas-excel.js?v=20261210-structures"></script>
-<script defer src="app.js?v=20261210-structures"></script>
+<script defer src="app.js?v=20261210-outline-borders"></script>
 </head>
 <body>
 <main>
@@ -53,7 +53,19 @@
 <div class="map-bar"><span id="map-title" class="eyebrow">APPLICATION LOCATIONS</span><label class="inline-label">Basemap <select id="map-base"><option value="osm">OpenStreetMap</option><option value="outline">Swiss outline</option></select></label><label class="inline-label">Colour by <select id="map-color"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
 <div class="mapframe">
 <div id="osm-map" hidden role="region" aria-label="Interactive OpenStreetMap project map"></div>
-<svg id="map" viewBox="0 0 1120 720" role="group" aria-label="Swiss project map"><g id="boundaries"></g><g id="labels" pointer-events="none"></g><g id="markers"></g></svg>
+<svg id="map" viewBox="0 0 1120 720" role="group" aria-label="Swiss project map">
+  <!-- Natural Earth 1:10m Admin 0 land boundaries, simplified in the outline projection and joined to the canton outlines. -->
+  <g id="neighbour-borders" aria-hidden="true" pointer-events="none">
+    <path data-border="AUT-DEU" d="M844.45,118.91 858.78,123.00 872.87,122.76 878.88,119.95 884.79,109.23 889.59,103.74 892.77,102.07 896.07,101.71 899.18,102.82 901.75,105.58 902.48,109.36 902.05,113.26 902.89,116.64 907.37,118.92 909.14,118.79 912.96,116.77 919.58,119.19 926.13,119.70 929.45,119.05 932.11,116.95 932.72,122.25 937.77,127.95 939.77,132.26 940.18,136.07 942.59,137.49 948.98,133.85 959.80,149.48 961.73,153.24 960.71,156.60 955.71,160.44 958.12,163.22 958.91,169.99 960.10,173.05 962.23,175.10 963.71,175.03 968.28,172.43 972.78,173.95 976.33,170.38 985.99,168.65 990.04,170.81 989.88,176.57 985.90,188.41 986.52,192.43 985.97,194.56 981.11,197.06 978.19,202.68 979.17,203.24 996.66,201.12 1001.46,199.28 1011.30,193.30 1015.60,189.42 1019.55,184.16 1025.76,172.43 1034.56,168.07 1038.22,163.26 1041.43,156.79 1043.43,149.60 1043.38,142.73 1041.29,135.95 1039.40,133.89 1036.31,132.23 1038.81,116.51 1035.45,109.40 1035.13,106.64 1043.79,104.05 1045.54,107.63 1043.38,112.46 1043.77,115.20 1044.93,116.67 1050.16,119.48 1059.53,120.89 1062.12,120.44 1064.92,118.23 1069.37,112.10 1072.42,110.01 1077.74,110.07 1106.78,120.89 1109.48,125.07 1111.37,125.64 1117.87,124.86 1129.85,119.98"/>
+    <path data-border="AUT-ITA" d="M1046.98,334.04 1050.98,339.16 1060.10,340.17 1082.47,334.03 1086.36,333.60 1089.75,334.49 1106.57,344.55 1108.71,347.78 1107.64,349.99 1101.73,355.53 1103.05,358.34 1105.41,358.42 1110.05,356.96 1118.92,361.40 1125.26,360.29 1127.51,360.32 1129.49,361.35"/>
+    <path data-border="AUT-LIE" d="M852.44,272.74 857.94,264.15 859.46,255.84 857.23,247.67 852.00,240.43 845.45,236.60 845.43,233.82 847.61,229.01 847.84,226.72 842.88,216.69 844.36,212.23 840.66,208.83 839.93,206.23"/>
+    <path data-border="DEU-FRA" d="M412.69,-10.93 411.50,-6.66 411.37,-0.02 406.73,8.87 408.12,17.87 407.64,21.45 404.66,23.04 403.43,24.58 400.30,34.95 399.70,39.39 402.43,50.59 402.32,55.82 397.38,61.74 396.61,63.66 397.93,73.99 398.79,75.46 402.05,77.13 405.02,81.22 409.98,90.96 413.87,95.46 414.35,98.51 413.22,102.98"/>
+    <path data-border="FRA-ITA" d="M274.24,737.17 277.28,729.73 275.94,724.97 273.24,723.03 266.10,721.18 258.16,713.84 249.48,711.52 243.54,707.01 239.11,700.19 236.63,686.93 236.20,675.51 237.38,670.25 240.18,665.53 243.56,663.47 249.54,661.63 252.88,663.29 254.18,665.39 255.55,664.95 256.16,659.66 263.12,659.48 267.80,658.08 272.78,655.50 277.22,651.68 280.22,646.55 283.38,638.38 285.70,635.44 292.89,632.32"/>
+  </g>
+  <g id="boundaries"></g>
+  <g id="labels" pointer-events="none"></g>
+  <g id="markers"></g>
+</svg>
 <div class="map-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset" aria-label="Reset map extent">⌂</button></div>
 <div id="map-tip" hidden role="status"></div>
 </div>
