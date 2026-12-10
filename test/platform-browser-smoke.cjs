@@ -673,6 +673,9 @@ const apps = [
     assert.equal(await page.locator('.filter-panel').isVisible(),true);
     await metric(page,'#total-count',56);
     assert.match(await page.locator('#canton-summary').innerText(),/56 matching applications/);
+    await page.locator('#canton-perCapita').click();
+    assert.match(await page.locator('#canton-summary').innerText(),/0\.61 per 100,000 residents/);
+    await page.locator('#canton-density').click();
     await page.locator('[data-view=list]').click();
     assert.equal(await page.locator('#from').inputValue(),'2024');
     assert.equal(await page.locator('#to').inputValue(),'2024');
@@ -685,6 +688,18 @@ const apps = [
     assert.ok(await page.locator('.canton-ranking').evaluate(n=>n.clientHeight>200));
     assert.equal(await page.locator('#canton-rows tr').first().getAttribute('data-code'),'BS');
     assert.match(await page.locator('#canton-detail').innerText(),/13\.53 per 100 km²/);
+    await page.locator('#canton-perCapita').click();
+    assert.equal(await page.locator('#canton-rows tr').first().getAttribute('data-code'),'SZ');
+    assert.equal(await page.locator('#canton-perCapita-head').getAttribute('aria-sort'),'descending');
+    assert.match(await page.locator('#canton-summary').innerText(),/5\.50 per 100,000 residents/);
+    assert.match(await page.locator('#canton-detail').innerText(),/28\.81 per 100,000 residents/);
+    assert.match(await page.locator('#canton-map path[data-code="ZG"]').getAttribute('aria-label'),/0\.00 per 100,000 residents/);
+    const desktopSize=page.viewportSize();
+    await page.setViewportSize({width:390,height:844});
+    for(const selector of ['.canton-toggle','.canton-ranking','#cantons']){
+      assert.ok(await page.locator(selector).evaluate(el=>el.scrollWidth<=el.clientWidth+1),selector+' fits the mobile viewport');
+    }
+    await page.setViewportSize(desktopSize);
     await page.locator('#canton-count').click();
     assert.equal(await page.locator('#canton-rows tr').first().getAttribute('data-code'),'VD');
     assert.match(await page.locator('#canton-detail').innerText(),/125 projects/);
@@ -697,6 +712,10 @@ const apps = [
     await page.locator('#export-cantons').click();
     const csvCantons=fs.readFileSync(await (await cantonsDownload).path(),'utf8').trim().split(/\r?\n/);
     assert.equal(csvCantons.length,27);
+    assert.ok(csvCantons[0].endsWith('"permanent_residents_2025","projects_per_100000_residents"'));
+    const cantonData=csvCantons.slice(1).map(row=>row.replaceAll('"','').split(','));
+    assert.equal(cantonData.reduce((sum,row)=>sum+Number(row[8]),0),9127125);
+    for(const row of cantonData)assert.equal(Number(row[9]),Number((Number(row[2])*100000/Number(row[8])).toFixed(6)));
     assert.equal(csvCantons.slice(1).reduce((total,r)=>total+Number(r.split(',')[2].replaceAll('"','')),0),502);
     assert.ok(csvCantons.some(r=>r.startsWith('"BS","Basel-Stadt","5","36.95"')));
     for(const id of ['count-chart','volume-chart']){

@@ -89,11 +89,11 @@
 /* Canton comparison */
 .cantonal{padding:0 0 18px;margin-bottom:23px;border-bottom:1px solid var(--line)}
 .cantonal .section-bar,.canton-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.canton-actions{gap:8px}
-.canton-toggle{display:inline-flex;padding:3px;background:#e6eeeb;border-radius:8px}
-.canton-toggle button{background:transparent;border:none;padding:7px 12px;color:#415c55}
+.canton-actions{gap:8px;min-width:0;max-width:100%}
+.canton-toggle{display:inline-flex;max-width:100%;padding:3px;background:#e6eeeb;border-radius:8px}
+.canton-toggle button{white-space:normal;background:transparent;border:none;padding:7px 12px;color:#415c55}
 .canton-toggle button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #153c3021;color:var(--accent)}
-.canton-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(430px,1fr);gap:14px}
+.canton-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(475px,1fr);gap:14px}
 .canton-display,.canton-ranking{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:white;overflow:hidden}
 .canton-display{display:flex;flex-direction:column;justify-content:space-between}
 .canton-legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 13px;padding:14px 18px 4px;color:#4e605d;font-size:12px}
@@ -112,11 +112,11 @@
 #canton-detail span{font-size:12px;color:#526961}
 .canton-ranking{position:relative;overflow:auto;max-height:548px}
 .canton-ranking table{font-variant-numeric:tabular-nums;border-collapse:separate;border-spacing:0}
-.canton-ranking th{position:sticky;top:0;z-index:1;background:#f0f4f1}
-.canton-ranking th,.canton-ranking td{text-align:right;padding:10px 11px;vertical-align:middle}
+.canton-ranking th{white-space:normal;position:sticky;top:0;z-index:1;background:#f0f4f1}
+.canton-ranking th,.canton-ranking td{text-align:right;padding:10px 8px;vertical-align:middle}
 .canton-ranking th:first-child,.canton-ranking td:first-child{text-align:left;min-width:0}
 .canton-ranking td:first-child{display:flex;align-items:center;gap:8px}
-.canton-ranking td button{font-size:13px;white-space:normal;text-align:left;padding:0;border:0;background:transparent;justify-content:start}
+.canton-ranking td button{overflow-wrap:anywhere;font-size:13px;white-space:normal;text-align:left;padding:0;border:0;background:transparent;justify-content:start}
 .canton-ranking [aria-sort=descending],.canton-value{color:var(--accent);font-weight:750}
 .canton-ranking [aria-sort=descending]::after{content:' ↓'}
 .canton-ranking tbody tr{cursor:pointer}

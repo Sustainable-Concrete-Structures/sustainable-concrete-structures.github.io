@@ -119,6 +119,14 @@ function savingsProfile(p){
 
 // Swiss Federal Statistical Office, AREA_HA, 1 January 2025. Keep source precision.
 const cantonAreaHa={"ZH":172894,"BE":595851,"LU":149352,"UR":107653,"SZ":90788,"OW":49058,"NW":27584,"GL":68531,"ZG":23873,"FR":167243,"SO":79046,"BS":3695,"BL":51767,"SH":29842,"AR":24284,"AI":17248,"SG":202820,"GR":710530,"AG":140380,"TG":99433,"TI":281215,"VD":321202,"VS":522464,"NE":80216,"GE":28249,"JU":83851};
+// FSO STATPOP, permanent residents on 31 December 2025, https://statistik.admin.ch/fr/asset/36681811
+const cantonPopulation={
+  ZH:1632918,BE:1076127,LU:441500,UR:38581,SZ:170072,OW:39879,NW:45664,GL:42451,ZG:135018,
+  FR:350918,SO:291583,BS:204157,BL:303872,SH:90087,AR:57221,AI:16890,SG:544040,GR:207400,
+  AG:743768,TG:302806,TI:359783,VD:863650,VS:376113,NE:180365,GE:537084,JU:75178
+};
+const swissPopulation=Object.values(cantonPopulation).reduce((sum,n)=>sum+n,0);
+const per100k=(count,population)=>count*100000/population;
 // Interior label anchors in the same projection as pathFor(). Small cantons have callouts.
 const cantonLabels={
   ZH:[651,160],BE:[436,397],LU:[527,259],UR:[648,349],SZ:[670,278],OW:[550,337],
@@ -132,18 +140,22 @@ function cantonStats(rows){
  return cantonShapes.map(({code,path})=>{
   const projects=rows.filter(p=>p.canton===code);
   const count=projects.length,area=cantonAreaHa[code]/100,known=projects.filter(hasVolume).length;
-  return {code,name:cantonNames[code],path,count,area,density:count*100/area,
+  const population=cantonPopulation[code];
+  return {code,name:cantonNames[code],path,count,area,density:count*100/area,population,perCapita:per100k(count,population),
     known,volume:known?sumVolume(projects):null};
  });
 }
 const cantonColours=['#edf0ef','#d6ede7','#aeddd2','#78c4b6','#389d92','#146e68','#073f43'];
 const cantonMeasures={
   density:{name:'Projects per 100 km²',limits:[0,0.5,1,2,4,8],labels:['0','≤0.5','≤1','≤2','≤4','≤8','>8']},
+  perCapita:{name:'Projects per 100,000 residents',limits:[0,1,2,5,10,20],labels:['0','≤1','≤2','≤5','≤10','≤20','>20']},
   count:{name:'Recorded projects',limits:[0,4,9,19,39,79],labels:['0','1–4','5–9','10–19','20–39','40–79','80+']}
 };
 let cantonMeasure='density',activeCanton=null;
 const cantonControls=new Map();
 const cantonRate=x=>x.toFixed(2);
+const areaRate=value=>cantonRate(value)+' per 100 km²';
+const populationRate=value=>cantonRate(value)+' per 100,000 residents';
 function selectCanton(d,fromMap=false){
   activeCanton=d.code;
   for(const [code,c] of cantonControls){
@@ -157,22 +169,27 @@ function selectCanton(d,fromMap=false){
     pane.scrollTop=Math.max(0,row.offsetTop-pane.clientHeight/2);
   }
   const status=$('canton-detail'),intro=el('div','');
-  intro.append(el('strong','',d.name+' · '+d.code),el('span','',fmt(d.area)+' km²'));
+  const byPopulation=cantonMeasure==='perCapita';
+  intro.append(el('strong','',d.name+' · '+d.code),el('span','',byPopulation?fmt(d.population)+' residents':fmt(d.area)+' km²'));
   const amount=el('div','');
-  amount.append(el('strong','',fmt(d.count)+(d.count===1?' project':' projects')),el('span','',cantonRate(d.density)+' per 100 km²'));
+  amount.append(el('strong','',fmt(d.count)+(d.count===1?' project':' projects')),el('span','',byPopulation?populationRate(d.perCapita):areaRate(d.density)));
   const volume=el('div','');
   volume.append(el('strong','',d.known?fmt(d.volume)+' m³':'—'),el('span','',d.count?d.known+' / '+d.count+' volumes reported':'No records'));
   status.replaceChildren(intro,amount,volume);
 }
 function renderCantons(){
-  const measure=cantonMeasures[cantonMeasure],byDensity=cantonMeasure==='density';
+  const measure=cantonMeasures[cantonMeasure];
   const list=cantonStats(current).sort((a,b)=>b[cantonMeasure]-a[cantonMeasure]||a.name.localeCompare(b.name));
   const area=list.reduce((s,d)=>s+d.area,0),covered=list.filter(d=>d.count>0).length;
-  $('canton-summary').textContent=fmt(current.length)+' matching applications in '+covered+' of '+list.length+' cantons · Swiss average '+cantonRate(current.length*100/area)+' per 100 km²';
-  $('canton-density').setAttribute('aria-pressed',String(byDensity));
-  $('canton-count').setAttribute('aria-pressed',String(!byDensity));
-  $('canton-projects-head').setAttribute('aria-sort',byDensity?'none':'descending');
-  $('canton-density-head').setAttribute('aria-sort',byDensity?'descending':'none');
+  const average=cantonMeasure==='perCapita'
+    ?populationRate(per100k(current.length,swissPopulation))
+    :areaRate(current.length*100/area);
+  $('canton-summary').textContent=fmt(current.length)+' matching applications in '+covered+' of '+list.length+' cantons · Swiss average '+average;
+  for(const mode of Object.keys(cantonMeasures)){
+    const selected=mode===cantonMeasure;
+    $('canton-'+mode).setAttribute('aria-pressed',String(selected));
+    $('canton-'+mode+'-head').setAttribute('aria-sort',selected?'descending':'none');
+  }
   const legend=$('canton-legend'),map=$('canton-map'),body=$('canton-rows');
   legend.replaceChildren(el('strong','',measure.name));
   measure.labels.forEach((label,i)=>{
@@ -184,7 +201,7 @@ function renderCantons(){
   map.setAttribute('aria-label',measure.name+' by canton');
   for(const d of list){
     const value=d[cantonMeasure],band=measure.limits.filter(limit=>value>limit).length;
-    const title=d.name+' · '+d.count+(d.count===1?' project':' projects')+' · '+cantonRate(d.density)+' per 100 km²';
+    const title=d.name+' · '+d.count+(d.count===1?' project':' projects')+' · '+areaRate(d.density)+' · '+populationRate(d.perCapita);
     const shape=svgEl('path',{d:d.path,fill:cantonColours[band],'fill-rule':'evenodd',role:'button',tabindex:0,'data-code':d.code,'aria-label':title});
     shape.append(svgEl('title',{},title));
     shape.onclick=()=>selectCanton(d,true);
@@ -198,7 +215,9 @@ function renderCantons(){
     row.dataset.code=d.code;button.type='button';button.title=title;button.setAttribute('aria-label',title);
     row.onclick=()=>selectCanton(d);
     const key=el('i','');key.style.background=cantonColours[band];name.append(key,button);
-    row.append(name,el('td',byDensity?'':'canton-value',fmt(d.count)),el('td',byDensity?'canton-value':'',cantonRate(d.density)),el('td','',d.known?fmt(d.volume):'—'));
+    const cell=(mode,text)=>el('td',cantonMeasure===mode?'canton-value':'',text);
+    row.append(name,cell('count',fmt(d.count)),cell('density',cantonRate(d.density)),
+      cell('perCapita',cantonRate(d.perCapita)),el('td','',d.known?fmt(d.volume):'—'));
     body.append(row);cantonControls.set(d.code,{shape,row,button});
   }
   map.append(labels);
@@ -207,14 +226,14 @@ function renderCantons(){
 for(const mode of Object.keys(cantonMeasures)){
   $('canton-'+mode).onclick=()=>{
     if(mode===cantonMeasure)return;
-    cantonMeasure=mode;activeCanton=null;renderCantons();
+    cantonMeasure=mode;activeCanton=null;renderCantons();syncUrl();
     $('canton-ranking').scrollTop=0;
   };
 }
 $('export-cantons').onclick=()=>downloadCSV('swiss-uhpfrc-cantons.csv',[
-  ['code','canton','projects','area_km2_2025','projects_per_100_km2','reported_volume_m3','volumes_reported','volumes_missing'],
+  ['code','canton','projects','area_km2_2025','projects_per_100_km2','reported_volume_m3','volumes_reported','volumes_missing','permanent_residents_2025','projects_per_100000_residents'],
   ...cantonStats(current).sort((a,b)=>a.code.localeCompare(b.code)).map(d=>[d.code,d.name,d.count,d.area,+d.density.toFixed(6),
-    d.known?+d.volume.toFixed(6):'',d.known,d.count-d.known])
+    d.known?+d.volume.toFixed(6):'',d.known,d.count-d.known,d.population,+d.perCapita.toFixed(6)])
 ]);
 
 function renderAnnual(rows){renderSavings(rows);const legend=$('chart-legend');legend.replaceChildren();for(const t of grouping()){const l=el('span','');l.append(dot(t),document.createTextNode(t.name));legend.append(l)}annual=summarize(rows);chart('count-chart',annual,'count');chart('volume-chart',annual,'volume');
@@ -239,9 +258,11 @@ function filtered(){
  return q.every(w=>hay.includes(w))&&(!$('canton').value||p.canton===$('canton').value)&&(!$('structure').value||p.type===$('structure').value)&&(!$('intervention').value||p.intervention===$('intervention').value)&&(!from||(year!=null&&year>=from))&&(!to||(year!=null&&year<=to))&&(!$('photos-only').checked||d.photos.length)&&(!$('missing-year').checked||missingInterventionYear(p));
  });
 }
-function urlFor(id=null){const u=new URL(location.href);u.search='';u.hash='';if(activeView!=='map')u.searchParams.set('view',activeView);for(const field of fieldIds){const v=checkboxFields.has(field)?($(field).checked?'1':''):$(field).value;if(v)u.searchParams.set(urlKeys[field],v)}if(sort!=='photo')u.searchParams.set('sort',sort);if(id)u.searchParams.set('project',id);return u}
+function urlFor(id=null){const u=new URL(location.href);u.search='';u.hash='';if(activeView!=='map')u.searchParams.set('view',activeView);if(activeView==='statistics'&&cantonMeasure!=='density')u.searchParams.set('cantonMeasure',cantonMeasure);for(const field of fieldIds){const v=checkboxFields.has(field)?($(field).checked?'1':''):$(field).value;if(v)u.searchParams.set(urlKeys[field],v)}if(sort!=='photo')u.searchParams.set('sort',sort);if(id)u.searchParams.set('project',id);return u}
 function syncUrl(push=false){const u=urlFor(profileId);if(u.href!==location.href)history[push?'pushState':'replaceState']({},'',u)}
 function readUrl(){const u=new URL(location.href),v=u.searchParams.get('view');activeView=['map','grid','list','statistics','lca'].includes(v)?v:'map';const requested=u.searchParams.get('sort');
+ const mode=u.searchParams.get('cantonMeasure');
+ cantonMeasure=Object.hasOwn(cantonMeasures,mode)?mode:'density';
  sort=requested==='year'?'updated':requested==='year-asc'?'updated-asc':['photo','built','updated','updated-asc','span','intervention','name','volume'].includes(requested)?requested:'photo';for(const id of fieldIds){const v=u.searchParams.get(urlKeys[id])||'';if(checkboxFields.has(id))$(id).checked=v==='1';else $(id).value=v}profileId=index.has(u.searchParams.get('project'))?u.searchParams.get('project'):null;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};selected=null;refresh(false);if(profileId)renderProfile(index.get(profileId));else showBrowser()}
 function makeLink(p,label,cls=''){const a=el('a',cls,label);a.href=urlFor(p.id).href;a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openProfile(p)};return a}
 function external(url,label){const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
