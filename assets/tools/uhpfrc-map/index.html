@@ -8,14 +8,14 @@
 <link rel="stylesheet" href="styles.css?v=20261210-outline-borders">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script defer src="data.js?v=20261210-amtshaus-ii"></script>
-<script defer src="atlas-details.js?v=20261210-amtshaus-ii"></script>
+<script defer src="data.js?v=20261210-mass-volume"></script>
+<script defer src="atlas-details.js?v=20261210-mass-volume"></script>
 <script defer src="photo-enrichment.js?v=20261210-kallematt"></script>
 <script defer src="supplied-field-photos.js?v=20261209-grand-pont"></script>
 <script defer src="atlas-research.js?v=20261210-kallematt"></script>
 <script defer src="atlas-project-metrics.js?v=20261209-intervention-years-v1"></script>
 <script defer src="atlas-excel.js?v=20261210-structures"></script>
-<script defer src="app.js?v=20261210-outline-borders"></script>
+<script defer src="app.js?v=20261210-mass-volume"></script>
 </head>
 <body>
 <main>
@@ -27,7 +27,7 @@
 <noscript><p>Enable JavaScript to explore the atlas.</p></noscript>
 <section class="metrics" aria-label="Atlas summary" aria-live="polite">
 <div><span>Applications</span><strong id="total-count">—</strong><small id="period">All intervention years</small></div>
-<div><span>UHPFRC volume</span><strong id="total-volume">—</strong><small id="volume-coverage">Reported volumes</small></div>
+<div><span>UHPFRC volume</span><strong id="total-volume">—</strong><small id="volume-coverage">Volume coverage</small></div>
 <div><span>Strengthening applications</span><strong id="strengthening-count">—</strong><small id="strengthening-share">Including combined protection</small></div>
 <div><span>Photographed projects</span><strong id="photo-count">—</strong><small>Source credited</small></div>
 </section>
@@ -84,13 +84,13 @@
 <p class="muted">New builds show the same year for construction and intervention. For existing structures, intervention year records the UHPFRC work. Open a project for date sources and provisional estimates.</p><div class="table-wrap"><table><thead><tr><th>Project</th><th>Canton</th><th>Construction year</th><th>Intervention year</th><th>Max span (m)</th><th>Structure</th><th>Intervention</th><th>Volume (m³)</th><th>Location</th></tr></thead><tbody id="project-table"></tbody></table></div><div id="list-pagination" class="pagination"></div>
 </section>
 <section class="view" id="view-statistics" hidden aria-label="Statistics">
-<div class="section-bar"><div><h2>Annual applications and UHPFRC volumes</h2><p>Charts use the intervention year and include reported volumes only.</p></div><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
+<div class="section-bar"><div><h2>Annual applications and UHPFRC volumes</h2><p>Charts use the intervention year. Volumes include estimates from reported masses at 2,600 kg/m³.</p></div><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
 <div id="chart-legend" class="legend"></div>
 <div class="chart-panel"><h3>Applications per intervention year</h3><div class="chart-scroll"><svg id="count-chart" viewBox="0 0 1100 265" role="img" aria-label="Applications per intervention year"></svg></div></div>
 <div class="chart-panel"><h3>UHPFRC volume per intervention year (m³)</h3><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="UHPFRC volume per intervention year"></svg></div></div>
 <p id="annual-note" class="small"></p>
 <div class="breakdowns"><div><h3>Structure types</h3><div id="breakdown"></div><p class="small">Infrastructure includes geotechnical and hydraulic works, tunnels, walls, pipes and masts. <a href="code-and-papers.html#structure-types">Classification criteria ↗</a></p></div><div><h3>Intervention functions</h3><div id="intervention-breakdown"></div></div></div>
-<div class="section-bar"><div><h3>Annual data</h3><p>Export yearly application counts, reported UHPFRC volumes, coverage and category breakdowns for the current selection.</p></div><button id="export" type="button">↓ Download annual CSV</button></div>
+<div class="section-bar"><div><h3>Annual data</h3><p>Export yearly application counts, UHPFRC volumes, coverage and category breakdowns for the current selection.</p></div><button id="export" type="button">↓ Download annual CSV</button></div>
 
 <section class="cantonal" id="cantons" aria-labelledby="canton-heading">
   <div class="section-bar">

@@ -22,6 +22,9 @@ const $=id=>document.getElementById(id);
 const nf=new Intl.NumberFormat('en-CH',{maximumFractionDigits:1});
 const fmt=x=>nf.format(x);
 const hasVolume=p=>Number.isFinite(p.volume);
+const fromMass=p=>hasVolume(p)&&Number.isFinite(p.uhpfrcMassKg)&&p.densityKgM3>0;
+const volumeValue=p=>fromMass(p)?'≈'+p.volume.toFixed(2):fmt(p.volume);
+const volumeLabel=p=>hasVolume(p)?volumeValue(p)+(fromMass(p)?' m³ estimated':' m³ recorded'):'Volume not reported';
 const hasLocation=p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon);
 const sumVolume=rows=>rows.reduce((s,p)=>s+(hasVolume(p)?p.volume:0),0);
 const NS='http://www.w3.org/2000/svg';
@@ -50,7 +53,8 @@ for(const [name,lat,lon] of [['FRANCE',46.85,6.02],['GERMANY',47.77,8.0],['ITALY
 function renderSummary(rows){const n=rows.length,v=rows.filter(hasVolume).length,s=rows.filter(p=>['strengthening','both'].includes(interventionOf(p).id)).length,dated=rows.map(p=>p.interventionYear).filter(Number.isFinite);
  $('total-count').textContent=fmt(n);$('total-volume').textContent=v?fmt(sumVolume(rows))+' m³':'—';$('strengthening-count').textContent=fmt(s);$('photo-count').textContent=rows.filter(p=>p.details.photos.length).length;
  $('period').textContent=dated.length?Math.min(...dated)+'–'+Math.max(...dated)+(n-dated.length?' · '+(n-dated.length)+' undated':''):'No dated records';
- $('volume-coverage').textContent=v+' / '+n+' reported'+(n?' ('+(100*v/n).toFixed(0)+'%)':'');$('strengthening-share').textContent=n?(100*s/n).toFixed(0)+'% of selected · incl. combined protection':'No selected applications';
+ const converted=rows.filter(fromMass).length;
+ $('volume-coverage').textContent=v+' / '+n+(n?' ('+(100*v/n).toFixed(0)+'%)':'')+(converted?' · '+converted+' from mass':'');$('strengthening-share').textContent=n?(100*s/n).toFixed(0)+'% of selected · incl. combined protection':'No selected applications';
  function breakdown(id,categories,getCategory){const body=$(id);body.replaceChildren();
   for(const t of categories){const k=rows.filter(p=>getCategory(p)===t.id).length,r=el('div','break-row'),l=el('div','break-label'),s=el('span','');s.append(dot(t),document.createTextNode(t.name));l.append(s,el('b','',k+' · '+(n?(100*k/n).toFixed(1):'0.0')+'%'));const tr=el('div','bar-track'),f=el('div','bar-fill');f.style.width=(n?100*k/n:0)+'%';f.style.background=t.color;tr.append(f);r.append(l,tr);body.append(r)}
  }
@@ -176,7 +180,7 @@ function selectCanton(d,fromMap=false){
   const amount=el('div','');
   amount.append(el('strong','',fmt(d.count)+(d.count===1?' project':' projects')),el('span','',byPopulation?populationRate(d.perCapita):areaRate(d.density)));
   const volume=el('div','');
-  volume.append(el('strong','',d.known?fmt(d.volume)+' m³':'—'),el('span','',d.count?d.known+' / '+d.count+' volumes reported':'No records'));
+  volume.append(el('strong','',d.known?fmt(d.volume)+' m³':'—'),el('span','',d.count?d.known+' / '+d.count+' volumes available':'No records'));
   status.replaceChildren(intro,amount,volume);
 }
 function renderCantons(){
@@ -239,7 +243,7 @@ $('export-cantons').onclick=()=>downloadCSV('swiss-uhpfrc-cantons.csv',[
 ]);
 
 function renderAnnual(rows){renderSavings(rows);const legend=$('chart-legend');legend.replaceChildren();for(const t of grouping()){const l=el('span','');l.append(dot(t),document.createTextNode(t.name));legend.append(l)}annual=summarize(rows);chart('count-chart',annual,'count');chart('volume-chart',annual,'volume');
- const undated=rows.filter(missingInterventionYear),missing=rows.filter(p=>!hasVolume(p)).length;$('annual-note').textContent='Hollow markers in the volume chart indicate years with applications but no reported volume. '+undated.length+' application(s) with unknown intervention year omitted from the charts. '+missing+' selected application(s) lack a volume. Zero-height bars do not imply zero national consumption.';
+ const undated=rows.filter(missingInterventionYear),missing=rows.filter(p=>!hasVolume(p)).length;$('annual-note').textContent='Hollow markers in the volume chart indicate years with applications but no available volume. '+undated.length+' application(s) with unknown intervention year omitted from the charts. '+missing+' selected application(s) lack a volume. Zero-height bars do not imply zero national consumption.';
 }
 const checkboxFields=new Set(['photos-only','missing-year']);
 const fieldIds=['search','canton','structure','intervention','from','to',...checkboxFields];
@@ -310,8 +314,8 @@ function cardYear(p){
  if(sort==='built')return h.constructionYear?'Built '+h.constructionYear:'Construction year unknown';
  return yearText(p);
 }
-function renderGrid(){const grid=$('project-grid');grid.replaceChildren();for(const p of paginate(sorted(),'grid',24)){const card=makeLink(p,'','project-card');card.dataset.project=p.id;card.append(photoBox(p));const body=el('div','card-text');body.append(el('div','muted',[p.canton,cardYear(p),byType[p.type]?.name].filter(Boolean).join(' · ')),el('h3','',p.name),el('div','muted',hasVolume(p)?fmt(p.volume)+' m³ recorded':'Volume not reported'),tag(p));card.append(body);grid.append(card)}if(!current.length)grid.append(el('p','empty','No applications match these filters.'))}
-function renderList(){const body=$('project-table');body.replaceChildren();for(const p of paginate(sorted(),'list',30)){const h=atlasStructureHistory(p),tr=el('tr','');tr.dataset.project=p.id;tr.dataset.year=h.interventionYear??'';const cell=el('td','');cell.append(makeLink(p,p.name),el('div','muted',p.id+' · '+(p.place||'Unknown locality')));tr.append(cell,el('td','',p.canton||'—'),el('td','',h.constructionYear??'—'),el('td','',h.interventionYear??'Unknown'),el('td','',h.maxSpan?.toLocaleString('en-CH',{maximumFractionDigits:3})??'—'),el('td','',byType[p.type]?.name||'Others'));const t=el('td','');t.append(tag(p));tr.append(t,el('td','',hasVolume(p)?fmt(p.volume):'—'),el('td','',hasLocation(p)?(p.approximate?'Approximate':'Recorded'):'Unknown'));body.append(tr)}if(!current.length){const tr=el('tr'),td=el('td','empty','No matching applications.');td.colSpan=9;tr.append(td);body.append(tr)}const missing=current.filter(missingInterventionYear).length;
+function renderGrid(){const grid=$('project-grid');grid.replaceChildren();for(const p of paginate(sorted(),'grid',24)){const card=makeLink(p,'','project-card');card.dataset.project=p.id;card.append(photoBox(p));const body=el('div','card-text');body.append(el('div','muted',[p.canton,cardYear(p),byType[p.type]?.name].filter(Boolean).join(' · ')),el('h3','',p.name),el('div','muted',volumeLabel(p)),tag(p));card.append(body);grid.append(card)}if(!current.length)grid.append(el('p','empty','No applications match these filters.'))}
+function renderList(){const body=$('project-table');body.replaceChildren();for(const p of paginate(sorted(),'list',30)){const h=atlasStructureHistory(p),tr=el('tr','');tr.dataset.project=p.id;tr.dataset.year=h.interventionYear??'';const cell=el('td','');cell.append(makeLink(p,p.name),el('div','muted',p.id+' · '+(p.place||'Unknown locality')));tr.append(cell,el('td','',p.canton||'—'),el('td','',h.constructionYear??'—'),el('td','',h.interventionYear??'Unknown'),el('td','',h.maxSpan?.toLocaleString('en-CH',{maximumFractionDigits:3})??'—'),el('td','',byType[p.type]?.name||'Others'));const t=el('td','');t.append(tag(p));tr.append(t,el('td','',hasVolume(p)?volumeValue(p):'—'),el('td','',hasLocation(p)?(p.approximate?'Approximate':'Recorded'):'Unknown'));body.append(tr)}if(!current.length){const tr=el('tr'),td=el('td','empty','No matching applications.');td.colSpan=9;tr.append(td);body.append(tr)}const missing=current.filter(missingInterventionYear).length;
  $('results-count').textContent=fmt(current.length)+' matching applications · '+fmt(missing)+' with an unknown intervention year';
 }
 let mapView={x:0,y:0,w:1120,h:720};
@@ -490,7 +494,7 @@ function renderPreview(){
  panel.replaceChildren();
  panel.classList.toggle('exploring',!selected);
  if(!selected){renderHighlights(panel);return}
- const p=selected;panel.append(photoBox(p),el('div','eyebrow',p.id),el('h2','',p.name),el('p','',locationText(p)+' · '+yearText(p)),tag(p),el('p','',byType[p.type]?.name),el('p','',hasVolume(p)?fmt(p.volume)+' m³ recorded':'Volume not reported'));if(p.approximate)panel.append(el('p','quality-note','Approximate recorded location'));panel.append(makeLink(p,'Open project profile →','button primary'));appendNearby(panel,p)}
+ const p=selected;panel.append(photoBox(p),el('div','eyebrow',p.id),el('h2','',p.name),el('p','',locationText(p)+' · '+yearText(p)),tag(p),el('p','',byType[p.type]?.name),el('p','',volumeLabel(p)));if(p.approximate)panel.append(el('p','quality-note','Approximate recorded location'));panel.append(makeLink(p,'Open project profile →','button primary'));appendNearby(panel,p)}
 // Keep every overlapping dot accessible without moving projects from their sites.
 function appendNearby(panel,p){
  const project=osmActive()
@@ -518,7 +522,7 @@ function renderProfile(p){
  const layout=el('div','profile-layout'),gallery=el('div','gallery');
  if(d.photos.length){for(const photo of d.photos){const fig=el('figure');fig.append(photoBox(p,photo,false));const cap=el('figcaption');cap.append(document.createTextNode(photoDisplayCaption(photo)+' · Source: '),photo.source?external(photo.source,photoDisplayCredit(photo)+' ↗'):document.createTextNode(photoDisplayCredit(photo)));const licence=photoDisplayLicence(photo);if(licence)cap.append(document.createTextNode(' · '),photo.licenceURL?external(photo.licenceURL,licence):document.createTextNode(licence));fig.append(cap);gallery.append(fig)}}else{gallery.append(photoBox(p),el('p','small','No project photograph currently available. Project references, where known, are listed below.'))}
  const facts=el('div','profile-data');facts.append(el('h3','','Application and function'));const desc=[d.projectDescription,p.interventionNote,p.note,d.archiveNote].filter(Boolean);if(desc.length){for(const t of [...new Set(desc)])facts.append(el('p','',t))}else facts.append(el('p','muted','Detailed project description not documented.'));if(d.application.length)facts.append(el('p','', 'Recorded applications: '+d.application.join('; ')+'.'));if(d.roleNote)facts.append(el('p','quality-note',d.roleNote));facts.append(el('h3','','Project data'),factGrid([
- ['Location',locationText(p)],['Coordinates',hasLocation(p)?p.lat.toFixed(5)+', '+p.lon.toFixed(5)+(p.approximate?' (approximate)':' (recorded)'):null],['Construction year',h.constructionYear],['Intervention year',h.interventionYear??'Unknown'],...(d.completionYear?[['Project completion',d.completionYear]]:[]),['Structure',byType[p.type]?.name],['Intervention',interventionOf(p).name],['UHPFRC volume'+(d.volumeBasis?' ('+d.volumeBasis+')':''),hasVolume(p)?fmt(p.volume)+' m³':null],
+ ['Location',locationText(p)],['Coordinates',hasLocation(p)?p.lat.toFixed(5)+', '+p.lon.toFixed(5)+(p.approximate?' (approximate)':' (recorded)'):null],['Construction year',h.constructionYear],['Intervention year',h.interventionYear??'Unknown'],...(d.completionYear?[['Project completion',d.completionYear]]:[]),['Structure',byType[p.type]?.name],['Intervention',interventionOf(p).name],['UHPFRC volume'+(d.volumeBasis?' ('+d.volumeBasis+')':''),hasVolume(p)?volumeValue(p)+' m³':null],
  ...(geometry?.length!=null?[[isBridge(p)?'Bridge length':'Structure length',dimension(geometry.length)+' m']]:[]),
  ...(geometry?.width!=null?[['Bridge width',dimension(geometry.width)+' m']]:[]),
  ...(h.maxSpan!=null||isBridge(p)?[['Maximum span',h.maxSpan!=null?dimension(h.maxSpan)+' m':null]]:[]),
