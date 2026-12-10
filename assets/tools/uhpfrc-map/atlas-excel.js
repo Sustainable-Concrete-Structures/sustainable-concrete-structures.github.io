@@ -17,7 +17,7 @@ function atlasWorkbookSheets(projects) {
     ['Atlas ID','Project','Canton','Construction\nyear','Intervention\nyear','Structure','Intervention','Length\nm','Width\nm','Max span\nm','Bridge area\nm²','UHPFRC\nm³','GWP\nkg CO₂e/m²','Material only\nCHF/m²','Partial works\nCHF/m²','Total cost\nCHF/m²','Unclear scope\nCHF/m²',
      'Locality','Completion year','Latitude','Longitude','Material class','Product','Layer thickness','Application functions',
      'LCA method and source','Cost scope, basis and sources','Project team','Additional information','References and provenance','Photo credits and sources','Profile URL'],
-    [16,34,11,16,17,15,24,13,12,14,16,14,16,16,17,15,18,23,17,15,15,19,24,22,34,62,72,48,70,72,62,55],
+    [16,34,11,16,17,21,24,13,12,14,16,14,16,16,17,15,18,23,17,15,15,19,24,22,34,62,72,48,70,72,62,55],
     {2:'center',3:'center',4:'center',7:'area',8:'area',9:'area',10:'area',11:'volume',12:'rate',13:'rate',14:'rate',15:'rate',16:'rate',18:'center',19:'coord',20:'coord'});
   sheets[0].compactColumns = 17;
   const evidence = sheet('Evidence', 'LCA and cost evidence',
@@ -50,10 +50,10 @@ function atlasWorkbookSheets(projects) {
     const photos=join(d.photos.map(photo=>[photo.credit,photo.licence,photo.source].filter(Boolean).join(' · ')));
     const [gwp,material,works,total,unclear,lcaNote,costNote] = atlasProjectMetrics(p.id);
     const key = [p.id,p.name];
-    main([...key,p.canton,history.constructionYear,history.interventionYear,byType[p.type]?.short || p.type,interventionOf(p).name,
+    main([...key,p.canton,history.constructionYear,history.interventionYear,byType[p.type]?.name || p.type,interventionOf(p).name,
       geometry?.length,geometry?.width,history.maxSpan,geometry?.area,p.volume,gwp,material,works,total,unclear,p.place,d.completionYear,p.lat,p.lon,d.materialClass,d.product,
       d.thickness,d.application.join('; '),lcaNote,costNote,team,[additional,history.note,dimensionNotes,d.treatedSurface].filter(Boolean).join(' | '),provenance,photos,profile],profile);
-    const bridgeReview=!ATLAS_CROSSING_REVIEW.has(p.id) ? null
+    const bridgeReview=!isBridge(p)||!ATLAS_CROSSING_REVIEW.has(p.id) ? null
       : ATLAS_CROSSING_UNCLEAR.has(p.id) ? 'Check crossing scope'
       : history.estimatedYear ? (history.maxSpan==null?'Year provisional, span missing':'Year provisional, span recorded')
       : history.constructionYear==null ? (history.maxSpan==null?'Build year and span missing':'Build year missing')

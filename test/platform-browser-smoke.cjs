@@ -491,7 +491,16 @@ const apps = [
     assert.ok(projectData,'published atlas inventory is readable as JSON');
     const atlasRows=JSON.parse(projectData[1]);
     assert.ok(!atlasRows.some(p=>p.id==='CH-LI-LUZERN-BAHNHOF'),'Exclude the Lucerne tree pits from the Atlas');
-    assert.ok(atlasRows.some(p=>p.id==='CH-LI-UERIKON'),'Retain railway infrastructure from the same supplier');
+    const structureTypes={building:'Buildings',road:'Road bridges',rail:'Railway bridges',footbridge:'Footbridges',infrastructure:'Infrastructure',other:'Others'};
+    const typeLabels=Object.values(structureTypes);
+    assert.deepEqual((await page.locator('#structure option').allTextContents()).slice(1),typeLabels);
+    assert.deepEqual((await page.locator('#submission-structure option').allTextContents()).slice(1),typeLabels);
+    assert.ok(atlasRows.every(p=>Object.hasOwn(structureTypes,p.type)));
+    const examples={building:['CH-259','CH-WEB-MUERREN-BLM'],road:['CH-343'],rail:['CH-432','CH-440'],footbridge:['CH-154','CH-428'],
+      infrastructure:['CH-LI-UERIKON','CH-168','CH-400','CH-462','CH-MAST-SO','CH-207','CH-099'],other:['CH-327']};
+    for(const [type,ids] of Object.entries(examples)){
+      for(const id of ids)assert.equal(atlasRows.find(p=>p.id===id)?.type,type,id);
+    }
     const recordedVolume=atlasRows.reduce((total,record)=>total+(Number.isFinite(record.volume)?record.volume:0),0);
     assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-recordedVolume)<0.11,'rendered volume equals sum of recorded inventory volumes');
     await page.locator('[data-view=list]').click();
@@ -666,6 +675,7 @@ const apps = [
     assert.equal(await annualFile.failure(),null);
     const annualCSV=fs.readFileSync(await annualFile.path(),'utf8');
     assert.ok(annualCSV.includes('"volume_coverage_percent"'),'CSV preserves volume coverage');
+    for(const type of Object.keys(structureTypes))assert.ok(annualCSV.includes('"'+type+'_applications"'));
     assert.ok(annualCSV.includes('"intervention_year"'));
     assert.doesNotMatch(await page.locator('main').innerText(),/inventory (?:year|date)/i);
     assert.match(annualCSV,/"2024","56",/);
@@ -688,6 +698,12 @@ const apps = [
     assert.ok(await page.locator('.canton-ranking').evaluate(n=>n.clientHeight>200));
     assert.equal(await page.locator('#canton-rows tr').first().getAttribute('data-code'),'BS');
     assert.match(await page.locator('#canton-detail').innerText(),/13\.53 per 100 km²/);
+    await page.locator('#group-by').selectOption('type');
+    assert.deepEqual(await page.locator('#chart-legend > span').allTextContents(),typeLabels);
+    await page.locator('#structure').selectOption('infrastructure');
+    await metric(page,'#total-count',atlasRows.filter(p=>p.type==='infrastructure').length);
+    await page.locator('#structure').selectOption('');
+    await page.locator('#group-by').selectOption('intervention');
     await page.locator('#canton-perCapita').click();
     assert.equal(await page.locator('#canton-rows tr').first().getAttribute('data-code'),'SZ');
     assert.equal(await page.locator('#canton-perCapita-head').getAttribute('aria-sort'),'descending');
@@ -753,6 +769,9 @@ const apps = [
     assert.equal(xlsx.readUInt32LE(0),0x04034b50);
     assert.ok(xlsx.includes('xl/worksheets/sheet5.xml'));
     assert.doesNotMatch(xlsx.toString('utf8'),/linkedin\.com\/(?:company|in|school|showcase)\//i,'no generic LinkedIn sources in Excel');
+    const workbookTypes=await page.evaluate(()=>atlasWorkbookSheets(records).find(s=>s.name==='Projects').rows.map(row=>[row[0],row[5]]));
+    const exportedTypes=new Map(workbookTypes);
+    for(const p of atlasRows)assert.equal(exportedTypes.get(p.id),structureTypes[p.type],p.id);
     const citations=await page.evaluate(()=>atlasWorkbookSheets(records).find(s=>s.name==='Sources').links.map(l=>l.url));
     assert.equal(citations.filter(u=>u.includes('7511772223217582080')).length,5,'All five projects in the Stettler photo series cite the same post');
     assert.equal(citations.filter(u=>u.includes('7491070691660767232')).length,1,'The construction start post concerns only the Limpachkanal bridge');

@@ -1,12 +1,14 @@
 'use strict';
 const TYPES=[
- {id:'road',name:'Road bridges & infrastructure',short:'Road',color:'#e43d3d'},
- {id:'rail',name:'Railway bridges & infrastructure',short:'Rail',color:'#26aaa5'},
- {id:'footbridge',name:'Footbridges',short:'Footbridges',color:'#286f87'},
- {id:'building',name:'Buildings',short:'Buildings',color:'#a84946'},
- {id:'other',name:'Other',short:'Other',color:'#858b89'}
+ {id:'building',name:'Buildings',color:'#8850a0'},
+ {id:'road',name:'Road bridges',color:'#e43d3d'},
+ {id:'rail',name:'Railway bridges',color:'#189b91'},
+ {id:'footbridge',name:'Footbridges',color:'#286f87'},
+ {id:'infrastructure',name:'Infrastructure',color:'#d58b19'},
+ {id:'other',name:'Others',color:'#858b89'}
 ];
 const byType=Object.fromEntries(TYPES.map(t=>[t.id,t]));
+const isBridge=p=>['road','rail','footbridge'].includes(p.type);
 const INTERVENTIONS=[
  {id:'strengthening',name:'Strengthening',short:'Strengthening',color:'#be5b18'},
  {id:'protection',name:'Protective layer',short:'Protection',color:'#2773a6'},
@@ -247,7 +249,10 @@ function missingInterventionYear(p){
 const urlKeys={search:'q',canton:'canton',structure:'type',intervention:'intervention',from:'from',to:'to','photos-only':'photos','missing-year':'missingInterventionYear'};
 for(const c of Object.keys(cantonNames).sort())$('canton').append(option(c,c+' · '+cantonNames[c]));
 for(const y of years){$('from').append(option(y,y));$('to').append(option(y,y))}
-for(const t of TYPES)$('structure').append(option(t.id,t.name));
+for(const t of TYPES){
+ $('structure').append(option(t.id,t.name));
+ $('submission-structure').append(option(t.name,t.name));
+}
 for(const t of INTERVENTIONS)$('intervention').append(option(t.id,t.name));
 const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function filtered(){
@@ -305,8 +310,8 @@ function cardYear(p){
  if(sort==='built')return h.constructionYear?'Built '+h.constructionYear:'Construction year unknown';
  return yearText(p);
 }
-function renderGrid(){const grid=$('project-grid');grid.replaceChildren();for(const p of paginate(sorted(),'grid',24)){const card=makeLink(p,'','project-card');card.dataset.project=p.id;card.append(photoBox(p));const body=el('div','card-text');body.append(el('div','muted',[p.canton,cardYear(p),byType[p.type]?.short].filter(Boolean).join(' · ')),el('h3','',p.name),el('div','muted',hasVolume(p)?fmt(p.volume)+' m³ recorded':'Volume not reported'),tag(p));card.append(body);grid.append(card)}if(!current.length)grid.append(el('p','empty','No applications match these filters.'))}
-function renderList(){const body=$('project-table');body.replaceChildren();for(const p of paginate(sorted(),'list',30)){const h=atlasStructureHistory(p),tr=el('tr','');tr.dataset.project=p.id;tr.dataset.year=h.interventionYear??'';const cell=el('td','');cell.append(makeLink(p,p.name),el('div','muted',p.id+' · '+(p.place||'Unknown locality')));tr.append(cell,el('td','',p.canton||'—'),el('td','',h.constructionYear??'—'),el('td','',h.interventionYear??'Unknown'),el('td','',h.maxSpan?.toLocaleString('en-CH',{maximumFractionDigits:3})??'—'),el('td','',byType[p.type]?.short||'Other'));const t=el('td','');t.append(tag(p));tr.append(t,el('td','',hasVolume(p)?fmt(p.volume):'—'),el('td','',hasLocation(p)?(p.approximate?'Approximate':'Recorded'):'Unknown'));body.append(tr)}if(!current.length){const tr=el('tr'),td=el('td','empty','No matching applications.');td.colSpan=9;tr.append(td);body.append(tr)}const missing=current.filter(missingInterventionYear).length;
+function renderGrid(){const grid=$('project-grid');grid.replaceChildren();for(const p of paginate(sorted(),'grid',24)){const card=makeLink(p,'','project-card');card.dataset.project=p.id;card.append(photoBox(p));const body=el('div','card-text');body.append(el('div','muted',[p.canton,cardYear(p),byType[p.type]?.name].filter(Boolean).join(' · ')),el('h3','',p.name),el('div','muted',hasVolume(p)?fmt(p.volume)+' m³ recorded':'Volume not reported'),tag(p));card.append(body);grid.append(card)}if(!current.length)grid.append(el('p','empty','No applications match these filters.'))}
+function renderList(){const body=$('project-table');body.replaceChildren();for(const p of paginate(sorted(),'list',30)){const h=atlasStructureHistory(p),tr=el('tr','');tr.dataset.project=p.id;tr.dataset.year=h.interventionYear??'';const cell=el('td','');cell.append(makeLink(p,p.name),el('div','muted',p.id+' · '+(p.place||'Unknown locality')));tr.append(cell,el('td','',p.canton||'—'),el('td','',h.constructionYear??'—'),el('td','',h.interventionYear??'Unknown'),el('td','',h.maxSpan?.toLocaleString('en-CH',{maximumFractionDigits:3})??'—'),el('td','',byType[p.type]?.name||'Others'));const t=el('td','');t.append(tag(p));tr.append(t,el('td','',hasVolume(p)?fmt(p.volume):'—'),el('td','',hasLocation(p)?(p.approximate?'Approximate':'Recorded'):'Unknown'));body.append(tr)}if(!current.length){const tr=el('tr'),td=el('td','empty','No matching applications.');td.colSpan=9;tr.append(td);body.append(tr)}const missing=current.filter(missingInterventionYear).length;
  $('results-count').textContent=fmt(current.length)+' matching applications · '+fmt(missing)+' with an unknown intervention year';
 }
 let mapView={x:0,y:0,w:1120,h:720};
@@ -358,8 +363,9 @@ function projectDots(size){
    const radius=rows.length===1?0:size/(2*Math.sin(Math.PI/rows.length));
    rows.forEach((p,i)=>{
      const angle=i*2*Math.PI/rows.length;
-     const color=($('map-color').value==='type'?byType[p.type]:interventionOf(p)).color;
-     const label=p.name+' · '+yearText(p)+' · '+interventionOf(p).name;
+     const group=$('map-color').value==='type'?byType[p.type]:interventionOf(p);
+     const color=group.color;
+     const label=p.name+' · '+yearText(p)+' · '+group.name;
      dots.push({p,color,label,dx:Math.round(radius*Math.cos(angle)),dy:Math.round(radius*Math.sin(angle))});
    });
  }
@@ -513,9 +519,9 @@ function renderProfile(p){
  if(d.photos.length){for(const photo of d.photos){const fig=el('figure');fig.append(photoBox(p,photo,false));const cap=el('figcaption');cap.append(document.createTextNode(photoDisplayCaption(photo)+' · Source: '),photo.source?external(photo.source,photoDisplayCredit(photo)+' ↗'):document.createTextNode(photoDisplayCredit(photo)));const licence=photoDisplayLicence(photo);if(licence)cap.append(document.createTextNode(' · '),photo.licenceURL?external(photo.licenceURL,licence):document.createTextNode(licence));fig.append(cap);gallery.append(fig)}}else{gallery.append(photoBox(p),el('p','small','No project photograph currently available. Project references, where known, are listed below.'))}
  const facts=el('div','profile-data');facts.append(el('h3','','Application and function'));const desc=[d.projectDescription,p.interventionNote,p.note,d.archiveNote].filter(Boolean);if(desc.length){for(const t of [...new Set(desc)])facts.append(el('p','',t))}else facts.append(el('p','muted','Detailed project description not documented.'));if(d.application.length)facts.append(el('p','', 'Recorded applications: '+d.application.join('; ')+'.'));if(d.roleNote)facts.append(el('p','quality-note',d.roleNote));facts.append(el('h3','','Project data'),factGrid([
  ['Location',locationText(p)],['Coordinates',hasLocation(p)?p.lat.toFixed(5)+', '+p.lon.toFixed(5)+(p.approximate?' (approximate)':' (recorded)'):null],['Construction year',h.constructionYear],['Intervention year',h.interventionYear??'Unknown'],...(d.completionYear?[['Project completion',d.completionYear]]:[]),['Structure',byType[p.type]?.name],['Intervention',interventionOf(p).name],['UHPFRC volume'+(d.volumeBasis?' ('+d.volumeBasis+')':''),hasVolume(p)?fmt(p.volume)+' m³':null],
- ...(geometry?.length!=null?[['Bridge length',dimension(geometry.length)+' m']]:[]),
+ ...(geometry?.length!=null?[[isBridge(p)?'Bridge length':'Structure length',dimension(geometry.length)+' m']]:[]),
  ...(geometry?.width!=null?[['Bridge width',dimension(geometry.width)+' m']]:[]),
- ...(h.maxSpan!=null||['road','rail','footbridge'].includes(p.type)?[['Maximum span',h.maxSpan!=null?dimension(h.maxSpan)+' m':null]]:[]),
+ ...(h.maxSpan!=null||isBridge(p)?[['Maximum span',h.maxSpan!=null?dimension(h.maxSpan)+' m':null]]:[]),
  ...(h.note?[['Dates and span',h.note]]:[]),
  ...(geometry?.area!=null?[['Bridge area',dimension(geometry.area)+' m²']]:[]),
  ...(geometry?.basis?[['Dimension basis',geometry.basis]]:[]),
