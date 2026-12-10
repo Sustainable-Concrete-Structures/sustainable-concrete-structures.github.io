@@ -1397,8 +1397,7 @@ const ATLAS_BRIDGE_GEOMETRY = {
   "CH-LI-WETZIKON": {
     "width": 3.7,
     "basis": "Published clear width of the replacement deck.",
-    "source": "Stadt Wetzikon, SRB 150, Aabachbrücke Sandweg",
-    "url": "https://www.wetzikon.ch/wAssets/docs/stadtratbeschluesse/2025/SRB-150-Ersatz-Aabachbruecke-Sandweg-Kreditbewilligung-Kostenanteil.pdf#page=2"
+    "source": "Stadt Wetzikon, Stadtratsbeschluss 2025/150, Aabachbrücke Sandweg, p. 2"
   },
   "CH-081": {
     "length": 62,
@@ -2184,7 +2183,7 @@ const ATLAS_STRUCTURE_HISTORY = {
   "CH-LI-SEPEY": {"constructionYear":1981,"sources":[["Canton de Vaud, viaduc du Sépey","https://www.vd.ch/fileadmin/user_upload/organisation/gc/fichiers_pdf/2022-2027/23_LEG_67_TexteCE.pdf#page=8"]]},
   "CH-LI-UNITH": {"constructionYear":1982,"note":"Building put into service in 1983. The provisional intervention date is the last year of the 2025–26 re-anchoring window. VSL confirmed installation by February 2026. The exact injection date is unknown.","sources":[["Canton de Vaud, extension de l’Unithèque","https://www.vd.ch/fileadmin/user_upload/organisation/gc/Compil_OJ_GC/compil_oj_gc_17sept19.pdf#page=58"]],"interventionYear":2026},
   "CH-LI-VERNIER": {"sources":[["Ville de Vernier, Ouverture partielle de la passerelle de l’Aventure","https://www.vernier.ch/actualites/ouverture-partielle-de-la-passerelle-de-laventure"]],"note":"The provisional year is the end of the 2024–25 period reported for the four UHPFRC sections. The wider route opened partially in 2026. Its final completion is unconfirmed.","constructionYear":2025,"estimatedYear":true},
-  "CH-LI-WETZIKON": {"constructionYear":2026,"maxSpan":13.8,"sources":[["Stadt Wetzikon, SRB 150, Aabachbrücke Sandweg","https://www.wetzikon.ch/wAssets/docs/stadtratbeschluesse/2025/SRB-150-Ersatz-Aabachbruecke-Sandweg-Kreditbewilligung-Kostenanteil.pdf#page=2"]],"note":"The municipal design dates to 2025. Installation was recorded in 2026."},
+  "CH-LI-WETZIKON": {"constructionYear":2026,"maxSpan":13.8,"sources":[["Stadt Wetzikon, Stadtratsbeschluss 2025/150, Aabachbrücke Sandweg, p. 2"]],"note":"The municipal design dates to 2025. Installation was recorded in 2026."},
   "CH-MUEHL-ST": {"constructionYear":1959,"maxSpan":47.7,"sources":[["INGPHI, Pont de Mühlebach, Stalden","https://ingphi.ch/projets/muhlebach-brucke/"]],"note":"Structural span between the inclined legs."},
   "CH-SO-2026": {"constructionYear":1857,"sources":[["SBB, Aarebrücke Solothurn, notice of rehabilitation","https://sbbdata.prospective.ch/251131AnwohnerschreibenSoWest.pdf#page=3"]],"note":"First in service in 1857. Widened in 1926–27."},
   "CH-WEB-BROC": {"constructionYear":1920,"maxSpan":21.5,"note":"The source dates construction to 1919–20. Arch span on PDF p. 27. The year of UHPFRC casting remains uncertain.","sources":[["Journée CFUP 2025, PDF p. 21","https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=21"]]},
