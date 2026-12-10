@@ -508,6 +508,19 @@ const apps = [
     for(const [type,ids] of Object.entries(examples)){
       for(const id of ids)assert.equal(atlasRows.find(p=>p.id===id)?.type,type,id);
     }
+    const conversions=[['CH-LI-KAEMMI',3750],['CH-LI-AMTSHAUS-II',34000+20000]];
+    for(const [id,mass] of conversions){
+      const p=atlasRows.find(row=>row.id===id);
+      assert.equal(p.uhpfrcMassKg,mass);
+      assert.equal(p.densityKgM3,2600);
+      assert.ok(Math.abs(p.volume-mass/2600)<1e-8);
+      const exported=await page.evaluate(id=>{
+        const project=records.find(p=>p.id===id);
+        return atlasWorkbookSheets([project]).find(s=>s.name==='Projects').rows[0];
+      },id);
+      assert.equal(exported[11],p.volume);
+      assert.match(exported[28],/estimated from mass at 2,600 kg\/m³/);
+    }
     const recordedVolume=atlasRows.reduce((total,record)=>total+(Number.isFinite(record.volume)?record.volume:0),0);
     assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-recordedVolume)<0.11,'rendered volume equals sum of recorded inventory volumes');
     await page.locator('[data-view=list]').click();
