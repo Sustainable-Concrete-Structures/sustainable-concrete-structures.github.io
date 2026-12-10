@@ -1196,6 +1196,14 @@ const ATLAS_SAVINGS_MODEL=Object.freeze({replacementGwp:1000,interventionGwp:165
 // Length and width follow the documented project boundary.
 // Assessed bridges use the full-precision LCA denominator as their single area.
 const ATLAS_BRIDGE_GEOMETRY = {
+  "CH-263": {
+    "length": 12.6,
+    "width": 3.75,
+    "area": 47.25,
+    "basis": "Nominal plan area calculated from the reported length and width (12.6 m × 3.75 m).",
+    "source": "UHPC Solutions — Kallenmatt-Brücke, Hilfikon (2020)",
+    "url": "https://www.uhpcsolutions.com/de/referenzen#:~:text=Kallenmatt%2DBr%C3%BCcke"
+  },
   "CH-033": {
     "length": 48,
     "width": 9,
