@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Swiss UHPFRC Atlas: a searchable research inventory of structural applications in Switzerland since 2003, with maps, photographs, project profiles and annual statistics.">
 <title>Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory</title>
-<link rel="stylesheet" href="styles.css?v=20261209-soft-osm">
+<link rel="stylesheet" href="styles.css?v=20261210-canton-population">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261210-kallematt"></script>
@@ -15,7 +15,7 @@
 <script defer src="atlas-research.js?v=20261210-kallematt"></script>
 <script defer src="atlas-project-metrics.js?v=20261209-intervention-years-v1"></script>
 <script defer src="atlas-excel.js?v=20261209-intervention-years-v1"></script>
-<script defer src="app.js?v=20261209-clear-selection"></script>
+<script defer src="app.js?v=20261210-canton-population"></script>
 </head>
 <body>
 <main>
@@ -88,6 +88,7 @@
     <div class="canton-actions">
       <div role="group" aria-label="Map and ranking measure" class="canton-toggle">
         <button type="button" id="canton-density" aria-pressed="true">Per 100 km²</button>
+        <button type="button" id="canton-perCapita" aria-pressed="false">Per 100,000 residents</button>
         <button type="button" id="canton-count" aria-pressed="false">Project count</button>
       </div>
       <button type="button" id="export-cantons">↓ Canton CSV</button>
@@ -100,11 +101,11 @@
       <div id="canton-detail" aria-live="polite" aria-atomic="true"></div>
     </div>
     <div class="canton-ranking" id="canton-ranking" role="region" aria-label="Canton ranking" tabindex="0">
-      <table><thead><tr><th scope="col">Canton</th><th scope="col" id="canton-projects-head">Projects</th><th scope="col" id="canton-density-head">Per 100 km²</th><th scope="col">Volume (m³)</th></tr></thead>
+      <table><thead><tr><th scope="col">Canton</th><th scope="col" id="canton-count-head">Projects</th><th scope="col" id="canton-density-head">Per 100 km²</th><th scope="col" id="canton-perCapita-head">Per 100,000 residents</th><th scope="col">Volume (m³)</th></tr></thead>
       <tbody id="canton-rows"></tbody></table>
     </div>
   </div>
-  <p class="small" id="canton-guide">Select a canton on the map or in the table for its area and volume coverage. Density counts recorded applications per 100 km² of total canton area. A zero means no application matches the filters in that canton. <a href="https://www.agvchapp.bfs.admin.ch/fr/kennzahlen/results?IncArea=True&amp;SnapshotDate=01.01.2025&amp;Unit=Cantons" target="_blank" rel="noopener noreferrer">Canton areas · Swiss Federal Statistical Office, 2025 ↗</a></p>
+  <p class="small" id="canton-guide">Select a canton on the map or in the table for details. Rates use the filtered project count and each canton’s total area or permanent resident population. Zero means no matching projects. <a href="https://www.agvchapp.bfs.admin.ch/fr/kennzahlen/results?IncArea=True&amp;SnapshotDate=01.01.2025&amp;Unit=Cantons" target="_blank" rel="noopener noreferrer">Areas · FSO, 1 Jan 2025 ↗</a> · <a href="https://statistik.admin.ch/fr/asset/36681811" target="_blank" rel="noopener noreferrer">Population · Swiss Federal Statistical Office, STATPOP, 31 Dec 2025 ↗</a></p>
 </section>
 
 <section class="savings-statistics" aria-labelledby="savings-heading">
