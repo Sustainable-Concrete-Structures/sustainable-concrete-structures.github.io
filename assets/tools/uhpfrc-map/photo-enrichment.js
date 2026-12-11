@@ -3159,13 +3159,6 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
         "caption": "Historic bridge over the Dranse and the TMR railway before refurbishment.",
         "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=133"
-      },
-      {
-        "src": "photos/cfup-2023-0305.jpg",
-        "credit": "Pierre Bruchez (2023) — conference publication; individual photographer not identified",
-        "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
-        "caption": "Completed refurbished roadway on the bridge over the Dranse.",
-        "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=142"
       }
     ],
     "fields": {},

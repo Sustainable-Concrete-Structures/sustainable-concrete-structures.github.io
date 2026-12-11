@@ -9974,7 +9974,6 @@ const ATLAS_DOCUMENTATION = {
    "reviewed": "2026-12-11",
    "sources": [
     421,
-    422,
     499
    ],
    "documents": [
@@ -9984,7 +9983,6 @@ const ATLAS_DOCUMENTATION = {
      "evidence": "dranse",
      "sources": [
       421,
-      422,
       499
      ]
     }
