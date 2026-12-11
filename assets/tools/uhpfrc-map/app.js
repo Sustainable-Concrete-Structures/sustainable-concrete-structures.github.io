@@ -507,7 +507,7 @@ function renderActive(){
  $('export-excel').disabled=!useFullInventory()&&!current.length;
  $('export-excel').title=useFullInventory()?'Download one Excel workbook with all projects, LCA, costs and sources':'Download '+current.length+' matching applications with costs, LCA, notes and sources';
  for(const v of viewNames)$('view-'+v).hidden=v!==activeView;
- if(activeView==='lca'){drawDeckComparison();drawCostRows()}else if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
+ if(activeView==='lca'){drawDeckComparison()}else if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
 }
 function refresh(updateURL=true){timelineYear=null;pauseTimeline();current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications';if(!profileId)renderActive();if(updateURL)syncUrl();}
 for(const id of fieldIds)$(id).addEventListener(id==='search'?'input':'change',()=>{if(+$('from').value>+$('to').value&&$('from').value&&$('to').value){if(id==='from')$('to').value=$('from').value;else $('from').value=$('to').value}refresh()});
@@ -825,25 +825,17 @@ function renderProfile(p){
 // The study has one emissions estimate per deck. Costs are reported per contract.
 function strengtheningEvidence(rows){
  const bridges=rows.filter(p=>['road','rail'].includes(p.type)&&['strengthening','both'].includes(p.intervention));
- const ledger=[],carbon=[];
+ const cost=[],carbon=[];
  for(const p of bridges){
    const m=ATLAS_PROJECT_METRICS[p.id]||{};
    if(m.lca?.scope.startsWith('Realized bridge strengthening')&&m.lca.area>0)
      carbon.push({p,name:p.name,area:m.lca.area,value:m.lca.value});
-   function add(kind,label,v){
-     if(!v)return;
-     const shared=p.id==='CH-085'&&kind==='total';
-     ledger.push({p,name:shared?'Viaduc de Chillon · both decks':p.name,kind,label,...v});
-   }
-   if(p.id!=='CH-068')add('total','Intervention',m.total);
-   add('works','Partial works',m.works);
-   add('context','Scope unclear',m.unclear);
-   for(const v of ATLAS_COST_CONTEXT[p.id]||[]){
-     if(v.amount!=null||v.value!=null)add('context',v.label,v);
+   // Chillon's shared contract is counted once, under Lac.
+   if(p.id!=='CH-068'&&m.total?.area>0&&Number.isFinite(m.total.value)){
+     cost.push({p,name:p.id==='CH-085'?'Viaduc de Chillon · both decks':p.name,...m.total});
    }
  }
- const cost=ledger.filter(r=>r.kind==='total'&&r.area>0&&Number.isFinite(r.value));
- return {carbon,cost,ledger};
+ return {carbon,cost};
 }
 function deckSample({carbon,cost},paired){
  if(!paired)return [carbon,cost];
@@ -899,43 +891,6 @@ function drawDeckComparison(){
  }
 }
 $('deck-sample').onchange=drawDeckComparison;
-function costRows(){
- const words=searchWords($('cost-search').value),kind=$('cost-kind').value;
- return deckEvidence.ledger.filter(r=>{
-   const hay=normalize([r.name,r.p.id,r.p.place,r.p.canton,r.p.id==='CH-375'?'Ferpècle':'',r.p.id==='CH-085'?'CH-068':''].join(' '));
-   return (kind==='all'||kind===r.kind)&&words.every(w=>hay.includes(w));
- }).sort((a,b)=>(b.p.interventionYear||0)-(a.p.interventionYear||0)||a.name.localeCompare(b.name));
-}
-function drawCostRows(){
- const body=$('cost-rows'),list=costRows();
- body.replaceChildren();
- $('cost-count').textContent=list.length===1?'1 cost record':list.length+' cost records';
- const num=v=>v==null?'—':v.toLocaleString('en-CH',{maximumFractionDigits:2});
- for(const r of list){
-   const tr=el('tr'),project=el('td'),scope=el('td');
-   project.append(makeLink(r.p,r.name),el('small','',r.p.canton+' · '+r.p.id));
-   if(r.kind==='total'&&r.p.id==='CH-085')project.append(makeLink(index.get('CH-068'),'Montagne · CH-068'));
-   const details=el('details'),summary=el('summary','','Basis and source');
-   details.append(summary);
-   if(r.basis)details.append(el('p','',r.basis));
-   for(const part of r.source.split(/(https?:\/\/[^\s;|]+)/g))
-     details.append(/^https?:/.test(part)?external(part,'Open source'):document.createTextNode(part));
-   scope.append(document.createTextNode(r.scope),details);
-   const period=r.kind==='total'&&r.p.id==='CH-085'?'2014–15':r.p.interventionYear??'—';
-   tr.append(project,el('td','',period),el('td','',r.label),el('td','',num(r.area)),el('td','',num(r.amount)),el('td','',num(r.value)),scope);
-   body.append(tr);
- }
-}
-$('cost-kind').onchange=drawCostRows;
-$('cost-search').oninput=drawCostRows;
-$('cost-csv').onclick=()=>downloadCSV('swiss-uhpfrc-strengthening-costs.csv',[
- ['project_ids','bridge','intervention_year','category','cost_basis','area_m2','amount_chf','chf_per_m2','scope','calculation','source'],
- ...costRows().map(r=>{
-   const shared=r.kind==='total'&&r.p.id==='CH-085';
-   return [shared?'CH-085 + CH-068':r.p.id,r.name,shared?'2014–2015':r.p.interventionYear,r.kind,r.label,r.area,r.amount,r.value,r.scope,r.basis,r.source];
- })
-]);
-
 function figureSVG(source,title){
  const box=source.viewBox.baseVal,width=box.width+32;
  const out=svgEl('svg',{width,role:'img'});
