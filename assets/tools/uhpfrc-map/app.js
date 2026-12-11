@@ -24,7 +24,7 @@ const fmt=x=>nf.format(x);
 const hasVolume=p=>Number.isFinite(p.volume);
 const fromMass=p=>hasVolume(p)&&Number.isFinite(p.uhpfrcMassKg)&&p.densityKgM3>0;
 const volumeValue=p=>fromMass(p)?'≈'+p.volume.toFixed(2):fmt(p.volume);
-const volumeLabel=p=>hasVolume(p)?volumeValue(p)+(fromMass(p)?' m³ estimated':' m³ recorded'):'Volume not reported';
+const volumeLabel=p=>hasVolume(p)?volumeValue(p)+(p.volumeScope==='group'?' m³ combined group':fromMass(p)?' m³ estimated':' m³ recorded'):p.details?.volumeBasis?.includes('programme aggregate')?'Included in group total':'Volume not reported';
 const hasLocation=p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon);
 const sumVolume=rows=>rows.reduce((s,p)=>s+(hasVolume(p)?p.volume:0),0);
 const NS='http://www.w3.org/2000/svg';
@@ -42,6 +42,8 @@ const datedYears=records.map(p=>p.interventionYear).filter(Number.isFinite);
 const firstYear=Math.min(...datedYears);
 const years=Array.from({length:Math.max(...datedYears)-firstYear+1},(_,i)=>firstYear+i);
 const index=new Map(records.map(p=>[p.id,p]));
+const mergedProjectAliases={"CH-015":"CH-012","CH-081":"CH-070","CH-214":"CH-259"};
+for(const [oldId,canonicalId] of Object.entries(mergedProjectAliases))if(index.has(canonicalId))index.set(oldId,index.get(canonicalId));
 const grouping=()=>$('group-by').value==='intervention'?INTERVENTIONS:TYPES;
 let current=[],annual=[],selected=null,activeView='map',sort='photo',pages={grid:0,list:0},profileId=null;
 function projectPoint(lat,lon){return [(lon-5.8)*220+20,(47.85-lat)*320+18]}
@@ -262,7 +264,7 @@ const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const searchWords=s=>normalize(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const cantonAliases={GE:'Geneva Genève Genf Ginevra',LU:'Lucerne Luzern',ZH:'Zurich Zürich Zurigo',FR:'Fribourg Freiburg',VS:'Valais Wallis',BE:'Bern Berne',BS:'Basel Bâle Basilea',BL:'Basel-Landschaft Bâle-Campagne',GR:'Graubünden Grisons Grigioni',TI:'Ticino Tessin'};
 const projectAliases={'CH-146':'Pont de Bramois Torrent de Verbier Le Châble','CH-342':'Maillartbrücke Maillart Aarebrücke Aarburg','CH-375':'Pont de Ferpècle Pont sur la Borgne','CH-192':'Kriessern Mäder Kriessern-Mäders','CH-023':'Pont des Vernettes PI RC 601','CH-287':'Pont de l’Aiguillon Baulmes'};
-const searchTokens=new Map(records.map(p=>{const d=p.details,h=atlasStructureHistory(p),g=atlasBridgeGeometry(p.id);return [p.id,searchWords([p.name,p.id,p.place,p.canton,cantonNames[p.canton],cantonAliases[p.canton],projectAliases[p.id],p.note,p.interventionNote,d.projectDescription,d.archiveNote,d.projectAuthor,d.contractor,d.supplier,d.client,d.product,d.materialClass,d.application?.join(' '),h.note,g?.source].filter(Boolean).join(' '))]}));
+const searchTokens=new Map(records.map(p=>{const d=p.details,h=atlasStructureHistory(p),g=atlasBridgeGeometry(p.id);return [p.id,searchWords([p.name,p.id,p.details.mergedRecords?.join(' '),p.place,p.canton,cantonNames[p.canton],cantonAliases[p.canton],projectAliases[p.id],p.note,p.interventionNote,d.projectDescription,d.archiveNote,d.projectAuthor,d.contractor,d.supplier,d.client,d.product,d.materialClass,d.application?.join(' '),h.note,g?.source].filter(Boolean).join(' '))]}));
 function filtered(){
  const q=searchWords($('search').value),from=+$('from').value,to=+$('to').value;
  return records.filter(p=>{
@@ -277,7 +279,7 @@ const viewNames = Array.from(document.querySelectorAll('.tabs [data-view]'), but
 function readUrl(){const u=new URL(location.href),v=u.searchParams.get('view');activeView=viewNames.includes(v)?v:'map';const requested=u.searchParams.get('sort');
  const mode=u.searchParams.get('cantonMeasure');
  cantonMeasure=Object.hasOwn(cantonMeasures,mode)?mode:'density';
- sort=requested==='year'?'updated':requested==='year-asc'?'updated-asc':['photo','built','updated','updated-asc','span','intervention','name','volume'].includes(requested)?requested:'photo';for(const id of fieldIds){const v=u.searchParams.get(urlKeys[id])||'';if(checkboxFields.has(id))$(id).checked=v==='1';else $(id).value=v}profileId=index.has(u.searchParams.get('project'))?u.searchParams.get('project'):null;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};selected=null;refresh(false);if(profileId)renderProfile(index.get(profileId));else showBrowser()}
+ sort=requested==='year'?'updated':requested==='year-asc'?'updated-asc':['photo','built','updated','updated-asc','span','intervention','name','volume'].includes(requested)?requested:'photo';for(const id of fieldIds){const v=u.searchParams.get(urlKeys[id])||'';if(checkboxFields.has(id))$(id).checked=v==='1';else $(id).value=v}profileId=index.get(u.searchParams.get('project'))?.id??null;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};selected=null;refresh(false);if(profileId)renderProfile(index.get(profileId));else showBrowser()}
 function makeLink(p,label,cls=''){const a=el('a',cls,label);a.href=urlFor(p.id).href;a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openProfile(p)};return a}
 function external(url,label){const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 function tag(p){const t=interventionOf(p),s=el('span','tag');s.append(dot(t),document.createTextNode(t.name));return s}
@@ -530,7 +532,7 @@ function renderProfile(p){
  const nav=el('div','profile-nav'),back=el('button','','← Back to atlas'),share=el('button','','Copy project link');back.onclick=()=>{showBrowser();syncUrl(true)};share.onclick=async()=>{const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('project',p.id);try{await navigator.clipboard.writeText(u.href);share.textContent='Link copied'}catch{share.textContent='Shareable link: '+p.id;window.prompt('Copy this project link:',u.href)}};nav.append(back,el('span','eyebrow',p.id),share);root.append(nav,el('h1','',p.name));const meta=el('div','profile-meta');meta.append(el('span','',locationText(p)),el('span','',String(yearText(p))),el('span','',byType[p.type]?.name),tag(p));root.append(meta);
  const layout=el('div','profile-layout'),gallery=el('div','gallery');
  if(d.photos.length){for(const photo of d.photos){const fig=el('figure');fig.append(photoBox(p,photo,false));const cap=el('figcaption');cap.append(document.createTextNode(photoDisplayCaption(photo)+' · © / source: '),photo.source?external(photo.source,photoDisplayCredit(photo)+' ↗'):document.createTextNode(photoDisplayCredit(photo)));const licence=photoDisplayLicence(photo);if(licence)cap.append(document.createTextNode(' · '),photo.licenceURL?external(photo.licenceURL,licence):document.createTextNode(licence));fig.append(cap);gallery.append(fig)}}else{gallery.append(photoBox(p),el('p','small','No project photograph currently available. Project references, where known, are listed below.'))}
- const facts=el('div','profile-data');facts.append(el('h3','','Application and function'));const desc=[d.projectDescription,p.interventionNote,p.note,d.archiveNote].filter(Boolean);if(desc.length){for(const t of [...new Set(desc)])facts.append(el('p','',t))}else facts.append(el('p','muted','Detailed project description not documented.'));if(d.application.length)facts.append(el('p','', 'Recorded applications: '+d.application.join('; ')+'.'));if(d.roleNote)facts.append(el('p','quality-note',d.roleNote));facts.append(el('h3','','Project data'),factGrid([
+ const facts=el('div','profile-data');facts.append(el('h3','','Application and function'));const desc=[d.projectDescription,p.interventionNote,p.note,d.archiveNote].filter(Boolean);if(desc.length){for(const t of [...new Set(desc)])facts.append(el('p','',t))}else facts.append(el('p','muted','Detailed project description not documented.'));if(d.application.length)facts.append(el('p','', 'Recorded applications: '+d.application.join('; ')+'.'));if(d.applicationSpecific)facts.append(el('p','small','Application detail: '+d.applicationSpecific+'.'));if(d.applicationNote)facts.append(el('p','quality-note',d.applicationNote));if(d.roleNote)facts.append(el('p','quality-note',d.roleNote));facts.append(el('h3','','Project data'),factGrid([
  ['Location',locationText(p)],['Coordinates',hasLocation(p)?p.lat.toFixed(5)+', '+p.lon.toFixed(5)+' ('+locationPrecision(p).toLowerCase()+')':null],['Construction year',h.constructionYear],['Intervention year',h.interventionYear??'Unknown'],...(d.status?[['Project status',d.status]]:[]),...(d.completionYear?[['Project completion',d.completionYear]]:[]),['Structure',byType[p.type]?.name],['Intervention',interventionOf(p).name],['UHPFRC volume'+(d.volumeBasis?' ('+d.volumeBasis+')':''),hasVolume(p)?volumeValue(p)+' m³':null],
  ...(geometry?.length!=null?[[isBridge(p)?'Bridge length':'Structure length',dimension(geometry.length)+' m']]:[]),
  ...(geometry?.width!=null?[['Bridge width',dimension(geometry.width)+' m']]:[]),
@@ -579,7 +581,7 @@ function atlasExportInfo(p){
   const team=atlasLabelled([['Client',d.client],['Engineer',d.projectAuthor],['Contractor',d.contractor],['Supplier',d.supplier]]);
   const notes=atlasLabelled([
     ['Location accuracy',locationPrecision(p)],
-    ['Project status',d.status],['Quantity',d.quantityNote],['Volume basis',d.volumeBasis],['Project note',p.note],
+    ['Project status',d.status],['Application detail',d.applicationSpecific],['Application evidence',d.applicationNote],['Merged inventory IDs',d.mergedRecords?.join(', ')],['Quantity',d.quantityNote],['Volume basis',d.volumeBasis],['Project note',p.note],
     ['Original intervention',original!==p.intervention?original:null],['Intervention note',p.interventionNote],
     ['Archive note',d.archiveNote],['Role evidence',d.roleEvidence],['Role note',d.roleNote],
     ['Uncertain applications',d.uncertainApplications?.join('; ')],
