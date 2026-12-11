@@ -13,7 +13,7 @@ function atlasWorkbookSheets(projects) {
     };
   }
   const main = sheet('Projects', 'Swiss UHPFRC Atlas  /  '+projects.length+(projects.length===1?' application':' applications'),
-    'Use the final year of each construction or intervention period. New builds show the same year in D and E. Details lists intervention years and date sources.',
+    'Dataset revision: 2026-12-11. Cite: Bertola, Schiltz & Brühwiler (2026), Swiss UHPFRC Atlas. https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/. Use the final year of work; Details lists date sources. Individual sources and photos retain their copyrights.',
     ['Atlas ID','Project','Canton','Construction\nyear','Intervention\nyear','Structure','Intervention','Length\nm','Width\nm','Max span\nm','Bridge area\nm²','UHPFRC\nm³','GWP\nkg CO₂e/m²','Material only\nCHF/m²','Partial works\nCHF/m²','Total cost\nCHF/m²','Unclear scope\nCHF/m²',
      'Locality','Completion year','Latitude','Longitude','Material class','Product','Layer thickness','Application functions',
      'LCA method and source','Cost scope, basis and sources','Project team','Additional information','References and provenance','Photo credits and sources','Profile URL'],
