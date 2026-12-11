@@ -4109,6 +4109,31 @@ const ATLAS_DOCUMENTATION = {
    "status": "ok",
    "format": "pdf",
    "statusNote": "Publisher PDF viewed; technical data and longitudinal elevation verified 2026-12-11."
+  },
+  {
+   "url": "https://www.bvd.be.ch/de/start/dienstleistungen/newsletter-tba-update/tba-update-dezember-2021.html",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.baublatt.ch/baubranche/europaeische-tage-des-denkmals-unterwegs-im-kraftwerk-waegital-in-siebnen-34976",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://rrb.so.ch/beschlussnummer/2022_699/download/8a4cc2a5ec31444f8021d576862987e3/#page=2",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://www.bern.ch/themen/stadt-recht-und-politik/finanzen/rechnung/archiv-jahresberichte/archiv-2020-bis-2021/2023/jb-hrm-band-1-2023-web-mai-2024.pdf#page=146",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://ge.ch/grandconseil/data/loisvotee/L13572.pdf#page=1",
+   "status": "ok",
+   "format": "pdf"
   }
  ],
  "documents": {
@@ -5394,6 +5419,30 @@ const ATLAS_DOCUMENTATION = {
    "year": null,
    "pdf": "https://www.dic-ing.ch/wp-content/uploads/2023/01/Ref_11816_Pont-sur-le-Torrent-de-Velard-et-mur-n%C2%B0-273.pdf",
    "pages": 1,
+   "verification": "publisher PDF viewed"
+  },
+  "publisher-cost-ch-347": {
+   "title": "Augstbachbrücke Seblen, Holderbank – Beitragszusicherung",
+   "creator": "Regierungsrat Solothurn",
+   "year": 2022,
+   "pages": 3,
+   "pdf": "https://rrb.so.ch/beschlussnummer/2022_699/download/8a4cc2a5ec31444f8021d576862987e3/",
+   "verification": "publisher PDF viewed"
+  },
+  "publisher-cost-ch-362": {
+   "title": "Jahresbericht 2023, Jahresrechnung, Band 1",
+   "creator": "Stadt Bern",
+   "year": 2024,
+   "pages": 198,
+   "pdf": "https://www.bern.ch/themen/stadt-recht-und-politik/finanzen/rechnung/archiv-jahresberichte/archiv-2020-bis-2021/2023/jb-hrm-band-1-2023-web-mai-2024.pdf",
+   "verification": "publisher PDF viewed"
+  },
+  "publisher-cost-ch-li-peney": {
+   "title": "Loi 13572 – Renforcement, mise aux normes et élargissement du pont de Peney",
+   "creator": "Grand Conseil de Genève",
+   "year": 2025,
+   "pages": 2,
+   "pdf": "https://ge.ch/grandconseil/data/loisvotee/L13572.pdf",
    "verification": "publisher PDF viewed"
   }
  },
@@ -9129,7 +9178,8 @@ const ATLAS_DOCUMENTATION = {
    "reviewed": "2026-12-11",
    "sources": [
     59,
-    60
+    60,
+    652
    ],
    "documents": [
     {
@@ -9756,8 +9806,19 @@ const ATLAS_DOCUMENTATION = {
   },
   "CH-347": {
    "reviewed": "2026-12-11",
-   "sources": [],
-   "documents": []
+   "sources": [
+    653
+   ],
+   "documents": [
+    {
+     "doc": "publisher-cost-ch-347",
+     "page": 2,
+     "evidence": "Section 2.3 gives the total rehabilitation estimate for the Seblen bridge.",
+     "sources": [
+      653
+     ]
+    }
+   ]
   },
   "CH-348": {
    "reviewed": "2026-12-11",
@@ -9897,9 +9958,19 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     159,
     167,
-    284
+    284,
+    654
    ],
-   "documents": []
+   "documents": [
+    {
+     "doc": "publisher-cost-ch-362",
+     "page": 146,
+     "evidence": "Section 11.8.1, account I5100691, records the Schänzlibrücke rehabilitation expenditure.",
+     "sources": [
+      654
+     ]
+    }
+   ]
   },
   "CH-363": {
    "reviewed": "2026-12-11",
@@ -11664,7 +11735,8 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     104,
     116,
-    571
+    571,
+    655
    ],
    "documents": [
     {
@@ -11673,6 +11745,14 @@ const ATLAS_DOCUMENTATION = {
      "evidence": "peney",
      "sources": [
       116
+     ]
+    },
+    {
+     "doc": "publisher-cost-ch-li-peney",
+     "page": 1,
+     "evidence": "Article 1 approves the investment credit for widening and strengthening.",
+     "sources": [
+      655
      ]
     }
    ]
@@ -11781,7 +11861,8 @@ const ATLAS_DOCUMENTATION = {
     68,
     70,
     293,
-    294
+    294,
+    651
    ],
    "documents": []
   },

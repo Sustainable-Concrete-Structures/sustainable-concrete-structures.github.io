@@ -507,7 +507,7 @@ function renderActive(){
  $('export-excel').disabled=!useFullInventory()&&!current.length;
  $('export-excel').title=useFullInventory()?'Download one Excel workbook with all projects, LCA, costs and sources':'Download '+current.length+' matching applications with costs, LCA, notes and sources';
  for(const v of viewNames)$('view-'+v).hidden=v!==activeView;
- if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
+ if(activeView==='lca'){drawDeckComparison();drawCostRows()}else if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
 }
 function refresh(updateURL=true){timelineYear=null;pauseTimeline();current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications';if(!profileId)renderActive();if(updateURL)syncUrl();}
 for(const id of fieldIds)$(id).addEventListener(id==='search'?'input':'change',()=>{if(+$('from').value>+$('to').value&&$('from').value&&$('to').value){if(id==='from')$('to').value=$('from').value;else $('from').value=$('to').value}refresh()});
@@ -822,6 +822,120 @@ function renderProfile(p){
  refs.append(el('p','small','Project source: '+(p.source||'Not documented')+' · Structure category: '+(p.categorySource||'Not documented')+' · Volume source: '+(p.volumeSource||'Not documented')),el('p','small','Classification: '+(d.roleEvidence||'Not established')+'.'),el('p','small',d.provenance.join(' · ')));if(d.archiveMatch)refs.append(el('p','small','Supporting archive matched ('+d.archiveDocuments+' file(s)); archive images and correspondence are not republished without permission.'));const link=el('a','button','Submit correction for '+p.id);link.href='#contribute';link.onclick=e=>{e.preventDefault();openContribution(p)};refs.append(link);root.append(refs)
 }
 // Preserve editable vector geometry and resolve styles inherited from the page.
+// The study has one emissions estimate per deck. Costs are reported per contract.
+function strengtheningEvidence(rows){
+ const bridges=rows.filter(p=>['road','rail'].includes(p.type)&&['strengthening','both'].includes(p.intervention));
+ const ledger=[],carbon=[];
+ for(const p of bridges){
+   const m=ATLAS_PROJECT_METRICS[p.id]||{};
+   if(m.lca?.scope.startsWith('Realized bridge strengthening')&&m.lca.area>0)
+     carbon.push({p,name:p.name,area:m.lca.area,value:m.lca.value});
+   function add(kind,label,v){
+     if(!v)return;
+     const shared=p.id==='CH-085'&&kind==='total';
+     ledger.push({p,name:shared?'Viaduc de Chillon · both decks':p.name,kind,label,...v});
+   }
+   if(p.id!=='CH-068')add('total','Intervention',m.total);
+   add('works','Partial works',m.works);
+   add('context','Scope unclear',m.unclear);
+   for(const v of ATLAS_COST_CONTEXT[p.id]||[]){
+     if(v.amount!=null||v.value!=null)add('context',v.label,v);
+   }
+ }
+ const cost=ledger.filter(r=>r.kind==='total'&&r.area>0&&Number.isFinite(r.value));
+ return {carbon,cost,ledger};
+}
+function deckSample({carbon,cost},paired){
+ if(!paired)return [carbon,cost];
+ const impacts=[],rates=[];
+ for(const row of cost){
+   const ids=row.p.id==='CH-085'?['CH-085','CH-068']:[row.p.id];
+   const decks=carbon.filter(d=>ids.includes(d.p.id));
+   const area=decks.reduce((s,d)=>s+d.area,0);
+   if(decks.length!==ids.length||Math.abs(row.area-area)>.01)continue;
+   impacts.push({p:row.p,name:row.name,area,value:decks.reduce((s,d)=>s+d.value*d.area,0)/area});
+   rates.push(row);
+ }
+ return [impacts,rates];
+}
+const deckEvidence=strengtheningEvidence(records);
+function drawDeckComparison(){
+ const paired=$('deck-sample').value==='paired';
+ const series=deckSample(deckEvidence,paired);
+ for(const [i,points] of series.entries()){
+   const svg=$(i?'deck-cost':'deck-gwp'),readout=svg.closest('.chart-panel').querySelector('.deck-readout');
+   const colour=i?'#266e9d':'#14675b',unit=i?'CHF/m²':'kg CO₂e/m²';
+   const min=i?0:100,step=i?1000:25;
+   const max=Math.max(i?5000:250,Math.ceil(Math.max(...points.map(r=>r.value))/step)*step);
+   const x=a=>62+Math.log10(a/50)/Math.log10(1200)*516;
+   const y=v=>249-(v-min)/(max-min)*203;
+   const draw=(tag,attrs,t)=>svg.append(svgEl(tag,attrs,t));
+   const label=(x,y,t,anchor='middle')=>draw('text',{x,y,'text-anchor':anchor},t);
+   const mean=points.reduce((s,p)=>s+p.value,0)/points.length;
+   svg.replaceChildren();
+   label(62,21,points.length+(paired?' paired projects':' observations'),'start');
+   label(578,21,'Mean '+fmt(i?Math.round(mean):mean)+' '+unit,'end');
+   for(let v=min;v<=max;v+=step){
+     draw('line',{x1:62,x2:578,y1:y(v),y2:y(v),stroke:'#dbe2df'});
+     label(54,y(v)+4,fmt(v),'end');
+   }
+   for(const a of [100,300,1000,3000,10000,50000]){
+     draw('line',{x1:x(a),x2:x(a),y1:46,y2:249,stroke:'#e4e9e7'});
+     label(x(a),269,fmt(a));
+   }
+   label(320,297,'Deck area (m², logarithmic scale)');
+   draw('line',{x1:62,x2:578,y1:y(mean),y2:y(mean),stroke:colour,'stroke-dasharray':'5 5',opacity:.65});
+   const hint='Dashed line shows the mean. Hover or focus a point for details.';
+   readout.textContent=hint;
+   for(const r of points){
+     const note=r.name+' · '+fmt(r.area)+' m² · '+fmt(r.value)+' '+unit;
+     const a=svgEl('a',{href:'?view=lca&project='+encodeURIComponent(r.p.id),tabindex:0,'aria-label':note,'data-project':r.p.id});
+     a.append(svgEl('title',{},note),svgEl('circle',{cx:x(r.area),cy:y(r.value),r:5.2,fill:colour,'fill-opacity':.82,stroke:'white','stroke-width':1}));
+     a.onmouseenter=a.onfocus=()=>{readout.textContent=note};
+     a.onmouseleave=a.onblur=()=>{readout.textContent=hint};
+     a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openProfile(r.p)};
+     svg.append(a);
+   }
+ }
+}
+$('deck-sample').onchange=drawDeckComparison;
+function costRows(){
+ const words=searchWords($('cost-search').value),kind=$('cost-kind').value;
+ return deckEvidence.ledger.filter(r=>{
+   const hay=normalize([r.name,r.p.id,r.p.place,r.p.canton,r.p.id==='CH-375'?'Ferpècle':'',r.p.id==='CH-085'?'CH-068':''].join(' '));
+   return (kind==='all'||kind===r.kind)&&words.every(w=>hay.includes(w));
+ }).sort((a,b)=>(b.p.interventionYear||0)-(a.p.interventionYear||0)||a.name.localeCompare(b.name));
+}
+function drawCostRows(){
+ const body=$('cost-rows'),list=costRows();
+ body.replaceChildren();
+ $('cost-count').textContent=list.length===1?'1 cost record':list.length+' cost records';
+ const num=v=>v==null?'—':v.toLocaleString('en-CH',{maximumFractionDigits:2});
+ for(const r of list){
+   const tr=el('tr'),project=el('td'),scope=el('td');
+   project.append(makeLink(r.p,r.name),el('small','',r.p.canton+' · '+r.p.id));
+   if(r.kind==='total'&&r.p.id==='CH-085')project.append(makeLink(index.get('CH-068'),'Montagne · CH-068'));
+   const details=el('details'),summary=el('summary','','Basis and source');
+   details.append(summary);
+   if(r.basis)details.append(el('p','',r.basis));
+   for(const part of r.source.split(/(https?:\/\/[^\s;|]+)/g))
+     details.append(/^https?:/.test(part)?external(part,'Open source'):document.createTextNode(part));
+   scope.append(document.createTextNode(r.scope),details);
+   const period=r.kind==='total'&&r.p.id==='CH-085'?'2014–15':r.p.interventionYear??'—';
+   tr.append(project,el('td','',period),el('td','',r.label),el('td','',num(r.area)),el('td','',num(r.amount)),el('td','',num(r.value)),scope);
+   body.append(tr);
+ }
+}
+$('cost-kind').onchange=drawCostRows;
+$('cost-search').oninput=drawCostRows;
+$('cost-csv').onclick=()=>downloadCSV('swiss-uhpfrc-strengthening-costs.csv',[
+ ['project_ids','bridge','intervention_year','category','cost_basis','area_m2','amount_chf','chf_per_m2','scope','calculation','source'],
+ ...costRows().map(r=>{
+   const shared=r.kind==='total'&&r.p.id==='CH-085';
+   return [shared?'CH-085 + CH-068':r.p.id,r.name,shared?'2014–2015':r.p.interventionYear,r.kind,r.label,r.area,r.amount,r.value,r.scope,r.basis,r.source];
+ })
+]);
+
 function figureSVG(source,title){
  const box=source.viewBox.baseVal,width=box.width+32;
  const out=svgEl('svg',{width,role:'img'});
@@ -852,6 +966,7 @@ function figureSVG(source,title){
      if(value)node.setAttribute(key,value);
    }
  });
+ for(const a of clone.querySelectorAll('a'))a.replaceWith(...Array.from(a.childNodes));
  chart.append(...Array.from(clone.childNodes));
  out.append(chart);
  const height=top+box.height+12;
@@ -859,7 +974,7 @@ function figureSVG(source,title){
  out.setAttribute('viewBox','0 0 '+width+' '+height);
  return new XMLSerializer().serializeToString(out);
 }
-for(const source of document.querySelectorAll('#view-statistics svg')){
+for(const source of document.querySelectorAll('#view-statistics svg, #deck-comparison svg')){
  const panel=source.closest('.chart-panel'),heading=panel?.querySelector('h3');
  const button=el('button','figure-export','↓ SVG');
  button.type='button';

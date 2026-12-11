@@ -967,11 +967,10 @@ const ATLAS_COST_CONTEXT = {
   ],
   "CH-LI-PENEY": [
     {
-      "label": "Proposed credit",
+      "label": "Approved credit",
       "amount": 13981000,
-      "scope": "Requested appropriation for rehabilitation. Expenditure has not been established.",
-      "basis": "CHF 13,981,000",
-      "source": "République et canton de Genève, PL 13572 | https://ge.ch/grandconseil/data/texte/PL13572.pdf"
+      "scope": "Approved investment credit including VAT and escalation for strengthening, compliance and widening. Actual expenditure unavailable.",
+      "source": "Canton Geneva, Law 13572, 21 March 2025, Art. 1 | https://ge.ch/grandconseil/data/loisvotee/L13572.pdf#page=1"
     }
   ],
   "CH-059": [
@@ -1136,6 +1135,38 @@ const ATLAS_COST_CONTEXT = {
       "scope": "One contract for CH-043, CH-044, CH-045. Recorded once under CH-043. No individual allocations.",
       "basis": "CHF 680,000 combined.",
       "source": "Implenia, Estacades RC 716, 2013, p. 1"
+    }
+  ],
+  "CH-LI-PORT": [
+    {
+      "label": "Reported cost",
+      "amount": 6500000,
+      "scope": "Approximately CHF 6.5 million for the rehabilitation. Excludes the separate pedestrian and cycle bridge.",
+      "source": "Canton Bern, TBA update, December 2021 | https://www.bvd.be.ch/de/start/dienstleistungen/newsletter-tba-update/tba-update-dezember-2021.html"
+    }
+  ],
+  "CH-295": [
+    {
+      "label": "Reported cost",
+      "amount": 1740000,
+      "scope": "Approximate rehabilitation cost reported by a member of the engineering team. No final account available.",
+      "source": "Baublatt, Schrähbachbrücke rehabilitation | https://www.baublatt.ch/baubranche/europaeische-tage-des-denkmals-unterwegs-im-kraftwerk-waegital-in-siebnen-34976"
+    }
+  ],
+  "CH-347": [
+    {
+      "label": "Estimate",
+      "amount": 235000,
+      "scope": "Rehabilitation estimate including prior work. The approved spending limit was CHF 250,000.",
+      "source": "Canton Solothurn, RRB 2022/699, §2.3 | https://rrb.so.ch/beschlussnummer/2022_699/download/8a4cc2a5ec31444f8021d576862987e3/#page=2"
+    }
+  ],
+  "CH-362": [
+    {
+      "label": "Expenditure",
+      "amount": 1514233.6,
+      "scope": "City expenditure through 31 December 2023 for comprehensive rehabilitation, account I5100691.",
+      "source": "City of Bern, 2023 accounts, volume 1, §11.8.1 | https://www.bern.ch/themen/stadt-recht-und-politik/finanzen/rechnung/archiv-jahresberichte/archiv-2020-bis-2021/2023/jb-hrm-band-1-2023-web-mai-2024.pdf#page=146"
     }
   ]
 };
