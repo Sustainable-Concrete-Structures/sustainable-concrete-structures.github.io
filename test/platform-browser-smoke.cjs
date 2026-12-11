@@ -799,7 +799,28 @@ const apps = [
     for(const [year,n] of series)assert.equal(n,atlasRows.filter(p=>p.year===year).length,'Intervention count for '+year);
     await download(page,'#export');
     await metric(page,'#savings-count',76);
-    assert.match(await page.locator('#savings-total').innerText(),/Road and railway bridges\s+68 \/ 76/);
+    assert.equal(await page.locator('#savings-annual-table, #savings-total').count(),0,'Annual savings table has been removed');
+    assert.match(await page.locator('#savings-coverage').innerText(),/68 \/ 76 quantified/);
+    for(const id of ['cumulative-count-chart','cumulative-volume-chart','volume-distribution-chart','age-distribution-chart','span-distribution-chart','savings-chart','savings-cost-chart']){
+      assert.equal(await page.locator('#'+id).isVisible(),true,id+' is visible');
+      assert.ok(await page.locator('#'+id+' title').count()>0,id+' contains plotted data');
+      assert.doesNotMatch(await page.locator('#'+id).innerHTML(),/NaN|Infinity/);
+    }
+    const cumulativeChecks=await page.evaluate(()=>{
+      const stats=summarize(records),dated=records.filter(p=>Number.isFinite(p.interventionYear));
+      const count=cumulativeInterventions(stats,'count'),volume=cumulativeInterventions(stats,'volume');
+      const total=s=>s.at(-1).values.reduce((sum,v)=>sum+v,0);
+      const monotonic=s=>s.every((d,i)=>i===0||d.values.every((v,j)=>v>=s[i-1].values[j]));
+      const saving=atlasSavingsTotals(dated);
+      return {dated:dated.length,expectedVolume:sumVolume(dated),count:total(count),volume:total(volume),
+        monotonic:monotonic(count)&&monotonic(volume),carbon:saving.carbon,cost:saving.cost,known:saving.known};
+    });
+    assert.equal(cumulativeChecks.count,expectedDated);
+    assert.equal(cumulativeChecks.count,cumulativeChecks.dated);
+    assert.ok(Math.abs(cumulativeChecks.volume-cumulativeChecks.expectedVolume)<1e-6);
+    assert.equal(cumulativeChecks.monotonic,true);
+    assert.match(await page.locator('#savings-chart rect title').last().textContent(),new RegExp(cumulativeChecks.known+'\\s*/'));
+    assert.match(await page.locator('#savings-cost-chart rect title').last().textContent(),new RegExp(cumulativeChecks.known+'\\s*/'));
     const bridgeStats=await page.evaluate(()=>({
       totals:atlasSavingsTotals(records),
       footbridges:records.filter(p=>p.type==='footbridge'&&atlasSavings(p)).length,
