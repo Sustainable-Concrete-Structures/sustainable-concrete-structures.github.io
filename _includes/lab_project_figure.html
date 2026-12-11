@@ -10,6 +10,9 @@
   {% if project_figure_rights.license == 'CC BY-NC-ND 4.0' %}{% unless project_figure_rights.intact_assets contains project_figure.asset %}{% assign project_figure_display = false %}{% endunless %}{% endif %}
 {% endif %}
 {% if project_figure.asset == '/assets/research/structural-reuse-floor.webp' %}{% assign project_figure_display = true %}{% endif %}
+{% if site.data.image_rights.supplied_publication_figures[project_figure.asset] %}
+  {% assign project_figure_display = true %}
+{% endif %}
 {% if site.data.image_rights.blocked_assets[project_figure.asset] %}{% assign project_figure_display = false %}{% endif %}
 <figure style="margin:1rem 0 1.8rem">
   {% if project_figure_display %}<a href="{{ project_figure.asset | relative_url }}"><img src="{{ project_figure.asset | relative_url }}" alt="{{ project_figure.alt | escape }}" width="{{ project_figure.width }}" height="{{ project_figure.height }}" loading="lazy" style="display:block;max-width:100%;height:auto;margin:auto"></a>{% endif %}

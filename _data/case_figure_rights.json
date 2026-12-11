@@ -175,7 +175,9 @@
     "license": "CC BY-NC-ND 4.0",
     "year": 2026,
     "authors": "AZ Nobari, M Jabbarzadeh, N Bertola, A Sengupta, AA Lavasan",
-    "intact_assets": []
+    "intact_assets": [
+      "/assets/papers/bio-cementation-fig5.webp"
+    ]
   },
   "10.1016/j.ijmultiphaseflow.2017.12.015": {
     "link_only": true,

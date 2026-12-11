@@ -38,7 +38,7 @@
     "alt": "A paving crew applying an overlay to an existing bridge deck.",
     "credit": "© Eugen Brühwiler, MATTERS bridge-deck photograph",
     "source": "/projects/matters/",
-    "link_only": true
+    "source_type": "Supplied MATTERS project description"
   },
   "bridgen": {
     "alt": "O’Neill Bridge over a stream in Québec, a BRIDGEN field site.",
@@ -57,8 +57,11 @@
     "alt": "Research illustration of carbonate precipitating in a concrete crack.",
     "credit": "Zendehdel Nobari et al. (2026), Fig. 5, based on Lee and Park",
     "source": "https://doi.org/10.1016/j.cscm.2026.e06100",
-    "license": "CC BY-NC-ND 4.0 (article only; third-party figure permission not confirmed)",
-    "link_only": true
+    "license": "CC BY-NC-ND 4.0",
+    "asset": "/assets/papers/bio-cementation-fig5.webp",
+    "width": 1406,
+    "height": 612,
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
   },
   "measurement-system-design": {
     "alt": "The Singapore flyover under truck loading at night.",

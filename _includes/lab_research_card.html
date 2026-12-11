@@ -4,7 +4,12 @@
 <li id="{{ project.slug | escape }}"{% if include.status %} data-status="{{ include.status }}" data-order="{{ include.order }}" data-start="{{ include.start }}" data-end="{{ include.end }}"{% endif %}>
   <a class="lab-project-link" href="{{ '/projects/' | relative_url }}{{ project.slug }}/" aria-labelledby="{{ project.slug | escape }}-title"{% if project.period.start %} aria-describedby="{{ project.slug | escape }}-period"{% endif %}>
     <div class="lab-project-heading">
-      {% if thumbnail and thumbnail.link_only != true %}<img src="{{ '/assets/projects/thumbnails/' | relative_url }}{{ project.slug }}.webp" width="360" height="240" loading="lazy" decoding="async" alt="{{ thumbnail.alt | escape }}">{% endif %}
+      {% if thumbnail and thumbnail.link_only != true %}
+        {% assign default_thumbnail = '/assets/projects/thumbnails/' | append: project.slug | append: '.webp' %}
+        <img src="{{ thumbnail.asset | default: default_thumbnail | relative_url }}"
+             width="{{ thumbnail.width | default: 360 }}" height="{{ thumbnail.height | default: 240 }}"
+             loading="lazy" decoding="async" alt="{{ thumbnail.alt | escape }}">
+      {% endif %}
       {% if include.status %}
         <h4 id="{{ project.slug | escape }}-title">{{ card_title }} <span aria-hidden="true">→</span></h4>
       {% else %}

@@ -229,16 +229,12 @@ exclude:
   - docs/
   # Images whose standalone republication is not currently cleared; originals retained in source history.
   - assets/papers/air-bubble-entrainment-fig6.webp
-  - assets/papers/bio-cementation-fig5.webp
   - assets/papers/bio-cementation-fig7.webp
   - assets/papers/bridge-load-testing-review-fig20.webp
   - assets/papers/early-age-uhpfrc-fig3.webp
   - assets/papers/plunging-water-jets-fig14.webp
   - assets/papers/swiss-uhpfrc-review-fig15.webp
   - assets/papers/swiss-uhpfrc-review-fig3.webp
-  - assets/projects/matters/bridge-deck-overlay.webp
-  - assets/projects/matters/reclaimed-sleepers.webp
-  - assets/projects/thumbnails/matters.webp
   - assets/projects/thumbnails/nexus.webp
   - assets/cases/details/aiguillon-casting.jpg
   - assets/cases/details/aiguillon-drawings.jpg

@@ -81,7 +81,28 @@ const pages = [
     assert.equal(await arc.locator('.lab-tool-actions a').count(),1,'external atlas is not presented as a lab-developed applet');
     assert.equal(await page.locator('#navbar a[href="/code-and-papers/"]').count(),0,'no separate main navigation entry');
   }],['research-themes','/research-themes/'],
-  ['projects','/research/'],['case-studies','/case-studies/',async page => {
+  ['projects','/research/',async page => {
+    const expected = {
+      matters: ['/assets/projects/thumbnails/matters.webp', '/assets/projects/matters/bridge-deck-overlay.webp', '/assets/projects/matters/reclaimed-sleepers.webp', '/assets/papers/ferpecle-static-system-fig13.webp'],
+      nexus: ['/assets/papers/bio-cementation-fig5.webp', '/assets/papers/bio-cementation-fig5.webp']
+    };
+    for (const [slug, [thumbnail, ...figures]] of Object.entries(expected)) {
+      const card = page.locator('#' + slug);
+      const image = card.locator('img');
+      assert.equal(await image.getAttribute('src'), thumbnail);
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img => img.decode());
+      const href = await card.locator('.lab-project-link').getAttribute('href');
+      const detail = await page.context().newPage();
+      await detail.goto(new URL(href, page.url()).href);
+      for (const asset of figures) {
+        const figure = detail.locator('figure img[src="' + asset + '"]').first();
+        await figure.scrollIntoViewIfNeeded();
+        await figure.evaluate(img => img.decode());
+      }
+      await detail.close();
+    }
+  }],['case-studies','/case-studies/',async page => {
     const cards=page.locator('[data-case-id]');
     assert.equal(await cards.count(),19);
     assert.equal(await page.locator('#featured [data-case-id]').count(),3);
