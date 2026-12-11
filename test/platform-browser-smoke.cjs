@@ -1032,9 +1032,9 @@ const apps = [
     assert.equal(await page.locator('#tab-lca').innerText(),'LCA / LCC');
     assert.equal(await page.locator('#deck-gwp a').count(),16);
     assert.equal(await page.locator('#deck-cost a').count(),14);
-    assert.equal(await page.locator('#cost-rows tr').count(),15);
+    assert.equal(await page.locator('#bridge-costs,#cost-rows,#cost-csv,a[href="#bridge-costs"]').count(),0);
     assert.equal(await page.locator('#deck-comparison .figure-export').count(),2);
-    assert.ok(await page.evaluate(()=>[...deckEvidence.carbon,...deckEvidence.ledger].every(({p})=>['road','rail'].includes(p.type)&&['strengthening','both'].includes(p.intervention))));
+    assert.ok(await page.evaluate(()=>[...deckEvidence.carbon,...deckEvidence.cost].every(({p})=>['road','rail'].includes(p.type)&&['strengthening','both'].includes(p.intervention))));
     await page.locator('#deck-sample').selectOption('paired');
     for(const id of ['deck-cost','deck-gwp']){
       assert.equal(await page.locator('#'+id+' a').count(),9);
@@ -1044,22 +1044,17 @@ const apps = [
       },id));
     }
     await page.locator('#deck-sample').selectOption('all');
-    await page.locator('#cost-kind').selectOption('context');
-    await page.locator('#cost-search').fill('Peney');
-    assert.match(await page.locator('#cost-rows').innerText(),/Approved credit/);
-    await page.locator('#cost-search').fill('');
-    await page.locator('#cost-kind').selectOption('total');
     const method=page.locator('#lca-ferpecle .lca-method');
     await method.locator('summary').click();
     assert.ok(await method.locator('a').first().isVisible());
     await method.locator('summary').click();
     assert.ok(await page.locator('#lca-ferpecle a[href*="CH-375"]').isVisible());
     const chart17=page.locator('#lca-17-projects-plot .lca-data-row');
-    assert.equal(await chart17.count(),17,'all 17 realized interventions have individual named bars');
+    assert.equal(await chart17.count(),16,'only strengthening cases have individual named bars');
     const plotData=await chart17.evaluateAll(rows=>rows.map(row=>({name:row.dataset.project,total:Number(row.dataset.total),componentSum:[...row.querySelectorAll('[data-value]')].reduce((sum,segment)=>sum+Number(segment.dataset.value),0),components:row.querySelectorAll('[data-value]').length})));
-    assert.equal(new Set(plotData.map(row=>row.name)).size,17);
+    assert.equal(new Set(plotData.map(row=>row.name)).size,16);
     assert.ok(plotData.every(row=>row.components===9&&Math.abs(row.total-row.componentSum)<1e-8),'all component totals reconcile to the supplied worksheet');
-    assert.ok(Math.abs(plotData.reduce((sum,row)=>sum+row.total,0)/17-165.43559516925401)<1e-8);
+    assert.ok(Math.abs(plotData.reduce((sum,row)=>sum+row.total,0)/16-167.12218535312263)<1e-8);
     assert.ok(Math.abs(Math.min(...plotData.map(row=>row.total))-120.15504169892051)<1e-8);
     assert.ok(Math.abs(Math.max(...plotData.map(row=>row.total))-225.82357804185455)<1e-8);
     assert.equal(await page.locator('#lca-17-projects-plot a[href*="project=CH-085"]').count(),1);
@@ -1067,8 +1062,10 @@ const apps = [
     assert.equal(await page.locator('#lca-new-projects-plot .lca-data-row').count(),3,'Mély and both conventional references shown separately from strengthening');
     assert.match(await page.locator('#lca-new-projects-plot').innerText(),/PS Mély/);
     const reductions=await chart17.locator('.lca-data-total small').allTextContents();
-    assert.deepEqual(reductions,['−88%','−89%','−89%','−83%','−83%','−83%','−83%','−87%','−86%','−85%','−83%','−83%','−83%','−83%','−86%','−79%','−86%']);
-    assert.equal(await page.locator('#lca-strengthening-17 .lca-data-table tbody tr').count(),17);
+    assert.deepEqual(reductions,['−88%','−89%','−89%','−83%','−83%','−83%','−83%','−86%','−85%','−83%','−83%','−83%','−83%','−86%','−79%','−86%']);
+    assert.equal(await page.locator('#lca-strengthening-17 .lca-data-table tbody tr').count(),16);
+    assert.equal(await page.locator('#lca-strengthening-17 a[href*="project=CH-331"]').count(),0);
+    assert.match(await page.locator('#lca-strengthening-17 .lca-highlight').innerText(),/167\.1/);
     assert.equal(await page.locator('#lca-17-projects-figure').count(),0);
     assert.equal(await page.locator('#lca-strengthening-17').count(),1);
     assert.equal(await page.locator('#lca-strengthening [data-estimate-id]').count(),0,'additional preliminary LCA estimates removed');

@@ -207,25 +207,14 @@
 button.figure-export{flex:none;padding:6px 10px;font-size:12px;color:var(--accent);white-space:nowrap}
 @media print{button.figure-export{display:none}}
 
-#deck-comparison,#bridge-costs{border-top:2px solid var(--accent);margin-bottom:24px;scroll-margin-top:12px}
+#deck-comparison{border-top:2px solid var(--accent);margin-bottom:24px;scroll-margin-top:12px}
 .deck-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .deck-panels .chart-panel{min-width:0;margin:0}
 .deck-panels .chart-scroll svg{min-width:475px}
 .deck-panels .chart-scroll text{font-size:13px;fill:#445c59}
 .deck-panels a:hover circle,.deck-panels a:focus circle{stroke:#172f2b;stroke-width:2;fill-opacity:1}
-.deck-note,.deck-readout,.cost-controls{color:var(--muted);font-size:13px}
+.deck-note,.deck-readout{color:var(--muted);font-size:13px}
 .deck-note{margin-top:10px}
 .deck-readout{border-top:1px solid var(--line);margin:8px 0 0;padding-top:10px;min-height:3.7em}
-.cost-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
-.cost-controls span{padding:9px 0;margin-left:auto}
-#bridge-costs .table-wrap{max-height:460px}
-#bridge-costs table{font-variant-numeric:tabular-nums;font-size:13px}
-#bridge-costs th{position:sticky;top:0;z-index:1}
-#bridge-costs td:first-child{width:22%}
-#bridge-costs td:last-child{min-width:265px;white-space:normal;overflow-wrap:anywhere}
-#bridge-costs :is(th,td):nth-child(n+4):nth-child(-n+6){text-align:right;white-space:nowrap}
-#bridge-costs small{display:block;color:var(--muted)}
-#bridge-costs summary{cursor:pointer;color:var(--accent);margin-top:4px;font-weight:600}
-#bridge-costs details{font-size:12px}
 @media(max-width:1100px){.deck-panels{grid-template-columns:1fr}}
-@media(max-width:580px){.cost-controls label{width:100%}.cost-controls span{margin:0;padding:0}.deck-panels .chart-scroll svg{min-width:365px}#deck-comparison .inline-label{flex-wrap:wrap}}
+@media(max-width:580px){.deck-panels .chart-scroll svg{min-width:365px}#deck-comparison .inline-label{flex-wrap:wrap}}
