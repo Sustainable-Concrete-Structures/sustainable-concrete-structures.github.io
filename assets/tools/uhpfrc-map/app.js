@@ -150,8 +150,19 @@ function distributionChart(id,groups,unit,logScale=false,compact=false,showMean=
  const w=compact?720:1100,left=compact?176:232,right=compact?126:194,top=14,rowH=56,bottom=46,h=top+rowH*groups.length+bottom,plotW=w-left-right,plotH=rowH*groups.length;
  s.setAttribute('viewBox','0 0 '+w+' '+h);
  const all=groups.flatMap(g=>g.values);
+ const calendar=unit==='construction year',valueFmt=calendar?v=>Number.isInteger(v)?String(v):v.toFixed(1):fmt,valueUnit=calendar?'':' '+unit;
  let low=0,high=niceMax(Math.max(0,...all)),ticks=[];
- if(logScale){
+ if(calendar){
+   const earliest=all.length?Math.min(...all):1900,latest=all.length?Math.max(...all):2025;
+   const axis=tightAxis(Math.max(1,latest-earliest),5,true),step=axis.step;
+   low=Math.floor(earliest/step)*step;high=Math.ceil(latest/step)*step;
+   // Keep the axis within the observed past instead of extending decades into the future.
+   const currentYear=new Date().getFullYear();
+   if(all.length&&high>currentYear&&latest<=currentYear)high=Math.max(latest,Math.floor(currentYear/5)*5);
+   if(high<=low)high=low+step;
+   ticks=Array.from({length:Math.floor((high-low)/step)+1},(_,i)=>low+i*step);
+   if(high-ticks.at(-1)>=step*.4)ticks.push(high);
+ }else if(logScale){
    low=all.length?Math.floor(Math.log10(Math.min(...all))):-1;
    high=all.length?Math.ceil(Math.log10(Math.max(...all))):2;
    if(high<=low)high=low+1;
@@ -160,8 +171,8 @@ function distributionChart(id,groups,unit,logScale=false,compact=false,showMean=
    const axis=tightAxis(Math.max(0,...all),5,unit==='years');high=axis.max;ticks=axis.ticks;
  }
  const x=value=>left+plotW*((logScale?Math.log10(value):value)-low)/(high-low);
- for(const t of ticks){const xx=x(t);s.append(svgEl('line',{x1:xx,y1:top,x2:xx,y2:top+plotH,class:'gridline'}),svgEl('text',{x:xx,y:top+plotH+17,'text-anchor':'middle'},logScale?t.toLocaleString('en-CH',{maximumFractionDigits:8}):fmt(t)))}
- s.append(svgEl('text',{x:left+plotW/2,y:h-8,'text-anchor':'middle'},unit+(logScale?' · logarithmic scale':'')));
+ for(const t of ticks){const xx=x(t);s.append(svgEl('line',{x1:xx,y1:top,x2:xx,y2:top+plotH,class:'gridline'}),svgEl('text',{x:xx,y:top+plotH+17,'text-anchor':'middle'},logScale?t.toLocaleString('en-CH',{maximumFractionDigits:8}):valueFmt(t)))}
+ s.append(svgEl('text',{x:left+plotW/2,y:h-8,'text-anchor':'middle'},(calendar?'Original construction year':unit)+(logScale?' · logarithmic scale':'')));
  groups.forEach((g,i)=>{
    const cy=top+rowH*i+rowH/2,values=g.values,n=values.length;
    s.append(svgEl('circle',{cx:12,cy:cy-7,r:4,fill:g.color}),svgEl('text',{x:24,y:cy-3},g.name),svgEl('text',{x:24,y:cy+13,fill:'#667672'},n+' / '+g.eligible+' with data'));
@@ -171,18 +182,18 @@ function distributionChart(id,groups,unit,logScale=false,compact=false,showMean=
    g.observations.forEach((d,j)=>{
      const dot=svgEl('circle',{cx:x(d.value),cy:cy-13+(j%3)*3,r:2.4,fill:g.color,'fill-opacity':.4});
      const evidence=d.p.deckThickness;
-     const tip=d.p.name+' · '+fmt(d.value)+' '+unit+(evidence?'\n'+fmt(evidence.volume)+' m³ / '+fmt(evidence.area)+' m²\nArea: '+evidence.source:'');
+     const tip=d.p.name+' · '+valueFmt(d.value)+valueUnit+(calendar?' (original construction year)':'')+(evidence?'\n'+fmt(evidence.volume)+' m³ / '+fmt(evidence.area)+' m²\nArea: '+evidence.source:'');
      dot.append(svgEl('title',{},tip));s.append(dot);
    });
    const box=svgEl('g',{'aria-label':g.name+' distribution'});
    box.append(svgEl('line',{x1:x(min),y1:by,x2:x(max),y2:by,stroke:g.color,'stroke-width':1.5}));
    for(const v of [min,max])box.append(svgEl('line',{x1:x(v),y1:by-5,x2:x(v),y2:by+5,stroke:g.color,'stroke-width':1.4}));
    box.append(svgEl('rect',{x:x(q1),y:by-8,width:Math.max(.8,x(q3)-x(q1)),height:16,rx:1,fill:g.color,'fill-opacity':.3,stroke:g.color,'stroke-width':1.4}),svgEl('line',{x1:x(med),y1:by-9,x2:x(med),y2:by+9,stroke:'#203b36','stroke-width':2}));
-   box.append(svgEl('title',{},g.name+' · n='+n+'\nMin '+fmt(min)+' · Q1 '+fmt(q1)+' · median '+fmt(med)+' · Q3 '+fmt(q3)+' · max '+fmt(max)+' '+unit));s.append(box);
+   box.append(svgEl('title',{},g.name+' · n='+n+'\nMin '+valueFmt(min)+' · Q1 '+valueFmt(q1)+' · median '+valueFmt(med)+' · Q3 '+valueFmt(q3)+' · max '+valueFmt(max)+valueUnit));s.append(box);
    const mean=values.reduce((sum,v)=>sum+v,0)/n;
-   s.append(svgEl('text',{x:w-right+14,y:cy-(showMean?10:3)},'Median '+fmt(med)+' '+unit));
-   if(showMean)s.append(svgEl('text',{x:w-right+14,y:cy+5},'Mean '+fmt(mean)+' '+unit));
-   s.append(svgEl('text',{x:w-right+14,y:cy+(showMean?20:13)},fmt(min)+'–'+fmt(max)+' '+unit));
+   s.append(svgEl('text',{x:w-right+14,y:cy-(showMean?10:3)},'Median '+valueFmt(med)+valueUnit));
+   if(showMean)s.append(svgEl('text',{x:w-right+14,y:cy+5},'Mean '+valueFmt(mean)+valueUnit));
+   s.append(svgEl('text',{x:w-right+14,y:cy+(showMean?20:13)},valueFmt(min)+'–'+valueFmt(max)+valueUnit));
  });
 }
 
@@ -246,6 +257,11 @@ function renderResearchStatistics(rows,stats){
    return !h.estimatedYear&&Number.isFinite(h.constructionYear)&&Number.isFinite(h.interventionYear)?h.interventionYear-h.constructionYear:null;
  });
  distributionChart('age-distribution-chart',age,'years',false,true);
+ const construction=distributionGroups(ageRows,ageGroups,twoGroups,p=>{
+   const h=history.get(p.id);
+   return !h.estimatedYear&&Number.isFinite(h.constructionYear)?h.constructionYear:null;
+ });
+ distributionChart('construction-year-distribution-chart',construction,'construction year');
  const spans=distributionGroups(rows.filter(isBridge),STAT_INTERVENTIONS.filter(t=>t.id!=='unknown'),category,p=>{
    const v=history.get(p.id).maxSpan;return Number.isFinite(v)&&v>0?v:null;
  });
