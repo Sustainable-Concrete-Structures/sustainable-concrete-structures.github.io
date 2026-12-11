@@ -801,11 +801,20 @@ const apps = [
     await metric(page,'#savings-count',76);
     assert.equal(await page.locator('#savings-annual-table, #savings-total').count(),0,'Annual savings table has been removed');
     assert.match(await page.locator('#savings-coverage').innerText(),/68 \/ 76 quantified/);
-    for(const id of ['cumulative-count-chart','cumulative-volume-chart','volume-distribution-chart','age-distribution-chart','span-distribution-chart','savings-chart','savings-cost-chart']){
+    for(const id of ['cumulative-count-chart','cumulative-volume-chart','volume-distribution-chart','thickness-distribution-chart','age-distribution-chart','span-distribution-chart','savings-chart','savings-cost-chart']){
       assert.equal(await page.locator('#'+id).isVisible(),true,id+' is visible');
       assert.ok(await page.locator('#'+id+' title').count()>0,id+' contains plotted data');
       assert.doesNotMatch(await page.locator('#'+id).innerHTML(),/NaN|Infinity/);
     }
+    assert.ok(!(await page.locator('#span-distribution-chart text').allTextContents()).includes('Not classified'),'Unclassified span records are not plotted');
+    const deckThicknessChecks=await page.evaluate(()=>{
+      const values=records.map(p=>({p,t:atlasDeckThickness(p)})).filter(d=>d.t);
+      return {n:values.length,allBridge:values.every(d=>isBridge(d.p)),excluded:values.some(d=>ATLAS_THICKNESS_EXCLUSIONS[d.p.id]),
+        velard:values.find(d=>d.p.id==='CH-321')?.t,gamsen:values.find(d=>d.p.id==='CH-239')?.t};
+    });
+    assert.ok(deckThicknessChecks.n>0&&deckThicknessChecks.allBridge&&!deckThicknessChecks.excluded);
+    assert.ok(Math.abs(deckThicknessChecks.velard.mm-5.5/219.17*1000)<1e-7);
+    assert.ok(Math.abs(deckThicknessChecks.gamsen.mm-25/520*1000)<1e-7);
     const cumulativeChecks=await page.evaluate(()=>{
       const stats=summarize(records),dated=records.filter(p=>Number.isFinite(p.interventionYear));
       const count=cumulativeInterventions(stats,'count'),volume=cumulativeInterventions(stats,'volume');

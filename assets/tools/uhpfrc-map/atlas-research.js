@@ -1809,11 +1809,12 @@ const ATLAS_BRIDGE_GEOMETRY = {
     "source": "DIC, Pont des Fenils, project sheet 11902, p. 1"
   },
   "CH-321": {
-    "length": 88.1,
+    "length": 31.31,
     "width": 7,
-    "area": 616.7,
-    "basis": "Approximate carriageway width and nominal area.",
-    "source": "DIC, Pont sur le Vélard et mur n° 273, p. 1"
+    "area": 219.17,
+    "basis": "Bridge length 31.31 m in the longitudinal elevation; 88.1 m is the length of the overall bridge-and-retaining-wall works. Approximate carriageway width 7.0 m; nominal deck area 31.31 × 7.0 m.",
+    "source": "DIC, Pont sur le Vélard et mur n° 273, p. 1, longitudinal elevation and technical data",
+    "url": "https://www.dic-ing.ch/wp-content/uploads/2023/01/Ref_11816_Pont-sur-le-Torrent-de-Velard-et-mur-n%C2%B0-273.pdf#page=1"
   },
   "CH-330": {
     "length": 293,

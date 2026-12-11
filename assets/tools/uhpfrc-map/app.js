@@ -138,7 +138,7 @@ function distributionGroups(rows,groups,category,value){
    return {...g,eligible:eligible.length,observations,values};
  });
 }
-function distributionChart(id,groups,unit,logScale=false,compact=false){
+function distributionChart(id,groups,unit,logScale=false,compact=false,showMean=false){
  const s=$(id);if(!s)return;s.replaceChildren();
  const w=compact?720:1100,left=compact?176:232,right=compact?126:194,top=14,rowH=56,bottom=46,h=top+rowH*groups.length+bottom,plotW=w-left-right,plotH=rowH*groups.length;
  s.setAttribute('viewBox','0 0 '+w+' '+h);
@@ -163,16 +163,50 @@ function distributionChart(id,groups,unit,logScale=false,compact=false){
    // Points show individual observations; the box marks the interquartile range.
    g.observations.forEach((d,j)=>{
      const dot=svgEl('circle',{cx:x(d.value),cy:cy-13+(j%3)*3,r:2.4,fill:g.color,'fill-opacity':.4});
-     dot.append(svgEl('title',{},d.p.name+' · '+fmt(d.value)+' '+unit));s.append(dot);
+     const evidence=d.p.deckThickness;
+     const tip=d.p.name+' · '+fmt(d.value)+' '+unit+(evidence?'\n'+fmt(evidence.volume)+' m³ / '+fmt(evidence.area)+' m²\nArea: '+evidence.source:'');
+     dot.append(svgEl('title',{},tip));s.append(dot);
    });
    const box=svgEl('g',{'aria-label':g.name+' distribution'});
    box.append(svgEl('line',{x1:x(min),y1:by,x2:x(max),y2:by,stroke:g.color,'stroke-width':1.5}));
    for(const v of [min,max])box.append(svgEl('line',{x1:x(v),y1:by-5,x2:x(v),y2:by+5,stroke:g.color,'stroke-width':1.4}));
    box.append(svgEl('rect',{x:x(q1),y:by-8,width:Math.max(.8,x(q3)-x(q1)),height:16,rx:1,fill:g.color,'fill-opacity':.3,stroke:g.color,'stroke-width':1.4}),svgEl('line',{x1:x(med),y1:by-9,x2:x(med),y2:by+9,stroke:'#203b36','stroke-width':2}));
    box.append(svgEl('title',{},g.name+' · n='+n+'\nMin '+fmt(min)+' · Q1 '+fmt(q1)+' · median '+fmt(med)+' · Q3 '+fmt(q3)+' · max '+fmt(max)+' '+unit));s.append(box);
-   s.append(svgEl('text',{x:w-right+14,y:cy-3},'Median '+fmt(med)+' '+unit),svgEl('text',{x:w-right+14,y:cy+13},fmt(min)+'–'+fmt(max)+' '+unit));
+   const mean=values.reduce((sum,v)=>sum+v,0)/n;
+   s.append(svgEl('text',{x:w-right+14,y:cy-(showMean?10:3)},'Median '+fmt(med)+' '+unit));
+   if(showMean)s.append(svgEl('text',{x:w-right+14,y:cy+5},'Mean '+fmt(mean)+' '+unit));
+   s.append(svgEl('text',{x:w-right+14,y:cy+(showMean?20:13)},fmt(min)+'–'+fmt(max)+' '+unit));
  });
 }
+
+/* Observed equivalent thickness from independently sourced deck surface and UHPFRC
+ * quantity. Never use atlasSavings() areas: those can be inferred from 70 mm. */
+const ATLAS_THICKNESS_EXCLUSIONS={
+ 'CH-063':'Moudon: partial waterproofing only; full bridge area is incompatible.',
+ 'CH-067':'Chandelar: UHPFRC limited to curbs and sidewalks.',
+ 'CH-237':'Suhre: full new structural deck, not a protective or strengthening layer.',
+ 'CH-256':'Brinaz: available area describes the old deck before replacement works.',
+ 'CH-330':'Weinland: local pier/crossbeam repair, not a deck-wide intervention.',
+ 'CH-375':'Ferpècle: total volume includes widening, support-system conversion and crossbeams.',
+ 'CH-386':'NB74: curb protection only.',
+ 'CH-430':'Neumühle: combined new deck and lower-chord work; separate deck quantity unavailable.'
+};
+const ATLAS_THICKNESS_DECK_AREAS={
+ 'CH-239':{area:520,source:'Pegrila, Gamsen railway overpass: 520 m² and 25 m³ UHPFRC on roadway.',url:'https://pegrila.ch/de/bruecke-ueber-die-eisenbahn-gamsen/'}
+};
+function thicknessCandidate(p){
+ if(!isBridge(p)||!['strengthening','both','protection'].includes(interventionOf(p).id)||ATLAS_THICKNESS_EXCLUSIONS[p.id])return false;
+ const roles=p.details?.application||[];
+ const deck=roles.includes('Deck waterproofing');
+ return deck||(!roles.some(r=>/curb/i.test(r))&&roles.some(r=>r==='Waterproofing'||r==='Wearing surface'));
+}
+function atlasDeckThickness(p){
+ if(!thicknessCandidate(p)||!hasVolume(p)||p.volume<=0||p.volumeScope==='group')return null;
+ const g=ATLAS_THICKNESS_DECK_AREAS[p.id]||atlasBridgeGeometry(p.id);
+ if(!Number.isFinite(g?.area)||g.area<=0||/volume\s*\/|derived from.*thickness|equivalent thickness/i.test(g.basis||''))return null;
+ return {mm:1000*p.volume/g.area,volume:p.volume,area:g.area,source:g.source||g.basis||'Documented deck area'};
+}
+
 function renderResearchStatistics(rows,stats){
  if(!$('cumulative-count-chart'))return;
  const legend=$('cumulative-legend');legend.replaceChildren();
@@ -192,12 +226,16 @@ function renderResearchStatistics(rows,stats){
    const h=history.get(p.id);
    return !h.newBuild&&!(Number.isFinite(h.constructionYear)&&Number.isFinite(h.interventionYear)&&h.interventionYear<=h.constructionYear);
  });
- const age=distributionGroups(ageRows,ageGroups,p=>['strengthening','both'].includes(category(p))?'strengthening':category(p)==='protection'?'protection':null,p=>{
+ const twoGroups=p=>['strengthening','both'].includes(category(p))?'strengthening':category(p)==='protection'?'protection':null;
+ const thicknessRows=rows.filter(thicknessCandidate).map(p=>({...p,deckThickness:atlasDeckThickness(p)}));
+ const thickness=distributionGroups(thicknessRows,ageGroups,twoGroups,p=>p.deckThickness?.mm??null);
+ distributionChart('thickness-distribution-chart',thickness,'mm',false,false,true);
+ const age=distributionGroups(ageRows,ageGroups,twoGroups,p=>{
    const h=history.get(p.id);
    return !h.estimatedYear&&Number.isFinite(h.constructionYear)&&Number.isFinite(h.interventionYear)?h.interventionYear-h.constructionYear:null;
  });
  distributionChart('age-distribution-chart',age,'years',false,true);
- const spans=distributionGroups(rows.filter(isBridge),INTERVENTIONS,category,p=>{
+ const spans=distributionGroups(rows.filter(isBridge),INTERVENTIONS.filter(t=>t.id!=='unknown'),category,p=>{
    const v=history.get(p.id).maxSpan;return Number.isFinite(v)&&v>0?v:null;
  });
  distributionChart('span-distribution-chart',spans,'m',false,true);
