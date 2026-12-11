@@ -77,15 +77,15 @@ function chart(id,stats,key){
 }
 
 function roundedSavings(v){return fmt(Math.round(v))}
-function savingMoney(v){return 'CHF '+roundedSavings(v)}
-function savingAmount(v){return v>=1000000?fmt(v/1e6)+' million':roundedSavings(v)}
+function savingMoney(v){return 'CHF '+savingAmount(v)}
+function savingAmount(v){return v>=1000000?fmt(v/1e6)+' million':fmt(Math.round(v/1000)*1000)}
 function renderSavings(rows){
   const total=atlasSavingsTotals(rows),summary=$('savings-total'),annualBody=$('savings-annual-table');
   $('savings-count').textContent=fmt(total.count);
   $('savings-coverage').textContent=fmt(total.known)+' / '+fmt(total.count)+' quantified';
   $('savings-area').textContent=total.known?roundedSavings(total.area)+' m²':'—';
   $('savings-area-note').textContent=total.documented+' documented areas · '+(total.known-total.documented)+' equivalent / proxy areas';
-  $('savings-carbon').textContent=total.known?roundedSavings(total.carbon)+' tCO₂e':'—';
+  $('savings-carbon').textContent=total.known?fmt(Math.round(total.carbon/100)*100)+' tCO₂e':'—';
   $('savings-cost').textContent=total.known?'CHF '+savingAmount(total.cost):'—';
   const missing=total.missing===1?'1 application lacks':fmt(total.missing)+' applications lack';
   $('savings-note').textContent=total.count
@@ -252,19 +252,23 @@ function missingInterventionYear(p){
 }
 const urlKeys={search:'q',canton:'canton',structure:'type',intervention:'intervention',from:'from',to:'to','photos-only':'photos','missing-year':'missingInterventionYear'};
 for(const c of Object.keys(cantonNames).sort())$('canton').append(option(c,c+' · '+cantonNames[c]));
-for(const y of years){$('from').append(option(y,y));$('to').append(option(y,y))}
+for(const y of [...new Set(datedYears)].sort((a,b)=>a-b)){$('from').append(option(y,y));$('to').append(option(y,y))}
 for(const t of TYPES){
  $('structure').append(option(t.id,t.name));
  $('submission-structure').append(option(t.name,t.name));
 }
 for(const t of INTERVENTIONS)$('intervention').append(option(t.id,t.name));
-const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/ß/g,'ss');
+const searchWords=s=>normalize(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const cantonAliases={GE:'Geneva Genève Genf Ginevra',LU:'Lucerne Luzern',ZH:'Zurich Zürich Zurigo',FR:'Fribourg Freiburg',VS:'Valais Wallis',BE:'Bern Berne',BS:'Basel Bâle Basilea',BL:'Basel-Landschaft Bâle-Campagne',GR:'Graubünden Grisons Grigioni',TI:'Ticino Tessin'};
+const projectAliases={'CH-146':'Pont de Bramois Torrent de Verbier Le Châble','CH-342':'Maillartbrücke Maillart Aarebrücke Aarburg','CH-375':'Pont de Ferpècle Pont sur la Borgne','CH-192':'Kriessern Mäder Kriessern-Mäders','CH-023':'Pont des Vernettes PI RC 601','CH-287':'Pont de l’Aiguillon Baulmes'};
+const searchTokens=new Map(records.map(p=>{const d=p.details,h=atlasStructureHistory(p),g=atlasBridgeGeometry(p.id);return [p.id,searchWords([p.name,p.id,p.place,p.canton,cantonNames[p.canton],cantonAliases[p.canton],projectAliases[p.id],p.note,p.interventionNote,d.projectDescription,d.archiveNote,d.projectAuthor,d.contractor,d.supplier,d.client,d.product,d.materialClass,d.application?.join(' '),h.note,g?.source].filter(Boolean).join(' '))]}));
 function filtered(){
- const q=normalize($('search').value).trim().split(/\s+/).filter(Boolean),from=+$('from').value,to=+$('to').value;
+ const q=searchWords($('search').value),from=+$('from').value,to=+$('to').value;
  return records.filter(p=>{
  const year=p.interventionYear;
- const d=p.details,hay=normalize([p.name,p.id,p.place,p.canton,cantonNames[p.canton],p.note,p.interventionNote,d.archiveNote,d.projectAuthor,d.contractor,d.supplier,d.client,d.product,d.materialClass].filter(Boolean).join(' '));
- return q.every(w=>hay.includes(w))&&(!$('canton').value||p.canton===$('canton').value)&&(!$('structure').value||p.type===$('structure').value)&&(!$('intervention').value||p.intervention===$('intervention').value)&&(!from||(year!=null&&year>=from))&&(!to||(year!=null&&year<=to))&&(!$('photos-only').checked||d.photos.length)&&(!$('missing-year').checked||missingInterventionYear(p));
+ const d=p.details,hay=searchTokens.get(p.id)||[];
+ return q.every(w=>hay.some(token=>token.startsWith(w)))&&(!$('canton').value||p.canton===$('canton').value)&&(!$('structure').value||p.type===$('structure').value)&&(!$('intervention').value||p.intervention===$('intervention').value)&&(!from||(year!=null&&year>=from))&&(!to||(year!=null&&year<=to))&&(!$('photos-only').checked||d.photos.length)&&(!$('missing-year').checked||missingInterventionYear(p));
  });
 }
 function urlFor(id=null){const u=new URL(location.href);u.search='';u.hash='';if(activeView!=='map')u.searchParams.set('view',activeView);if(activeView==='statistics'&&cantonMeasure!=='density')u.searchParams.set('cantonMeasure',cantonMeasure);for(const field of fieldIds){const v=checkboxFields.has(field)?($(field).checked?'1':''):$(field).value;if(v)u.searchParams.set(urlKeys[field],v)}if(sort!=='photo')u.searchParams.set('sort',sort);if(id)u.searchParams.set('project',id);return u}
@@ -281,17 +285,17 @@ function locationPrecision(p){return p.approximate?'Approximate':p.locationConfi
 function locationText(p){return [p.place,p.canton].filter(Boolean).join(' · ')||'Location not documented'}
 function yearText(p){return p.interventionYear!=null?'Intervention year '+p.interventionYear:'Intervention year unknown'}
 const PHOTO_DISPLAY_CREDITS = {"Supplied Numa Bertola research archive (photographer not stated)":"Numa Bertola","P. Schiltz / 2021 review project archive":"P. Schiltz","Brühwiler et al. (2015; individual photographer not stated)":"Brühwiler et al. (2015)","INGPHI – project archive":"INGPHI","INGPHI project archive (individual photographer not stated)":"INGPHI","Element AG / supplied project archive":"Element AG","KIBAG / AHADUR project archive":"KIBAG / AHADUR","Supplied building project archive (photographer not stated)":"Project documentation","Edgar Kälin / supplied project archive":"Edgar Kälin","Supplied research archive (photographer not stated)":"Research documentation","Edgar Kälin / KIBAG project archive":"Edgar Kälin / KIBAG","Supplied Coop Fribourg-Sud archive (photographer not stated)":"Coop Fribourg-Sud project documentation","Numa Bertola presentation (photographer not stated)":"Numa Bertola (presentation)","Edgar Kälin, Eugen Brühwiler & Numa Bertola (publication; individual photographer not stated)":"Kälin, Brühwiler & Bertola (2025)","Müller-Steinag Element AG (project archive; individual photographer not stated)":"Müller-Steinag Element AG"};
-function photoDisplayCredit(photo){return PHOTO_DISPLAY_CREDITS[photo.credit]||photo.credit||'Project documentation'}
-function photoDisplayLicence(photo){return String(photo.licence||'').match(/^CC BY(?:-SA)? [0-9.]+/)?.[0]||''}
+function photoDisplayCredit(photo){const credit=PHOTO_DISPLAY_CREDITS[photo.credit]||photo.credit||'Project documentation';return credit.replace(/\s*[—–-]\s*conference publication; individual photographer not identified/i,' · Journée CFUP').replace(/\s*\(publication; individual photographer not identified\)/i,' · publication')}
+function photoDisplayLicence(photo){return String(photo.licence||'Reuse permission not established').trim()}
 function photoDisplayCaption(photo){return String(photo.caption||'').replace(/\s*; credit (?:retained|as stated on slide|as shown on slide)\.?$/i,'.').replace(/\s*(?:Photographer\/organisation credit supplied with image|Credit supplied with image)\.$/i,'').trim()}
 function photoBox(p,photo=p.details.photos[0],credit=true){const box=el('div','photo');const placeholder=()=>{box.replaceChildren();const h=el('div','placeholder');const icon=svgEl('svg',{viewBox:'0 0 48 48','aria-hidden':'true',fill:'none',stroke:'currentColor','stroke-width':1.4});icon.append(svgEl('rect',{x:5,y:8,width:38,height:32,rx:4}),svgEl('path',{d:'M5 34 L17 23 L25 29 L33 19 L43 30'}),svgEl('circle',{cx:17,cy:17,r:3}));h.append(icon,el('span','',photo?'Photograph unavailable':'No project photograph'));box.append(h)};
  if(!photo){placeholder();return box}const img=el('img','');img.alt=photo.caption+' — '+p.name;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=placeholder;img.onload=()=>{if(img.naturalHeight>img.naturalWidth)img.classList.add('portrait')};img.src=photo.src;box.append(img);if(credit)box.append(el('span','photo-source-mini','Source: '+photoDisplayCredit(photo)));return box}
 function showBrowser(){profileId=null;$('profile').hidden=true;$('atlas-browser').hidden=false;document.title='Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory';renderActive()}
 function switchView(v,push=true){activeView=v;showBrowser();if(push)syncUrl(true)}
 function useFullInventory(){return activeView==='lca'}
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+document.querySelectorAll('[data-view]').forEach(b=>{b.onclick=()=>switchView(b.dataset.view);b.onkeydown=e=>{const tabs=[...document.querySelectorAll('.tabs [data-view]')],i=tabs.indexOf(b);const next=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(next>=0){e.preventDefault();tabs[next].focus();switchView(tabs[next].dataset.view)}}});
 function renderActive(){
- document.querySelectorAll('[data-view]').forEach(b=>{const a=b.dataset.view===activeView;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))});
+ document.querySelectorAll('[data-view]').forEach(b=>{const a=b.dataset.view===activeView;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));b.setAttribute('aria-selected',String(a));b.tabIndex=a?0:-1});
  const documentation = activeView === 'documentation';
  document.querySelector('.project-downloads').hidden = documentation;
  document.querySelector('.filter-panel').hidden = documentation || useFullInventory();
@@ -519,14 +523,15 @@ function appendNearby(panel,p){
 function openProfile(p){profileId=p.id;syncUrl(true);renderProfile(p);$('profile').scrollIntoView({block:'start'})}
 function factGrid(rows){const dl=el('dl','fact-grid');for(const [key,val] of rows){dl.append(el('dt','',key),el('dd','',val??'Not documented'))}return dl}
 function renderProfile(p){
+ renderSummary(useFullInventory()?records:current);document.querySelector('.metrics').hidden=false;
  const geometry=atlasBridgeGeometry(p.id),h=atlasStructureHistory(p);
  const dimension=value=>value.toLocaleString('en-CH',{minimumFractionDigits:2,maximumFractionDigits:4});
  const d=p.details,root=$('profile');root.replaceChildren();root.hidden=false;$('atlas-browser').hidden=true;document.title=p.name+' · Swiss UHPFRC Atlas';
  const nav=el('div','profile-nav'),back=el('button','','← Back to atlas'),share=el('button','','Copy project link');back.onclick=()=>{showBrowser();syncUrl(true)};share.onclick=async()=>{const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('project',p.id);try{await navigator.clipboard.writeText(u.href);share.textContent='Link copied'}catch{share.textContent='Shareable link: '+p.id;window.prompt('Copy this project link:',u.href)}};nav.append(back,el('span','eyebrow',p.id),share);root.append(nav,el('h1','',p.name));const meta=el('div','profile-meta');meta.append(el('span','',locationText(p)),el('span','',String(yearText(p))),el('span','',byType[p.type]?.name),tag(p));root.append(meta);
  const layout=el('div','profile-layout'),gallery=el('div','gallery');
- if(d.photos.length){for(const photo of d.photos){const fig=el('figure');fig.append(photoBox(p,photo,false));const cap=el('figcaption');cap.append(document.createTextNode(photoDisplayCaption(photo)+' · Source: '),photo.source?external(photo.source,photoDisplayCredit(photo)+' ↗'):document.createTextNode(photoDisplayCredit(photo)));const licence=photoDisplayLicence(photo);if(licence)cap.append(document.createTextNode(' · '),photo.licenceURL?external(photo.licenceURL,licence):document.createTextNode(licence));fig.append(cap);gallery.append(fig)}}else{gallery.append(photoBox(p),el('p','small','No project photograph currently available. Project references, where known, are listed below.'))}
+ if(d.photos.length){for(const photo of d.photos){const fig=el('figure');fig.append(photoBox(p,photo,false));const cap=el('figcaption');cap.append(document.createTextNode(photoDisplayCaption(photo)+' · © / source: '),photo.source?external(photo.source,photoDisplayCredit(photo)+' ↗'):document.createTextNode(photoDisplayCredit(photo)));const licence=photoDisplayLicence(photo);if(licence)cap.append(document.createTextNode(' · '),photo.licenceURL?external(photo.licenceURL,licence):document.createTextNode(licence));fig.append(cap);gallery.append(fig)}}else{gallery.append(photoBox(p),el('p','small','No project photograph currently available. Project references, where known, are listed below.'))}
  const facts=el('div','profile-data');facts.append(el('h3','','Application and function'));const desc=[d.projectDescription,p.interventionNote,p.note,d.archiveNote].filter(Boolean);if(desc.length){for(const t of [...new Set(desc)])facts.append(el('p','',t))}else facts.append(el('p','muted','Detailed project description not documented.'));if(d.application.length)facts.append(el('p','', 'Recorded applications: '+d.application.join('; ')+'.'));if(d.roleNote)facts.append(el('p','quality-note',d.roleNote));facts.append(el('h3','','Project data'),factGrid([
- ['Location',locationText(p)],['Coordinates',hasLocation(p)?p.lat.toFixed(5)+', '+p.lon.toFixed(5)+' ('+locationPrecision(p).toLowerCase()+')':null],['Construction year',h.constructionYear],['Intervention year',h.interventionYear??'Unknown'],...(d.completionYear?[['Project completion',d.completionYear]]:[]),['Structure',byType[p.type]?.name],['Intervention',interventionOf(p).name],['UHPFRC volume'+(d.volumeBasis?' ('+d.volumeBasis+')':''),hasVolume(p)?volumeValue(p)+' m³':null],
+ ['Location',locationText(p)],['Coordinates',hasLocation(p)?p.lat.toFixed(5)+', '+p.lon.toFixed(5)+' ('+locationPrecision(p).toLowerCase()+')':null],['Construction year',h.constructionYear],['Intervention year',h.interventionYear??'Unknown'],...(d.status?[['Project status',d.status]]:[]),...(d.completionYear?[['Project completion',d.completionYear]]:[]),['Structure',byType[p.type]?.name],['Intervention',interventionOf(p).name],['UHPFRC volume'+(d.volumeBasis?' ('+d.volumeBasis+')':''),hasVolume(p)?volumeValue(p)+' m³':null],
  ...(geometry?.length!=null?[[isBridge(p)?'Bridge length':'Structure length',dimension(geometry.length)+' m']]:[]),
  ...(geometry?.width!=null?[['Bridge width',dimension(geometry.width)+' m']]:[]),
  ...(h.maxSpan!=null||isBridge(p)?[['Maximum span',h.maxSpan!=null?dimension(h.maxSpan)+' m':null]]:[]),
@@ -550,8 +555,10 @@ function renderProfile(p){
   const list=el('ul',items===papers?'ref-list research-ref-list':'ref-list');
   for(const r of items){
    const li=el('li','');
-   li.append(external(r.url,r.label+' ↗'));
-   if(r.pdf) li.append(document.createTextNode(' · '),external(r.pdf,'PDF ↗'));
+   li.append(atlasExternalRef(r.url,r.label+' ↗'));
+   if(r.pdf) li.append(document.createTextNode(' · '),atlasExternalRef(r.pdf,'PDF ↗'));
+   const replacement=ATLAS_DOCUMENTATION.sources.find(s=>s.url===r.url)?.replacement;
+   if(replacement)li.append(document.createTextNode(' · '),atlasExternalRef(replacement.url,replacement.label));
    li.append(el('small','',r.kind));
    list.append(li);
   }
@@ -572,7 +579,7 @@ function atlasExportInfo(p){
   const team=atlasLabelled([['Client',d.client],['Engineer',d.projectAuthor],['Contractor',d.contractor],['Supplier',d.supplier]]);
   const notes=atlasLabelled([
     ['Location accuracy',locationPrecision(p)],
-    ['Quantity',d.quantityNote],['Volume basis',d.volumeBasis],['Project note',p.note],
+    ['Project status',d.status],['Quantity',d.quantityNote],['Volume basis',d.volumeBasis],['Project note',p.note],
     ['Original intervention',original!==p.intervention?original:null],['Intervention note',p.interventionNote],
     ['Archive note',d.archiveNote],['Role evidence',d.roleEvidence],['Role note',d.roleNote],
     ['Uncertain applications',d.uncertainApplications?.join('; ')],
