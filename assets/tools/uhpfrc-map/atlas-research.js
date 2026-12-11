@@ -822,9 +822,10 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
       "intervention": "both",
       "roleEvidence": "Metry (2025), pp. 11–14: structural strengthening and waterproofing",
       "application": [
-        "Reinforced UHPFRC deck / structural tie",
-        "Protective waterproofing layer",
-        "UHPFRC edge elements"
+        "Structural strengthening",
+        "Joint connection",
+        "Waterproofing",
+        "New curbs"
       ],
       "dimensions": "31.60 m total length; 21.50 m arch span; 5.20 m width (164.32 m² deck plan area)",
       "thickness": "80 mm deck slab; 40 mm edge elements",
@@ -863,9 +864,10 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
       "roleEvidence": "Schittli, Martin & Brühwiler (2025), section 3.2: structural load distribution and waterproofing",
       "roleNote": "The paper documents improved load-bearing performance and a thin, rigid composite road deck; the original arches are retained.",
       "application": [
-        "Reinforced UHPFRC–concrete load-distributing deck",
+        "Structural strengthening",
+        "Composite structure",
         "Waterproofing",
-        "Gravel-textured UHPFRC wearing course"
+        "Wearing surface"
       ],
       "dimensions": "55.4 m total length; masonry arch openings 16.8 and 10.3 m; clear roadway width about 2.3 m (2026 article)",
       "materialClass": "UB",
