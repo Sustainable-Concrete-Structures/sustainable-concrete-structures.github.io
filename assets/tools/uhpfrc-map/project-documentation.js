@@ -8,7 +8,12 @@ function atlasReferenceIssue(url) {
     return ATLAS_DOCUMENTATION.linkAudit.issues[parsed.href] || null;
   } catch { return null; }
 }
+function atlasDOIRestricted(url) {
+  const issue = atlasReferenceIssue(url);
+  return /^https?:\/\/(?:dx\.)?doi\.org\//i.test(url || '') && issue?.status === 'unavailable' && [403,429].includes(issue.http);
+}
 function atlasReferenceLinkLabel(url, label) {
+  if (atlasDOIRestricted(url)) return label;
   const issue = atlasReferenceIssue(url);
   if (!issue) return label;
   const suffix = issue.status === 'broken' ? 'broken link' :
@@ -73,7 +78,7 @@ function appendAtlasDocumentation(project, section) {
   }
   const sources = entry.sources.map(i => catalog.sources[i]);
   const broken = sources.filter(s => s.status === 'broken').length;
-  const unavailable = sources.filter(s => s.status === 'unavailable').length;
+  const unavailable = sources.filter(s => s.status === 'unavailable' && !atlasDOIRestricted(s.url)).length;
   const unmatched = entry.sources.filter(i => !entry.documents.some(m => m.sources.includes(i))).length;
   const details = el('details', 'reference-review');
   const summary = ['Original sources (' + sources.length + ')'];
@@ -91,7 +96,7 @@ function appendAtlasDocumentation(project, section) {
     if (source.citation) {
       row.append(el('small', '', [source.citation.creator, source.citation.year || 'Publication year not stated'].filter(Boolean).join(' · ')));
     }
-    const status = atlasReferenceIssue(source.url) ? atlasIssueDescription(atlasReferenceIssue(source.url)) :
+    const status = atlasDOIRestricted(source.url) ? 'DOI identifier · publisher access may require a subscription' : atlasReferenceIssue(source.url) ? atlasIssueDescription(atlasReferenceIssue(source.url)) :
       source.status === 'broken' ? 'Broken link (HTTP ' + source.http + ')' :
       source.status === 'unavailable' ? 'Access unverified' + (source.http ? ' (HTTP ' + source.http + ')' : '') : 'Accessible';
     if (source.replacement) row.append(document.createTextNode(' · '), atlasExternalRef(source.replacement.url, source.replacement.label));
