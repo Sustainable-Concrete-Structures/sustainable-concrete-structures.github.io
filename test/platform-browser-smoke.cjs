@@ -1200,7 +1200,7 @@ async function main() {
       }
       /* Audit rendered local links, ignoring external sites and same-page fragment
          links (dynamic sections may be populated after interaction). */
-      const links = await page.locator('a[href]').evaluateAll(anchors => [...new Set(anchors.map(a=>a.href))]);
+      const links = await page.locator('a[href]').evaluateAll(anchors => [...new Set(anchors.map(a=>typeof a.href==='string'?a.href:new URL(a.getAttribute('href'),a.baseURI).href))]);
       for (const href of links) {
         if (!href.startsWith(origin+'/')) continue;
         try { if (!localFile(href)) entry.brokenLinks.push(href.slice(origin.length)); }
