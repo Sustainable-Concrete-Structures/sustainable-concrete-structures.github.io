@@ -4103,6 +4103,12 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://news.sbb.ch/de/019d7b76-8aff-7e7e-8c60-a904395d0af6/luzern-kuessnacht-immensee-zehn-historische-wegunterfuehrungen-werden-saniert",
    "status": "ok",
    "format": "web"
+  },
+  {
+   "url": "https://www.dic-ing.ch/wp-content/uploads/2023/01/Ref_11816_Pont-sur-le-Torrent-de-Velard-et-mur-n%C2%B0-273.pdf#page=1",
+   "status": "ok",
+   "format": "pdf",
+   "statusNote": "Publisher PDF viewed; technical data and longitudinal elevation verified 2026-12-11."
   }
  ],
  "documents": {
@@ -5380,6 +5386,14 @@ const ATLAS_DOCUMENTATION = {
    "pdf": "https://bau.sika.com/dam/dms/sikabau/z/ch-sb-brueckenabdichtung-mit-uhfb-niedergampel.pdf",
    "web": "https://bau.sika.com/de/standorte/visp.list.html/referenzen/brueckenabdichtung-mit-uhfb-tschingelbach-niedergampel.html",
    "pages": 2,
+   "verification": "publisher PDF viewed"
+  },
+  "publisher-dic-velard-11816": {
+   "title": "Réfection du pont sur le Vélard et du mur n° 273",
+   "creator": "DIC SA",
+   "year": null,
+   "pdf": "https://www.dic-ing.ch/wp-content/uploads/2023/01/Ref_11816_Pont-sur-le-Torrent-de-Velard-et-mur-n%C2%B0-273.pdf",
+   "pages": 1,
    "verification": "publisher PDF viewed"
   }
  },
@@ -9401,8 +9415,19 @@ const ATLAS_DOCUMENTATION = {
   },
   "CH-321": {
    "reviewed": "2026-12-11",
-   "sources": [],
-   "documents": []
+   "sources": [
+    650
+   ],
+   "documents": [
+    {
+     "doc": "publisher-dic-velard-11816",
+     "page": 1,
+     "evidence": "Bridge segment 31.31 m in longitudinal elevation; approximately 7 m roadway width; 5.5 m³ CFUP waterproofing; 2021 works. Overall project length 88.1 m includes retaining wall and adjacent longrines.",
+     "sources": [
+      650
+     ]
+    }
+   ]
   },
   "CH-322": {
    "reviewed": "2026-12-11",
@@ -11863,9 +11888,9 @@ const ATLAS_DOCUMENTATION = {
  },
  "linkAudit": {
   "checked": "2026-12-11",
-  "total": 507,
+  "total": 508,
   "counts": {
-   "ok": 443,
+   "ok": 444,
    "unavailable": 40,
    "broken": 21,
    "not-pdf": 3
