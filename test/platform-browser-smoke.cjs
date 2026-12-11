@@ -583,13 +583,8 @@ const apps = [
     await page.locator('[data-view=list]').click();
     assert.equal(await page.locator('#sort-list').inputValue(),'intervention');
     assert.ok(page.url().includes('sort=intervention'));
-    await page.locator('#missing-year').check();
-    await metric(page,'#total-count',8);
-    assert.ok(page.url().includes('missingInterventionYear=1'));
-    await page.reload();
-    assert.deepEqual(await page.locator('#project-table tr td:nth-child(4)').allTextContents(),Array(8).fill('Unknown'));
-    assert.equal(await page.evaluate(()=>atlasWorkbookSheets(sorted())[0].rows.length),8);
-    await page.locator('#missing-year').uncheck();
+    assert.equal(await page.locator('#missing-year,#photos-only').count(),0);
+    assert.equal(await page.evaluate(()=>current.filter(missingInterventionYear).length),8);
     const registerHeaders=await page.locator('#view-list thead th').allTextContents();
     assert.deepEqual(registerHeaders,['Project','Canton','Construction year','Intervention year','Max span (m)','Structure','Intervention','Volume (m³)','Location']);
     assert.equal(await page.locator('#project-table tr').first().locator('td').count(),registerHeaders.length);
@@ -645,15 +640,21 @@ const apps = [
     await page.getByRole('button',{name:'Back to atlas',exact:false}).click();
     assert.equal(await page.locator('#search').inputValue(),'Peter Merian');
     await page.locator('#reset').click();
-    await page.locator('#photos-only').check();
-    await metric(page,'#total-count',photographed);
+    await metric(page,'#total-count',expectedCount);
     await page.locator('[data-view=grid]').click();
-    assert.equal(await page.locator('.project-card').count(),Math.min(24,photographed));
+    assert.equal(await page.locator('.project-card').count(),Math.min(24,expectedCount));
     await page.locator('#reset').click();
     await page.locator('#from').selectOption('2024');
     await page.locator('#to').selectOption('2024');
     await metric(page,'#total-count',expected2024);
     await page.locator('[data-view=statistics]').click();
+    assert.equal(await page.locator('#view-statistics .figure-export').count(),12);
+    const svgFiles=await page.evaluate(()=>Array.from(document.querySelectorAll('#view-statistics svg'),source=>{
+      const xml=figureSVG(source,source.getAttribute('aria-label'));
+      const doc=new DOMParser().parseFromString(xml,'image/svg+xml');
+      return doc.documentElement.localName==='svg' && !doc.querySelector('parsererror') && !!doc.querySelector('text');
+    }));
+    assert.ok(svgFiles.length===12 && svgFiles.every(Boolean));
     const statsOrder=await page.locator('#view-statistics').evaluate(section=>
       Array.from(section.querySelectorAll('#count-chart, #volume-chart, #export, #cantons, #savings-heading'),node=>node.id));
     assert.deepEqual(statsOrder,['count-chart','volume-chart','export','cantons','savings-heading'],'Annual statistics precede the canton comparison and savings');

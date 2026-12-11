@@ -446,12 +446,11 @@ $('export-cantons').onclick=()=>downloadCSV('swiss-uhpfrc-cantons.csv',[
 function renderAnnual(rows){renderSavings(rows);const legend=$('chart-legend');legend.replaceChildren();for(const t of grouping()){const l=el('span','');l.append(dot(t),document.createTextNode(t.name));legend.append(l)}annual=summarize(rows);chart('count-chart',annual,'count');chart('volume-chart',annual,'volume');renderResearchStatistics(rows,annual);
  const undated=rows.filter(missingInterventionYear),missing=rows.filter(p=>!hasVolume(p)).length;$('annual-note').textContent='Hollow markers in the volume chart indicate years with applications but no available volume. '+undated.length+' application(s) with unknown intervention year omitted from the charts. '+missing+' selected application(s) lack a volume. Zero-height bars do not imply zero national consumption.';
 }
-const checkboxFields=new Set(['photos-only','missing-year']);
-const fieldIds=['search','canton','structure','intervention','from','to',...checkboxFields];
+const fieldIds=['search','canton','structure','intervention','from','to'];
 function missingInterventionYear(p){
  return p.interventionYear==null;
 }
-const urlKeys={search:'q',canton:'canton',structure:'type',intervention:'intervention',from:'from',to:'to','photos-only':'photos','missing-year':'missingInterventionYear'};
+const urlKeys={search:'q',canton:'canton',structure:'type',intervention:'intervention',from:'from',to:'to'};
 for(const c of Object.keys(cantonNames).sort())$('canton').append(option(c,c+' · '+cantonNames[c]));
 for(const y of [...new Set(datedYears)].sort((a,b)=>a-b)){$('from').append(option(y,y));$('to').append(option(y,y))}
 for(const t of TYPES){
@@ -468,17 +467,17 @@ function filtered(){
  const q=searchWords($('search').value),from=+$('from').value,to=+$('to').value;
  return records.filter(p=>{
  const year=p.interventionYear;
- const d=p.details,hay=searchTokens.get(p.id)||[];
- return q.every(w=>hay.some(token=>token.startsWith(w)))&&(!$('canton').value||p.canton===$('canton').value)&&(!$('structure').value||p.type===$('structure').value)&&(!$('intervention').value||p.intervention===$('intervention').value)&&(!from||(year!=null&&year>=from))&&(!to||(year!=null&&year<=to))&&(!$('photos-only').checked||d.photos.length)&&(!$('missing-year').checked||missingInterventionYear(p));
+ const hay=searchTokens.get(p.id)||[];
+ return q.every(w=>hay.some(token=>token.startsWith(w)))&&(!$('canton').value||p.canton===$('canton').value)&&(!$('structure').value||p.type===$('structure').value)&&(!$('intervention').value||p.intervention===$('intervention').value)&&(!from||(year!=null&&year>=from))&&(!to||(year!=null&&year<=to));
  });
 }
-function urlFor(id=null){const u=new URL(location.href);u.search='';u.hash='';if(activeView!=='map')u.searchParams.set('view',activeView);if(activeView==='statistics'&&cantonMeasure!=='density')u.searchParams.set('cantonMeasure',cantonMeasure);for(const field of fieldIds){const v=checkboxFields.has(field)?($(field).checked?'1':''):$(field).value;if(v)u.searchParams.set(urlKeys[field],v)}if(sort!=='photo')u.searchParams.set('sort',sort);if(id)u.searchParams.set('project',id);return u}
+function urlFor(id=null){const u=new URL(location.href);u.search='';u.hash='';if(activeView!=='map')u.searchParams.set('view',activeView);if(activeView==='statistics'&&cantonMeasure!=='density')u.searchParams.set('cantonMeasure',cantonMeasure);for(const field of fieldIds){const v=$(field).value;if(v)u.searchParams.set(urlKeys[field],v)}if(sort!=='photo')u.searchParams.set('sort',sort);if(id)u.searchParams.set('project',id);return u}
 function syncUrl(push=false){const u=urlFor(profileId);if(u.href!==location.href)history[push?'pushState':'replaceState']({},'',u)}
 const viewNames = Array.from(document.querySelectorAll('.tabs [data-view]'), button => button.dataset.view);
 function readUrl(){const u=new URL(location.href),v=u.searchParams.get('view');activeView=viewNames.includes(v)?v:'map';const requested=u.searchParams.get('sort');
  const mode=u.searchParams.get('cantonMeasure');
  cantonMeasure=Object.hasOwn(cantonMeasures,mode)?mode:'density';
- sort=requested==='year'?'updated':requested==='year-asc'?'updated-asc':['photo','built','updated','updated-asc','span','intervention','name','volume'].includes(requested)?requested:'photo';for(const id of fieldIds){const v=u.searchParams.get(urlKeys[id])||'';if(checkboxFields.has(id))$(id).checked=v==='1';else $(id).value=v}profileId=index.get(u.searchParams.get('project'))?.id??null;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};selected=null;refresh(false);if(profileId)renderProfile(index.get(profileId));else showBrowser()}
+ sort=requested==='year'?'updated':requested==='year-asc'?'updated-asc':['photo','built','updated','updated-asc','span','intervention','name','volume'].includes(requested)?requested:'photo';for(const id of fieldIds){const v=u.searchParams.get(urlKeys[id])||'';$(id).value=v}profileId=index.get(u.searchParams.get('project'))?.id??null;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};selected=null;refresh(false);if(profileId)renderProfile(index.get(profileId));else showBrowser()}
 function makeLink(p,label,cls=''){const a=el('a',cls,label);a.href=urlFor(p.id).href;a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openProfile(p)};return a}
 function external(url,label){const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 function tag(p){const t=interventionOf(p),s=el('span','tag');s.append(dot(t),document.createTextNode(t.name));return s}
@@ -510,9 +509,9 @@ function renderActive(){
  for(const v of viewNames)$('view-'+v).hidden=v!==activeView;
  if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
 }
-function refresh(updateURL=true){timelineYear=null;pauseTimeline();current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications'+($('photos-only').checked?' · photographs-only filter active':'');if(!profileId)renderActive();if(updateURL)syncUrl();}
+function refresh(updateURL=true){timelineYear=null;pauseTimeline();current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications';if(!profileId)renderActive();if(updateURL)syncUrl();}
 for(const id of fieldIds)$(id).addEventListener(id==='search'?'input':'change',()=>{if(+$('from').value>+$('to').value&&$('from').value&&$('to').value){if(id==='from')$('to').value=$('from').value;else $('from').value=$('to').value}refresh()});
-$('reset').onclick=()=>{for(const id of fieldIds){if(checkboxFields.has(id))$(id).checked=false;else $(id).value=''}selected=null;resetMap();refresh()};
+$('reset').onclick=()=>{for(const id of fieldIds){$(id).value=''}selected=null;resetMap();refresh()};
 for(const id of ['sort-grid','sort-list'])$(id).onchange=()=>{sort=$(id).value;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};renderActive();syncUrl()};
 $('group-by').onchange=()=>renderAnnual(current);
 // Editorial photo ordering: landmark case studies from Bertola et al. (2021), DOI 10.3389/fbuil.2021.769686, the 2024 building review (hdl:10993/64819), and subsequent laboratory case studies. Unranked projects retain year/name ordering.
@@ -747,7 +746,7 @@ function renderHighlights(panel){
  }
  if(!usedPhotos.size)list.append(el('p','','No photographed projects match these filters.'));
  const browse=el('button','primary','Browse all '+fmt(records.length)+' applications');
- browse.onclick=()=>{for(const field of fieldIds){if(checkboxFields.has(field))$(field).checked=false;else $(field).value=''}refresh(false);switchView('grid')};
+ browse.onclick=()=>{for(const field of fieldIds){$(field).value=''}refresh(false);switchView('grid')};
  panel.append(list,browse);
 }
 function renderPreview(){
@@ -822,6 +821,65 @@ function renderProfile(p){
  if(!d.references.length && !geometry?.url && !h.sources.length)refs.append(el('p','muted','No project-specific public reference currently documented.'));
  refs.append(el('p','small','Project source: '+(p.source||'Not documented')+' · Structure category: '+(p.categorySource||'Not documented')+' · Volume source: '+(p.volumeSource||'Not documented')),el('p','small','Classification: '+(d.roleEvidence||'Not established')+'.'),el('p','small',d.provenance.join(' · ')));if(d.archiveMatch)refs.append(el('p','small','Supporting archive matched ('+d.archiveDocuments+' file(s)); archive images and correspondence are not republished without permission.'));const link=el('a','button','Submit correction for '+p.id);link.href='#contribute';link.onclick=e=>{e.preventDefault();openContribution(p)};refs.append(link);root.append(refs)
 }
+// Preserve editable vector geometry and resolve styles inherited from the page.
+function figureSVG(source,title){
+ const box=source.viewBox.baseVal,width=box.width+32;
+ const out=svgEl('svg',{width,role:'img'});
+ out.append(svgEl('title',{},title),svgEl('rect',{width:'100%',height:'100%',fill:'white'}));
+ const label=(x,y,value,size=13,weight=400)=>out.append(svgEl('text',{x,y,fill:'#192b2b','font-family':'Arial, sans-serif','font-size':size,'font-weight':weight},value));
+ label(16,26,title,17,700);
+ let top=40;
+ const legendId=source.id==='canton-map'?'canton-legend':source.id.startsWith('cumulative-')?'cumulative-legend':['count-chart','volume-chart'].includes(source.id)?'chart-legend':null;
+ if(legendId){
+   let x=16;
+   for(const item of $(legendId).querySelectorAll('span')){
+     const name=item.textContent.trim(),space=34+name.length*8;
+     if(x+space>width-12){x=16;top+=23}
+     out.append(svgEl('circle',{cx:x+5,cy:top+6,r:5,fill:getComputedStyle(item.firstElementChild).backgroundColor}));
+     label(x+17,top+11,name);
+     x+=space;
+   }
+   top+=24;
+ }
+ const chart=svgEl('g',{transform:'translate('+(16-box.x)+' '+(top-box.y)+')'});
+ const clone=source.cloneNode(true),originals=source.querySelectorAll('*');
+ const properties=['fill','stroke','stroke-width','stroke-linejoin','stroke-linecap','stroke-dasharray','fill-opacity','stroke-opacity','opacity','font-family','font-size','font-weight','text-anchor','dominant-baseline','paint-order','letter-spacing'];
+ clone.querySelectorAll('*').forEach((node,i)=>{
+   const style=getComputedStyle(originals[i]);
+   for(const attr of ['style','tabindex','role','class','aria-label'])node.removeAttribute(attr);
+   for(const key of properties){
+     const value=style.getPropertyValue(key);
+     if(value)node.setAttribute(key,value);
+   }
+ });
+ chart.append(...Array.from(clone.childNodes));
+ out.append(chart);
+ const height=top+box.height+12;
+ out.setAttribute('height',height);
+ out.setAttribute('viewBox','0 0 '+width+' '+height);
+ return new XMLSerializer().serializeToString(out);
+}
+for(const source of document.querySelectorAll('#view-statistics svg')){
+ const panel=source.closest('.chart-panel'),heading=panel?.querySelector('h3');
+ const button=el('button','figure-export','↓ SVG');
+ button.type='button';
+ button.setAttribute('aria-label','Download SVG · '+(heading?.textContent||'Canton map'));
+ button.onclick=()=>{
+   const title=heading?.textContent||source.getAttribute('aria-label');
+   const url=URL.createObjectURL(new Blob([figureSVG(source,title)],{type:'image/svg+xml;charset=utf-8'}));
+   const link=document.createElement('a');
+   link.href=url;
+   link.download='swiss-uhpfrc-'+source.id+'.svg';
+   link.click();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+ };
+ if(heading){
+   const row=el('div','figure-heading');
+   heading.before(row);
+   row.append(heading,button);
+ }else $('export-cantons').before(button);
+}
+
 function escapeCSV(v){if(v===null||v===undefined)return '';let s=typeof v==='number'?String(v):String(v);if(typeof v!=='number'&&/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function downloadCSV(name,lines){const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(r=>r.map(escapeCSV).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 const atlasLabelled = items => items.filter(([,v])=>v !== null && v !== undefined && v !== '').map(([label,v])=>label+': '+v).join(' | ');
