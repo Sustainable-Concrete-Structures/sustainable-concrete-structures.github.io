@@ -8,7 +8,7 @@
 <meta property="og:title" content="Swiss UHPFRC Atlas">
 <meta property="og:description" content="Research inventory of Swiss UHPFRC applications, project evidence and sustainability assessments.">
 <meta property="og:image" content="https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/photos/ferpecle-completed-bertola.webp">
-<link rel="stylesheet" href="styles.css?v=20261211-statistics-layout">
+<link rel="stylesheet" href="styles.css?v=20261211-timeline">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261211-buron-correction"></script>
@@ -20,7 +20,7 @@
 <script defer src="atlas-excel.js?v=20261211-quality3"></script>
 <script defer src="documentation/catalog.js?v=20261211-chable-photo"></script>
 <script defer src="project-documentation.js?v=20261211-quality3"></script>
-<script defer src="app.js?v=20261211-thickness-construction-pair"></script>
+<script defer src="app.js?v=20261211-timeline"></script>
 </head>
 <body>
 <main>
@@ -57,6 +57,12 @@
 <div class="map-layout">
 <div class="map-main">
 <div class="map-bar"><span id="map-title" class="eyebrow">APPLICATION LOCATIONS</span><label class="inline-label">Basemap <select id="map-base"><option value="osm">OpenStreetMap</option><option value="outline">Swiss outline</option></select></label><label class="inline-label">Colour by <select id="map-color"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
+<div id="timeline" role="group" aria-label="Cumulative UHPFRC adoption by intervention year">
+ <button class="primary" id="timeline-play">▶ Play</button>
+ <div class="timeline-track"><span id="timeline-start">2003</span><input id="timeline-range" aria-label="Show applications through intervention year" type="range" min="2003" max="2026" value="2026"><span id="timeline-end">2026</span></div>
+ <div class="timeline-summary"><strong id="timeline-year">All years</strong><span id="timeline-count"></span></div>
+ <button id="timeline-clear">All years</button>
+</div>
 <div class="mapframe">
 <div id="osm-map" hidden role="region" aria-label="Interactive OpenStreetMap project map"></div>
 <svg id="map" viewBox="0 0 1120 720" role="group" aria-label="Swiss project map">
@@ -90,7 +96,7 @@
 <p class="muted">New builds show the same year for construction and intervention. For existing structures, intervention year records the UHPFRC work. Open a project for date sources and provisional estimates.</p><div class="table-wrap"><table><thead><tr><th>Project</th><th>Canton</th><th>Construction year</th><th>Intervention year</th><th>Max span (m)</th><th>Structure</th><th>Intervention</th><th>Volume (m³)</th><th>Location</th></tr></thead><tbody id="project-table"></tbody></table></div><div id="list-pagination" class="pagination"></div>
 </section>
 <section class="view" role="tabpanel" id="view-statistics" hidden aria-label="Statistics">
-<div class="section-bar"><div><h2>Annual applications and UHPFRC volumes</h2><p>Charts use the intervention year. Strengthening includes strengthening + protection. Volumes include estimates from reported masses at 2,600 kg/m³.</p></div><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
+<div class="section-bar"><div><h2>Annual applications and UHPFRC volumes</h2><p>Charts use the intervention year. Strengthening includes strengthening + protection. Volumes include estimates from reported masses at 2,600 kg/m³.</p></div><button id="timeline-open">▶ Map timeline</button><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
 <div id="chart-legend" class="legend"></div>
 <div class="chart-panel"><h3>Applications per intervention year</h3><div class="chart-scroll"><svg id="count-chart" viewBox="0 0 1100 265" role="img" aria-label="Applications per intervention year"></svg></div></div>
 <div class="chart-panel"><h3>UHPFRC volume per intervention year (m³)</h3><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="UHPFRC volume per intervention year"></svg></div></div>
