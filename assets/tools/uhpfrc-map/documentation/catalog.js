@@ -4033,6 +4033,76 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://www.nau.ch/ort/bulach/niederhasli-grunes-licht-fur-bruckensanierung-haslibach-66725416",
    "status": "ok",
    "format": "web"
+  },
+  {
+   "url": "https://www.ag.ch/staatsarchiv/suche/archivplansuche.aspx?ID=524897",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://onlinepubs.trb.org/onlinepubs/shrp2/LLB_Sajna.pdf#page=15",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://www.wuerenlos.ch/fileadmin/00_website/PDF-Liste/Rechenschaftsberichte_Rechnungen/rechenschaftsbericht2006.pdf#page=82",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://www.holcim.ch/de/ductalr-ueberzeugt-mit-innovativer-formel-bei-parkhaussanierung",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.scheifele.com/projekte/arge-firela/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.bs-ing.ch/projekte/projekt-1937",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.nyon.ch/actualites/debut-des-travaux-d-assainissement-de-la-jonction-de-nyon-et-du-pont-sur-l-asse-13193",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://so.ch/verwaltung/staatskanzlei/medien/medienmitteilung/news/instandsetzung-der-sbb-unterfuehrung-in-der-gaeustrasse/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.vs.ch/documents/28571853/0/Rapport%2Bannuel%2B2023.pdf/af92a09a-a9ef-88ce-5784-533d4f434e12?t=1712049287365&v=1.1#page=56",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.montreux.ch/news/vue/article/la9-sera-fermee-ce-week-end-entre-lausanne-et-chexbres",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/planen-bauen/raumplanung/berichte_konzepte_strategien/langfristige-raumentwicklungsstrategie/mehrfachnutzung_verkehrsinfrastruktur_anhang.pdf#page=19",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://www.strabag.ch/projekte/zuchwil-kebag",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.wirtschaftsregister.ch/ausschreibung.cfm?datum=29.08.2025&key=22169&titel=RC_400._Assainissement_specialise_du_pont_des_Availles._Travaux_complementaires",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://news.sbb.ch/de/019d7b76-8aff-7e7e-8c60-a904395d0af6/luzern-kuessnacht-immensee-zehn-historische-wegunterfuehrungen-werden-saniert",
+   "status": "ok",
+   "format": "web"
   }
  ],
  "documents": {
@@ -5436,7 +5506,10 @@ const ATLAS_DOCUMENTATION = {
    "reviewed": "2026-12-11",
    "sources": [
     382,
-    383
+    383,
+    636,
+    637,
+    638
    ],
    "documents": []
   },
@@ -5476,11 +5549,6 @@ const ATLAS_DOCUMENTATION = {
      ]
     }
    ]
-  },
-  "CH-015": {
-   "reviewed": "2026-12-11",
-   "sources": [],
-   "documents": []
   },
   "CH-016": {
    "reviewed": "2026-12-11",
@@ -6264,7 +6332,8 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     346,
     348,
-    349
+    349,
+    347
    ],
    "documents": [
     {
@@ -6275,12 +6344,13 @@ const ATLAS_DOCUMENTATION = {
     },
     {
      "doc": "36d17e3df099",
-     "page": 105,
-     "evidence": "Brücke T13 Jupiterstrasse, Bern",
+     "page": 112,
+     "evidence": "Feller & Hartenbach, §5.3, approx. 66 m³ Holcim 710 + 3 m³ Holcim 707; pp. 105–106 identify T13 Jupiterstrasse Egghölzli.",
      "sources": [
       346,
       348,
-      349
+      349,
+      347
      ]
     }
    ]
@@ -6423,28 +6493,6 @@ const ATLAS_DOCUMENTATION = {
      "evidence": "pont chez jacob",
      "sources": [
       298
-     ]
-    }
-   ]
-  },
-  "CH-081": {
-   "reviewed": "2026-12-11",
-   "sources": [
-    346,
-    347,
-    348,
-    349
-   ],
-   "documents": [
-    {
-     "doc": "36d17e3df099",
-     "page": 105,
-     "evidence": "jupiterstrasse",
-     "sources": [
-      346,
-      347,
-      348,
-      349
      ]
     }
    ]
@@ -7165,7 +7213,8 @@ const ATLAS_DOCUMENTATION = {
     336,
     458,
     460,
-    562
+    562,
+    641
    ],
    "documents": [
     {
@@ -7197,7 +7246,8 @@ const ATLAS_DOCUMENTATION = {
     336,
     458,
     460,
-    562
+    562,
+    641
    ],
    "documents": [
     {
@@ -7229,7 +7279,8 @@ const ATLAS_DOCUMENTATION = {
     336,
     458,
     460,
-    562
+    562,
+    641
    ],
    "documents": [
     {
@@ -7696,7 +7747,8 @@ const ATLAS_DOCUMENTATION = {
     336,
     458,
     460,
-    562
+    562,
+    641
    ],
    "documents": [
     {
@@ -7728,7 +7780,8 @@ const ATLAS_DOCUMENTATION = {
     336,
     458,
     460,
-    562
+    562,
+    641
    ],
    "documents": [
     {
@@ -7768,7 +7821,8 @@ const ATLAS_DOCUMENTATION = {
     336,
     458,
     460,
-    562
+    562,
+    641
    ],
    "documents": [
     {
@@ -8072,21 +8126,6 @@ const ATLAS_DOCUMENTATION = {
    "reviewed": "2026-12-11",
    "sources": [],
    "documents": []
-  },
-  "CH-214": {
-   "reviewed": "2026-12-11",
-   "sources": [
-    306
-   ],
-   "documents": [
-    {
-     "doc": "8ed02a7adf1f",
-     "page": 2,
-     "evidence": "Related P3 parking-structure rehabilitation, 2021–2022: UHFB at columns and uncovered parking decks. This later phase does not substantiate the inventory quantity or date of the earlier intervention.",
-     "sources": [],
-     "web": "https://www.ductal.com/en/parking-saas-fee"
-    }
-   ]
   },
   "CH-215": {
    "reviewed": "2026-12-11",
@@ -8664,7 +8703,10 @@ const ATLAS_DOCUMENTATION = {
   },
   "CH-259": {
    "reviewed": "2026-12-11",
-   "sources": [],
+   "sources": [
+    306,
+    639
+   ],
    "documents": [
     {
      "doc": "8ed02a7adf1f",
@@ -9925,7 +9967,9 @@ const ATLAS_DOCUMENTATION = {
   },
   "CH-372": {
    "reviewed": "2026-12-11",
-   "sources": [],
+   "sources": [
+    642
+   ],
    "documents": []
   },
   "CH-373": {
@@ -10197,7 +10241,9 @@ const ATLAS_DOCUMENTATION = {
   },
   "CH-394": {
    "reviewed": "2026-12-11",
-   "sources": [],
+   "sources": [
+    640
+   ],
    "documents": []
   },
   "CH-395": {
@@ -10248,7 +10294,8 @@ const ATLAS_DOCUMENTATION = {
    "reviewed": "2026-12-11",
    "sources": [
     153,
-    182
+    182,
+    640
    ],
    "documents": []
   },
@@ -10256,7 +10303,8 @@ const ATLAS_DOCUMENTATION = {
    "reviewed": "2026-12-11",
    "sources": [
     153,
-    182
+    182,
+    640
    ],
    "documents": []
   },
@@ -10300,7 +10348,8 @@ const ATLAS_DOCUMENTATION = {
    "reviewed": "2026-12-11",
    "sources": [
     155,
-    183
+    183,
+    643
    ],
    "documents": []
   },
@@ -10320,7 +10369,9 @@ const ATLAS_DOCUMENTATION = {
   },
   "CH-409": {
    "reviewed": "2026-12-11",
-   "sources": [],
+   "sources": [
+    644
+   ],
    "documents": []
   },
   "CH-410": {
@@ -10386,7 +10437,8 @@ const ATLAS_DOCUMENTATION = {
     471,
     472,
     473,
-    533
+    533,
+    645
    ],
    "documents": [
     {
@@ -10524,7 +10576,9 @@ const ATLAS_DOCUMENTATION = {
   },
   "CH-421": {
    "reviewed": "2026-12-11",
-   "sources": [],
+   "sources": [
+    646
+   ],
    "documents": []
   },
   "CH-422": {
@@ -10593,7 +10647,9 @@ const ATLAS_DOCUMENTATION = {
   },
   "CH-427": {
    "reviewed": "2026-12-11",
-   "sources": [],
+   "sources": [
+    647
+   ],
    "documents": []
   },
   "CH-428": {
@@ -10718,7 +10774,9 @@ const ATLAS_DOCUMENTATION = {
   },
   "CH-436": {
    "reviewed": "2026-12-11",
-   "sources": [],
+   "sources": [
+    648
+   ],
    "documents": []
   },
   "CH-437": {
@@ -10778,7 +10836,8 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     303,
     379,
-    570
+    570,
+    649
    ],
    "documents": [
     {
@@ -10798,7 +10857,8 @@ const ATLAS_DOCUMENTATION = {
     379,
     491,
     492,
-    570
+    570,
+    649
    ],
    "documents": [
     {
@@ -10820,7 +10880,8 @@ const ATLAS_DOCUMENTATION = {
     379,
     491,
     492,
-    570
+    570,
+    649
    ],
    "documents": [
     {
@@ -10840,7 +10901,8 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     303,
     379,
-    570
+    570,
+    649
    ],
    "documents": [
     {
@@ -10859,7 +10921,8 @@ const ATLAS_DOCUMENTATION = {
     303,
     379,
     380,
-    570
+    570,
+    649
    ],
    "documents": [
     {
@@ -10878,7 +10941,8 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     303,
     379,
-    570
+    570,
+    649
    ],
    "documents": [
     {
@@ -10896,7 +10960,8 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     303,
     379,
-    570
+    570,
+    649
    ],
    "documents": [
     {
@@ -10915,7 +10980,8 @@ const ATLAS_DOCUMENTATION = {
     303,
     379,
     491,
-    570
+    570,
+    649
    ],
    "documents": [
     {
@@ -10934,7 +11000,8 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     303,
     379,
-    570
+    570,
+    649
    ],
    "documents": [
     {
@@ -10955,7 +11022,8 @@ const ATLAS_DOCUMENTATION = {
     379,
     491,
     492,
-    570
+    570,
+    649
    ],
    "documents": [
     {
