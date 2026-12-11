@@ -269,7 +269,8 @@ function filtered(){
 }
 function urlFor(id=null){const u=new URL(location.href);u.search='';u.hash='';if(activeView!=='map')u.searchParams.set('view',activeView);if(activeView==='statistics'&&cantonMeasure!=='density')u.searchParams.set('cantonMeasure',cantonMeasure);for(const field of fieldIds){const v=checkboxFields.has(field)?($(field).checked?'1':''):$(field).value;if(v)u.searchParams.set(urlKeys[field],v)}if(sort!=='photo')u.searchParams.set('sort',sort);if(id)u.searchParams.set('project',id);return u}
 function syncUrl(push=false){const u=urlFor(profileId);if(u.href!==location.href)history[push?'pushState':'replaceState']({},'',u)}
-function readUrl(){const u=new URL(location.href),v=u.searchParams.get('view');activeView=['map','grid','list','statistics','lca'].includes(v)?v:'map';const requested=u.searchParams.get('sort');
+const viewNames = Array.from(document.querySelectorAll('.tabs [data-view]'), button => button.dataset.view);
+function readUrl(){const u=new URL(location.href),v=u.searchParams.get('view');activeView=viewNames.includes(v)?v:'map';const requested=u.searchParams.get('sort');
  const mode=u.searchParams.get('cantonMeasure');
  cantonMeasure=Object.hasOwn(cantonMeasures,mode)?mode:'density';
  sort=requested==='year'?'updated':requested==='year-asc'?'updated-asc':['photo','built','updated','updated-asc','span','intervention','name','volume'].includes(requested)?requested:'photo';for(const id of fieldIds){const v=u.searchParams.get(urlKeys[id])||'';if(checkboxFields.has(id))$(id).checked=v==='1';else $(id).value=v}profileId=index.has(u.searchParams.get('project'))?u.searchParams.get('project'):null;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};selected=null;refresh(false);if(profileId)renderProfile(index.get(profileId));else showBrowser()}
@@ -291,13 +292,15 @@ function useFullInventory(){return activeView==='lca'}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 function renderActive(){
  document.querySelectorAll('[data-view]').forEach(b=>{const a=b.dataset.view===activeView;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))});
- document.querySelector('.filter-panel').hidden=useFullInventory();
+ const documentation = activeView === 'documentation';
+ document.querySelector('.project-downloads').hidden = documentation;
+ document.querySelector('.filter-panel').hidden = documentation || useFullInventory();
  renderSummary(useFullInventory()?records:current);
- document.querySelector('.metrics').hidden=activeView==='lca';
+ document.querySelector('.metrics').hidden = documentation || activeView === 'lca';
  $('export-excel').textContent=useFullInventory()?'↓ All projects · Excel':'↓ Excel';
  $('export-excel').disabled=!useFullInventory()&&!current.length;
  $('export-excel').title=useFullInventory()?'Download one Excel workbook with all projects, LCA, costs and sources':'Download '+current.length+' matching applications with costs, LCA, notes and sources';
- for(const v of ['map','grid','list','statistics','lca'])$('view-'+v).hidden=v!==activeView;
+ for(const v of viewNames)$('view-'+v).hidden=v!==activeView;
  if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
 }
 function refresh(updateURL=true){current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications'+($('photos-only').checked?' · photographs-only filter active':'');if(!profileId)renderActive();if(updateURL)syncUrl();}

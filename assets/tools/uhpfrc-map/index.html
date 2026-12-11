@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Swiss UHPFRC Atlas: a searchable research inventory of structural applications in Switzerland since 2003, with maps, photographs, project profiles and annual statistics.">
 <title>Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory</title>
-<link rel="stylesheet" href="styles.css?v=20261210-outline-borders">
+<link rel="stylesheet" href="styles.css?v=20261211-documentation">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261211-project-references"></script>
@@ -15,7 +15,7 @@
 <script defer src="atlas-research.js?v=20261211-project-references"></script>
 <script defer src="atlas-project-metrics.js?v=20261209-intervention-years-v1"></script>
 <script defer src="atlas-excel.js?v=20261211-locations"></script>
-<script defer src="app.js?v=20261211-locations"></script>
+<script defer src="app.js?v=20261211-documentation"></script>
 </head>
 <body>
 <main>
@@ -35,6 +35,7 @@
 <div class="toolbar">
 <div class="tabs" aria-label="Atlas views">
 <button data-view="map" class="tab active" aria-pressed="true">Map</button><button data-view="grid" class="tab" aria-pressed="false">Project atlas</button><button data-view="list" class="tab" aria-pressed="false">Project register</button><button data-view="statistics" class="tab" aria-pressed="false">Statistics</button><button data-view="lca" class="tab" aria-pressed="false">LCA</button>
+<button data-view="documentation" class="tab" aria-pressed="false">Documentation</button>
 </div>
 <div class="project-downloads"><button id="export-excel" class="subtle">↓ Excel</button></div>
 </div>
@@ -134,6 +135,35 @@
 <div class="chart-panel"><h3>Indicative avoided carbon per intervention year (tCO₂e)</h3><div class="chart-scroll"><svg id="savings-chart" viewBox="0 0 1100 265" role="img" aria-label="Indicative carbon savings per intervention year"></svg></div></div>
 <h3>Annual estimates for road and railway bridges</h3><div class="table-wrap"><table><thead><tr><th>Intervention year</th><th>Quantified / all</th><th>Surface (m²)</th><th>Avoided carbon (tCO₂e)</th><th>Avoided cost (CHF)</th></tr></thead><tbody id="savings-annual-table"></tbody><tfoot id="savings-total"></tfoot></table></div>
 </section>
+</section>
+<section class="view" id="view-documentation" hidden aria-labelledby="documentation-heading">
+  <div class="section-bar"><h2 id="documentation-heading">Documentation</h2></div>
+  <div class="documentation-grid">
+    <article>
+      <p class="document-meta">Swiss Federal Roads Office · 2023 · V1.01</p>
+      <h3>ASTRA 82022</h3>
+      <p lang="fr">CFUP pour la maintenance et la construction d’ouvrages d’art de l’infrastructure routière</p>
+      <div class="document-links"><a href="https://www.astra.admin.ch/dam/fr/sd-web/NiuGZUkHjxg2/astra_82022_uhfb_fuer_die_erhaltung_und_den_bau_von_kunstbauten.pdf" lang="fr" hreflang="fr" target="_blank" rel="noopener noreferrer">Français (PDF)</a> <a href="https://www.astra.admin.ch/dam/de/sd-web/NiuGZUkHjxg2/astra_82022_uhfb_fuer_die_erhaltung_und_den_bau_von_kunstbauten.pdf" lang="de" hreflang="de" target="_blank" rel="noopener noreferrer">Deutsch (PDF)</a></div>
+    </article>
+    <article>
+      <p class="document-meta">HEIA-FR, BFH and EPFL · Conference proceedings</p>
+      <h3 lang="fr">Journée d’étude CFUP</h3>
+      <p>Case studies on the design, construction and rehabilitation of Swiss structures with UHPFRC.</p>
+      <div class="document-links"><a href="https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf" aria-label="Journée CFUP 2025 proceedings (PDF)" target="_blank" rel="noopener noreferrer">2025 (PDF)</a> <a href="https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf" aria-label="Journée CFUP 2023 proceedings (PDF)" target="_blank" rel="noopener noreferrer">2023 (PDF)</a> <a href="https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf" aria-label="Journée CFUP 2019 proceedings (PDF)" target="_blank" rel="noopener noreferrer">2019 (PDF)</a> <a href="https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf" aria-label="Journée CFUP 2015 proceedings (PDF)" target="_blank" rel="noopener noreferrer">2015 (PDF)</a> <a href="https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf" aria-label="Journée CFUP 2011 proceedings (PDF)" target="_blank" rel="noopener noreferrer">2011 (PDF)</a></div>
+    </article>
+    <article>
+      <p class="document-meta">Frontiers in Built Environment · 2021 · Review article</p>
+      <h3>A Review of the Use of UHPFRC in Bridge Rehabilitation and New Construction in Switzerland</h3>
+      <p>Numa Bertola, Philippe Schiltz, Emmanuel Denarié and Eugen Brühwiler</p>
+      <div class="document-links"><a href="https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2021.769686/full" target="_blank" rel="noopener noreferrer">Read the review article</a></div>
+    </article>
+    <article>
+      <p class="document-meta">Nature Communications · 2026 · Research article</p>
+      <h3>Environmental and economic benefits of UHPFRC intervention in bridge management for the Swiss network</h3>
+      <p>Numa Bertola, Célia Küpfer and Eugen Brühwiler</p>
+      <div class="document-links"><a href="https://www.nature.com/articles/s41467-026-69103-x" target="_blank" rel="noopener noreferrer">Read the Nature Communications article</a></div>
+    </article>
+  </div>
 </section>
 <section class="view" id="view-lca" hidden aria-label="Life-cycle assessment">
 <div class="lca-intro"><div><h2>Life-cycle assessment</h2><p>Compare emissions within each study. Units and assessment periods vary.</p></div><nav class="lca-nav" aria-label="LCA categories"><a href="#lca-strengthening">Strengthening ↓</a><a href="#lca-new-designs">New designs ↓</a></nav></div>

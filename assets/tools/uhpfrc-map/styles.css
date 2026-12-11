@@ -135,3 +135,34 @@
  .canton-ranking td:first-child{gap:5px}.canton-ranking i{width:8px;height:8px}
  .canton-labels text{font-size:26px;stroke-width:5px}
 }
+
+.documentation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.documentation-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .55rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.documentation-grid h3 { font-size: 1.15rem; line-height: 1.3; }
+.documentation-grid p { color: var(--muted); }
+.documentation-grid .document-meta { font-size: .85rem; }
+.document-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  margin-top: auto;
+  padding-top: .5rem;
+}
+.document-links a { font-weight: 650; text-decoration: underline; text-underline-offset: .15em; }
+
+@media (max-width: 760px) {
+  .documentation-grid { grid-template-columns: minmax(0, 1fr); }
+}
