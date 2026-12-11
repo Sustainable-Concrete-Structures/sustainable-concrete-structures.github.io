@@ -496,6 +496,8 @@ function switchView(v,push=true){activeView=v;showBrowser();if(push)syncUrl(true
 function useFullInventory(){return activeView==='lca'}
 document.querySelectorAll('[data-view]').forEach(b=>{b.onclick=()=>switchView(b.dataset.view);b.onkeydown=e=>{const tabs=[...document.querySelectorAll('.tabs [data-view]')],i=tabs.indexOf(b);const next=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(next>=0){e.preventDefault();tabs[next].focus();switchView(tabs[next].dataset.view)}}});
 function renderActive(){
+ if(activeView!=='map'){timelineYear=null;pauseTimeline()}
+ $('timeline-open').disabled=!current.some(p=>Number.isFinite(p.interventionYear));
  document.querySelectorAll('[data-view]').forEach(b=>{const a=b.dataset.view===activeView;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));b.setAttribute('aria-selected',String(a));b.tabIndex=a?0:-1});
  const documentation = activeView === 'documentation';
  document.querySelector('.project-downloads').hidden = documentation;
@@ -508,7 +510,7 @@ function renderActive(){
  for(const v of viewNames)$('view-'+v).hidden=v!==activeView;
  if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
 }
-function refresh(updateURL=true){current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications'+($('photos-only').checked?' · photographs-only filter active':'');if(!profileId)renderActive();if(updateURL)syncUrl();}
+function refresh(updateURL=true){timelineYear=null;pauseTimeline();current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications'+($('photos-only').checked?' · photographs-only filter active':'');if(!profileId)renderActive();if(updateURL)syncUrl();}
 for(const id of fieldIds)$(id).addEventListener(id==='search'?'input':'change',()=>{if(+$('from').value>+$('to').value&&$('from').value&&$('to').value){if(id==='from')$('to').value=$('from').value;else $('from').value=$('to').value}refresh()});
 $('reset').onclick=()=>{for(const id of fieldIds){if(checkboxFields.has(id))$(id).checked=false;else $(id).value=''}selected=null;resetMap();refresh()};
 for(const id of ['sort-grid','sort-list'])$(id).onchange=()=>{sort=$(id).value;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};renderActive();syncUrl()};
@@ -565,9 +567,57 @@ map.addEventListener('click',e=>{
 map.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY<0?.75:1/.75)}},{passive:false});
 function activate(node,fn,label){node.setAttribute('tabindex','0');node.setAttribute('role','button');node.setAttribute('aria-label',label);node.addEventListener('click',fn);node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
 // One dot per application. Only identical coordinates need a small screen offset.
+let timelineYear=null,timelineTimer=null;
+const slider=$('timeline-range'),play=$('timeline-play');
+function inTimeline(p){
+ return timelineYear===null||(Number.isFinite(p.interventionYear)&&p.interventionYear<=timelineYear);
+}
+function pauseTimeline(){
+ clearInterval(timelineTimer);
+ timelineTimer=null;
+ play.textContent=timelineYear===null?'▶ Play':timelineYear===+slider.max?'↻ Replay':'▶ Resume';
+}
+function updateTimeline(){
+ const start=+$('from').value||firstYear,end=+$('to').value||years.at(-1);
+ slider.min=start;slider.max=end;slider.value=timelineYear??end;
+ $('timeline-start').textContent=start;
+ $('timeline-end').textContent=end;
+ const dated=current.filter(p=>Number.isFinite(p.interventionYear));
+ const count=dated.filter(inTimeline).length;
+ const added=dated.filter(p=>p.interventionYear===timelineYear).length;
+ $('timeline-year').textContent=timelineYear===null?'Adoption timeline':'Through '+timelineYear;
+ $('timeline-count').textContent=timelineYear===null?fmt(dated.length)+' dated · '+fmt(current.length-dated.length)+' undated':fmt(count)+' total · +'+fmt(added)+' in '+timelineYear;
+ slider.setAttribute('aria-valuetext',timelineYear===null?'All years':'Through '+timelineYear);
+ play.disabled=slider.disabled=$('timeline-open').disabled=!dated.length;
+ $('timeline-clear').disabled=timelineYear===null;
+ if(timelineTimer===null)pauseTimeline();
+}
+function showYear(year){
+ timelineYear=year;
+ if(selected&&!inTimeline(selected))selected=null;
+ if(year===null||year>=+slider.max)pauseTimeline();
+ renderMap();renderPreview();
+}
+play.onclick=()=>{
+ if(timelineTimer!==null){pauseTimeline();return}
+ if(timelineYear===null||timelineYear>=+slider.max)showYear(+slider.min);
+ if(timelineYear>=+slider.max)return;
+ play.textContent='Ⅱ Pause';
+ timelineTimer=setInterval(()=>showYear(timelineYear+1),1100);
+};
+slider.oninput=()=>{pauseTimeline();showYear(+slider.value)};
+$('timeline-clear').onclick=()=>showYear(null);
+$('timeline-open').onclick=()=>{
+ switchView('map');
+ $('timeline').scrollIntoView({block:'start'});
+ play.focus({preventScroll:true});
+ play.click();
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseTimeline()});
+
 function projectDots(size){
  const sites=new Map(),dots=[];
- for(const p of current.filter(hasLocation)){
+ for(const p of current.filter(inTimeline).filter(hasLocation)){
    const key=p.lat+','+p.lon;
    if(!sites.has(key))sites.set(key,[]);
    sites.get(key).push(p);
@@ -588,6 +638,7 @@ function clearMapSelection(){
  if(selected)setMapSelection(null,null);
 }
 function setMapSelection(p,node){
+ if(p)pauseTimeline();
  const root=osmActive()?osmContainer:map;
  root.querySelector('.marker.selected')?.classList.remove('selected');
  node?.classList.add('selected');
@@ -652,12 +703,13 @@ function renderOsmMarkers(){
  $('zoom-in').disabled=z>=19;$('zoom-out').disabled=z<=5;
 }
 function renderMap(){
+ updateTimeline();
  if(osmActive()){
    osmContainer.hidden=false;map.style.display='none';
    try{initOsm();osmMap.invalidateSize({pan:false,animate:false});renderOsmMarkers();}
    catch(error){console.warn('OpenStreetMap unavailable; using outline',error);osmFailed=true;mapBase.value='outline';osmContainer.hidden=true;map.style.display='';renderOutline();}
  }else{osmContainer.hidden=true;map.style.display='';renderOutline();if(!window.L&&mapBase.value!=='outline'){mapBase.value='outline';$('map-tip').textContent='OpenStreetMap could not load. Showing the Swiss outline.';$('map-tip').hidden=false;}}
-  const mapped=current.filter(hasLocation);$('map-caption').textContent=fmt(mapped.length)+' mapped applications · '+fmt(mapped.filter(p=>p.approximate).length)+' approximate';const legend=$('map-legend');legend.replaceChildren();for(const t of $('map-color').value==='type'?TYPES:INTERVENTIONS){const a=el('span');a.append(dot(t),document.createTextNode(t.name));legend.append(a)}
+  const mapped=current.filter(inTimeline).filter(hasLocation);$('map-caption').textContent=fmt(mapped.length)+' mapped applications · '+fmt(mapped.filter(p=>p.approximate).length)+' approximate';const legend=$('map-legend');legend.replaceChildren();for(const t of $('map-color').value==='type'?TYPES:INTERVENTIONS){const a=el('span');a.append(dot(t),document.createTextNode(t.name));legend.append(a)}
 }
 mapBase.onchange=()=>{$('map-tip').hidden=true;renderMap()};
 // Compact names for the map sidebar. Profiles keep their full register names.
@@ -674,7 +726,7 @@ const mapHighlights=new Map([
 function renderHighlights(panel){
  panel.append(el('div','eyebrow','EXPLORE THE ATLAS'),el('h2','','Select a project'));
  const list=el('div','preview-projects');
- const matching=new Map(sorted().filter(p=>p.details.photos.length).map(p=>[p.id,p]));
+ const matching=new Map(sorted().filter(inTimeline).filter(p=>p.details.photos.length).map(p=>[p.id,p]));
  const usedPhotos=new Set();
  // Keep the curated order, then fill gaps from the filtered results.
  for(const id of new Set([...mapHighlights.keys(),...matching.keys()])){
@@ -711,7 +763,7 @@ function appendNearby(panel,p){
    : q=>projectPoint(q.lat,q.lon);
  const [x,y]=project(p);
  const tolerance=osmActive()?12:12*mapView.w/(map.getBoundingClientRect().width||1120);
- const nearby=current.filter(q=>{
+ const nearby=current.filter(inTimeline).filter(q=>{
    if(q.id===p.id||!hasLocation(q))return false;
    const [u,v]=project(q);
    return Math.hypot(u-x,v-y)<=tolerance;
@@ -721,7 +773,7 @@ function appendNearby(panel,p){
  for(const q of nearby)list.append(makeLink(q,q.name+' · '+yearText(q)));
  panel.append(el('p','','Other projects at or near this point'),list);
 }
-function openProfile(p){profileId=p.id;syncUrl(true);renderProfile(p);$('profile').scrollIntoView({block:'start'})}
+function openProfile(p){pauseTimeline();profileId=p.id;syncUrl(true);renderProfile(p);$('profile').scrollIntoView({block:'start'})}
 function factGrid(rows){const dl=el('dl','fact-grid');for(const [key,val] of rows){dl.append(el('dt','',key),el('dd','',val??'Not documented'))}return dl}
 function renderProfile(p){
  renderSummary(useFullInventory()?records:current);document.querySelector('.metrics').hidden=false;

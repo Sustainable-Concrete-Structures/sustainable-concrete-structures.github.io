@@ -500,6 +500,17 @@ const apps = [
       assert.ok(await page.locator('#osm-map .osm-point').evaluateAll(dots=>new Set(dots.map(dot=>getComputedStyle(dot).backgroundColor)).size>1));
     }
     await page.locator('#map-base').selectOption('outline');
+    await page.locator('#timeline-play').click();
+    await page.locator('#timeline-play').click();
+    const timeline = page.locator('#timeline-range');
+    await timeline.press('Home');
+    const initialMarkers = await page.locator('#markers .marker').count();
+    assert.ok(initialMarkers>0 && initialMarkers<expectedCount);
+    await timeline.press('End');
+    const datedMarkers = await page.locator('#markers .marker').count();
+    assert.ok(datedMarkers>initialMarkers && datedMarkers<=expectedCount);
+    await page.locator('#timeline-clear').click();
+    assert.equal(await page.locator('#markers .marker').count(),expectedCount);
     const borders=page.locator('#map #neighbour-borders path');
     assert.equal(await borders.count(),5);
     assert.ok(await borders.evaluateAll(paths=>paths.every(p=>{
