@@ -58,7 +58,7 @@ function atlasWorkbookSheets(projects) {
       : history.estimatedYear ? (history.maxSpan==null?'Year provisional, span missing':'Year provisional, span recorded')
       : history.constructionYear==null ? (history.maxSpan==null?'Build year and span missing':'Build year missing')
       : history.maxSpan==null ? 'Span missing' : 'Build year and span recorded';
-    details([...key,p.place,p.lat,p.lon,p.approximate?'Approximate':null,history.interventionYear,d.completionYear,
+    details([...key,p.place,p.lat,p.lon,(p.approximate||p.locationConfirmed)?locationPrecision(p):null,history.interventionYear,d.completionYear,
       [d.materialClass,d.product].filter(Boolean).join('\n'),d.thickness,history.note,dimensionNotes,d.treatedSurface,d.application.join('\n'),bridgeReview]);
     notes([...key,team.replaceAll(' | ','\n'),additional.replaceAll(' | ','\n')]);
     const ref = (type,description,url) => sources([...key,type,description,url?'Open source':null],url,4);
