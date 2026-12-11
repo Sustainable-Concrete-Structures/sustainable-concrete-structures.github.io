@@ -4,31 +4,31 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "/case-studies/aiguillon/",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
    "url": "/case-studies/chaumeny/",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
    "url": "/case-studies/ferpecle/",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
    "url": "/case-studies/fruttli/",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
    "url": "/case-studies/galexis/",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
@@ -52,14 +52,15 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://a9-vennes-villeneuve.ofrou.ch/index00ac.html?aid=110",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
    "url": "https://alt.fskb.ch/wp-content/uploads/2018/11/Expos%C3%A9_E_Br%C3%BChwiler.pdf#page=14",
    "status": "unavailable",
    "http": 0,
-   "format": "pdf"
+   "format": "pdf",
+   "statusNote": "Hostname resolution failed"
   },
   {
    "url": "https://api.isos.bak.admin.ch/ob/1111/doc/ISOS_1111.pdf#page=5",
@@ -82,19 +83,19 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://aschwanden-partner.ch/projekt/uhfb-bruecke-schoenau-wetzikon/",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
    "url": "https://assets.ctfassets.net/dc8uzqsf0fg9/6DCYmXMCAbBwrHceKUQd7b/353d0f5944317f81b8e7044e7db851ba/231213-kaemmibrueggli.pdf",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://assets01.sdd1.ch/assets/lbwp-cdn/uhfb/files/1623933307/210311_boebe_pegrila_gamsenbruecke-naters_uhfb_2s_web.pdf",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -346,32 +347,36 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://construction-moderne.infociments.fr/sites/default/files/article/fichier/CM-OA-2004_0.pdf#page=23",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://csc-sa.ch/novita-comunicati/campaccio-getto-calcestruzzo-fibrorinforzato-su-piattabanda-viadotto-fase-3e",
-   "status": "ok",
-   "http": 200,
-   "format": "web"
+   "status": "unavailable",
+   "http": 0,
+   "format": "web",
+   "statusNote": "Network request failed"
   },
   {
    "url": "https://data.geo.sz.ch/public/Themen/A133a/21.006.pdf#page=1",
-   "status": "ok",
-   "http": 200,
-   "format": "pdf"
+   "status": "unavailable",
+   "http": 0,
+   "format": "pdf",
+   "statusNote": "Hostname resolution failed"
   },
   {
    "url": "https://data.geo.sz.ch/public/Themen/A133a/21.006.pdf#page=2",
-   "status": "ok",
-   "http": 200,
-   "format": "pdf"
+   "status": "unavailable",
+   "http": 0,
+   "format": "pdf",
+   "statusNote": "Hostname resolution failed"
   },
   {
    "url": "https://data.geo.sz.ch/public/Themen/A133a/28.026.pdf#page=2",
-   "status": "ok",
-   "http": 200,
-   "format": "pdf"
+   "status": "unavailable",
+   "http": 0,
+   "format": "pdf",
+   "statusNote": "Hostname resolution failed"
   },
   {
    "url": "https://de.linkedin.com/posts/a3-betonpumpen-ag_a3betonpumpen-uhfb-infrastruktur-activity-7335600720299147264-aTG_",
@@ -447,7 +452,7 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://doi.org/10.1007/978-3-031-80724-4_19",
-   "status": "unavailable",
+   "status": "ok",
    "http": 200,
    "format": "web",
    "citation": {
@@ -557,7 +562,7 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://doi.org/10.1617/s11527-022-01931-x",
-   "status": "unavailable",
+   "status": "ok",
    "http": 200,
    "format": "web",
    "citation": {
@@ -568,7 +573,7 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://doi.org/10.21838/uhpc.16641",
-   "status": "unavailable",
+   "status": "ok",
    "http": 200,
    "format": "web",
    "citation": {
@@ -624,7 +629,7 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://doi.org/10.3389/fbuil.2021.769686",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web",
    "citation": {
     "title": "A Review of the Use of UHPFRC in Bridge Rehabilitation and New Construction in Switzerland",
@@ -646,7 +651,7 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://doi.org/10.5169/seals-99405",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web",
    "citation": {
     "title": "Béton fibré ultra performant: première application en réhabilitation",
@@ -681,24 +686,29 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://events.forum-holzbau.com/pdf/meyer_05.pdf#page=14",
    "status": "broken",
    "http": 404,
-   "format": "pdf"
+   "format": "pdf",
+   "replacement": {
+    "url": "https://www.gvh.ch/realisations/details/RC1040-Pont-sur-lHongrin",
+    "label": "Current engineering office project page",
+    "kind": "web"
+   }
   },
   {
    "url": "https://feb.sia.ch/sites/feb.sia.ch/files/3%20EBr%C3%BChwiler%2025Sept2024.pdf#page=9",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://fib-ch.epfl.ch/pubs/FIP/FIP_NewYork_1974.pdf#page=38",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://fiblisbon2026.pt/wp-content/uploads/2026/06/Betonbau-in-der-Schweiz_2026_elektron-Switzerland_compressed.pdf#page=128",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -787,20 +797,21 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://fribourg.ch/fr/fribourg/architecture-et-monuments/pont-de-zaehringen/",
-   "status": "unavailable",
-   "http": 403,
+   "status": "ok",
+   "http": 200,
    "format": "web"
   },
   {
    "url": "https://gaymenzel.com/projets/passerelle-du-rosel/",
-   "status": "ok",
-   "http": 200,
-   "format": "web"
+   "status": "unavailable",
+   "http": 0,
+   "format": "web",
+   "statusNote": "Network request failed"
   },
   {
    "url": "https://ge.ch/grandconseil/data/texte/PL13572.pdf#page=6",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -817,32 +828,35 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://hdl.handle.net/10993/61330",
-   "status": "ok",
-   "http": 200,
-   "format": "web"
+   "status": "unavailable",
+   "http": 0,
+   "format": "web",
+   "statusNote": "TLS certificate verification failed"
   },
   {
    "url": "https://hdl.handle.net/10993/64819",
-   "status": "ok",
-   "http": 200,
-   "format": "web"
+   "status": "unavailable",
+   "http": 0,
+   "format": "web",
+   "statusNote": "TLS certificate verification failed"
   },
   {
    "url": "https://hdl.handle.net/10993/69121",
-   "status": "ok",
-   "http": 200,
-   "format": "web"
+   "status": "unavailable",
+   "http": 0,
+   "format": "web",
+   "statusNote": "TLS certificate verification failed"
   },
   {
    "url": "https://hepia.hesge.ch/sites/default/files/publication/documents/er_2026.03.27_beton.pdf#page=1",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://ibeton.epfl.ch/publications/theses/spasojevic/EPFL_TH4051.pdf#page=179",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -859,38 +873,38 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://infoscience.epfl.ch/bitstreams/b0b0fdd7-58e1-4327-bec0-0e20b0bc16bb/download#page=24",
-   "status": "unavailable",
-   "http": 405,
-   "format": "web"
+   "status": "ok",
+   "http": 206,
+   "format": "pdf"
   },
   {
    "url": "https://infoscience.epfl.ch/record/256526/files/ARCHES_D14.pdf#page=20",
-   "status": "unavailable",
-   "http": 405,
+   "status": "ok",
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://infoscience.epfl.ch/record/302931/files/2023_NB_UHPC_Fruttli-Bridge.pdf#page=4",
-   "status": "unavailable",
-   "http": 405,
+   "status": "ok",
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://infoscience.epfl.ch/server/api/core/bitstreams/38d13d35-21f2-4670-a10d-641a59e0bcde/content#page=1",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://infoscience.epfl.ch/server/api/core/bitstreams/ee1b0d3e-7dda-4ec8-8c91-f2a51fe7851d/content",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://infra-suisse.ch/wp-content/uploads/2021/06/06-Bruehwiler-Ultrahochleistungs-Faserbeton.pdf#page=24",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -1010,7 +1024,7 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://ingphi.ch/wp-content/uploads/2022/12/2212_Grand-Pont_Article_Revue_Construire.pdf#page=7",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -1088,13 +1102,13 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://kibag.ch/documents/AHADUR-UHFB.pdf#page=10",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://kibag.ch/documents/AHADUR-UHFB.pdf#page=11",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -1262,7 +1276,7 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://kost-partner.ch/wp-content/uploads/2024/12/Fachbeitrag-Bau-einer-Bahnbruecke-aus-bewehrtem-UHFB-2.pdf",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -1286,7 +1300,7 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://md.gov.cz/getattachment/Dokumenty/Veda-a-vyzkum/Certifikovane-metodiky/Dopravni-stavitelstvi/Metodika-pro-vyrobu-prvku-z-UHPC-a-pro-kontrolu-je/Metodika-pro-vyrobu-prvku-z-UHPC-a-pro-kontrolu-jejich-provedeni.pdf.aspx#page=21",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -1311,7 +1325,12 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://neueholzbau.ch/wp-content/uploads/2020/08/2020_Wald-und-Holz_Innovative-40-Tonnen-Holzbr%C3%BCcke-auf-der-Rigi.pdf#page=1",
    "status": "broken",
    "http": 404,
-   "format": "pdf"
+   "format": "pdf",
+   "replacement": {
+    "url": "https://infoscience.epfl.ch/record/302931/files/2023_NB_UHPC_Fruttli-Bridge.pdf#page=4",
+    "label": "Verified Fruttli research paper",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://opan.ch/ingenierie-du-patrimoine-et-innovation-au-service-dun-meme-projet/",
@@ -1345,15 +1364,17 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://orbilu.uni.lu/bitstream/10993/65400/1/2025_NB_FIB-DFOS-global-local.pdf",
-   "status": "ok",
-   "http": 200,
-   "format": "pdf"
+   "status": "unavailable",
+   "http": 0,
+   "format": "pdf",
+   "statusNote": "TLS certificate verification failed"
   },
   {
    "url": "https://orbilu.uni.lu/handle/10993/69082",
-   "status": "ok",
-   "http": 200,
-   "format": "web"
+   "status": "unavailable",
+   "http": 0,
+   "format": "web",
+   "statusNote": "TLS certificate verification failed"
   },
   {
    "url": "https://pegrila.ch/de/265-m%C2%B2-uhfb-boden-fuer-einen-anspruchsvollen-arbeitsalltag-bei-der-resag-ag/",
@@ -1478,7 +1499,7 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://pegrila.ch/wp-content/uploads/2024/05/03_Referenzen_UHFB-UB_Bell_Oensingen_Schlachtlinie.pdf#page=1",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -1508,32 +1529,37 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://pegrila.ch/wp-content/uploads/2025/05/03_Referenzen_UHFB_UA_Brueckenunterfuehrung-Erstfeld.pdf#page=1",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://pegrila.ch/wp-content/uploads/2025/11/UHFB_Treppe_Olten_12_Einblick.jpg",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
    "url": "https://plus.empa.ch/smar-conferences-data/SMAR_2019_Proceedings/Inhalt/tu.1.a.1.pdf",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://plus.empa.ch/smar-conferences-data/SMAR_2019_Proceedings/Inhalt/we.3.c.4.pdf#page=1",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://praderlosinger.ch/sites/default/files/2024-02/21-1284_Pont%20sur%20la%20Borgne_Les%20Haud%C3%A8res_2023_FR.pdf#page=1",
-   "status": "unavailable",
-   "http": 0,
-   "format": "pdf"
+   "status": "broken",
+   "http": 404,
+   "format": "pdf",
+   "replacement": {
+    "url": "https://praderlosinger.ch/fr/portrait/notre-histoire-1196/",
+    "label": "Current contractor history · Pont sur la Borgne",
+    "kind": "web"
+   }
   },
   {
    "url": "https://rampini.ch/fr/realisations/rampe-camions-site-des-cheneviers-aire-la-ville",
@@ -1551,7 +1577,8 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://s.ormont-dessous.ch/media/02/07-2024-gestion-et-comptes-2023.pdf#page=28",
    "status": "unavailable",
    "http": 0,
-   "format": "pdf"
+   "format": "pdf",
+   "statusNote": "TLS certificate verification failed"
   },
   {
    "url": "https://sbbdata.prospective.ch/251131AnwohnerschreibenSoWest.pdf#page=3",
@@ -1561,20 +1588,20 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://so.ch/fileadmin/internet/bjd/bjd-ada/pdf/ADSO2022/11_de_bettlach_grenchen_bruecke_witi_adso_2022.pdf#page=1",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 403,
    "format": "pdf"
   },
   {
    "url": "https://so.ch/fileadmin/internet/bjd/bjd-ada/pdf/ADSO2022/11_de_bettlach_grenchen_bruecke_witi_adso_2022.pdf#page=2",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 403,
    "format": "pdf"
   },
   {
    "url": "https://so.ch/fileadmin/internet/bjd/bjd-ada/pdf/ADSO2022/11_de_bettlach_grenchen_bruecke_witi_adso_2022.pdf#page=4",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 403,
    "format": "pdf"
   },
   {
@@ -1599,24 +1626,37 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://swiss-timber-bridges.ch/detail/460.html",
    "status": "unavailable",
    "http": 0,
-   "format": "web"
+   "format": "web",
+   "statusNote": "TLS certificate verification failed"
   },
   {
    "url": "https://ted.europa.eu/de/notice/174789-2024/pdfs#page=1",
-   "status": "ok",
-   "http": 200,
-   "format": "pdf"
+   "status": "unavailable",
+   "http": 202,
+   "format": "pdf",
+   "statusNote": "Expected PDF was not returned.",
+   "replacement": {
+    "url": "https://www.procuris.eu/notices/bundesamt-fuer-strassen-unterhalt-von-zwei-autobahnueberfuehrungen-der-n01-a55c24de",
+    "label": "Accessible procurement notice summary",
+    "kind": "web"
+   }
   },
   {
    "url": "https://ted.europa.eu/de/notice/174789-2024/pdfs#page=3",
-   "status": "ok",
-   "http": 200,
-   "format": "pdf"
+   "status": "unavailable",
+   "http": 202,
+   "format": "pdf",
+   "statusNote": "Expected PDF was not returned.",
+   "replacement": {
+    "url": "https://www.procuris.eu/notices/bundesamt-fuer-strassen-unterhalt-von-zwei-autobahnueberfuehrungen-der-n01-a55c24de",
+    "label": "Accessible procurement notice summary",
+    "kind": "web"
+   }
   },
   {
    "url": "https://urban-geotrails.unibe.ch/wp-content/uploads/2025/Geotrail%20Baden%20Sek%20II/F-Erga%CC%88nzende%20Informationen%20zu%20einigen%20Posten/Posten%209-Erga%CC%88nzung%201.pdf#page=2",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -1627,8 +1667,8 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://viahelvetia.com/basel-stadt/basel/peter-merian-bruecke/",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 403,
    "format": "web"
   },
   {
@@ -1664,19 +1704,19 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.afgc.asso.fr/app/uploads/2023/07/5_AFGC_BFUP_Pont_d_Ouche_EPFL.pdf#page=10",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.afgc.asso.fr/app/uploads/2023/07/5_AFGC_BFUP_Pont_d_Ouche_EPFL.pdf#page=15",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.afgc.asso.fr/app/uploads/2023/07/5_AFGC_BFUP_Pont_d_Ouche_EPFL.pdf#page=9",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -1723,27 +1763,47 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.astra.admin.ch/dam/astra/de/dokumente/autobahnschweiz_-filialewinterthur/a4_unstandstellung_anschluesse_kleinandelfingen_adlikon/2021-02-16_N04_Kleinandelfingen_Verzweigung_Winterthur_Nord_Engpassbeseitigung.pdf.download.pdf/2021-02-16_N04_Kleinandelfingen_Verzweigung_Winterthur_Nord_Engpassbeseitigung.pdf#page=2",
-   "status": "unavailable",
-   "http": 0,
-   "format": "pdf"
+   "status": "broken",
+   "http": 404,
+   "format": "pdf",
+   "replacement": {
+    "url": "https://www.astra.admin.ch/dam/de/sd-web/5NgDIP3nNXOd/2022-08_awi_bauabschluss_voma_weinlandbruecke.pdf#page=1",
+    "label": "ASTRA 2022 works completion notice",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.astra.admin.ch/dam/astra/de/dokumente/autobahnschweiz_-filialezofingen/A4%20K%C3%BCssnacht%20Brunnen%20Info3.pdf.download.pdf/A4%20K%C3%BCssnacht%20Brunnen%20Info3.pdf#page=3",
-   "status": "unavailable",
-   "http": 0,
-   "format": "pdf"
+   "status": "broken",
+   "http": 404,
+   "format": "pdf",
+   "replacement": {
+    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=45",
+    "label": "Verified Boli, Mettlen and Linden conference paper",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.astra.admin.ch/dam/astra/fr/dokumente/abteilung_strasseninfrastrukturallgemein/ablkaerungen-erdbebensicherheit-2020.pdf.download.pdf/Abkl%C3%A4rungen%20zur%20Erdbebensicherheit%20der%20Br%C3%BCckenbauwerke%20der%20Nationalstrassen%20-%20Abschlussbericht%202020.pdf#page=16",
-   "status": "unavailable",
-   "http": 0,
-   "format": "pdf"
+   "status": "broken",
+   "http": 404,
+   "format": "pdf",
+   "replacement": {
+    "url": "https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/documentation/files/sawicki-2019-chillon-monitoring.pdf#page=1",
+    "label": "Related Chillon structural monitoring paper",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.astra.admin.ch/dam/astra/fr/dokumente/fachdokumente_fuernationalstrassen/erhaltungsprojekte_velowege_finanzielle_beteiligung.pdf.download.pdf/Projets_entretien_mobilite_cyclable_Participation_financiere_passages_superieurs_inferieurs.pdf#page=7",
-   "status": "unavailable",
-   "http": 0,
-   "format": "pdf"
+   "status": "broken",
+   "http": 404,
+   "format": "pdf",
+   "replacement": {
+    "url": "https://www.astra.admin.ch/dam/fr/sd-web/2RwjhKKVTnyH/erhaltungsprojekte_velowege_finanzielle_beteiligung.pdf#page=7",
+    "label": "Current OFROU PDF · Genolier example",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.astra.admin.ch/de/a1-bern-sanierung-der-worblentalbruecken",
@@ -1765,9 +1825,14 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.badragaz.ch/_docn/5561569/Gesch%C3%A4ftsbericht_2024.pdf#page=27",
-   "status": "unavailable",
-   "http": 0,
-   "format": "pdf"
+   "status": "broken",
+   "http": 404,
+   "format": "pdf",
+   "replacement": {
+    "url": "https://assets.ctfassets.net/dc8uzqsf0fg9/3F7nurGG3MumMQ8ioTzwkY/8135c3fb906ef0268bae2c23af965d89/240412-bruecke-bad-ragaz-referenz-blatt.pdf#page=1",
+    "label": "Verified Löwenbrücke reference sheet",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.batimag.ch/projets/course-contre-la-montre-pour-renover-le-viaduc-de-cudrex-1894",
@@ -1795,9 +1860,10 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.belmont.ch/media/589774/02-2021-04-00-pa-travaux_burenoz_chaffeises-version-finale-sign%C3%A9e-avec-annexe.pdf#page=6",
-   "status": "ok",
-   "http": 200,
-   "format": "pdf"
+   "status": "unavailable",
+   "http": 0,
+   "format": "pdf",
+   "statusNote": "Request timed out"
   },
   {
    "url": "https://www.berguenfilisur.ch/fileadmin/user_upload/Muchetta_2_22.pdf#page=4",
@@ -1807,32 +1873,32 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_ptk/die-denkmalgeschuetzte-schaenzlibruecke-wird-umfassend-saniert",
-   "status": "unavailable",
-   "http": 0,
+   "status": "ok",
+   "http": 200,
    "format": "web"
   },
   {
    "url": "https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_ptk/die-ka-we-de-soll-gesamtsaniert-werden/dokumente/projektdokumentation-zu-gesamtsanierung-und.pdf/%40%40download/file/Projektdokumentation%20zu%20Gesamtsanierung%20und%20Erneuerung%20der%20K.pdf#page=4",
-   "status": "unavailable",
-   "http": 0,
+   "status": "ok",
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.beton.org/fileadmin/beton-org/media/Dokumente/PDF/Service/Update/update_2014-3_DE_ES.pdf#page=6",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.beton.org/fileadmin/beton-org/media/Dokumente/PDF/Service/Update/update_2014-3_DE_ES.pdf#page=8",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.bp-ing.ch/projekte-sammlung/aarebruecke-schinznach",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
@@ -1844,7 +1910,7 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.bp-ing.ch/projekte-sammlung/rheinbruecke-buchs",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
@@ -1855,9 +1921,15 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.brunbau.ch/dynasite.cfm?cmd=creferenzen_downloads_downloads_download&id=180&skipfurl=1#page=1",
-   "status": "ok",
+   "status": "unavailable",
    "http": 200,
-   "format": "web"
+   "format": "pdf",
+   "statusNote": "Expected PDF was not returned.",
+   "replacement": {
+    "url": "https://www.vigier-ciment.ch/fr/references/bls-netz-ag-remplacement-du-viaduc-de-wolhusen",
+    "label": "Supplier project webpage",
+    "kind": "web"
+   }
   },
   {
    "url": "https://www.bs-ing.ch/dienstleistungen/fachkompetenzen/projekt-2409",
@@ -1885,9 +1957,10 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.bvd.be.ch/de/start.html?newsID=361fd7fc-8415-4e85-b52f-b47752d91aae",
-   "status": "ok",
-   "http": 200,
-   "format": "web"
+   "status": "unavailable",
+   "http": 0,
+   "format": "web",
+   "statusNote": "Request timed out"
   },
   {
    "url": "https://www.communeduchenit.ch/wp-content/uploads/2014/01/PV2014_0217.pdf#page=5",
@@ -1898,7 +1971,7 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.crissier.ch/crissier-officiel/services-communaux/urbanisme-police-des-constructions/projets-durbanisme/#:~:text=Passerelle%20%E2%80%93%20RC%20179",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
@@ -1911,24 +1984,39 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://www.deutschebahn.com/resource/blob/13133926/bcd55167f8ede29a366ccfab6d267ff3/Gestaltungsleitfaden-UHFB-data.pdf#page=13",
    "status": "broken",
    "http": 404,
-   "format": "pdf"
+   "format": "pdf",
+   "replacement": {
+    "url": "https://www.dbinfrago.com/resource/blob/14066358/d9f94b2a4a37eaf87ee8d80027995d43/Gestaltungsleitfaden-UHFB-data.pdf#page=11",
+    "label": "Current DB InfraGO guide",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.deutschebahn.com/resource/blob/13191892/24c9819ccdef1dd40cd4f53228ab1727/ZIB-Forum-20-11-24_Vortrag-Baustoffe-der-Zukunft-data.pdf#page=16",
    "status": "broken",
    "http": 404,
-   "format": "pdf"
+   "format": "pdf",
+   "replacement": {
+    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=13",
+    "label": "Related Wipkingen conference paper",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.deutschebahn.com/resource/blob/13191892/24c9819ccdef1dd40cd4f53228ab1727/ZIB-Forum-20-11-24_Vortrag-Baustoffe-der-Zukunft-data.pdf#page=17",
    "status": "broken",
    "http": 404,
-   "format": "pdf"
+   "format": "pdf",
+   "replacement": {
+    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=47",
+    "label": "Related rail-underpass programme paper",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.dlubal.com/pl/webfile/003049/3586599/000470.pdf?hash=47d4e8abcfad049469f5d4f1a4ed661a6fbffd3e#page=92",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -1939,62 +2027,62 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.ductal.com/en/parking-saas-fee",
-   "status": "unavailable",
-   "http": 0,
+   "status": "ok",
+   "http": 206,
    "format": "web"
   },
   {
    "url": "https://www.ecublens.ch/images/stories/Greffe/cc_des_2013/2024/20240627/Rapport_de_gestion_complet_2023.pdf#page=175",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.emchberger.ch/de/nachhaltige-ertuechtigung-der-bruecke-schiffshafen-riedsort-weggis?division=73",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 500,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/de/referenz/ersatzneubau-unterfuehrung-schlossbergstrasse-erstfeld?division=73",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 500,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/de/referenz/gletschersand-bruecke",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 500,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/de/referenz/modernisierung-kanderbruecke-muelenen?division=78%2Fsites%2Fdefault%2Ffiles%2FKurzportrait_EBSO.pdf",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 500,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/de/referenz/ueberpruefung-und-ertuechtigung-schiefe-bruecke-riedsort?division=73",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 500,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/de/referenz/umbau-bahnhoefe-biberist-ost-und-gerlafingen-fabrikkanalbruecke?division=78",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 500,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/fr/reference/passerelle-du-martinet?division=76",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 500,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/fr/reference/remise-en-etat-pont-des-neigles?division=78%2Fsites%2Fdefault%2Ffiles%2FKurzportrait_EBSO.pdf",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 500,
    "format": "web"
   },
   {
@@ -2101,9 +2189,10 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.feusisberg.ch/projekte/baustelleninfos/sanierung-scheerenbruecke.html/213",
-   "status": "ok",
-   "http": 200,
-   "format": "web"
+   "status": "unavailable",
+   "http": 0,
+   "format": "web",
+   "statusNote": "Request timed out"
   },
   {
    "url": "https://www.fr.sia.ch/fr/node/223#:~:text=Chenaule",
@@ -2120,13 +2209,13 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.frontiersin.org/files/Articles/769686/xml-images/fbuil-07-769686-g010.webp",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
    "url": "https://www.ge.sia.ch/sites/ge.sia.ch/files/SIA_Visite_Pont%20de%20Carouge.pdf",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -2137,14 +2226,14 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.giajo.ch/ouvrage-art-lausanne-canton-de-vaud/#:~:text=Les%20Bovets",
-   "status": "unavailable",
-   "http": 0,
+   "status": "ok",
+   "http": 200,
    "format": "web"
   },
   {
    "url": "https://www.giajo.ch/ouvrage-art-lausanne-canton-de-vaud/#:~:text=les%20Evo%C3%ABttes",
-   "status": "unavailable",
-   "http": 0,
+   "status": "ok",
+   "http": 200,
    "format": "web"
   },
   {
@@ -2180,991 +2269,991 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=105",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=106",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=109",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=112",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=117",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=118",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=123",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=125",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=127",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=129",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=130",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=131",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=133",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=136",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=138",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=141",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=20",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=56",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=83",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=86",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=92",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=97",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=114",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=128",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=13",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=145",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=152",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=159",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=169",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=21",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=29",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=39",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=41",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=47",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=56",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=79",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=125",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=133",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=141",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=142",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=144",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=149",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=152",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=153",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=154",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=159",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=166",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/c1xbzqok/gesamt-tagungsband-uhfb-2011.pdf#page=57",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/d3nn4hc1/traces_09102023.pdf#page=1",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=107",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=116",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=12",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=124",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=14",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=142",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=17",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=21",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=29",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=32",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=36",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=38",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=39",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=53",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=63",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=74",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=88",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=103",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=109",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=11",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=111",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=115",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=119",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=123",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=124",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=129",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=133",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=142",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=15",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=16",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=17",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=31",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=32",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=36",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=38",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=41",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=70",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=73",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=85",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=87",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=97",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=109",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=133",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=136",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=137",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=138",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=139",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=143",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=150",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=151",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=153",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=156",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=159",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=164",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=177",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=180",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=185",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=23",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=24",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=33",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=34",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=41",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=43",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=45",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=75",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=76",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=83",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.heimatschutz-gr.ch/fileadmin_graubuenden/Testordner/Was_wir_tun/Auszeichnung_Gute_Bauten/2021/Katalog_Auszeichnung_Gute_Bauten_2021.pdf#page=26",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hoefner.ch/2026/11/11/scheerenbruecke-gesperrt/",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
    "url": "https://www.holcim.ch/de/denkmalschutz-mit-ultrahochleistungs-faserbeton-ductalr",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
    "url": "https://www.holcim.ch/sites/switzerland/files/docs/flyer_ductal_de.pdf#page=7",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.holcim.ch/sites/switzerland/files/docs/flyer_ductal_fr.pdf#page=10",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.holcim.ch/sites/switzerland/files/docs/referenzblatt_amtshaus-ii_a4_de.pdf",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=128",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=13",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=131",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=143",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=146",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=151",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=153",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=165",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=167",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=173",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=21",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=23",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=24",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=26",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=27",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=29",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=30",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=34",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=36",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=39",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=41",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=44",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=45",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=47",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=58",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=69",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=71",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=75",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=77",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=81",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=121",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=134",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=17",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=48",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=64",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=82",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=157",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=160",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=180",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=31",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=75",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.iastatedigitalpress.com/uhpc/article/16651/galley/15042/view/#page=6",
-   "status": "unavailable",
+   "status": "ok",
    "http": 200,
    "format": "web"
   },
   {
    "url": "https://www.infociments.fr/sites/default/files/article/fichier/NI_N%C2%B012_OA_BFUP_Etancheite_web.pdf#page=4",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -3176,7 +3265,7 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.interlaken-gemeinde.ch/download/pictures/5e/k0xreb2ffdftwtxlmca37u6sq5h2kq/hoehebruecke_tb_ggr20161018.pdf",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -3188,13 +3277,13 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.jpf.ch/wp-content/uploads/2025/10/jpf-construction-revetement-CFUP-la-tine-pont-rose-marie-fiche-technique_web.pdf",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.konolfingen.ch/files/Verwaltung/Chonufinger/02-24-Chonufinger.pdf#page=7",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -3206,37 +3295,37 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.laregion.ch/wp-content/uploads/NVT_240715.pdf#page=7",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.laupenanzeiger.ch/wp-content/uploads/LA30-23-07-2020.pdf#page=6",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.lausanne.ch/.binaryData/website/path/lausanne/officiel/conseil-communal/bulletins/bulletins-2011/contentAutogenerated/autogeneratedContainer/col1/00/linkList/01113/websitedownload/BCC-2011-9-2.2017-12-22-14-14-02.pdf#page=5",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.lausanne.ch/.binaryData/website/path/lausanne/officiel/conseil-communal/bulletins/bulletins-2013/contentAutogenerated/autogeneratedContainer/col1/00/linkList/01111/websitedownload/BCC-12-26.02.13-part-1.2017-12-22-11-44-26.pdf#page=26",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.lausanne.ch/.binaryData/website/path/lausanne/officiel/conseil-communal/bulletins/bulletins-2017/contentAutogenerated/autogeneratedContainer/col1/00/linkList/01117/websitedownload/BCC_09_II_Pr%C3%A9avis_06.12.2017_Voutat.2020-11-03-15-28-47.pdf#page=169",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.lichtensteig.ch/_docn/4586065/04_Technischer_Bericht.pdf#page=7",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 429,
    "format": "pdf"
   },
   {
@@ -3277,15 +3366,21 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=552",
-   "status": "unavailable",
-   "http": 0,
-   "format": "web"
+   "status": "broken",
+   "http": 404,
+   "format": "web",
+   "replacement": {
+    "url": "https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=109",
+    "label": "Verified Grenzbrücke conference paper",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.martiarcjura.ch/fr/Pages/Medias/Infos/Avancement-contournement-du-Locle-T202.aspx",
    "status": "unavailable",
    "http": 0,
-   "format": "web"
+   "format": "web",
+   "statusNote": "Request timed out"
   },
   {
    "url": "https://www.martin-co.ch/chantiers/assainissement-de-l-estacade-de-noirvaux/",
@@ -3303,7 +3398,12 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://www.martisa.ch/fr/Documents/Newsletters/NL_2024.12.pdf#page=11",
    "status": "broken",
    "http": 404,
-   "format": "pdf"
+   "format": "pdf",
+   "replacement": {
+    "url": "https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=143",
+    "label": "Verified Chenaule conference proceedings",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.martisa.ch/fr/Pages/News/Viaduc-des-Riz-et-Pont-sur-la-Frasse.aspx",
@@ -3315,7 +3415,12 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://www.martisa.ch/fr/ReferencesPDF/UBS%20RH%C3%94NE_2017.01.03.pdf#page=3",
    "status": "broken",
    "http": 404,
-   "format": "pdf"
+   "format": "pdf",
+   "replacement": {
+    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=137",
+    "label": "Verified UBS office strengthening proceedings",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.martisa.ch/fr/actualites/news/actualite/vallorbe-pont-du-frezillon.php",
@@ -3331,20 +3436,20 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.ne.ch/communiques-de-presse/passage-superieur-gare-corcelles-peseux-assainissement-de-louvrage-et-remplacement-de-la-couche-de-roulement",
-   "status": "unavailable",
-   "http": 0,
+   "status": "ok",
+   "http": 206,
    "format": "web"
   },
   {
    "url": "https://www.ne.ch/sites/default/files/migration/medias/Documents/23/OFROU_presentation_20231016_conf%C3%A9rence%20de%20presse%20le%20locle.pdf",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.olympics.com/cio/1993-inauguration-du-musee-olympique-et-du-centre-d-etudes-olympiques-a-ouchy",
-   "status": "unavailable",
-   "http": 0,
+   "status": "ok",
+   "http": 200,
    "format": "web"
   },
   {
@@ -3361,8 +3466,8 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.payerne.ch/wp-content/uploads/2020/12/rapport-de-gestion-2016-web.pdf#page=69",
-   "status": "unavailable",
-   "http": 0,
+   "status": "ok",
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -3397,9 +3502,10 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.rrgr-service.apps.be.ch/api/gr/documents/document/815936d6804f44acb6ff4a33b2f60cb0-332/1/2017.RRGR.706-Vortrag-D-160384.pdf#page=2",
-   "status": "ok",
-   "http": 200,
-   "format": "pdf"
+   "status": "unavailable",
+   "http": 0,
+   "format": "pdf",
+   "statusNote": "Request timed out"
   },
   {
    "url": "https://www.sarganserlaender.ch/artikel/totalsanierte-loewenbruecke-ist-zurueck-an-ihrem-standort",
@@ -3453,7 +3559,12 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://www.sg.ch/kultur/denkmalpflege/Leitfaden/_jcr_content/Par/sgch_downloadlist_co_1402061800/DownloadListPar/sgch_download_1418884763.ocFile/Beispielhafte%20Renovationen%202015.pdf#page=26",
    "status": "broken",
    "http": 404,
-   "format": "pdf"
+   "format": "pdf",
+   "replacement": {
+    "url": "https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=133",
+    "label": "Verified Hebeltobelbrücke conference proceedings",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.smartup-vicat.com/viaduc-de-riddes",
@@ -3470,31 +3581,33 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.sp-reinforcement.ch/sites/default/files/field_project_file/2024/04/15/122222/20210902_viaducderiddes_ch-fr.pdf#page=1",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.sp-reinforcement.ch/sites/default/files/field_project_file/2024/04/15/122222/case_study_2018_03_n04_ep_kuessnacht_brunnen_abschnitt_2.pdf#page=2",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.stadt-zuerich.ch/misc/de/mitteilungsarchiv/medienmitteilungen/2018/11/181114d.html",
-   "status": "ok",
-   "http": 206,
-   "format": "web"
+   "status": "unavailable",
+   "http": 0,
+   "format": "web",
+   "statusNote": "Request timed out"
   },
   {
    "url": "https://www.stadttangentebern.ch/stb/de/worblentalbruecken/uebersicht",
    "status": "unavailable",
    "http": 0,
-   "format": "web"
+   "format": "web",
+   "statusNote": "Hostname resolution failed"
   },
   {
    "url": "https://www.stadtwil.ch/storage/26504913e3896cdf2f0328d49958b69fdcdc04efc0bd8619b460878c030a89ce?return-to=.eJw1yr0KwjAQAOB3KcTlIK0p-AdFrDi76OIWLkdzkCY1d5DXd_Kbvy6qbnLp-9aaFfVBGyeLsRfyFeN18wtNzu2-U2DBUgMERoJaUqIK5jGa02DOw0yiMD9fIKxkxhvcC2fJvES1WNb_22M-HNGJfef10_0AZAoowA.iioLBj2EEGF0NVdy3sm0jNSV2Bk#page=2",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -3530,7 +3643,7 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.tcs.ch/fr/le-tcs/sections/geneve/news/pont-peney.php",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
@@ -3554,19 +3667,19 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.uhfb-fertigbelag.ch/assets/lbwp-cdn/uhfb/files/1623933047/210329_boebe_pegrila_fussgaengerbruecke_oberkirch_uhfb_2s_web.pdf",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.uhfb-fertigbelag.ch/assets/lbwp-cdn/uhfb/files/1623933552/210329_boebe_pegrila_regionalstuetzpunkt-bls_uhfb_2s_web.pdf",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.uhfb-fertigbelag.ch/assets/lbwp-cdn/uhfb/files/1623936832/210329_boebe_pegrila_westside_uhfb_2s_web.pdf",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -3591,54 +3704,59 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://www.unterseen.ch/newsmeldungen/archiv/240-gemeinderat-news-03-2019.html",
    "status": "broken",
    "http": 404,
-   "format": "web"
+   "format": "web",
+   "replacement": {
+    "url": "https://www.oberland-ost.ch/images/pdf/regionalversammlung/2021/20210331/T5a_210218_RGSK_3_Bericht.pdf#page=41",
+    "label": "Related regional planning report · bridge identification (not UHPFRC evidence)",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.vd.ch/fileadmin/user_upload/accueil/fichiers_pdf/2023_avril_actus/Pres_230403_Borboleuse.pdf#page=8",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.vd.ch/fileadmin/user_upload/accueil/fichiers_pdf/EMPD-EMPL/EMPD_bretelle_acc%C3%A8s_RC_601_Lucens.pdf#page=1",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.vd.ch/fileadmin/user_upload/organisation/gc/Compil_OJ_GC/compil_oj_gc_17sept19.pdf#page=58",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.vd.ch/fileadmin/user_upload/organisation/gc/fichiers_pdf/2017-2022/146_TexteCE.pdf#page=6",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.vd.ch/fileadmin/user_upload/organisation/gc/fichiers_pdf/2022-2027/23_LEG_67_TexteCE.pdf#page=8",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.vd.ch/fileadmin/user_upload/themes/mobilite/routes/fichiers_pdf/Flyer_Les_Mosses_2012_Screen.pdf#page=1",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.vd.ch/fileadmin/user_upload/themes/mobilite/routes/fichiers_pdf/RC151_EMPD_283_02-2016.pdf#page=2",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.vd.sia.ch/node/641",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
@@ -3656,7 +3774,7 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.vernier.ch/sites/default/files/council-object/2023-05/DA%20254%20Projet.pdf#page=11",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -3805,14 +3923,14 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.wuerenlingen.ch/fileadmin/00_website/06_Politik/GV_2024/November/9__EWGV_14.11.2024__technischer_Bericht.pdf#page=1",
-   "status": "unavailable",
-   "http": 0,
+   "status": "ok",
+   "http": 206,
    "format": "pdf"
   },
   {
    "url": "https://www.wuerenlingen.ch/fileadmin/00_website/06_Politik/GV_2024/November/9__EWGV_14.11.2024__technischer_Bericht.pdf#page=7",
-   "status": "unavailable",
-   "http": 0,
+   "status": "ok",
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -3835,15 +3953,25 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.zement.at/downloads/kolloquium_kurzbeitraege_2009.pdf#page=42",
-   "status": "unavailable",
-   "http": 0,
-   "format": "pdf"
+   "status": "broken",
+   "http": 404,
+   "format": "pdf",
+   "replacement": {
+    "url": "https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/documentation/files/bertola-2021-swiss-uhpfrc-review.pdf#page=3",
+    "label": "Verified Dalvazza case study",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.zement.at/downloads/update_3_14.pdf#page=8",
-   "status": "unavailable",
-   "http": 0,
-   "format": "pdf"
+   "status": "broken",
+   "http": 404,
+   "format": "pdf",
+   "replacement": {
+    "url": "https://www.beton.org/fileadmin/beton-org/media/Dokumente/PDF/Service/Update/update_2014-3_DE_ES.pdf#page=8",
+    "label": "Current publisher PDF",
+    "kind": "pdf"
+   }
   },
   {
    "url": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/planen-bauen/hochbau/bauprojekte/kantonsschulen/kantonsschule_hottingen/minervastr_14/2019_p171812_kv_kantonsschule_hottingen_pro-nr72072.pdf#page=6",
@@ -3854,7 +3982,7 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.zh.ch/de/mobilitaet/transportbewilligungen/personentransporte/pgv-eisenbahngesetz/oeffentliche-auflagen-definition/umbau-des-bahnhofs-staefa-und-stellwerkersatz-in-staefa--uerikon.html",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
@@ -4138,7 +4266,19 @@ const ATLAS_DOCUMENTATION = {
    "year": 2024,
    "pdf": "https://ted.europa.eu/de/notice/174789-2024/pdfs",
    "sha256": "3bd65507a4259807226f989ad9cccb5c9cd7debfc222d6b9d030905d155f357b",
-   "pages": 7
+   "pages": 7,
+   "alternates": [
+    {
+     "url": "https://www.procuris.eu/notices/bundesamt-fuer-strassen-unterhalt-von-zwei-autobahnueberfuehrungen-der-n01-a55c24de",
+     "label": "Procurement notice summary",
+     "kind": "web"
+    },
+    {
+     "url": "https://www.astra.admin.ch/dam/fr/sd-web/2RwjhKKVTnyH/erhaltungsprojekte_velowege_finanzielle_beteiligung.pdf#page=7",
+     "label": "Current OFROU PDF · Genolier background",
+     "kind": "pdf"
+    }
+   ]
   },
   "3fd62617c463": {
    "title": "30 Jahre FEB = 30 Jahre Bauwerke erhalten",
@@ -4996,6 +5136,24 @@ const ATLAS_DOCUMENTATION = {
    "rights": "CC BY 4.0",
    "rightsSource": "https://plus.empa.ch/smar-conferences-data/SMAR_2019_Proceedings/Inhalt/we.3.c.4.pdf"
   },
+  "publisher-astra-genolier-2024": {
+   "title": "Projets d’entretien mobilité cyclable · Participation financière pour les passages supérieurs et inférieurs",
+   "creator": "Office fédéral des routes · Division Infrastructure routière Ouest",
+   "year": 2024,
+   "pdf": "https://www.astra.admin.ch/dam/fr/sd-web/2RwjhKKVTnyH/erhaltungsprojekte_velowege_finanzielle_beteiligung.pdf",
+   "pages": 8,
+   "verification": "publisher PDF viewed",
+   "web": "https://www.astra.admin.ch/fr/soutien-technique"
+  },
+  "publisher-astra-weinland-2022": {
+   "title": "Erste Instandsetzungsarbeiten an der Weinlandbrücke abgeschlossen",
+   "creator": "Bundesamt für Strassen ASTRA",
+   "year": 2022,
+   "pdf": "https://www.astra.admin.ch/dam/de/sd-web/5NgDIP3nNXOd/2022-08_awi_bauabschluss_voma_weinlandbruecke.pdf",
+   "pages": 1,
+   "verification": "publisher PDF viewed",
+   "web": "https://www.astra.admin.ch/de/a4-kleinandelfingen-verzweigung-winterthur-nord-downloads-medien-de"
+  },
   "publisher-belmont-2021-04": {
    "title": "Travaux de réhabilitation des routes des Chaffeises et du Burenoz et des infrastructures · Préavis 04/2021",
    "creator": "Municipalité de Belmont-sur-Lausanne",
@@ -5011,7 +5169,34 @@ const ATLAS_DOCUMENTATION = {
    "pdf": "https://www.brunbau.ch/dynasite.cfm?cmd=creferenzen_downloads_downloads_download&id=181&skipfurl=1",
    "pages": 1,
    "verification": "publisher PDF viewed",
-   "web": "https://www.vigier-ciment.ch/fr/references/bls-netz-ag-remplacement-du-viaduc-de-wolhusen"
+   "web": "https://www.vigier-ciment.ch/fr/references/bls-netz-ag-remplacement-du-viaduc-de-wolhusen",
+   "alternates": [
+    {
+     "url": "https://www.vigier-ciment.ch/fr/references/bls-netz-ag-remplacement-du-viaduc-de-wolhusen",
+     "label": "Current Vigier project reference",
+     "kind": "web"
+    }
+   ]
+  },
+  "publisher-fhwa-2024-sprayable-uhpc": {
+   "title": "Sprayable UHPC for Repair and Preservation · FHWA-HRT-24-118",
+   "creator": "Michael McDonagh and George Sakellos · Federal Highway Administration",
+   "year": 2024,
+   "pdf": "https://highways.dot.gov/sites/fhwa.dot.gov/files/FHWA-HRT-24-118.pdf",
+   "pages": 12,
+   "verification": "publisher PDF viewed",
+   "web": "https://rosap.ntl.bts.gov/view/dot/75069",
+   "alternates": [
+    {
+     "url": "https://rosap.ntl.bts.gov/view/dot/75069/dot_75069_DS1.pdf",
+     "label": "National Transportation Library archived PDF",
+     "kind": "pdf"
+    }
+   ],
+   "archiveCandidate": {
+    "url": "https://rosap.ntl.bts.gov/view/dot/75069/dot_75069_DS1.pdf",
+    "sha512": "7e07e65dd9a9b2e8438c196487ca9fa0b973e2086c400b9496d8d1c1cb9cd662b95d91bdb323ea5f226e1142eb4386d30f68dcdbca3a45ee18b7fd5e00cc4756"
+   }
   },
   "publisher-marti-steingasse": {
    "title": "Oberbipp, BE – Sanierung Steingasse Süd",
@@ -5020,7 +5205,14 @@ const ATLAS_DOCUMENTATION = {
    "pdf": "https://www.marti-solothurn.ch/de/Documents/PDF_Referenzen/Ultrahochfester-Faserbeton/Oberbipp_San_SteingasseS%C3%BCd_21.pdf",
    "pages": 2,
    "verification": "publisher PDF viewed",
-   "web": "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=502"
+   "web": "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=502",
+   "alternates": [
+    {
+     "url": "https://www.uhpcsolutions.com/de/referenzen",
+     "label": "Current UHPC Solutions project information · Bachsanierung Steingasse Süd",
+     "kind": "web"
+    }
+   ]
   },
   "publisher-marti-t5": {
    "title": "Frinvillier – Instandsetzung Tunnelgewölbe, Tunnel T5",
@@ -5029,7 +5221,19 @@ const ATLAS_DOCUMENTATION = {
    "pdf": "https://www.marti-solothurn.ch/de/Documents/PDF_Referenzen/Ultrahochfester-Faserbeton/Frinvillier_Tunnel%20T5_21.pdf",
    "pages": 2,
    "verification": "publisher PDF viewed",
-   "web": "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=551"
+   "web": "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=551",
+   "alternates": [
+    {
+     "url": "https://pery-laheutte.ch/n16-une-premiere-mondiale-sur-le-chantier-du-tunnel-t5/",
+     "label": "Municipality's project information",
+     "kind": "web"
+    },
+    {
+     "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/FHWA-HRT-24-118.pdf#page=7",
+     "label": "Working alternative · FHWA TechNote, p. 7",
+     "kind": "pdf"
+    }
+   ]
   },
   "publisher-pegrila-emmi-2024": {
    "title": "Rampe Anlieferung Emmi Schweiz AG · UHFB UA-Splitt-Matrix",
@@ -8869,7 +9073,14 @@ const ATLAS_DOCUMENTATION = {
   "CH-301": {
    "reviewed": "2026-12-11",
    "sources": [],
-   "documents": []
+   "documents": [
+    {
+     "doc": "publisher-fhwa-2024-sprayable-uhpc",
+     "page": 6,
+     "evidence": "Tunnel de la Roche between Saint-Brais and Glovelier, rehabilitated and enlarged in 2021 with sprayed UHPC.",
+     "sources": []
+    }
+   ]
   },
   "CH-302": {
    "reviewed": "2026-12-11",
@@ -9044,6 +9255,12 @@ const ATLAS_DOCUMENTATION = {
    "sources": [],
    "documents": [
     {
+     "doc": "publisher-fhwa-2024-sprayable-uhpc",
+     "page": 7,
+     "evidence": "The 2021 Frinvillier T5 rehabilitation on the N16 is specifically described in the FHWA TechNote.",
+     "sources": []
+    },
+    {
      "doc": "publisher-marti-t5",
      "page": 1,
      "evidence": "Frinvillier Tunnel T5, November 2020–December 2021: waterproof UHFB lining and portals (p. 2 gives quantities).",
@@ -9121,6 +9338,12 @@ const ATLAS_DOCUMENTATION = {
    "sources": [],
    "documents": [
     {
+     "doc": "publisher-fhwa-2024-sprayable-uhpc",
+     "page": 7,
+     "evidence": "Same named T5 Frinvillier rehabilitation; possible overlap with CH-314.",
+     "sources": []
+    },
+    {
      "doc": "publisher-marti-t5",
      "page": 1,
      "evidence": "Frinvillier Tunnel T5, Tavannes–Bözingenfeld programme: UHFB lining; possible overlap with CH-314, quantities are not independently established.",
@@ -9191,7 +9414,16 @@ const ATLAS_DOCUMENTATION = {
     24,
     270
    ],
-   "documents": []
+   "documents": [
+    {
+     "doc": "publisher-astra-weinland-2022",
+     "page": 1,
+     "evidence": "ASTRA confirms completion of the three-pier rehabilitation, April–July 2022. This notice does not specify the UHPFRC material.",
+     "sources": [
+      270
+     ]
+    }
+   ]
   },
   "CH-331": {
    "reviewed": "2026-12-11",
@@ -10709,6 +10941,14 @@ const ATLAS_DOCUMENTATION = {
    ],
    "documents": [
     {
+     "doc": "publisher-astra-genolier-2024",
+     "page": 7,
+     "evidence": "PS RC de Genolier, Duillier: current official planning document on later replacement and cycling provision. The 2024 tender separately documents interim UHFB strengthening.",
+     "sources": [
+      273
+     ]
+    },
+    {
      "doc": "3bd65507a425",
      "page": 1,
      "evidence": "genolier",
@@ -11473,6 +11713,355 @@ const ATLAS_DOCUMENTATION = {
     616
    ],
    "documents": []
+  }
+ },
+ "linkAudit": {
+  "checked": "2026-12-11",
+  "total": 494,
+  "counts": {
+   "unavailable": 53,
+   "ok": 417,
+   "broken": 21,
+   "not-pdf": 3
+  },
+  "issues": {
+   "https://alt.fskb.ch/wp-content/uploads/2018/11/Expos%C3%A9_E_Br%C3%BChwiler.pdf": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Hostname resolution failed"
+   },
+   "https://csc-sa.ch/novita-comunicati/campaccio-getto-calcestruzzo-fibrorinforzato-su-piattabanda-viadotto-fase-3e": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Network request failed"
+   },
+   "https://events.forum-holzbau.com/pdf/meyer_05.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://doc.rero.ch/record/296889/files/rbm-2006-6083.pdf": {
+    "status": "unavailable",
+    "http": 503
+   },
+   "https://graphsearch.epfl.ch/en/publication/0f23c7e9-8000-4e69-b27c-d0344ad73fde": {
+    "status": "unavailable",
+    "http": 403
+   },
+   "https://graphsearch.epfl.ch/fr/publication/4e663108-0901-4315-a20a-5c0005d6620f": {
+    "status": "unavailable",
+    "http": 403
+   },
+   "https://hdl.handle.net/10993/61330": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://hdl.handle.net/10993/64819": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://doi.org/10.1061/JBENF2.BEENG-7234": {
+    "status": "unavailable",
+    "http": 403
+   },
+   "https://doi.org/10.1080/10168664.2023.2194898": {
+    "status": "unavailable",
+    "http": 403
+   },
+   "https://doi.org/10.1080/10168664.2026.2669563": {
+    "status": "unavailable",
+    "http": 403
+   },
+   "https://doi.org/10.1080/15732479.2025.2524808": {
+    "status": "unavailable",
+    "http": 403
+   },
+   "https://hdl.handle.net/10993/69121": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://doi.org/10.1177/14759217251384701": {
+    "status": "unavailable",
+    "http": 403
+   },
+   "https://inside.zermatt.ch/2020/5/02.pdf": {
+    "status": "unavailable",
+    "http": 429
+   },
+   "https://neueholzbau.ch/wp-content/uploads/2020/08/2020_Wald-und-Holz_Innovative-40-Tonnen-Holzbr%C3%BCcke-auf-der-Rigi.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://orbilu.uni.lu/bitstream/10993/65400/1/2025_NB_FIB-DFOS-global-local.pdf": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://doi.org/10.2749/222137815818358457": {
+    "status": "unavailable",
+    "http": 403
+   },
+   "https://orbilu.uni.lu/handle/10993/69082": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://doi.org/10.2749/prague.2022.0277": {
+    "status": "unavailable",
+    "http": 403
+   },
+   "https://doi.org/10.2749/prague.2022.0285": {
+    "status": "unavailable",
+    "http": 403
+   },
+   "https://orbilu.uni.lu/bitstream/10993/61330/1/_2024_NB_EWSHM_Self-weight-monitoring.pdf": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://orbilu.uni.lu/handle/10993/61330": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://orbilu.uni.lu/bitstream/10993/64819/1/_20240929_NB_UHPFRC_Building_final.pdf": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://orbilu.uni.lu/handle/10993/64819": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://orbilu.uni.lu/handle/10993/65400": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://orbilu.uni.lu/bitstream/10993/61433/1/_2024_NB_Iabmas_Ferpecle_final.pdf": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://orbilu.uni.lu/handle/10993/61433": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://data.geo.sz.ch/public/Themen/A133a/21.006.pdf": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Hostname resolution failed"
+   },
+   "https://praderlosinger.ch/sites/default/files/2024-02/21-1284_Pont%20sur%20la%20Borgne_Les%20Haud%C3%A8res_2023_FR.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://s.ormont-dessous.ch/media/02/07-2024-gestion-et-comptes-2023.pdf": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://so.ch/fileadmin/internet/bjd/bjd-ada/pdf/ADSO2022/11_de_bettlach_grenchen_bruecke_witi_adso_2022.pdf": {
+    "status": "unavailable",
+    "http": 403
+   },
+   "https://ted.europa.eu/de/notice/174789-2024/pdfs": {
+    "status": "not-pdf",
+    "http": 202
+   },
+   "https://swiss-timber-bridges.ch/detail/460.html": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://viahelvetia.com/basel-stadt/basel/peter-merian-bruecke/": {
+    "status": "unavailable",
+    "http": 403
+   },
+   "https://www.astra.admin.ch/dam/astra/de/dokumente/autobahnschweiz_-filialewinterthur/a4_unstandstellung_anschluesse_kleinandelfingen_adlikon/2021-02-16_N04_Kleinandelfingen_Verzweigung_Winterthur_Nord_Engpassbeseitigung.pdf.download.pdf/2021-02-16_N04_Kleinandelfingen_Verzweigung_Winterthur_Nord_Engpassbeseitigung.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://doi.org/10.1002/best.201900010": {
+    "status": "unavailable",
+    "http": 403
+   },
+   "https://www.astra.admin.ch/dam/astra/de/dokumente/autobahnschweiz_-filialezofingen/A4%20K%C3%BCssnacht%20Brunnen%20Info3.pdf.download.pdf/A4%20K%C3%BCssnacht%20Brunnen%20Info3.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.badragaz.ch/_docn/5561569/Gesch%C3%A4ftsbericht_2024.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.astra.admin.ch/dam/astra/fr/dokumente/abteilung_strasseninfrastrukturallgemein/ablkaerungen-erdbebensicherheit-2020.pdf.download.pdf/Abkl%C3%A4rungen%20zur%20Erdbebensicherheit%20der%20Br%C3%BCckenbauwerke%20der%20Nationalstrassen%20-%20Abschlussbericht%202020.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.astra.admin.ch/dam/astra/fr/dokumente/fachdokumente_fuernationalstrassen/erhaltungsprojekte_velowege_finanzielle_beteiligung.pdf.download.pdf/Projets_entretien_mobilite_cyclable_Participation_financiere_passages_superieurs_inferieurs.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.brunbau.ch/dynasite.cfm?cmd=creferenzen_downloads_downloads_download&id=181&skipfurl=1": {
+    "status": "not-pdf",
+    "http": 200
+   },
+   "https://gaymenzel.com/projets/passerelle-du-rosel/": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Network request failed"
+   },
+   "https://www.deutschebahn.com/resource/blob/13133926/bcd55167f8ede29a366ccfab6d267ff3/Gestaltungsleitfaden-UHFB-data.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.deutschebahn.com/resource/blob/13191892/24c9819ccdef1dd40cd4f53228ab1727/ZIB-Forum-20-11-24_Vortrag-Baustoffe-der-Zukunft-data.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.emchberger.ch/de/nachhaltige-ertuechtigung-der-bruecke-schiffshafen-riedsort-weggis?division=73": {
+    "status": "unavailable",
+    "http": 500
+   },
+   "https://www.emchberger.ch/de/referenz/ersatzneubau-unterfuehrung-schlossbergstrasse-erstfeld?division=73": {
+    "status": "unavailable",
+    "http": 500
+   },
+   "https://data.geo.sz.ch/public/Themen/A133a/28.026.pdf": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Hostname resolution failed"
+   },
+   "https://www.emchberger.ch/de/referenz/gletschersand-bruecke": {
+    "status": "unavailable",
+    "http": 500
+   },
+   "https://www.emchberger.ch/de/referenz/modernisierung-kanderbruecke-muelenen?division=78%2Fsites%2Fdefault%2Ffiles%2FKurzportrait_EBSO.pdf": {
+    "status": "unavailable",
+    "http": 500
+   },
+   "https://www.emchberger.ch/de/referenz/ueberpruefung-und-ertuechtigung-schiefe-bruecke-riedsort?division=73": {
+    "status": "unavailable",
+    "http": 500
+   },
+   "https://www.emchberger.ch/de/referenz/umbau-bahnhoefe-biberist-ost-und-gerlafingen-fabrikkanalbruecke?division=78": {
+    "status": "unavailable",
+    "http": 500
+   },
+   "https://infoscience.epfl.ch/entities/publication/4d74f102-c17b-4d9b-80e4-9903c436c57f": {
+    "status": "unavailable",
+    "http": 405
+   },
+   "https://www.emchberger.ch/fr/reference/passerelle-du-martinet?division=76": {
+    "status": "unavailable",
+    "http": 500
+   },
+   "https://www.emchberger.ch/fr/reference/remise-en-etat-pont-des-neigles?division=78%2Fsites%2Fdefault%2Ffiles%2FKurzportrait_EBSO.pdf": {
+    "status": "unavailable",
+    "http": 500
+   },
+   "https://www.lichtensteig.ch/_docn/4586065/04_Technischer_Bericht.pdf": {
+    "status": "unavailable",
+    "http": 429
+   },
+   "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=552": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.marti-solothurn.ch/de/Documents/PDF_Referenzen/Ultrahochfester-Faserbeton/Oberbipp_San_SteingasseS%C3%BCd_21.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.martisa.ch/fr/Documents/Newsletters/NL_2024.12.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=502": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.marti-solothurn.ch/de/Documents/PDF_Referenzen/Ultrahochfester-Faserbeton/Frinvillier_Tunnel%20T5_21.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=551": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.martisa.ch/fr/ReferencesPDF/UBS%20RH%C3%94NE_2017.01.03.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.belmont.ch/media/589774/02-2021-04-00-pa-travaux_burenoz_chaffeises-version-finale-sign%C3%A9e-avec-annexe.pdf": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Request timed out"
+   },
+   "https://www.bvd.be.ch/de/start.html?newsID=361fd7fc-8415-4e85-b52f-b47752d91aae": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Request timed out"
+   },
+   "https://www.sg.ch/kultur/denkmalpflege/Leitfaden/_jcr_content/Par/sgch_downloadlist_co_1402061800/DownloadListPar/sgch_download_1418884763.ocFile/Beispielhafte%20Renovationen%202015.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.stadttangentebern.ch/stb/de/worblentalbruecken/uebersicht": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Hostname resolution failed"
+   },
+   "https://www.feusisberg.ch/projekte/baustelleninfos/sanierung-scheerenbruecke.html/213": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Request timed out"
+   },
+   "https://www.unterseen.ch/newsmeldungen/archiv/240-gemeinderat-news-03-2019.html": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.martiarcjura.ch/fr/Pages/Medias/Infos/Avancement-contournement-du-Locle-T202.aspx": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Request timed out"
+   },
+   "https://www.zement.at/downloads/kolloquium_kurzbeitraege_2009.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.rrgr-service.apps.be.ch/api/gr/documents/document/815936d6804f44acb6ff4a33b2f60cb0-332/1/2017.RRGR.706-Vortrag-D-160384.pdf": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Request timed out"
+   },
+   "https://www.zement.at/downloads/update_3_14.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://www.stadt-zuerich.ch/misc/de/mitteilungsarchiv/medienmitteilungen/2018/11/181114d.html": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Request timed out"
+   },
+   "https://www.feusisberg.ch/public/upload/assets/1461/Info_Bauarbeiten_Scherenbr%C3%BCcke.pdf?fp=1": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Request timed out"
+   },
+   "https://www.uznach.ch/public/upload/assets/1307/Jahresbericht%202014.pdf?fp=1611323495190": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Request timed out"
+   },
+   "https://www.brunbau.ch/dynasite.cfm?cmd=creferenzen_downloads_downloads_download&id=180&skipfurl=1": {
+    "status": "not-pdf",
+    "http": 200,
+    "note": "Old download redirects to the general website reference listing."
+   }
   }
  }
 };
