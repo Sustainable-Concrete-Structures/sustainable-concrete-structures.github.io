@@ -2203,7 +2203,7 @@ const ATLAS_STRUCTURE_HISTORY = {
 };
 function atlasStructureHistory(p) {
   const h=ATLAS_STRUCTURE_HISTORY[p.id] || {};
-  const component=['CH-WEB-HUNDSRUGGEN','CH-046','CH-169','CH-198','CH-207','CH-428','CH-432','CH-433','CH-438','CH-439','CH-373'].includes(p.id);
+  const component=['CH-017','CH-WEB-HUNDSRUGGEN','CH-046','CH-169','CH-198','CH-207','CH-428','CH-432','CH-433','CH-438','CH-439','CH-373'].includes(p.id);
   const newBuild=(p.intervention==='new' && !component) || ['CH-102','CH-150','CH-237','CH-276','CH-205','CH-316','CH-WEB-TSCHINGELBACH'].includes(p.id);
   const completion=p.details.completionYear;
   const constructionYear=h.constructionYear ?? (newBuild ? completion ?? p.year : null);
