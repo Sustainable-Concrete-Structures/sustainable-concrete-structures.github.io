@@ -832,7 +832,7 @@ function figureSVG(source,title){
  const legendId=source.id==='canton-map'?'canton-legend':source.id.startsWith('cumulative-')?'cumulative-legend':['count-chart','volume-chart'].includes(source.id)?'chart-legend':null;
  if(legendId){
    let x=16;
-   for(const item of $(legendId).querySelectorAll('span')){
+   for(const item of $(legendId).querySelectorAll(':scope > span')){
      const name=item.textContent.trim(),space=34+name.length*8;
      if(x+space>width-12){x=16;top+=23}
      out.append(svgEl('circle',{cx:x+5,cy:top+6,r:5,fill:getComputedStyle(item.firstElementChild).backgroundColor}));
