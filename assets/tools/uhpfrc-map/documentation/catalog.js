@@ -4323,6 +4323,15 @@ const ATLAS_DOCUMENTATION = {
    "pages": 17,
    "web": "https://www.deutschebahn.com/de/konzern/bahnwelt/Zukunftsinitiative-Bahnbau-ZIB-/Produktivitaet-Innovationen-6876068"
   },
+  "6da159bcb5f0": {
+   "title": "Environmental and Life-Cycle Cost Evaluation of a Composite Timber-UHPFRC Bridge",
+   "creator": "Numa Bertola, Edgar Kälin and Eugen Brühwiler",
+   "year": 2023,
+   "pdf": "https://infoscience.epfl.ch/record/302931/files/2023_NB_UHPC_Fruttli-Bridge.pdf",
+   "sha256": "6da159bcb5f040c92c94c4f0e8a6ee83316f428a048523f57e1a4eed2f095cd8",
+   "pages": 8,
+   "web": "https://doi.org/10.21838/uhpc.16641"
+  },
   "6e93ec27180d": {
    "title": "UHPFRC for the preservation, strengthening, and transformation of existing buildings",
    "creator": "Numa Bertola, Célia Küpfer, Philippe Schiltz and Eugen Brühwiler",
@@ -4971,6 +4980,59 @@ const ATLAS_DOCUMENTATION = {
    "rights": "CC BY 4.0",
    "rightsSource": "https://plus.empa.ch/smar-conferences-data/SMAR_2019_Proceedings/Inhalt/we.3.c.4.pdf"
   },
+  "publisher-belmont-2021-04": {
+   "title": "Travaux de réhabilitation des routes des Chaffeises et du Burenoz et des infrastructures · Préavis 04/2021",
+   "creator": "Municipalité de Belmont-sur-Lausanne",
+   "year": 2021,
+   "pdf": "https://www.belmont.ch/media/589774/02-2021-04-00-pa-travaux_burenoz_chaffeises-version-finale-sign%C3%A9e-avec-annexe.pdf",
+   "pages": 11,
+   "verification": "publisher PDF viewed"
+  },
+  "publisher-brun-wolhusen": {
+   "title": "Ersatz Viadukt, Wolhusen · Strecke Langenthal–Wolhusen",
+   "creator": "Gebrüder Brun AG",
+   "year": null,
+   "pdf": "https://www.brunbau.ch/dynasite.cfm?cmd=creferenzen_downloads_downloads_download&id=181&skipfurl=1",
+   "pages": 1,
+   "verification": "publisher PDF viewed",
+   "web": "https://www.vigier-ciment.ch/fr/references/bls-netz-ag-remplacement-du-viaduc-de-wolhusen"
+  },
+  "publisher-marti-steingasse": {
+   "title": "Oberbipp, BE – Sanierung Steingasse Süd",
+   "creator": "Marti AG Solothurn",
+   "year": null,
+   "pdf": "https://www.marti-solothurn.ch/de/Documents/PDF_Referenzen/Ultrahochfester-Faserbeton/Oberbipp_San_SteingasseS%C3%BCd_21.pdf",
+   "pages": 2,
+   "verification": "publisher PDF viewed",
+   "web": "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=502"
+  },
+  "publisher-marti-t5": {
+   "title": "Frinvillier – Instandsetzung Tunnelgewölbe, Tunnel T5",
+   "creator": "Marti AG Solothurn",
+   "year": null,
+   "pdf": "https://www.marti-solothurn.ch/de/Documents/PDF_Referenzen/Ultrahochfester-Faserbeton/Frinvillier_Tunnel%20T5_21.pdf",
+   "pages": 2,
+   "verification": "publisher PDF viewed",
+   "web": "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=551"
+  },
+  "publisher-pegrila-emmi-2024": {
+   "title": "Rampe Anlieferung Emmi Schweiz AG · UHFB UA-Splitt-Matrix",
+   "creator": "Pegrila AG",
+   "year": 2024,
+   "pdf": "https://pegrila.ch/wp-content/uploads/2024/08/03_Referenzen_UHFB_UA_Splitt-Matrix_Rampe-Anlieferung-Emmi-Schweiz-AG.pdf",
+   "pages": 1,
+   "verification": "publisher PDF viewed",
+   "web": "https://pegrila.ch/de/rampe-anlieferung-emmi-schweiz-ag"
+  },
+  "publisher-pegrila-suhre-2024": {
+   "title": "B-187 Suhrebrücke Moosleerau-Attelwil · UHFB U0 und UB",
+   "creator": "Pegrila AG",
+   "year": 2024,
+   "pdf": "https://pegrila.ch/wp-content/uploads/2022/05/03_Referenzen_UHFB_UB_B-187-Suhrebruecke-Moosleerau-Attelwil-1.pdf",
+   "pages": 1,
+   "verification": "publisher PDF viewed",
+   "web": "https://pegrila.ch/de/suhrebruecke-moosleerau-attelwil/"
+  },
   "publisher-update-2014-3": {
    "title": "Effiziente Instandsetzung und Verstärkung bestehender Infrastrukturbauwerke mit Ultrahochleistungs-Faserbeton (UHFB) · update 3/14",
    "creator": "Eugen Brühwiler et al.",
@@ -4979,13 +5041,14 @@ const ATLAS_DOCUMENTATION = {
    "pages": 12,
    "verification": "publisher PDF viewed"
   },
-  "publisher-belmont-2021-04": {
-   "title": "Travaux de réhabilitation des routes des Chaffeises et du Burenoz et des infrastructures · Préavis 04/2021",
-   "creator": "Municipalité de Belmont-sur-Lausanne",
-   "year": 2021,
-   "pdf": "https://www.belmont.ch/media/589774/02-2021-04-00-pa-travaux_burenoz_chaffeises-version-finale-sign%C3%A9e-avec-annexe.pdf",
-   "pages": 11,
-   "verification": "publisher PDF viewed"
+  "publisher-wetzikon-srb150-2025": {
+   "title": "Ersatz Aabachbrücke Sandweg · Kreditbewilligung Kostenanteil (SRB 150)",
+   "creator": "Stadtrat Wetzikon",
+   "year": 2025,
+   "pdf": "https://www.wetzikon.ch/wAssets/docs/stadtratbeschluesse/2025/SRB-150-Ersatz-Aabachbruecke-Sandweg-Kreditbewilligung-Kostenanteil.pdf",
+   "pages": 4,
+   "verification": "publisher PDF viewed",
+   "web": "https://aschwanden-partner.ch/projekt/uhfb-bruecke-schoenau-wetzikon/"
   }
  },
  "projects": {
@@ -5297,12 +5360,28 @@ const ATLAS_DOCUMENTATION = {
   "CH-027": {
    "reviewed": "2026-12-11",
    "sources": [],
-   "documents": []
+   "documents": [
+    {
+     "doc": "1614c88197f6",
+     "page": 59,
+     "evidence": "Denarié, Figure 4: 2011 UHPFRC overlay at the Farettes bridge site. Contemporary article identifies the Farettes bridge pair; the figure does not specify both individual bridge numbers.",
+     "sources": [],
+     "web": "https://www.espazium.ch/fr/actualites/beton-fibre-ultra-performant-pour-la-maintenance-un-nouvel-elan"
+    }
+   ]
   },
   "CH-028": {
    "reviewed": "2026-12-11",
    "sources": [],
-   "documents": []
+   "documents": [
+    {
+     "doc": "1614c88197f6",
+     "page": 59,
+     "evidence": "Denarié, Figure 4: 2011 UHPFRC overlay at the Farettes bridge site. Contemporary article identifies the Farettes bridge pair; the figure does not specify both individual bridge numbers.",
+     "sources": [],
+     "web": "https://www.espazium.ch/fr/actualites/beton-fibre-ultra-performant-pour-la-maintenance-un-nouvel-elan"
+    }
+   ]
   },
   "CH-029": {
    "reviewed": "2026-12-11",
@@ -5718,7 +5797,17 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     140
    ],
-   "documents": []
+   "documents": [
+    {
+     "doc": "36d17e3df099",
+     "page": 136,
+     "evidence": "Ménétrey & Moreillon, §2: protective BFUP layers on Montreux estacades; programme-level documentation, not an individual structure designation.",
+     "sources": [
+      140
+     ],
+     "web": "https://ingphi.ch/projets/estacades-flon-passage-inferieur/"
+    }
+   ]
   },
   "CH-067": {
    "reviewed": "2026-12-11",
@@ -5910,7 +5999,17 @@ const ATLAS_DOCUMENTATION = {
     149,
     535
    ],
-   "documents": []
+   "documents": [
+    {
+     "doc": "36d17e3df099",
+     "page": 137,
+     "evidence": "Ménétrey & Moreillon, §3: 30 mm Ductal overlay to strengthen ribbed office floors in central Geneva; matched to UBS Rhône by INGPHI's project page.",
+     "sources": [
+      149
+     ],
+     "web": "https://ingphi.ch/projets/ubs-rhone/"
+    }
+   ]
   },
   "CH-072": {
    "reviewed": "2026-12-11",
@@ -5927,12 +6026,28 @@ const ATLAS_DOCUMENTATION = {
   "CH-074": {
    "reviewed": "2026-12-11",
    "sources": [],
-   "documents": []
+   "documents": [
+    {
+     "doc": "36d17e3df099",
+     "page": 136,
+     "evidence": "Ménétrey & Moreillon, §2: protective BFUP layers on Montreux estacades; programme-level documentation, not an individual structure designation.",
+     "sources": [],
+     "web": "https://ingphi.ch/projets/estacades-flon-passage-inferieur/"
+    }
+   ]
   },
   "CH-075": {
    "reviewed": "2026-12-11",
    "sources": [],
-   "documents": []
+   "documents": [
+    {
+     "doc": "36d17e3df099",
+     "page": 136,
+     "evidence": "Ménétrey & Moreillon, §2: protective BFUP layers on Montreux estacades; programme-level documentation, not an individual structure designation.",
+     "sources": [],
+     "web": "https://ingphi.ch/projets/estacades-flon-passage-inferieur/"
+    }
+   ]
   },
   "CH-076": {
    "reviewed": "2026-12-11",
@@ -7166,7 +7281,17 @@ const ATLAS_DOCUMENTATION = {
     437,
     438
    ],
-   "documents": []
+   "documents": [
+    {
+     "doc": "29483144456c",
+     "page": 136,
+     "evidence": "Laurent Boiron, §3.1.1 and Figures 4–5: Ronewald II railway viaduct, BLS, UHPFRC waterproofing.",
+     "sources": [
+      437,
+      438
+     ]
+    }
+   ]
   },
   "CH-168": {
    "reviewed": "2026-12-11",
@@ -7537,7 +7662,16 @@ const ATLAS_DOCUMENTATION = {
     292,
     594
    ],
-   "documents": []
+   "documents": [
+    {
+     "doc": "publisher-brun-wolhusen",
+     "page": 1,
+     "evidence": "BLS Netz AG, Wolhusen, 2019: UHFB waterproofing of the prefabricated replacement viaduct.",
+     "sources": [
+      594
+     ]
+    }
+   ]
   },
   "CH-202": {
    "reviewed": "2026-12-11",
@@ -7759,6 +7893,15 @@ const ATLAS_DOCUMENTATION = {
      "evidence": "fruttli",
      "sources": [
       130
+     ]
+    },
+    {
+     "doc": "6da159bcb5f0",
+     "page": 4,
+     "evidence": "Section 3, Fruttli Bridge case study: timber–UHPFRC composite superstructure and life-cycle assessment.",
+     "sources": [
+      85,
+      128
      ]
     }
    ]
@@ -8102,7 +8245,17 @@ const ATLAS_DOCUMENTATION = {
     126,
     461
    ],
-   "documents": []
+   "documents": [
+    {
+     "doc": "29483144456c",
+     "page": 83,
+     "evidence": "Redaelli, Fleury & Stroligo, §1: intervention design for the two parallel Fornaci viaducts at Lugano-Sud.",
+     "sources": [
+      461
+     ],
+     "web": "https://www.smartlivinglab.ch/fr/projects/viadotto-fornaci/"
+    }
+   ]
   },
   "CH-248": {
    "reviewed": "2026-12-11",
@@ -8140,7 +8293,16 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     165
    ],
-   "documents": []
+   "documents": [
+    {
+     "doc": "d38586b46c98",
+     "page": 11,
+     "evidence": "KIBAG case descriptions: Einstellhallen in Blitzingen, application of a 3–5 cm AHADUR layer.",
+     "sources": [
+      165
+     ]
+    }
+   ]
   },
   "CH-251": {
    "reviewed": "2026-12-11",
@@ -8191,7 +8353,14 @@ const ATLAS_DOCUMENTATION = {
   "CH-258": {
    "reviewed": "2026-12-11",
    "sources": [],
-   "documents": []
+   "documents": [
+    {
+     "doc": "publisher-marti-steingasse",
+     "page": 1,
+     "evidence": "Oberbipp Steingasse culvert waterproofing, works from November 2020 to March 2021; p. 2 reports the combined two-stage quantities.",
+     "sources": []
+    }
+   ]
   },
   "CH-259": {
    "reviewed": "2026-12-11",
@@ -8794,7 +8963,14 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     71
    ],
-   "documents": []
+   "documents": [
+    {
+     "doc": "4c22f68b8d28",
+     "page": 109,
+     "evidence": "Hardegger & Boiron, §3: overall Grenzbrücke Basel UHFB pilot programme; the 2021 trial quantity is not separately documented.",
+     "sources": []
+    }
+   ]
   },
   "CH-313": {
    "reviewed": "2026-12-11",
@@ -8804,7 +8980,14 @@ const ATLAS_DOCUMENTATION = {
   "CH-314": {
    "reviewed": "2026-12-11",
    "sources": [],
-   "documents": []
+   "documents": [
+    {
+     "doc": "publisher-marti-t5",
+     "page": 1,
+     "evidence": "Frinvillier Tunnel T5, November 2020–December 2021: waterproof UHFB lining and portals (p. 2 gives quantities).",
+     "sources": []
+    }
+   ]
   },
   "CH-315": {
    "reviewed": "2026-12-11",
@@ -8874,7 +9057,14 @@ const ATLAS_DOCUMENTATION = {
   "CH-324": {
    "reviewed": "2026-12-11",
    "sources": [],
-   "documents": []
+   "documents": [
+    {
+     "doc": "publisher-marti-t5",
+     "page": 1,
+     "evidence": "Frinvillier Tunnel T5, Tavannes–Bözingenfeld programme: UHFB lining; possible overlap with CH-314, quantities are not independently established.",
+     "sources": []
+    }
+   ]
   },
   "CH-325": {
    "reviewed": "2026-12-11",
@@ -9149,7 +9339,16 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     220
    ],
-   "documents": []
+   "documents": [
+    {
+     "doc": "publisher-pegrila-suhre-2024",
+     "page": 1,
+     "evidence": "B187, Moosleerau–Attelwil, 2022: UHFB UB deck layer and U0 wearing layer.",
+     "sources": [
+      220
+     ]
+    }
+   ]
   },
   "CH-347": {
    "reviewed": "2026-12-11",
@@ -9303,7 +9502,16 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     216
    ],
-   "documents": []
+   "documents": [
+    {
+     "doc": "publisher-pegrila-emmi-2024",
+     "page": 1,
+     "evidence": "Ostermundigen, 2022: waterproofing of the 950 m² Emmi loading ramp with UHFB UA.",
+     "sources": [
+      216
+     ]
+    }
+   ]
   },
   "CH-364": {
    "reviewed": "2026-12-11",
@@ -9948,7 +10156,14 @@ const ATLAS_DOCUMENTATION = {
   "CH-418": {
    "reviewed": "2026-12-11",
    "sources": [],
-   "documents": []
+   "documents": [
+    {
+     "doc": "4c22f68b8d28",
+     "page": 31,
+     "evidence": "Guignard et al., §1: three structures NB 72, NB 73 and NB 74 on the La Neuveville–Bienne A5 programme (programme-level reference).",
+     "sources": []
+    }
+   ]
   },
   "CH-420": {
    "reviewed": "2026-12-11",
@@ -11088,7 +11303,16 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     13
    ],
-   "documents": []
+   "documents": [
+    {
+     "doc": "publisher-wetzikon-srb150-2025",
+     "page": 2,
+     "evidence": "Municipal decision specifies the 13.80 m UHFB replacement of the Sandweg Aabach bridge; planned design, not evidence of completion.",
+     "sources": [
+      13
+     ]
+    }
+   ]
   },
   "CH-LI-UNITH": {
    "reviewed": "2026-12-11",
