@@ -40,10 +40,21 @@ jobs:
               targets[url] = bool(targets.get(url) or expected_pdf)
           for s in catalog['sources']:
               add(s['url'], s.get('format') == 'pdf')
+              replacement = s.get('replacement')
+              if replacement:
+                  add(replacement['url'], replacement.get('kind') == 'pdf', atlas)
           for d in catalog['documents'].values():
               add(d.get('pdf'), True)
               add(d.get('web'))
               add(d.get('local'), True, atlas)
+              add(d.get('rightsSource'))
+              for alternative in d.get('alternates', []):
+                  add(alternative['url'], alternative.get('kind') == 'pdf', atlas)
+          archive = json.loads((root / 'documentation/archive.json').read_text(encoding='utf-8'))
+          for doc in archive.values():
+              add(doc.get('rightsSource'))
+              for url in doc.get('sources', []):
+                  add(url, True)
           section = (root / 'index.html').read_text(encoding='utf-8')
           section = section.split('id="view-documentation"', 1)[-1].split('</section>', 1)[0]
           for url in re.findall(r'href="([^"]+)"', section):
@@ -112,6 +123,21 @@ jobs:
           complete = {'total':len(results),'summary':summary,'results':results}
           pathlib.Path('atlas-link-audit.json').write_text(json.dumps(complete,indent=2),encoding='utf-8')
           print('ATLAS_SUMMARY '+json.dumps({'total':len(results),'summary':summary}),flush=True)
+          # Only for an explicitly reviewed archival candidate: verify the rights holder's published digest.
+          import hashlib
+          for doc in catalog['documents'].values():
+              candidate = doc.get('archiveCandidate')
+              if not candidate:
+                  continue
+              try:
+                  req = urllib.request.Request(candidate['url'], headers={'User-Agent':'Mozilla/5.0','Accept':'application/pdf'})
+                  with urllib.request.urlopen(req, timeout=25) as response:
+                      data = response.read(15*1024*1024+1)
+                  if len(data) > 15*1024*1024 or not data.startswith(b'%PDF-') or hashlib.sha512(data).hexdigest() != candidate['sha512']:
+                      raise ValueError('Published checksum or PDF signature did not match')
+                  print('ATLAS_ARCHIVE_CANDIDATE '+json.dumps({'url':candidate['url'],'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)}),flush=True)
+              except Exception as e:
+                  print('ATLAS_ARCHIVE_CANDIDATE_UNAVAILABLE '+str(e),flush=True)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
