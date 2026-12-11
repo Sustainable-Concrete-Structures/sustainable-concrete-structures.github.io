@@ -16,6 +16,7 @@ on:
       - "**.yml"
       - "test/platform-browser-smoke.cjs"
       - "bin/fetch_open_access_pdfs.py"
+      - "bin/render_atlas_covers.py"
       - "Gemfile"
       - "Gemfile.lock"
       - "!.github/workflows/axe.yml"
@@ -46,6 +47,7 @@ on:
       - "**.yml"
       - "test/platform-browser-smoke.cjs"
       - "bin/fetch_open_access_pdfs.py"
+      - "bin/render_atlas_covers.py"
       - "Gemfile"
       - "Gemfile.lock"
       - "!.github/workflows/axe.yml"
@@ -110,7 +112,8 @@ jobs:
           value: ${{ github.repository }}
       - name: Install and Build 🔧
         run: |
-          sudo apt-get update && sudo apt-get install -y imagemagick
+          sudo apt-get update && sudo apt-get install -y imagemagick poppler-utils
+          python bin/render_atlas_covers.py
           pip3 install --upgrade nbconvert
           export JEKYLL_ENV=production
           bundle exec jekyll build
