@@ -4455,6 +4455,14 @@ const ATLAS_DOCUMENTATION = {
    "sha256": "8e0fb1268174a32672641c6a7675cdb8ab7567b87464379d62a31fe198ac99de",
    "pages": 33
   },
+  "8ed02a7adf1f": {
+   "title": "Betoninstandsetzung und Bautenschutz für das Parkhaus Saas-Fee",
+   "creator": "SikaBau AG",
+   "year": 2022,
+   "pdf": "https://bau.sika.com/dam/dms/sikabau/h/ch-sb-betoninstandsetzung-bautenschutz-parkhaus-saas-fee.pdf",
+   "sha256": "8ed02a7adf1fb786be97c9eb4ff82aea3a39699b8b51ff4fccd03e0754e8406a",
+   "pages": 2
+  },
   "91c3e0a21c30": {
    "title": "Sanierung Neumühlebrücke Lauperswil · UHFB-Referenz",
    "creator": "Pegrila AG",
@@ -4893,6 +4901,14 @@ const ATLAS_DOCUMENTATION = {
    "pdf": "https://www.rrgr-service.apps.be.ch/api/gr/documents/document/815936d6804f44acb6ff4a33b2f60cb0-332/1/2017.RRGR.706-Vortrag-D-160384.pdf",
    "sha256": "e1d194cdd914825276b490905467884a2f625c25feb30538587f081717714c4d",
    "pages": 4
+  },
+  "e5530b8289b7": {
+   "title": "Travaux 2011 · Information aux usagers de la route du col des Mosses",
+   "creator": "État de Vaud et Transports Publics du Chablais",
+   "year": 2011,
+   "pdf": "https://www.vd.ch/fileadmin/user_upload/themes/mobilite/routes/fichiers_pdf/Flyer_Les_Mosses_2011_Screen.pdf",
+   "sha256": "e5530b8289b77465769e3725f363b557a937c79d69985883facc1b382f19111d",
+   "pages": 2
   },
   "e65461d770ec": {
    "title": "Chonufinger · Informationsblatt der Gemeinde, Ausgabe 2/2024",
@@ -5350,12 +5366,28 @@ const ATLAS_DOCUMENTATION = {
   "CH-025": {
    "reviewed": "2026-12-11",
    "sources": [],
-   "documents": []
+   "documents": [
+    {
+     "doc": "e5530b8289b7",
+     "page": 1,
+     "evidence": "Pré-Bacon 3 estacade is specifically identified in the 2011 works programme. The contemporary Espazium article confirms UHPFRC overlays on the programme's two estacades and two masonry arches.",
+     "sources": [],
+     "web": "https://www.espazium.ch/fr/actualites/beton-fibre-ultra-performant-pour-la-maintenance-un-nouvel-elan"
+    }
+   ]
   },
   "CH-026": {
    "reviewed": "2026-12-11",
    "sources": [],
-   "documents": []
+   "documents": [
+    {
+     "doc": "e5530b8289b7",
+     "page": 1,
+     "evidence": "Sous les Caudrey estacade is specifically identified in the 2011 works programme. The contemporary Espazium article confirms UHPFRC overlays on the programme's two estacades and two masonry arches.",
+     "sources": [],
+     "web": "https://www.espazium.ch/fr/actualites/beton-fibre-ultra-performant-pour-la-maintenance-un-nouvel-elan"
+    }
+   ]
   },
   "CH-027": {
    "reviewed": "2026-12-11",
@@ -5365,6 +5397,13 @@ const ATLAS_DOCUMENTATION = {
      "doc": "1614c88197f6",
      "page": 59,
      "evidence": "Denarié, Figure 4: 2011 UHPFRC overlay at the Farettes bridge site. Contemporary article identifies the Farettes bridge pair; the figure does not specify both individual bridge numbers.",
+     "sources": [],
+     "web": "https://www.espazium.ch/fr/actualites/beton-fibre-ultra-performant-pour-la-maintenance-un-nouvel-elan"
+    },
+    {
+     "doc": "e5530b8289b7",
+     "page": 1,
+     "evidence": "Pont des Farettes 1 is specifically identified in the 2011 works programme. The contemporary Espazium article confirms UHPFRC overlays on the programme's two estacades and two masonry arches.",
      "sources": [],
      "web": "https://www.espazium.ch/fr/actualites/beton-fibre-ultra-performant-pour-la-maintenance-un-nouvel-elan"
     }
@@ -5378,6 +5417,13 @@ const ATLAS_DOCUMENTATION = {
      "doc": "1614c88197f6",
      "page": 59,
      "evidence": "Denarié, Figure 4: 2011 UHPFRC overlay at the Farettes bridge site. Contemporary article identifies the Farettes bridge pair; the figure does not specify both individual bridge numbers.",
+     "sources": [],
+     "web": "https://www.espazium.ch/fr/actualites/beton-fibre-ultra-performant-pour-la-maintenance-un-nouvel-elan"
+    },
+    {
+     "doc": "e5530b8289b7",
+     "page": 1,
+     "evidence": "Pont des Farettes 2 is specifically identified in the 2011 works programme. The contemporary Espazium article confirms UHPFRC overlays on the programme's two estacades and two masonry arches.",
      "sources": [],
      "web": "https://www.espazium.ch/fr/actualites/beton-fibre-ultra-performant-pour-la-maintenance-un-nouvel-elan"
     }
@@ -7786,7 +7832,15 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     306
    ],
-   "documents": []
+   "documents": [
+    {
+     "doc": "8ed02a7adf1f",
+     "page": 2,
+     "evidence": "Related P3 parking-structure rehabilitation, 2021–2022: UHFB at columns and uncovered parking decks. This later phase does not substantiate the inventory quantity or date of the earlier intervention.",
+     "sources": [],
+     "web": "https://www.ductal.com/en/parking-saas-fee"
+    }
+   ]
   },
   "CH-215": {
    "reviewed": "2026-12-11",
@@ -8365,7 +8419,15 @@ const ATLAS_DOCUMENTATION = {
   "CH-259": {
    "reviewed": "2026-12-11",
    "sources": [],
-   "documents": []
+   "documents": [
+    {
+     "doc": "8ed02a7adf1f",
+     "page": 2,
+     "evidence": "Related P3 parking-structure rehabilitation, 2021–2022: UHFB at columns and uncovered parking decks. This later phase does not substantiate the inventory quantity or date of the earlier intervention.",
+     "sources": [],
+     "web": "https://www.holcim.ch/de/ductalr-ueberzeugt-mit-innovativer-formel-bei-parkhaussanierung"
+    }
+   ]
   },
   "CH-260": {
    "reviewed": "2026-12-11",
