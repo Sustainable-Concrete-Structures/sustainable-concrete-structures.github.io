@@ -986,6 +986,27 @@ const apps = [
     assert.match(page.url(),/view=lca/);
     await page.reload();
     await page.locator('#view-lca').waitFor({state:'visible'});
+    const documentation = page.locator('#view-documentation');
+    await page.getByRole('button',{name:'Documentation',exact:true}).click();
+    assert.match(page.url(), /view=documentation/);
+    await page.reload();
+    await documentation.waitFor({state:'visible'});
+    assert.equal(await page.locator('[data-view=documentation]').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('.filter-panel, .metrics, .project-downloads').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
+    assert.equal(await documentation.getByRole('article').count(),4);
+    assert.equal(await documentation.locator('a[href$=".pdf"]').count(),7);
+    assert.equal(await documentation.locator('a[href*="10.3389/fbuil.2021.769686"], a[href*="s41467-026-69103-x"]').count(),2);
+    const atlasViewport = page.viewportSize();
+    for (const [width, columns] of [[1280,2],[390,1]]) {
+      await page.setViewportSize({width,height:atlasViewport.height});
+      assert.equal(await documentation.locator('.documentation-grid').evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(' ').length),columns);
+      assert.equal(await documentation.evaluate(node=>node.scrollWidth<=node.clientWidth),true);
+    }
+    await page.setViewportSize(atlasViewport);
+    await page.goBack();
+    await page.locator('#view-lca').waitFor({state:'visible'});
+    assert.equal(await documentation.isVisible(),false);
+    assert.equal(await page.locator('#export-excel').isVisible(),true);
     await page.locator('[data-view=statistics]').click();
     assert.equal(await page.locator('.filter-panel').isVisible(),true);
     await page.locator('[data-view=lca]').click();
