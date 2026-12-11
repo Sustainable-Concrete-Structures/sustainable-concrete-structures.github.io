@@ -20,7 +20,7 @@
 <script defer src="atlas-excel.js?v=20261211-quality3"></script>
 <script defer src="documentation/catalog.js?v=20261211-quality3"></script>
 <script defer src="project-documentation.js?v=20261211-quality3"></script>
-<script defer src="app.js?v=20261211-document-covers"></script>
+<script defer src="app.js?v=20261211-research-statistics"></script>
 </head>
 <body>
 <main>
@@ -98,6 +98,24 @@
 <div class="breakdowns"><div><h3>Structure types</h3><div id="breakdown"></div><p class="small">Infrastructure includes geotechnical and hydraulic works, tunnels, walls, pipes and masts. <a href="code-and-papers.html#structure-types">Classification criteria ↗</a></p></div><div><h3>Intervention functions</h3><div id="intervention-breakdown"></div></div></div>
 <div class="section-bar"><div><h3>Annual data</h3><p>Export yearly application counts, UHPFRC volumes, coverage and category breakdowns for the current selection.</p></div><button id="export" type="button">↓ Download annual CSV</button></div>
 
+
+<section aria-labelledby="cumulative-heading">
+<div class="section-bar"><div><h2 id="cumulative-heading">Cumulative adoption by intervention type</h2><p>Development of applications and UHPFRC volumes over time, classified by intervention function.</p></div></div>
+<div id="cumulative-legend" class="legend"></div>
+<div class="chart-panel"><h3>Cumulative applications</h3><div class="chart-scroll"><svg id="cumulative-count-chart" viewBox="0 0 1100 265" role="img" aria-label="Cumulative applications by intervention type"></svg></div></div>
+<div class="chart-panel"><h3>Cumulative UHPFRC volume (m³)</h3><div class="chart-scroll"><svg id="cumulative-volume-chart" viewBox="0 0 1100 265" role="img" aria-label="Cumulative UHPFRC volume by intervention type"></svg></div></div>
+<p id="cumulative-note" class="small"></p>
+</section>
+<section aria-labelledby="distribution-heading">
+<div class="section-bar"><div><h2 id="distribution-heading">Application and structure distributions</h2><p>Individual observations, interquartile ranges and medians. Whiskers show the minimum and maximum. All charts follow the current filters.</p></div></div>
+<div class="chart-panel"><h3>UHPFRC volume per application by intervention type</h3><div class="chart-scroll"><svg id="volume-distribution-chart" viewBox="0 0 1100 340" role="img" aria-label="Distribution of UHPFRC volumes by intervention type"></svg></div></div>
+<p id="volume-distribution-note" class="small"></p>
+<div class="chart-panel"><h3>Age of existing structures at intervention (years)</h3><div class="chart-scroll"><svg id="age-distribution-chart" viewBox="0 0 1100 172" role="img" aria-label="Age at strengthening or protection-only intervention"></svg></div></div>
+<p class="small">Strengthening includes applications combining strengthening and protection. Age is the intervention year minus the original construction year. New builds, same-year construction and interventions, and provisional ages are excluded; records without both years are not plotted.</p>
+<div class="chart-panel"><h3>Maximum bridge span by intervention type (m)</h3><div class="chart-scroll"><svg id="span-distribution-chart" viewBox="0 0 1100 340" role="img" aria-label="Distribution of maximum bridge spans by intervention type"></svg></div></div>
+<p class="small">Road bridges, railway bridges and footbridges with a recorded maximum span. Total bridge length is not used as a substitute for span.</p>
+</section>
+
 <section class="cantonal" id="cantons" aria-labelledby="canton-heading">
   <div class="section-bar">
     <div><h2 id="canton-heading">Applications by canton</h2>
@@ -137,8 +155,9 @@
 <p id="savings-note" class="quality-note"></p>
 <div class="savings-method"><h3>Calculation assumptions</h3><div class="savings-rates"><div><strong>1,000 → 165 kgCO₂e/m²</strong><small>replacement → intervention</small></div><div><strong>10,000 → 2,500 CHF/m²</strong><small>replacement → intervention</small></div><div><strong>70 mm</strong><small>Equivalent UHPFRC thickness when only volume is known</small></div></div>
 <p>Estimates cover road and railway bridges strengthened with UHPFRC, including combined strengthening and protection. The calculation uses the documented area, an area proxy or the reported volume divided by the layer thickness. Where thickness is unknown, it uses 70 mm. Both bridge types use the study’s conservative rounded road-bridge benchmark of 1,000 kgCO₂e/m², rather than the project-specific Saint-Prex reference (1,086.1 kgCO₂e/m²) shown in the LCA tab. Estimates exclude future maintenance, discounting and indirect impacts. <a href="https://doi.org/10.1038/s41467-026-69103-x" target="_blank" rel="noopener noreferrer">Bertola, Küpfer &amp; Brühwiler (2026), Nature Communications, bridge-scale analysis and Fig. 4 ↗</a></p></div>
-<div class="chart-panel"><h3>Indicative avoided carbon per intervention year (tCO₂e)</h3><div class="chart-scroll"><svg id="savings-chart" viewBox="0 0 1100 265" role="img" aria-label="Indicative carbon savings per intervention year"></svg></div></div>
-<h3>Annual estimates for road and railway bridges</h3><div class="table-wrap"><table><thead><tr><th>Intervention year</th><th>Quantified / all</th><th>Surface (m²)</th><th>Avoided carbon (tCO₂e)</th><th>Avoided cost (CHF)</th></tr></thead><tbody id="savings-annual-table"></tbody><tfoot id="savings-total"></tfoot></table></div>
+<div class="chart-panel"><h3>Cumulative indicative avoided carbon (tCO₂e)</h3><div class="chart-scroll"><svg id="savings-chart" viewBox="0 0 1100 265" role="img" aria-label="Cumulative indicative avoided carbon"></svg></div></div>
+<div class="chart-panel"><h3>Cumulative indicative avoided construction cost (million CHF)</h3><div class="chart-scroll"><svg id="savings-cost-chart" viewBox="0 0 1100 265" role="img" aria-label="Cumulative indicative avoided construction cost"></svg></div></div>
+<p class="small" id="savings-cumulative-note"></p>
 </section>
 </section>
 <section class="view" role="tabpanel" id="view-documentation" hidden aria-labelledby="documentation-heading">
