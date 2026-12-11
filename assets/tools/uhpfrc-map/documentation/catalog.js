@@ -3993,6 +3993,46 @@ const ATLAS_DOCUMENTATION = {
    "status": "ok",
    "http": 206,
    "format": "pdf"
+  },
+  {
+   "url": "https://www.ag.ch/denkmalpflege/suche/detail.aspx?ID=28398",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://so.ch/verwaltung/staatskanzlei/medien/medienarchiv-2023/februar/februar-2023/news/instandsetzung-der-sbb-unterfuehrung-feldeck-in-schoenenwerd/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://so.ch/verwaltung/staatskanzlei/medien/medienarchiv-2023/oktober/oktober-2023/news/schoenenwerd-instandsetzung-der-sbb-unterfuehrung-feldeck-abgeschlossen/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.erne.ch/de/referenzen/referenzen-projekte/reference-detail/reference/schoenwerd-sbb-unterfuehrung-feldeck/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://bau.sika.com/dam/dms/sikabau/z/ch-sb-brueckenabdichtung-mit-uhfb-niedergampel.pdf",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://bau.sika.com/de/standorte/visp.list.html/referenzen/brueckenabdichtung-mit-uhfb-tschingelbach-niedergampel.html",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://specogna-bau.ch/leistungen/betoninstandsetzung/#:~:text=Br%C3%BCcke%20Hundsruggen",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.nau.ch/ort/bulach/niederhasli-grunes-licht-fur-bruckensanierung-haslibach-66725416",
+   "status": "ok",
+   "format": "web"
   }
  ],
  "documents": {
@@ -5262,6 +5302,15 @@ const ATLAS_DOCUMENTATION = {
    "pages": 4,
    "verification": "publisher PDF viewed",
    "web": "https://aschwanden-partner.ch/projekt/uhfb-bruecke-schoenau-wetzikon/"
+  },
+  "publisher-sikabau-2022-tschingelbach": {
+   "title": "Brückenabdichtung mit UHFB – Tschingelbach-Brücke, Niedergampel",
+   "creator": "SikaBau AG",
+   "year": 2022,
+   "pdf": "https://bau.sika.com/dam/dms/sikabau/z/ch-sb-brueckenabdichtung-mit-uhfb-niedergampel.pdf",
+   "web": "https://bau.sika.com/de/standorte/visp.list.html/referenzen/brueckenabdichtung-mit-uhfb-tschingelbach-niedergampel.html",
+   "pages": 2,
+   "verification": "publisher PDF viewed"
   }
  },
  "projects": {
@@ -9547,7 +9596,8 @@ const ATLAS_DOCUMENTATION = {
     94,
     95,
     265,
-    590
+    590,
+    628
    ],
    "documents": [
     {
@@ -11704,6 +11754,41 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     281,
     616
+   ],
+   "documents": []
+  },
+  "CH-WEB-FELDECK": {
+   "reviewed": "2026-12-11",
+   "sources": [
+    629,
+    630,
+    631
+   ],
+   "documents": []
+  },
+  "CH-WEB-TSCHINGELBACH": {
+   "reviewed": "2026-12-11",
+   "sources": [
+    632,
+    633
+   ],
+   "documents": [
+    {
+     "doc": "publisher-sikabau-2022-tschingelbach",
+     "page": 2,
+     "evidence": "Page 2 documents the new cantonal road bridge, 2022 UHFB installation and 80 m² treated area.",
+     "sources": [
+      632,
+      633
+     ]
+    }
+   ]
+  },
+  "CH-WEB-HUNDSRUGGEN": {
+   "reviewed": "2026-12-11",
+   "sources": [
+    634,
+    635
    ],
    "documents": []
   }
