@@ -14,7 +14,7 @@ const INTERVENTIONS=[
  {id:'protection',name:'Protective layer',short:'Protection',color:'#2773a6'},
  {id:'both',name:'Strengthening + protection',short:'Both',color:'#008773'},
  {id:'new',name:'New construction',short:'New construction',color:'#8655a3'},
- {id:'unknown',name:'Not classified',short:'Not classified',color:'#aab2b5'}
+ {id:'unknown',name:'Not classified',short:'Not classified',color:'#697277'}
 ];
 const byIntervention=Object.fromEntries(INTERVENTIONS.map(t=>[t.id,t]));
 const interventionOf=p=>byIntervention[p.intervention]||byIntervention.unknown;
@@ -606,7 +606,6 @@ $('copy-submission').onclick=async()=>{if(!form.reportValidity())return;try{awai
 
 
 
-showAtlasReferenceAudit();
 window.addEventListener('popstate',readUrl);
 readUrl();if(location.hash==='#contribute')openContribution();
 
