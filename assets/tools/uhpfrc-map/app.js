@@ -188,7 +188,7 @@ function renderResearchStatistics(rows,stats){
  $('volume-distribution-note').textContent='Positive individual application volumes only. '+groupTotals+' combined group total(s) excluded from this distribution; they remain in the cumulative volume. Sample coverage is shown for each intervention type.';
  const history=new Map(rows.map(p=>[p.id,atlasStructureHistory(p)]));
  const ageGroups=[{...byIntervention.strengthening,name:'Strengthening (incl. both)'},{...byIntervention.protection,name:'Protection only'}];
- const ageRows=rows.filter(p=>{
+ const ageRows=rows.filter(isBridge).filter(p=>{
    const h=history.get(p.id);
    return !h.newBuild&&!(Number.isFinite(h.constructionYear)&&Number.isFinite(h.interventionYear)&&h.interventionYear<=h.constructionYear);
  });
