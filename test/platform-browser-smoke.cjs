@@ -11,6 +11,7 @@ const http = require('node:http');
 const { chromium } = require('playwright');
 
 const site = path.resolve(process.argv[2] || '_site');
+require('./atlas-documentation.cjs')(site);
 const artifacts = path.resolve('test-results/platform-smoke');
 const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.mjs':'text/javascript; charset=utf-8', '.json':'application/json', '.xml':'application/xml', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.gif':'image/gif', '.woff':'font/woff', '.woff2':'font/woff2', '.ttf':'font/ttf', '.csv':'text/csv', '.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.zip':'application/zip', '.pdf':'application/pdf' };
 function localFile(url) {
@@ -618,6 +619,7 @@ const apps = [
     await page.reload();
     await page.locator('#profile h1').waitFor({state:'visible'});
     assert.ok((await page.locator('#profile h1').innerText()).includes('Merian'));
+    await page.locator('#profile .project-documentation').waitFor({state:'visible'});
     await page.getByRole('button',{name:'Back to atlas',exact:false}).click();
     assert.equal(await page.locator('#search').inputValue(),'Peter Merian');
     await page.locator('#reset').click();
@@ -994,8 +996,24 @@ const apps = [
     assert.equal(await page.locator('[data-view=documentation]').getAttribute('aria-pressed'),'true');
     assert.equal(await page.locator('.filter-panel, .metrics, .project-downloads').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
     assert.equal(await documentation.getByRole('article').count(),4);
-    assert.equal(await documentation.locator('a[href$=".pdf"]').count(),7);
+    await documentation.getByRole('button',{name:'Download reference audit (CSV)'}).waitFor();
+    assert.match(await documentation.locator('#reference-audit-summary').innerText(),/projects have a verified PDF/);
+    assert.equal(await documentation.locator('a[href$=".pdf"]').count(),11);
     assert.equal(await documentation.locator('a[href*="10.3389/fbuil.2021.769686"], a[href*="s41467-026-69103-x"]').count(),2);
+    const atlasReferenceCheck = await page.context().newPage();
+    try {
+      const projectURL = new URL(page.url());
+      projectURL.search = '?project=CH-068';
+      await atlasReferenceCheck.goto(projectURL.href, {waitUntil:'domcontentloaded'});
+      const block = atlasReferenceCheck.locator('#profile .project-documentation');
+      await block.getByRole('link',{name:'Original webpage',exact:true}).first().waitFor();
+      const casePaper = block.locator('a[href$="bruehwiler-2019-monitoring-uhpfrc.pdf#page=14"]');
+      assert.equal(await casePaper.innerText(), 'PDF documentation');
+      await block.locator('summary').click();
+      assert(await block.locator('details[open] .ref-list li').count() > 0);
+    } finally {
+      await atlasReferenceCheck.close();
+    }
     const atlasViewport = page.viewportSize();
     for (const [width, columns] of [[1280,2],[390,1]]) {
       await page.setViewportSize({width,height:atlasViewport.height});

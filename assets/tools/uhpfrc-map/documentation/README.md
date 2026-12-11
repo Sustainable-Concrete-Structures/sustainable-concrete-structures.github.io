@@ -1,0 +1,16 @@
+# Swiss UHPFRC Atlas project references
+
+Each project profile uses the original references in the inventory and the additional project-to-document matches in `catalog.js`. The catalog lists the original URL (including its fragment), the result of the access check and the project's review date. The same document can be cited at different physical PDF pages for different structures.
+
+## Adding a project or changing a reference
+
+1. Keep the original URL and its citation in the inventory. Check the original page, its downloads and the publisher or institutional repository. Check conference collections and the Atlas catalog for existing coverage. If an address has changed, keep it and link the current official source.
+2. Open each candidate PDF. Verify the structure, locality and scope using the relevant page. Record the physical PDF page and identifying evidence. A study of a programme can be linked to member projects when the evidence identifies the programme and its scope. A mention of the town alone is insufficient. A document about the original structure or its monitoring can support its history, without establishing that UHPFRC was used.
+3. Enter the document once in `catalog.js`, with its title, author or issuing organization, publication year, full publisher PDF address, and original webpage or DOI when available. Use `null` for an unstated publication year. Use the actual PDF's SHA-256 digest and page count. For a publisher PDF verified in an online reader when the bytes could not be retrieved, use a unique publisher ID, record the page count and the verification method, and link externally. Link projects to the catalog entry and their original source indices.
+4. If the rights holder permits redistribution, add the unchanged PDF to `files/`, enter its SHA-256 and rights evidence in `archive.json`, and cite the creators and licence in the catalog. Reuse an existing archived file and its path. Otherwise keep the official remote PDF or publisher DOI. Free access alone does not establish redistribution permission.
+5. Update the reviewed source list and date on each affected record. An empty document list records a completed search with no verified project PDF. Mark HTTP 404/410 as broken. Mark access blocks, server failures and inconclusive responses as unverified. Keep the original address visible in both cases.
+6. Run `node test/atlas-documentation.cjs` from the repository root. Deployment runs the same check, including new project IDs, original references, page bounds and archive checksums.
+
+## Open identification question
+
+**Chillon, Veytaux.** The [SMAR paper, §3.3.5, p. 8](https://plus.empa.ch/smar-conferences-data/SMAR_2019_Proceedings/Inhalt/tu.1.a.1.pdf#page=8) describes monitoring a short-span railway slab bridge near the castle. [Section 4.3.4, p. 14](https://plus.empa.ch/smar-conferences-data/SMAR_2019_Proceedings/Inhalt/tu.1.a.1.pdf#page=14) identifies the strengthened A9 structures recorded as CH-068 and CH-085. The separate [castle access overpass](https://ingenieurs.ch/reference/ps-de-chillon/) was rebuilt in 2021–22 with a 10 m precast reinforced-concrete trough. An additional UHPFRC application near the castle remains open for verification.
