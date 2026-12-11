@@ -90,3 +90,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    from archive_atlas_pdfs import main as archive_atlas_documents
+    archive_atlas_documents()
