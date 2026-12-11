@@ -60,7 +60,7 @@ const ATLAS_DOCUMENTATION = {
    "status": "unavailable",
    "http": 0,
    "format": "pdf",
-   "statusNote": "Hostname resolution failed"
+   "statusNote": "Network request failed"
   },
   {
    "url": "https://api.isos.bak.admin.ch/ob/1111/doc/ISOS_1111.pdf#page=5",
@@ -352,10 +352,9 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://csc-sa.ch/novita-comunicati/campaccio-getto-calcestruzzo-fibrorinforzato-su-piattabanda-viadotto-fase-3e",
-   "status": "unavailable",
-   "http": 0,
-   "format": "web",
-   "statusNote": "Network request failed"
+   "status": "ok",
+   "http": 200,
+   "format": "web"
   },
   {
    "url": "https://data.geo.sz.ch/public/Themen/A133a/21.006.pdf#page=1",
@@ -803,10 +802,9 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://gaymenzel.com/projets/passerelle-du-rosel/",
-   "status": "unavailable",
-   "http": 0,
-   "format": "web",
-   "statusNote": "Network request failed"
+   "status": "ok",
+   "http": 200,
+   "format": "web"
   },
   {
    "url": "https://ge.ch/grandconseil/data/texte/PL13572.pdf#page=6",
@@ -1282,13 +1280,13 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://lb-ing.ch/project/pont-des-adziettes/",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
    "url": "https://lb-ing.ch/project/pont-sur-la-dranse-au-plamproz/",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
@@ -1634,24 +1632,24 @@ const ATLAS_DOCUMENTATION = {
    "status": "unavailable",
    "http": 202,
    "format": "pdf",
-   "statusNote": "Expected PDF was not returned.",
    "replacement": {
     "url": "https://www.procuris.eu/notices/bundesamt-fuer-strassen-unterhalt-von-zwei-autobahnueberfuehrungen-der-n01-a55c24de",
     "label": "Accessible procurement notice summary",
     "kind": "web"
-   }
+   },
+   "statusNote": "Expected PDF not returned"
   },
   {
    "url": "https://ted.europa.eu/de/notice/174789-2024/pdfs#page=3",
    "status": "unavailable",
    "http": 202,
    "format": "pdf",
-   "statusNote": "Expected PDF was not returned.",
    "replacement": {
     "url": "https://www.procuris.eu/notices/bundesamt-fuer-strassen-unterhalt-von-zwei-autobahnueberfuehrungen-der-n01-a55c24de",
     "label": "Accessible procurement notice summary",
     "kind": "web"
-   }
+   },
+   "statusNote": "Expected PDF not returned"
   },
   {
    "url": "https://urban-geotrails.unibe.ch/wp-content/uploads/2025/Geotrail%20Baden%20Sek%20II/F-Erga%CC%88nzende%20Informationen%20zu%20einigen%20Posten/Posten%209-Erga%CC%88nzung%201.pdf#page=2",
@@ -1874,7 +1872,7 @@ const ATLAS_DOCUMENTATION = {
   {
    "url": "https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_ptk/die-denkmalgeschuetzte-schaenzlibruecke-wird-umfassend-saniert",
    "status": "ok",
-   "http": 200,
+   "http": 206,
    "format": "web"
   },
   {
@@ -1924,12 +1922,12 @@ const ATLAS_DOCUMENTATION = {
    "status": "unavailable",
    "http": 200,
    "format": "pdf",
-   "statusNote": "Expected PDF was not returned.",
    "replacement": {
     "url": "https://www.vigier-ciment.ch/fr/references/bls-netz-ag-remplacement-du-viaduc-de-wolhusen",
     "label": "Supplier project webpage",
     "kind": "web"
-   }
+   },
+   "statusNote": "Expected PDF not returned"
   },
   {
    "url": "https://www.bs-ing.ch/dienstleistungen/fachkompetenzen/projekt-2409",
@@ -2039,50 +2037,50 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.emchberger.ch/de/nachhaltige-ertuechtigung-der-bruecke-schiffshafen-riedsort-weggis?division=73",
-   "status": "unavailable",
-   "http": 500,
+   "status": "ok",
+   "http": 200,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/de/referenz/ersatzneubau-unterfuehrung-schlossbergstrasse-erstfeld?division=73",
-   "status": "unavailable",
-   "http": 500,
+   "status": "ok",
+   "http": 200,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/de/referenz/gletschersand-bruecke",
-   "status": "unavailable",
-   "http": 500,
+   "status": "ok",
+   "http": 200,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/de/referenz/modernisierung-kanderbruecke-muelenen?division=78%2Fsites%2Fdefault%2Ffiles%2FKurzportrait_EBSO.pdf",
-   "status": "unavailable",
-   "http": 500,
+   "status": "ok",
+   "http": 200,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/de/referenz/ueberpruefung-und-ertuechtigung-schiefe-bruecke-riedsort?division=73",
-   "status": "unavailable",
-   "http": 500,
+   "status": "ok",
+   "http": 200,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/de/referenz/umbau-bahnhoefe-biberist-ost-und-gerlafingen-fabrikkanalbruecke?division=78",
-   "status": "unavailable",
-   "http": 500,
+   "status": "ok",
+   "http": 200,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/fr/reference/passerelle-du-martinet?division=76",
-   "status": "unavailable",
-   "http": 500,
+   "status": "ok",
+   "http": 200,
    "format": "web"
   },
   {
    "url": "https://www.emchberger.ch/fr/reference/remise-en-etat-pont-des-neigles?division=78%2Fsites%2Fdefault%2Ffiles%2FKurzportrait_EBSO.pdf",
-   "status": "unavailable",
-   "http": 500,
+   "status": "ok",
+   "http": 200,
    "format": "web"
   },
   {
@@ -2189,10 +2187,9 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.feusisberg.ch/projekte/baustelleninfos/sanierung-scheerenbruecke.html/213",
-   "status": "unavailable",
-   "http": 0,
-   "format": "web",
-   "statusNote": "Request timed out"
+   "status": "ok",
+   "http": 200,
+   "format": "web"
   },
   {
    "url": "https://www.fr.sia.ch/fr/node/223#:~:text=Chenaule",
@@ -3324,8 +3321,8 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.lichtensteig.ch/_docn/4586065/04_Technischer_Bericht.pdf#page=7",
-   "status": "unavailable",
-   "http": 429,
+   "status": "ok",
+   "http": 206,
    "format": "pdf"
   },
   {
@@ -3935,14 +3932,14 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://www.youtube.com/watch?v=c7l3MJSgPbo",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 429,
    "format": "web"
   },
   {
    "url": "https://www.youtube.com/watch?v=p-YbtGJkgCU",
-   "status": "ok",
-   "http": 200,
+   "status": "unavailable",
+   "http": 429,
    "format": "web"
   },
   {
@@ -5192,11 +5189,7 @@ const ATLAS_DOCUMENTATION = {
      "label": "National Transportation Library archived PDF",
      "kind": "pdf"
     }
-   ],
-   "archiveCandidate": {
-    "url": "https://rosap.ntl.bts.gov/view/dot/75069/dot_75069_DS1.pdf",
-    "sha512": "7e07e65dd9a9b2e8438c196487ca9fa0b973e2086c400b9496d8d1c1cb9cd662b95d91bdb323ea5f226e1142eb4386d30f68dcdbca3a45ee18b7fd5e00cc4756"
-   }
+   ]
   },
   "publisher-marti-steingasse": {
    "title": "Oberbipp, BE – Sanierung Steingasse Süd",
@@ -11717,10 +11710,10 @@ const ATLAS_DOCUMENTATION = {
  },
  "linkAudit": {
   "checked": "2026-12-11",
-  "total": 494,
+  "total": 507,
   "counts": {
-   "unavailable": 53,
-   "ok": 417,
+   "ok": 443,
+   "unavailable": 40,
    "broken": 21,
    "not-pdf": 3
   },
@@ -11728,20 +11721,15 @@ const ATLAS_DOCUMENTATION = {
    "https://alt.fskb.ch/wp-content/uploads/2018/11/Expos%C3%A9_E_Br%C3%BChwiler.pdf": {
     "status": "unavailable",
     "http": 0,
-    "note": "Hostname resolution failed"
-   },
-   "https://csc-sa.ch/novita-comunicati/campaccio-getto-calcestruzzo-fibrorinforzato-su-piattabanda-viadotto-fase-3e": {
-    "status": "unavailable",
-    "http": 0,
     "note": "Network request failed"
-   },
-   "https://events.forum-holzbau.com/pdf/meyer_05.pdf": {
-    "status": "broken",
-    "http": 404
    },
    "https://doc.rero.ch/record/296889/files/rbm-2006-6083.pdf": {
     "status": "unavailable",
     "http": 503
+   },
+   "https://events.forum-holzbau.com/pdf/meyer_05.pdf": {
+    "status": "broken",
+    "http": 404
    },
    "https://graphsearch.epfl.ch/en/publication/0f23c7e9-8000-4e69-b27c-d0344ad73fde": {
     "status": "unavailable",
@@ -11773,6 +11761,10 @@ const ATLAS_DOCUMENTATION = {
     "status": "unavailable",
     "http": 403
    },
+   "https://inside.zermatt.ch/2020/5/02.pdf": {
+    "status": "unavailable",
+    "http": 429
+   },
    "https://doi.org/10.1080/15732479.2025.2524808": {
     "status": "unavailable",
     "http": 403
@@ -11786,24 +11778,39 @@ const ATLAS_DOCUMENTATION = {
     "status": "unavailable",
     "http": 403
    },
-   "https://inside.zermatt.ch/2020/5/02.pdf": {
-    "status": "unavailable",
-    "http": 429
-   },
-   "https://neueholzbau.ch/wp-content/uploads/2020/08/2020_Wald-und-Holz_Innovative-40-Tonnen-Holzbr%C3%BCcke-auf-der-Rigi.pdf": {
-    "status": "broken",
-    "http": 404
-   },
    "https://orbilu.uni.lu/bitstream/10993/65400/1/2025_NB_FIB-DFOS-global-local.pdf": {
     "status": "unavailable",
     "http": 0,
     "note": "TLS certificate verification failed"
    },
+   "https://neueholzbau.ch/wp-content/uploads/2020/08/2020_Wald-und-Holz_Innovative-40-Tonnen-Holzbr%C3%BCcke-auf-der-Rigi.pdf": {
+    "status": "broken",
+    "http": 404
+   },
+   "https://orbilu.uni.lu/handle/10993/69082": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://orbilu.uni.lu/bitstream/10993/61330/1/_2024_NB_EWSHM_Self-weight-monitoring.pdf": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://orbilu.uni.lu/handle/10993/61330": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://praderlosinger.ch/sites/default/files/2024-02/21-1284_Pont%20sur%20la%20Borgne_Les%20Haud%C3%A8res_2023_FR.pdf": {
+    "status": "broken",
+    "http": 404
+   },
    "https://doi.org/10.2749/222137815818358457": {
     "status": "unavailable",
     "http": 403
    },
-   "https://orbilu.uni.lu/handle/10993/69082": {
+   "https://orbilu.uni.lu/bitstream/10993/64819/1/_20240929_NB_UHPFRC_Building_final.pdf": {
     "status": "unavailable",
     "http": 0,
     "note": "TLS certificate verification failed"
@@ -11816,21 +11823,6 @@ const ATLAS_DOCUMENTATION = {
     "status": "unavailable",
     "http": 403
    },
-   "https://orbilu.uni.lu/bitstream/10993/61330/1/_2024_NB_EWSHM_Self-weight-monitoring.pdf": {
-    "status": "unavailable",
-    "http": 0,
-    "note": "TLS certificate verification failed"
-   },
-   "https://orbilu.uni.lu/handle/10993/61330": {
-    "status": "unavailable",
-    "http": 0,
-    "note": "TLS certificate verification failed"
-   },
-   "https://orbilu.uni.lu/bitstream/10993/64819/1/_20240929_NB_UHPFRC_Building_final.pdf": {
-    "status": "unavailable",
-    "http": 0,
-    "note": "TLS certificate verification failed"
-   },
    "https://orbilu.uni.lu/handle/10993/64819": {
     "status": "unavailable",
     "http": 0,
@@ -11841,7 +11833,16 @@ const ATLAS_DOCUMENTATION = {
     "http": 0,
     "note": "TLS certificate verification failed"
    },
+   "https://so.ch/fileadmin/internet/bjd/bjd-ada/pdf/ADSO2022/11_de_bettlach_grenchen_bruecke_witi_adso_2022.pdf": {
+    "status": "unavailable",
+    "http": 403
+   },
    "https://orbilu.uni.lu/bitstream/10993/61433/1/_2024_NB_Iabmas_Ferpecle_final.pdf": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "TLS certificate verification failed"
+   },
+   "https://s.ormont-dessous.ch/media/02/07-2024-gestion-et-comptes-2023.pdf": {
     "status": "unavailable",
     "http": 0,
     "note": "TLS certificate verification failed"
@@ -11851,27 +11852,14 @@ const ATLAS_DOCUMENTATION = {
     "http": 0,
     "note": "TLS certificate verification failed"
    },
+   "https://ted.europa.eu/de/notice/174789-2024/pdfs": {
+    "status": "not-pdf",
+    "http": 202
+   },
    "https://data.geo.sz.ch/public/Themen/A133a/21.006.pdf": {
     "status": "unavailable",
     "http": 0,
     "note": "Hostname resolution failed"
-   },
-   "https://praderlosinger.ch/sites/default/files/2024-02/21-1284_Pont%20sur%20la%20Borgne_Les%20Haud%C3%A8res_2023_FR.pdf": {
-    "status": "broken",
-    "http": 404
-   },
-   "https://s.ormont-dessous.ch/media/02/07-2024-gestion-et-comptes-2023.pdf": {
-    "status": "unavailable",
-    "http": 0,
-    "note": "TLS certificate verification failed"
-   },
-   "https://so.ch/fileadmin/internet/bjd/bjd-ada/pdf/ADSO2022/11_de_bettlach_grenchen_bruecke_witi_adso_2022.pdf": {
-    "status": "unavailable",
-    "http": 403
-   },
-   "https://ted.europa.eu/de/notice/174789-2024/pdfs": {
-    "status": "not-pdf",
-    "http": 202
    },
    "https://swiss-timber-bridges.ch/detail/460.html": {
     "status": "unavailable",
@@ -11882,13 +11870,13 @@ const ATLAS_DOCUMENTATION = {
     "status": "unavailable",
     "http": 403
    },
-   "https://www.astra.admin.ch/dam/astra/de/dokumente/autobahnschweiz_-filialewinterthur/a4_unstandstellung_anschluesse_kleinandelfingen_adlikon/2021-02-16_N04_Kleinandelfingen_Verzweigung_Winterthur_Nord_Engpassbeseitigung.pdf.download.pdf/2021-02-16_N04_Kleinandelfingen_Verzweigung_Winterthur_Nord_Engpassbeseitigung.pdf": {
-    "status": "broken",
-    "http": 404
-   },
    "https://doi.org/10.1002/best.201900010": {
     "status": "unavailable",
     "http": 403
+   },
+   "https://www.astra.admin.ch/dam/astra/de/dokumente/autobahnschweiz_-filialewinterthur/a4_unstandstellung_anschluesse_kleinandelfingen_adlikon/2021-02-16_N04_Kleinandelfingen_Verzweigung_Winterthur_Nord_Engpassbeseitigung.pdf.download.pdf/2021-02-16_N04_Kleinandelfingen_Verzweigung_Winterthur_Nord_Engpassbeseitigung.pdf": {
+    "status": "broken",
+    "http": 404
    },
    "https://www.astra.admin.ch/dam/astra/de/dokumente/autobahnschweiz_-filialezofingen/A4%20K%C3%BCssnacht%20Brunnen%20Info3.pdf.download.pdf/A4%20K%C3%BCssnacht%20Brunnen%20Info3.pdf": {
     "status": "broken",
@@ -11906,77 +11894,36 @@ const ATLAS_DOCUMENTATION = {
     "status": "broken",
     "http": 404
    },
+   "https://www.brunbau.ch/dynasite.cfm?cmd=creferenzen_downloads_downloads_download&id=180&skipfurl=1": {
+    "status": "not-pdf",
+    "http": 200
+   },
    "https://www.brunbau.ch/dynasite.cfm?cmd=creferenzen_downloads_downloads_download&id=181&skipfurl=1": {
     "status": "not-pdf",
     "http": 200
    },
-   "https://gaymenzel.com/projets/passerelle-du-rosel/": {
-    "status": "unavailable",
-    "http": 0,
-    "note": "Network request failed"
-   },
    "https://www.deutschebahn.com/resource/blob/13133926/bcd55167f8ede29a366ccfab6d267ff3/Gestaltungsleitfaden-UHFB-data.pdf": {
     "status": "broken",
     "http": 404
-   },
-   "https://www.deutschebahn.com/resource/blob/13191892/24c9819ccdef1dd40cd4f53228ab1727/ZIB-Forum-20-11-24_Vortrag-Baustoffe-der-Zukunft-data.pdf": {
-    "status": "broken",
-    "http": 404
-   },
-   "https://www.emchberger.ch/de/nachhaltige-ertuechtigung-der-bruecke-schiffshafen-riedsort-weggis?division=73": {
-    "status": "unavailable",
-    "http": 500
-   },
-   "https://www.emchberger.ch/de/referenz/ersatzneubau-unterfuehrung-schlossbergstrasse-erstfeld?division=73": {
-    "status": "unavailable",
-    "http": 500
    },
    "https://data.geo.sz.ch/public/Themen/A133a/28.026.pdf": {
     "status": "unavailable",
     "http": 0,
     "note": "Hostname resolution failed"
    },
-   "https://www.emchberger.ch/de/referenz/gletschersand-bruecke": {
-    "status": "unavailable",
-    "http": 500
-   },
-   "https://www.emchberger.ch/de/referenz/modernisierung-kanderbruecke-muelenen?division=78%2Fsites%2Fdefault%2Ffiles%2FKurzportrait_EBSO.pdf": {
-    "status": "unavailable",
-    "http": 500
-   },
-   "https://www.emchberger.ch/de/referenz/ueberpruefung-und-ertuechtigung-schiefe-bruecke-riedsort?division=73": {
-    "status": "unavailable",
-    "http": 500
-   },
-   "https://www.emchberger.ch/de/referenz/umbau-bahnhoefe-biberist-ost-und-gerlafingen-fabrikkanalbruecke?division=78": {
-    "status": "unavailable",
-    "http": 500
-   },
-   "https://infoscience.epfl.ch/entities/publication/4d74f102-c17b-4d9b-80e4-9903c436c57f": {
-    "status": "unavailable",
-    "http": 405
-   },
-   "https://www.emchberger.ch/fr/reference/passerelle-du-martinet?division=76": {
-    "status": "unavailable",
-    "http": 500
-   },
-   "https://www.emchberger.ch/fr/reference/remise-en-etat-pont-des-neigles?division=78%2Fsites%2Fdefault%2Ffiles%2FKurzportrait_EBSO.pdf": {
-    "status": "unavailable",
-    "http": 500
-   },
-   "https://www.lichtensteig.ch/_docn/4586065/04_Technischer_Bericht.pdf": {
-    "status": "unavailable",
-    "http": 429
+   "https://www.deutschebahn.com/resource/blob/13191892/24c9819ccdef1dd40cd4f53228ab1727/ZIB-Forum-20-11-24_Vortrag-Baustoffe-der-Zukunft-data.pdf": {
+    "status": "broken",
+    "http": 404
    },
    "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=552": {
     "status": "broken",
     "http": 404
    },
-   "https://www.marti-solothurn.ch/de/Documents/PDF_Referenzen/Ultrahochfester-Faserbeton/Oberbipp_San_SteingasseS%C3%BCd_21.pdf": {
+   "https://www.martisa.ch/fr/Documents/Newsletters/NL_2024.12.pdf": {
     "status": "broken",
     "http": 404
    },
-   "https://www.martisa.ch/fr/Documents/Newsletters/NL_2024.12.pdf": {
+   "https://www.marti-solothurn.ch/de/Documents/PDF_Referenzen/Ultrahochfester-Faserbeton/Oberbipp_San_SteingasseS%C3%BCd_21.pdf": {
     "status": "broken",
     "http": 404
    },
@@ -11988,20 +11935,15 @@ const ATLAS_DOCUMENTATION = {
     "status": "broken",
     "http": 404
    },
-   "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=551": {
-    "status": "broken",
-    "http": 404
-   },
    "https://www.martisa.ch/fr/ReferencesPDF/UBS%20RH%C3%94NE_2017.01.03.pdf": {
     "status": "broken",
     "http": 404
    },
-   "https://www.belmont.ch/media/589774/02-2021-04-00-pa-travaux_burenoz_chaffeises-version-finale-sign%C3%A9e-avec-annexe.pdf": {
-    "status": "unavailable",
-    "http": 0,
-    "note": "Request timed out"
+   "https://www.marti-solothurn.ch/de/Referenzen/Detail?Co=Alle&Com=116&Con=Alle&Reg=Alle&Sort=Bauende+absteigend%2CMC_Marti_ConstructionTimeEnd%2CDESC&Txt=&Wor=Alle&Yea=Alle&referenceID=551": {
+    "status": "broken",
+    "http": 404
    },
-   "https://www.bvd.be.ch/de/start.html?newsID=361fd7fc-8415-4e85-b52f-b47752d91aae": {
+   "https://www.belmont.ch/media/589774/02-2021-04-00-pa-travaux_burenoz_chaffeises-version-finale-sign%C3%A9e-avec-annexe.pdf": {
     "status": "unavailable",
     "http": 0,
     "note": "Request timed out"
@@ -12015,7 +11957,7 @@ const ATLAS_DOCUMENTATION = {
     "http": 0,
     "note": "Hostname resolution failed"
    },
-   "https://www.feusisberg.ch/projekte/baustelleninfos/sanierung-scheerenbruecke.html/213": {
+   "https://www.bvd.be.ch/de/start.html?newsID=361fd7fc-8415-4e85-b52f-b47752d91aae": {
     "status": "unavailable",
     "http": 0,
     "note": "Request timed out"
@@ -12024,16 +11966,19 @@ const ATLAS_DOCUMENTATION = {
     "status": "broken",
     "http": 404
    },
-   "https://www.martiarcjura.ch/fr/Pages/Medias/Infos/Avancement-contournement-du-Locle-T202.aspx": {
+   "https://www.youtube.com/watch?v=c7l3MJSgPbo": {
     "status": "unavailable",
-    "http": 0,
-    "note": "Request timed out"
+    "http": 429
+   },
+   "https://www.youtube.com/watch?v=p-YbtGJkgCU": {
+    "status": "unavailable",
+    "http": 429
    },
    "https://www.zement.at/downloads/kolloquium_kurzbeitraege_2009.pdf": {
     "status": "broken",
     "http": 404
    },
-   "https://www.rrgr-service.apps.be.ch/api/gr/documents/document/815936d6804f44acb6ff4a33b2f60cb0-332/1/2017.RRGR.706-Vortrag-D-160384.pdf": {
+   "https://www.martiarcjura.ch/fr/Pages/Medias/Infos/Avancement-contournement-du-Locle-T202.aspx": {
     "status": "unavailable",
     "http": 0,
     "note": "Request timed out"
@@ -12042,25 +11987,15 @@ const ATLAS_DOCUMENTATION = {
     "status": "broken",
     "http": 404
    },
+   "https://www.rrgr-service.apps.be.ch/api/gr/documents/document/815936d6804f44acb6ff4a33b2f60cb0-332/1/2017.RRGR.706-Vortrag-D-160384.pdf": {
+    "status": "unavailable",
+    "http": 0,
+    "note": "Request timed out"
+   },
    "https://www.stadt-zuerich.ch/misc/de/mitteilungsarchiv/medienmitteilungen/2018/11/181114d.html": {
     "status": "unavailable",
     "http": 0,
     "note": "Request timed out"
-   },
-   "https://www.feusisberg.ch/public/upload/assets/1461/Info_Bauarbeiten_Scherenbr%C3%BCcke.pdf?fp=1": {
-    "status": "unavailable",
-    "http": 0,
-    "note": "Request timed out"
-   },
-   "https://www.uznach.ch/public/upload/assets/1307/Jahresbericht%202014.pdf?fp=1611323495190": {
-    "status": "unavailable",
-    "http": 0,
-    "note": "Request timed out"
-   },
-   "https://www.brunbau.ch/dynasite.cfm?cmd=creferenzen_downloads_downloads_download&id=180&skipfurl=1": {
-    "status": "not-pdf",
-    "http": 200,
-    "note": "Old download redirects to the general website reference listing."
    }
   }
  }
