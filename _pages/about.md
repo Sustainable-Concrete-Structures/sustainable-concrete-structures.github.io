@@ -56,8 +56,10 @@ description: Department of Engineering · University of Luxembourg
     </ul>
   </article>
   <article>
-    <figure style="margin:0"><img src="{{ '/assets/research/slab-installation.webp' | relative_url }}" width="620" height="413" loading="lazy" alt="Two workers in high-visibility clothing guide a slab hanging from four chains at a deconstruction site."><figcaption class="lab-image-credit"><small>Source: <a href="https://doi.org/10.1007/s44150-025-00138-2">Küpfer et al. (2025), Fig. 6a</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (figure detail).</small></figcaption></figure>
-    <h3><a href="{{ '/projects/concrete-reuse/' | relative_url }}">Concrete reuse</a></h3>
+    <figure style="margin:0">
+      <a href="{{ '/projects/concrete-reuse/' | relative_url }}" aria-label="Explore concrete reuse" style="display:block"><img src="{{ '/assets/research/slab-installation.webp' | relative_url }}" width="620" height="413" loading="lazy" alt="Two workers in high-visibility clothing guide a slab hanging from four chains at a deconstruction site."></a>
+    </figure>
+    <h3>Concrete reuse</h3>
     <p>When deconstruction is unavoidable, we study how to reuse large concrete elements for a second service life. We test the strength and durability of reclaimed elements and develop models for their use in new structures. We apply this work to saw-cut slabs for floors and investigate the reuse of railway sleepers and prestressed concrete girders.</p>
     <ul>
       <li><a href="{{ '/projects/rescue/' | relative_url }}">ERC RESCUE and second-life design</a></li>
@@ -76,8 +78,8 @@ description: Department of Engineering · University of Luxembourg
 
 <details>
   <summary>Image credits and reuse</summary>
-  <p>The recovered slab photograph shows deconstruction for FLO:RE. <a href="https://doi.org/10.1007/s44150-025-00138-2">Küpfer et al. (2025), Fig. 6a</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-  <p>External images and published figures are credited at the point of use. Site code licensing does not grant rights to third-party images. See the <a href="{{ '/image-credits/' | relative_url }}">image credits and reuse notes</a>.</p>
+  <p>The photograph of a slab recovered for FLO:RE is cropped from <a href="https://doi.org/10.1007/s44150-025-00138-2">Küpfer et al. (2025), Fig. 6a</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <p>Site code licensing does not grant rights to third-party images. See the <a href="{{ '/image-credits/' | relative_url }}">image credits and reuse notes</a>.</p>
 </details>
 
 [Case studies]({{ '/case-studies/' | relative_url }}) · [Research tools]({{ '/tools/' | relative_url }}) · [People]({{ '/people/' | relative_url }}) · [Publications]({{ '/publications/' | relative_url }}) · [University research group](https://www.uni.lu/fstm-en/research-groups/sustainable-concrete-structures/)
