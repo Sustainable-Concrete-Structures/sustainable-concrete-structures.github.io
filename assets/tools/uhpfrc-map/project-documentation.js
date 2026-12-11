@@ -1,3 +1,4 @@
+function atlasExternalRef(url, label) { return external(url, atlasReferenceLinkLabel(url, label)); }
 /* Link availability is kept separate from document identity and original citation. */
 function atlasReferenceIssue(url) {
   if (!url || !ATLAS_DOCUMENTATION.linkAudit?.issues) return null;
@@ -50,17 +51,17 @@ function appendAtlasDocumentation(project, section) {
       const source = match.web || doc.web;
       const title = el('strong', '', doc.title);
       row.append(title, el('small', '', doc.creator + ' · ' + (doc.year || 'Publication year not stated')));
-      if (source) row.append(external(source, 'Original webpage'), document.createTextNode(' · '));
-      row.append(external(atlasPDFPage(doc.local || doc.pdf, match.page), 'PDF documentation'));
+      if (source) row.append(atlasExternalRef(source, 'Original webpage'), document.createTextNode(' · '));
+      row.append(atlasExternalRef(atlasPDFPage(doc.local || doc.pdf, match.page), 'PDF documentation'));
       if (doc.local) {
-        row.append(document.createTextNode(' · '), external(atlasPDFPage(doc.pdf, match.page), 'Publisher PDF'));
+        row.append(document.createTextNode(' · '), atlasExternalRef(atlasPDFPage(doc.pdf, match.page), 'Publisher PDF'));
       }
       row.append(el('small', '', 'PDF p. ' + match.page + ' · ' + match.evidence));
-      if (doc.local) row.append(external(doc.rightsSource, 'Archive terms · ' + doc.rights));
+      if (doc.local) row.append(atlasExternalRef(doc.rightsSource, 'Archive terms · ' + doc.rights));
       const issue = atlasReferenceIssue(doc.local || doc.pdf);
       if (issue) row.append(el('small', 'quality-note', atlasIssueDescription(issue)));
       for (const alternative of doc.alternates || []) {
-        row.append(document.createTextNode(' · '), external(alternative.url, alternative.label));
+        row.append(document.createTextNode(' · '), atlasExternalRef(alternative.url, alternative.label));
       }
       list.append(row);
     }
@@ -86,14 +87,14 @@ function appendAtlasDocumentation(project, section) {
     const row = el('li', '');
     const label = source.citation ? 'Publisher DOI' : source.format === 'pdf' ? 'Original PDF' : 'Original webpage';
     const citation = project.details.references.find(ref => ref.url === source.url || ref.pdf === source.url);
-    row.append(external(source.url, label + ' · ' + (source.citation?.title || citation?.label || new URL(source.url, location.href).hostname)));
+    row.append(atlasExternalRef(source.url, label + ' · ' + (source.citation?.title || citation?.label || new URL(source.url, location.href).hostname)));
     if (source.citation) {
       row.append(el('small', '', [source.citation.creator, source.citation.year || 'Publication year not stated'].filter(Boolean).join(' · ')));
     }
     const status = atlasReferenceIssue(source.url) ? atlasIssueDescription(atlasReferenceIssue(source.url)) :
       source.status === 'broken' ? 'Broken link (HTTP ' + source.http + ')' :
       source.status === 'unavailable' ? 'Access unverified' + (source.http ? ' (HTTP ' + source.http + ')' : '') : 'Accessible';
-    if (source.replacement) row.append(document.createTextNode(' · '), external(source.replacement.url, source.replacement.label));
+    if (source.replacement) row.append(document.createTextNode(' · '), atlasExternalRef(source.replacement.url, source.replacement.label));
     const linked = entry.documents.filter(m => m.sources.includes(index));
     row.append(el('small', '', status + ' · ' + (linked.length ? linked.map(m => catalog.documents[m.doc].title).join(' / ') : 'No project-specific PDF verified for this source')));
     list.append(row);
