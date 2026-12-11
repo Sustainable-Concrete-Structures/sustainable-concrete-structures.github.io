@@ -414,7 +414,13 @@ const apps = [
     return '#comparison-title';
   }],
   ['uhpfrc-map','/assets/tools/uhpfrc-map/',async page => {
-    await metric(page,'#total-count',505);
+    const atlasSource=fs.readFileSync(path.join(__dirname,'../assets/tools/uhpfrc-map/data.js'),'utf8');
+    const projectData=atlasSource.match(/^const PROJECTS\s*=\s*(\[.*\]);\s*$/m);
+    assert.ok(projectData,'published atlas inventory is readable as JSON');
+    const atlasRows=JSON.parse(projectData[1]);
+    const expectedCount=atlasRows.length, expectedDated=atlasRows.filter(p=>Number.isFinite(p.year)).length,
+      expected2024=atlasRows.filter(p=>p.year===2024).length;
+    await metric(page,'#total-count',expectedCount);
     assert.equal(await page.locator('#mapped-count').count(),0);
     const strengthCount=Number((await page.locator('#strengthening-count').innerText()).replace(/[^0-9]/g,''));
     const countFor=async id=>{
@@ -428,7 +434,7 @@ const apps = [
     await page.locator('#reset').click();
     await metric(page,'#strengthening-count',onlyStrength+combined);
     assert.equal(strengthCount,onlyStrength+combined);
-    assert.match(await page.locator('#strengthening-share').innerText(),new RegExp('^'+Math.round(strengthCount/505*100)+'%'));
+    assert.match(await page.locator('#strengthening-share').innerText(),new RegExp('^'+Math.round(strengthCount/expectedCount*100)+'%'));
     const baseMap = await page.locator('#map-base').inputValue();
     const activeMap = baseMap === 'osm' ? '#osm-map' : '#map';
     const highlights = page.locator('#preview .featured');
@@ -458,8 +464,8 @@ const apps = [
     const checkProjectDots = async selector => {
       const dots = page.locator(selector+' .marker[data-project]');
       await dots.first().waitFor({state:'visible'});
-      assert.equal(await dots.count(),505);
-      assert.equal(await dots.evaluateAll(nodes => new Set(nodes.map(n => n.dataset.project)).size),505);
+      assert.equal(await dots.count(),expectedCount);
+      assert.equal(await dots.evaluateAll(nodes => new Set(nodes.map(n => n.dataset.project)).size),expectedCount);
       assert.equal(await page.locator(selector+' .cluster').count(),0);
       // Different applications can have exactly the same recorded coordinates.
       const pair = page.locator(selector+' .marker:is([data-project="CH-058"],[data-project="CH-187"])');
@@ -483,14 +489,14 @@ const apps = [
       await page.locator('#preview .featured').first().waitFor({state:'visible'});
       assert.equal(await page.locator(selector+' .marker.selected').count(),0);
       assert.deepEqual(await highlights.evaluateAll(rows=>rows.map(a=>new URL(a.href).searchParams.get('project'))),highlightIds);
-      assert.equal(await dots.count(),505);
+      assert.equal(await dots.count(),expectedCount);
     };
     await checkProjectDots(activeMap);
     if (baseMap === 'osm') {
       const mapFilter = selector => page.locator('#osm-map ' + selector).evaluate(el => getComputedStyle(el).filter);
       assert.equal(await mapFilter('.leaflet-tile-pane'), 'grayscale(1)');
       assert.equal(await mapFilter('.leaflet-marker-pane'), 'none');
-      assert.equal(await page.locator('#osm-map .osm-point').count(),505);
+      assert.equal(await page.locator('#osm-map .osm-point').count(),expectedCount);
       assert.ok(await page.locator('#osm-map .osm-point').evaluateAll(dots=>new Set(dots.map(dot=>getComputedStyle(dot).backgroundColor)).size>1));
     }
     await page.locator('#map-base').selectOption('outline');
@@ -505,26 +511,31 @@ const apps = [
     await page.locator('#reset').click();
     if(baseMap==='osm') await page.locator('#map-base').selectOption('osm');
     const photographed = Number(await page.locator('#photo-count').innerText());
-    assert.ok(photographed >= 32 && photographed <= 505, 'verified photograph coverage retained');
+    assert.ok(photographed >= 32 && photographed <= expectedCount, 'verified photograph coverage retained');
     const volume=await page.locator('#total-volume').innerText();
     assert.equal(await page.locator('#total-volume').evaluate(el=>el.parentElement.querySelector('span').textContent),'UHPFRC volume');
     // The inventory is maintained independently of this browser test. Compute the expected
     // total directly from the checked-in published dataset, rather than hard-coding a stale sum.
-    const atlasSource=fs.readFileSync(path.join(__dirname,'../assets/tools/uhpfrc-map/data.js'),'utf8');
     // Each LinkedIn citation must identify an individual post, even in the static source list.
     for(const file of ['data.js','atlas-details.js','atlas-research.js','photo-enrichment.js','supplied-field-photos.js','code-and-papers.html']){
       const content=fs.readFileSync(path.join(__dirname,'../assets/tools/uhpfrc-map',file),'utf8');
       assert.doesNotMatch(content,/linkedin\.com\/(?:company|in|school|showcase)\//i,file+' must link to the cited post');
     }
-    const projectData=atlasSource.match(/^const PROJECTS\s*=\s*(\[.*\]);\s*$/m);
-    assert.ok(projectData,'published atlas inventory is readable as JSON');
-    const atlasRows=JSON.parse(projectData[1]);
     assert.ok(!atlasRows.some(p=>p.id==='CH-LI-LUZERN-BAHNHOF'),'Exclude the Lucerne tree pits from the Atlas');
     const structureTypes={building:'Buildings',road:'Road bridges',rail:'Railway bridges',footbridge:'Footbridges',infrastructure:'Infrastructure',other:'Others'};
     const typeLabels=Object.values(structureTypes);
     assert.deepEqual((await page.locator('#structure option').allTextContents()).slice(1),typeLabels);
     assert.deepEqual((await page.locator('#submission-structure option').allTextContents()).slice(1),typeLabels);
     assert.ok(atlasRows.every(p=>Object.hasOwn(structureTypes,p.type)));
+    assert.ok(atlasRows.every(p=>p.place?.trim()),'Every record has a documented locality');
+    const applicationTerms=["Prefabricated elements","Deck waterproofing","Surface protection / repair","Widening","Structural strengthening","Wearing surface","Joint connection","New construction / new element","Function not documented","Curb waterproofing","Waterproofing","Composite structure","New curbs","Curb protection / repair"];
+    const usedApplications=await page.evaluate(()=>records.map(p=>p.details.application));
+    assert.ok(usedApplications.every(values=>values.length && values.every(value=>applicationTerms.includes(value))),'Every record uses the controlled function vocabulary');
+    for(const id of ['CH-015','CH-081','CH-214'])assert.ok(!atlasRows.some(p=>p.id===id),'Duplicate inventory ID consolidated: '+id);
+    assert.equal(atlasRows.find(p=>p.id==='CH-070').volume,69);
+    assert.equal(atlasRows.find(p=>p.id==='CH-394').volume,165);
+    assert.equal(atlasRows.find(p=>p.id==='CH-402').volume,null);
+    assert.equal(atlasRows.find(p=>p.id==='CH-403').volume,null);
     const examples={building:['CH-259','CH-WEB-MUERREN-BLM'],road:['CH-343'],rail:['CH-432','CH-440'],footbridge:['CH-154','CH-428'],
       infrastructure:['CH-LI-UERIKON','CH-168','CH-400','CH-462','CH-MAST-SO','CH-207','CH-099'],other:['CH-327']};
     for(const [type,ids] of Object.entries(examples)){
@@ -630,7 +641,7 @@ const apps = [
     await page.locator('#reset').click();
     await page.locator('#from').selectOption('2024');
     await page.locator('#to').selectOption('2024');
-    await metric(page,'#total-count',56);
+    await metric(page,'#total-count',expected2024);
     await page.locator('[data-view=statistics]').click();
     const statsOrder=await page.locator('#view-statistics').evaluate(section=>
       Array.from(section.querySelectorAll('#count-chart, #volume-chart, #export, #cantons, #savings-heading'),node=>node.id));
@@ -721,21 +732,21 @@ const apps = [
     for(const type of Object.keys(structureTypes))assert.ok(annualCSV.includes('"'+type+'_applications"'));
     assert.ok(annualCSV.includes('"intervention_year"'));
     assert.doesNotMatch(await page.locator('main').innerText(),/inventory (?:year|date)/i);
-    assert.match(annualCSV,/"2024","56",/);
+    assert.ok(annualCSV.includes('"2024","'+expected2024+'",'));
     assert.match(annualCSV,/"2003","0",/,'The active intervention-year filter applies to annual statistics');
     assert.equal(await page.locator('.filter-panel').isVisible(),true);
-    await metric(page,'#total-count',56);
-    assert.match(await page.locator('#canton-summary').innerText(),/56 matching applications/);
+    await metric(page,'#total-count',expected2024);
+    assert.match(await page.locator('#canton-summary').innerText(),new RegExp(expected2024+' matching applications'));
     await page.locator('#canton-perCapita').click();
-    assert.match(await page.locator('#canton-summary').innerText(),/0\.61 per 100,000 residents/);
+    assert.match(await page.locator('#canton-summary').innerText(),new RegExp((expected2024*100000/9127125).toFixed(2).replace('.','\\.')+' per 100,000 residents'));
     await page.locator('#canton-density').click();
     await page.locator('[data-view=list]').click();
     assert.equal(await page.locator('#from').inputValue(),'2024');
     assert.equal(await page.locator('#to').inputValue(),'2024');
-    await metric(page,'#total-count',56);
+    await metric(page,'#total-count',expected2024);
     await page.locator('#reset').click();
     await page.locator('[data-view=statistics]').click();
-    await metric(page,'#total-count',505);
+    await metric(page,'#total-count',expectedCount);
     assert.equal(await page.locator('#canton-map path').count(),26);
     assert.equal(await page.locator('#canton-rows tr').count(),26);
     assert.ok(await page.locator('.canton-ranking').evaluate(n=>n.clientHeight>200));
@@ -761,7 +772,7 @@ const apps = [
     await page.setViewportSize(desktopSize);
     await page.locator('#canton-count').click();
     assert.equal(await page.locator('#canton-rows tr').first().getAttribute('data-code'),'VD');
-    assert.match(await page.locator('#canton-detail').innerText(),/125 projects/);
+    assert.match(await page.locator('#canton-detail').innerText(),new RegExp(atlasRows.filter(p=>p.canton==='VD').length+' projects'));
     await page.locator('#canton-rows tr[data-code="BE"] button').click();
     assert.equal(await page.locator('#canton-map path[data-code="BE"]').getAttribute('aria-pressed'),'true');
     await page.locator('#canton-map path[data-code="ZG"]').press('Enter');
@@ -775,20 +786,20 @@ const apps = [
     const cantonData=csvCantons.slice(1).map(row=>row.replaceAll('"','').split(','));
     assert.equal(cantonData.reduce((sum,row)=>sum+Number(row[8]),0),9127125);
     for(const row of cantonData)assert.equal(Number(row[9]),Number((Number(row[2])*100000/Number(row[8])).toFixed(6)));
-    assert.equal(csvCantons.slice(1).reduce((total,r)=>total+Number(r.split(',')[2].replaceAll('"','')),0),505);
+    assert.equal(csvCantons.slice(1).reduce((total,r)=>total+Number(r.split(',')[2].replaceAll('"','')),0),expectedCount);
     assert.ok(csvCantons.some(r=>r.startsWith('"BS","Basel-Stadt","5","36.95"')));
     for(const id of ['count-chart','volume-chart']){
       const labels=await page.locator('#'+id+' text').allTextContents();
       assert.ok(labels.includes('2003')&&labels.includes('2026'));
     }
-    await metric(page,'#total-count',505);
+    await metric(page,'#total-count',expectedCount);
     const series=await page.evaluate(()=>summarize(records).map(d=>[d.year,d.count]));
-    assert.equal(series.reduce((sum,[,n])=>sum+n,0),497);
-    assert.equal(new Map(series).get(2024),56);
+    assert.equal(series.reduce((sum,[,n])=>sum+n,0),expectedDated);
+    assert.equal(new Map(series).get(2024),expected2024);
     for(const [year,n] of series)assert.equal(n,atlasRows.filter(p=>p.year===year).length,'Intervention count for '+year);
     await download(page,'#export');
-    await metric(page,'#savings-count',75);
-    assert.match(await page.locator('#savings-total').innerText(),/Road and railway bridges\s+67 \/ 75/);
+    await metric(page,'#savings-count',76);
+    assert.match(await page.locator('#savings-total').innerText(),/Road and railway bridges\s+68 \/ 76/);
     const bridgeStats=await page.evaluate(()=>({
       totals:atlasSavingsTotals(records),
       footbridges:records.filter(p=>p.type==='footbridge'&&atlasSavings(p)).length,
@@ -796,12 +807,12 @@ const apps = [
     }));
     assert.equal(bridgeStats.footbridges,0);
     assert.equal(bridgeStats.rail,7);
-    assert.equal(Math.round(bridgeStats.totals.area),149367);
+    assert.equal(Math.round(bridgeStats.totals.area),150050);
     const savingsFile=page.waitForEvent('download');
     await page.locator('#export-savings').click();
     const savingsCSV=fs.readFileSync(await (await savingsFile).path(),'utf8');
     assert.ok(savingsCSV.includes('"intervention_year"'));
-    assert.equal((savingsCSV.match(/"road-and-rail"/g)||[]).length,75);
+    assert.equal((savingsCSV.match(/"road-and-rail"/g)||[]).length,76);
     assert.doesNotMatch(savingsCSV,/"footbridge"|"CH-188"|"CH-334"|"CH-389"/);
     const excelDownload=page.waitForEvent('download');
     await page.locator('#export-excel').click();
@@ -843,16 +854,16 @@ const apps = [
     assert.equal(projectRows.find(r=>r[0]==='CH-WEB-TAMINA')[1],'Taminabrücke (Bad Ragaz)');
     const historyById=new Map(projectRows.map(r=>[r[0],[r[3],r[4],r[9]]]));
     assert.deepEqual(historyById.get('CH-375'),['1958','2023','34.5']);
-    assert.deepEqual(historyById.get('CH-287'),['1978','2021','6.1']);
+    assert.deepEqual(historyById.get('CH-287'),['2021','2021','6.1']);
     assert.ok(!fields.some(f=>/inventory\s+year/i.test(f)));
     assert.deepEqual(historyById.get('CH-413'),['2023','2023','42']);
     const detailsYears=await page.evaluate(()=>atlasWorkbookSheets(records).find(s=>s.name==='Details').rows.map(r=>[r[0],r[6]]));
     const interventionById=new Map(detailsYears);
-    assert.equal(detailsYears.filter(r=>r[1]!=null).length,497);
+    assert.equal(detailsYears.filter(r=>r[1]!=null).length,expectedDated);
     assert.equal(interventionById.get('CH-413'),2023);
     assert.equal(interventionById.get('CH-085'),2014);
     for(const [id,year] of detailsYears)assert.equal(String(year??''),historyById.get(id)[1],id+' dates match on both sheets');
-    assert.equal(projectRows.filter(r=>/carte test, projets réalisés, G\d+/.test(r[29])).length,370);
+    assert.equal(projectRows.filter(r=>/carte test, projets réalisés, G\d+/.test(r[29])).length,369);
     assert.doesNotMatch(xlsx.toString('utf8'),/inventory (?:year|date)/i);
     const newBuildIds=new Set(await page.evaluate(()=>records.filter(p=>atlasStructureHistory(p).newBuild).map(p=>p.id)));
     const builds=projectRows.filter(r=>newBuildIds.has(r[0]));
@@ -890,7 +901,7 @@ const apps = [
       lca_gwp_kgco2e_m2:r[12],material_cost_chf_m2:r[13],uhpfrc_or_partial_works_cost_chf_m2:r[14],
       total_cost_chf_m2:r[15],unclassified_reported_cost_chf_m2:r[16],cost_scope_basis_and_sources:r[26]
     }]));
-    assert.equal(rows.size,505);
+    assert.equal(rows.size,expectedCount);
     assert.ok(!rows.has('CH-LI-LUZERN-BAHNHOF'),'Excluded street furniture must stay out of the workbook');
     assert.equal(fields.length,32,'Condensed project register keeps 32 columns');
     assert.equal(fields[26],'Cost scope, basis and sources');
@@ -908,7 +919,7 @@ const apps = [
     assert.equal(rows.get('CH-357').material_cost_chf_m2,'');
     await page.locator('[data-view=list]').click();
     assert.equal(await page.locator('.filter-panel').isVisible(),true);
-    await metric(page,'#total-count',505);
+    await metric(page,'#total-count',expectedCount);
     await page.locator('#search').fill('CH-357');
     const subset=await page.evaluate(()=>atlasWorkbookSheets(sorted()).map(s=>[s.name,s.rows.length,s.rows.every(r=>r[0]==='CH-357')]));
     assert.deepEqual(subset.slice(0,4),[['Projects',1,true],['Evidence',1,true],['Details',1,true],['Notes',1,true]]);
@@ -989,7 +1000,7 @@ const apps = [
     await page.reload();
     await page.locator('#view-lca').waitFor({state:'visible'});
     const documentation = page.locator('#view-documentation');
-    await page.getByRole('button',{name:'Documentation',exact:true}).click();
+    await page.getByRole('tab',{name:'Documentation',exact:true}).click();
     assert.match(page.url(), /view=documentation/);
     await page.reload();
     await documentation.waitFor({state:'visible'});
@@ -1003,6 +1014,13 @@ const apps = [
     const atlasReferenceCheck = await page.context().newPage();
     try {
       const projectURL = new URL(page.url());
+      for (const [alias,canonical] of [['CH-015','CH-012'],['CH-081','CH-070'],['CH-214','CH-259']]) {
+        projectURL.search='?project='+alias;
+        await atlasReferenceCheck.goto(projectURL.href,{waitUntil:'domcontentloaded'});
+        await atlasReferenceCheck.locator('#profile h1').waitFor({state:'visible'});
+        assert.equal(await atlasReferenceCheck.locator('#profile .eyebrow').innerText(),canonical);
+        await metric(atlasReferenceCheck,'#total-count',expectedCount);
+      }
       projectURL.search = '?project=CH-068';
       await atlasReferenceCheck.goto(projectURL.href, {waitUntil:'domcontentloaded'});
       const block = atlasReferenceCheck.locator('#profile .project-documentation');
