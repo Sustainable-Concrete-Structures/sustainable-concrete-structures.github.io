@@ -1007,8 +1007,10 @@ const apps = [
     assert.equal(await page.locator('[data-view=documentation]').getAttribute('aria-pressed'),'true');
     assert.equal(await page.locator('.filter-panel, .metrics, .project-downloads').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
     assert.equal(await documentation.getByRole('article').count(),4);
-    await documentation.getByRole('button',{name:'Download reference audit (CSV)'}).waitFor();
-    assert.match(await documentation.locator('#reference-audit-summary').innerText(),/projects have a verified PDF/);
+    assert.equal(await documentation.locator('#reference-audit-summary, #download-reference-audit').count(),0,'Reference audit is no longer visible on the Documentation tab');
+    const coverImages= documentation.locator('img.document-cover-image');
+    assert.equal(await coverImages.count(),9,'Every listed publication edition has a cover preview');
+    assert.ok(await coverImages.evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode().catch(()=>null)));return imgs.every(img=>img.complete&&img.naturalWidth>0&&img.naturalHeight>0&&img.closest('a')?.href.endsWith('.pdf'))}),'Document covers load and open the associated PDF');
     assert.equal(await documentation.locator('a[href$=".pdf"]').count(),11);
     assert.equal(await documentation.locator('a[href*="10.3389/fbuil.2021.769686"], a[href*="s41467-026-69103-x"]').count(),2);
     const atlasReferenceCheck = await page.context().newPage();
