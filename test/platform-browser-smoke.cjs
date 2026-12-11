@@ -816,6 +816,9 @@ const apps = [
       assert.equal(labels.filter(x=>x==='Strengthening (incl. both)').length,1,id+' must combine strengthening');
       assert.ok(!labels.includes('Strengthening + protection')&&!labels.includes('Strengthening'),id+' must not separate strengthening categories');
     }
+    assert.equal(await page.locator('.distribution-pair').filter({has:page.locator('#thickness-distribution-chart')}).locator('#construction-year-distribution-chart').count(),1,'Thickness and construction year share the same responsive two-column row');
+    assert.equal(await page.locator('#thickness-distribution-chart').getAttribute('viewBox'),'0 0 720 172');
+    assert.equal(await page.locator('#construction-year-distribution-chart').getAttribute('viewBox'),'0 0 720 172');
     const constructionLabels=await page.locator('#construction-year-distribution-chart text').allTextContents();
     assert.ok(constructionLabels.includes('Original construction year')&&constructionLabels.some(s=>/^Median \d{4}/.test(s)));
     assert.ok(!constructionLabels.includes('0'),'Construction-year axis must not start at year zero');

@@ -251,7 +251,7 @@ function renderResearchStatistics(rows,stats){
  const twoGroups=p=>['strengthening','protection'].includes(category(p))?category(p):null;
  const thicknessRows=rows.filter(thicknessCandidate).map(p=>({...p,deckThickness:atlasDeckThickness(p)}));
  const thickness=distributionGroups(thicknessRows,ageGroups,twoGroups,p=>p.deckThickness?.mm??null);
- distributionChart('thickness-distribution-chart',thickness,'mm',false,false,true);
+ distributionChart('thickness-distribution-chart',thickness,'mm',false,true,true);
  const age=distributionGroups(ageRows,ageGroups,twoGroups,p=>{
    const h=history.get(p.id);
    return !h.estimatedYear&&Number.isFinite(h.constructionYear)&&Number.isFinite(h.interventionYear)?h.interventionYear-h.constructionYear:null;
@@ -261,7 +261,7 @@ function renderResearchStatistics(rows,stats){
    const h=history.get(p.id);
    return !h.estimatedYear&&Number.isFinite(h.constructionYear)?h.constructionYear:null;
  });
- distributionChart('construction-year-distribution-chart',construction,'construction year');
+ distributionChart('construction-year-distribution-chart',construction,'construction year',false,true);
  const spans=distributionGroups(rows.filter(isBridge),STAT_INTERVENTIONS.filter(t=>t.id!=='unknown'),category,p=>{
    const v=history.get(p.id).maxSpan;return Number.isFinite(v)&&v>0?v:null;
  });
