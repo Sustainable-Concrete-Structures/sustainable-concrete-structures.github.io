@@ -1029,6 +1029,26 @@ const apps = [
     assert.equal(await page.locator('#lca-fruttli-2023, #lca-luteren, #lca-riddes, #lca-overpasses, #lca-zurich-airport').count(),0,'no duplicate, potentially overlapping, unrealized or non-strengthening cases');
     assert.equal(await page.locator('#view-lca details[open]').count(),0);
     assert.equal(await page.locator('#view-lca .lca-method').count(),5);
+    assert.equal(await page.locator('#tab-lca').innerText(),'LCA / LCC');
+    assert.equal(await page.locator('#deck-gwp a').count(),16);
+    assert.equal(await page.locator('#deck-cost a').count(),14);
+    assert.equal(await page.locator('#cost-rows tr').count(),15);
+    assert.equal(await page.locator('#deck-comparison .figure-export').count(),2);
+    assert.ok(await page.evaluate(()=>[...deckEvidence.carbon,...deckEvidence.ledger].every(({p})=>['road','rail'].includes(p.type)&&['strengthening','both'].includes(p.intervention))));
+    await page.locator('#deck-sample').selectOption('paired');
+    for(const id of ['deck-cost','deck-gwp']){
+      assert.equal(await page.locator('#'+id+' a').count(),9);
+      assert.ok(await page.evaluate(id=>{
+        const doc=new DOMParser().parseFromString(figureSVG(document.getElementById(id),id),'image/svg+xml');
+        return !doc.querySelector('parsererror') && doc.querySelectorAll('circle').length===9;
+      },id));
+    }
+    await page.locator('#deck-sample').selectOption('all');
+    await page.locator('#cost-kind').selectOption('context');
+    await page.locator('#cost-search').fill('Peney');
+    assert.match(await page.locator('#cost-rows').innerText(),/Approved credit/);
+    await page.locator('#cost-search').fill('');
+    await page.locator('#cost-kind').selectOption('total');
     const method=page.locator('#lca-ferpecle .lca-method');
     await method.locator('summary').click();
     assert.ok(await method.locator('a').first().isVisible());
@@ -1180,7 +1200,7 @@ async function main() {
       }
       /* Audit rendered local links, ignoring external sites and same-page fragment
          links (dynamic sections may be populated after interaction). */
-      const links = await page.locator('a[href]').evaluateAll(anchors => [...new Set(anchors.map(a=>a.href))]);
+      const links = await page.locator('a[href]').evaluateAll(anchors => [...new Set(anchors.map(a=>typeof a.href==='string'?a.href:new URL(a.getAttribute('href'),a.baseURI).href))]);
       for (const href of links) {
         if (!href.startsWith(origin+'/')) continue;
         try { if (!localFile(href)) entry.brokenLinks.push(href.slice(origin.length)); }
