@@ -156,6 +156,161 @@ const ATLAS_SCHILTZ_ARCHIVE_PHOTOS = {
       credit: "Philippe Schiltz",
       caption: "The Geissfusssteg deck edge above the stream and stone abutment."
     }
+  ],
+  "CH-LI-GIACOMETTI": [
+    {
+      src: "photos/ch-li-giacometti-implenia-01.webp",
+      credit: "Implenia",
+      caption: "Crew at work on the Freudenbergzentrum parking deck on Giacomettistrasse."
+    }
+  ],
+  "CH-141": [
+    {
+      src: "photos/ch-141-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "Exposed reinforcement alongside the freshly placed layer on the Boli bridge deck."
+    }
+  ],
+  "CH-142": [
+    {
+      src: "photos/ch-142-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "Paving machine above the reinforcement on the Mettlen bridge deck."
+    }
+  ],
+  "CH-105": [
+    {
+      src: "photos/ch-105-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "View through the road underpass at Assens."
+    },
+    {
+      src: "photos/ch-105-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "Roadway and footway above the Assens underpass."
+    }
+  ],
+  "CH-072": [
+    {
+      src: "photos/ch-072-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "Side elevation of the Ropraz overpass."
+    },
+    {
+      src: "photos/ch-072-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "Roadway and pedestrian markings across the Ropraz overpass."
+    }
+  ],
+  "CH-023": [
+    {
+      src: "photos/ch-023-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "Side elevation of the Montpreveyres overpass."
+    },
+    {
+      src: "photos/ch-023-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "View through the Montpreveyres underpass, between its supporting columns."
+    }
+  ],
+  "CH-033": [
+    {
+      src: "photos/ch-033-eugen-bruhwiler-01.webp",
+      credit: "Eugen Brühwiler",
+      caption: "Crew placing material on the Avenue de Provence overpass in Lausanne."
+    },
+    {
+      src: "photos/ch-033-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "Steel girders beneath the Avenue de Provence overpass."
+    },
+    {
+      src: "photos/ch-033-philippe-schiltz-03.webp",
+      credit: "Philippe Schiltz",
+      caption: "The overpass viewed from Avenue de Provence beside the tracks."
+    }
+  ],
+  "CH-038": [
+    {
+      src: "photos/ch-038-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "Pont Chollet viewed from the road below in Vuarrens."
+    }
+  ],
+  "CH-036": [
+    {
+      src: "photos/ch-036-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "Underside of the Pont St.-Germain above the Venoge."
+    },
+    {
+      src: "photos/ch-036-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "Longitudinal beams and abutment of the Pont St.-Germain."
+    }
+  ],
+  "CH-037": [
+    {
+      src: "photos/ch-037-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "The bridge over the Sadaz, viewed from the stream."
+    },
+    {
+      src: "photos/ch-037-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "Roadway across the Sadaz bridge."
+    }
+  ],
+  "CH-062": [
+    {
+      src: "photos/ch-062-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "Arch of the bridge over the Buron beneath the deck edge."
+    },
+    {
+      src: "photos/ch-062-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "Road surface and guardrails on the Buron bridge."
+    }
+  ],
+  "CH-089": [
+    {
+      src: "photos/ch-089-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "Road approach to the bridge over the Canal d’Entreroches."
+    },
+    {
+      src: "photos/ch-089-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "Side elevation of the bridge over the Canal d’Entreroches."
+    }
+  ],
+  "CH-091": [
+    {
+      src: "photos/ch-091-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "The arch of the Veyron bridge, viewed from the stream."
+    },
+    {
+      src: "photos/ch-091-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "Roadway across the Veyron bridge."
+    }
+  ],
+  "CH-101": [
+    {
+      src: "photos/ch-101-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "The curved deck and a supporting pier of the Viaduc de Cudrex."
+    }
+  ],
+  "CH-063": [
+    {
+      src: "photos/ch-063-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "Underside and piers of the Viaduc de Moudon seen from the riverbank."
+    }
   ]
 };
 for (const [id, photos] of Object.entries(ATLAS_SCHILTZ_ARCHIVE_PHOTOS)) {
