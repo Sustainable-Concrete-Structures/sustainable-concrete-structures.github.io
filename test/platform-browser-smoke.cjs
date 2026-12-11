@@ -810,10 +810,13 @@ const apps = [
     assert.ok(!(await page.locator('#volume-distribution-chart text').allTextContents()).includes('Not classified'),'Unclassified volume records are not plotted');
     const deckThicknessChecks=await page.evaluate(()=>{
       const values=records.map(p=>({p,t:atlasDeckThickness(p)})).filter(d=>d.t);
-      return {n:values.length,allBridge:values.every(d=>isBridge(d.p)),excluded:values.some(d=>ATLAS_THICKNESS_EXCLUSIONS[d.p.id]),
+      return {n:values.length,allBridge:values.every(d=>['road','rail'].includes(d.p.type)),excluded:values.some(d=>ATLAS_THICKNESS_EXCLUSIONS[d.p.id]),
+        strengtheningCandidates:records.filter(p=>thicknessCandidate(p)&&['strengthening','both'].includes(interventionOf(p).id)).length,
+        savingsCandidates:records.filter(p=>atlasSavings(p)).length,
         velard:values.find(d=>d.p.id==='CH-321')?.t,gamsen:values.find(d=>d.p.id==='CH-239')?.t};
     });
     assert.ok(deckThicknessChecks.n>0&&deckThicknessChecks.allBridge&&!deckThicknessChecks.excluded);
+    assert.equal(deckThicknessChecks.strengtheningCandidates,deckThicknessChecks.savingsCandidates,'Thickness strengthening population matches road/rail savings population');
     assert.ok(Math.abs(deckThicknessChecks.velard.mm-5.5/219.17*1000)<1e-7);
     assert.ok(Math.abs(deckThicknessChecks.gamsen.mm-25/520*1000)<1e-7);
     const cumulativeChecks=await page.evaluate(()=>{

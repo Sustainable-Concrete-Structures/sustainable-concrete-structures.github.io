@@ -188,20 +188,24 @@ const ATLAS_THICKNESS_EXCLUSIONS={
  'CH-256':'Brinaz: available area describes the old deck before replacement works.',
  'CH-330':'Weinland: local pier/crossbeam repair, not a deck-wide intervention.',
  'CH-375':'Ferpècle: total volume includes widening, support-system conversion and crossbeams.',
- 'CH-386':'NB74: curb protection only.',
- 'CH-430':'Neumühle: combined new deck and lower-chord work; separate deck quantity unavailable.'
+ 'CH-386':'NB74: curb protection only.'
 };
 const ATLAS_THICKNESS_DECK_AREAS={
  'CH-239':{area:520,source:'Pegrila, Gamsen railway overpass: 520 m² and 25 m³ UHPFRC on roadway.',url:'https://pegrila.ch/de/bruecke-ueber-die-eisenbahn-gamsen/'}
 };
 function thicknessCandidate(p){
- if(!isBridge(p)||!['strengthening','both','protection'].includes(interventionOf(p).id)||ATLAS_THICKNESS_EXCLUSIONS[p.id])return false;
+ if(!['road','rail'].includes(p.type))return false;
+ const category=interventionOf(p).id;
+ // Same 76 strengthening road/rail applications as the savings analysis.
+ // Treat all as potentially deck-related, independently of application tags.
+ if(['strengthening','both'].includes(category))return ATLAS_SAVINGS_BRIDGE_IDS.has(p.id);
+ if(category!=='protection'||ATLAS_THICKNESS_EXCLUSIONS[p.id])return false;
  const roles=p.details?.application||[];
  const deck=roles.includes('Deck waterproofing');
  return deck||(!roles.some(r=>/curb/i.test(r))&&roles.some(r=>r==='Waterproofing'||r==='Wearing surface'));
 }
 function atlasDeckThickness(p){
- if(!thicknessCandidate(p)||!hasVolume(p)||p.volume<=0||p.volumeScope==='group')return null;
+ if(!thicknessCandidate(p)||ATLAS_THICKNESS_EXCLUSIONS[p.id]||!hasVolume(p)||p.volume<=0||p.volumeScope==='group')return null;
  const g=ATLAS_THICKNESS_DECK_AREAS[p.id]||atlasBridgeGeometry(p.id);
  if(!Number.isFinite(g?.area)||g.area<=0||/volume\s*\/|derived from.*thickness|equivalent thickness/i.test(g.basis||''))return null;
  return {mm:1000*p.volume/g.area,volume:p.volume,area:g.area,source:g.source||g.basis||'Documented deck area'};
