@@ -3,32 +3,7 @@
 const ATLAS_PHOTO_ENRICHMENT = {
   "CH-263": {
     "references": [],
-    "photos": [
-      {
-        "src": "https://www.wbm.ch/apps/services/image.cfm?source=jpg3/brcke-hilfikon-endzustand-1.jpg&crop=0x83x2000x1333&resize=1160x773&dt=20230829143339867",
-        "credit": "WBM – Waser Baumanagement & Co",
-        "source": "https://www.wbm.ch/projekte/bruecke-kallematt-hilfikon",
-        "licence": "Source-hosted photograph · copyright retained. WBM requires prior written permission for reproduction.",
-        "licenceURL": "https://www.wbm.ch/fusszeile/impressum",
-        "caption": "Completed Kallematt bridge over the Erusbach in Hilfikon, looking along the UHPFRC deck."
-      },
-      {
-        "src": "https://www.wbm.ch/apps/services/image.cfm?source=jpg2/img_1341-v3.jpg&crop=0x168x4032x2688&resize=1160x773&dt=20230829143339867",
-        "credit": "WBM – Waser Baumanagement & Co",
-        "source": "https://www.wbm.ch/projekte/bruecke-kallematt-hilfikon",
-        "licence": "Source-hosted photograph · copyright retained. WBM requires prior written permission for reproduction.",
-        "licenceURL": "https://www.wbm.ch/fusszeile/impressum",
-        "caption": "Four glulam girders with GSA shear connectors before the deck was cast."
-      },
-      {
-        "src": "https://www.wbm.ch/apps/services/image.cfm?source=jpg2/img_1456-v1.jpg&crop=0x126x3024x2016&resize=1160x773&dt=20230829143339867",
-        "credit": "WBM – Waser Baumanagement & Co",
-        "source": "https://www.wbm.ch/projekte/bruecke-kallematt-hilfikon",
-        "licence": "Source-hosted photograph · copyright retained. WBM requires prior written permission for reproduction.",
-        "licenceURL": "https://www.wbm.ch/fusszeile/impressum",
-        "caption": "Deck reinforcement and placing equipment above the timber girders."
-      }
-    ],
+    "photos": [],
     "fields": {}
   },
   "CH-366": {
@@ -1027,7 +1002,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
     ],
     "photos": [
       {
-        "src": "https://commons.wikimedia.org/wiki/File%3AKappelenbr%C3%BCcke_%C3%BCber_den_Wohlensee_%28Aare%29%2C_Bern-Eymatt_BE_%E2%80%93_Hinterkappelen_BE_20240827-jag9889.jpg",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/4/42/Strassenbr%C3%BCcke_Waldshut%E2%80%93Koblenz_2021.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Strassenbr%C3%BCcke_Waldshut%E2%80%93Koblenz_2021.jpg",
         "credit": "Achilaos / Wikimedia Commons",
         "licence": "CC BY-SA 4.0",
@@ -1054,7 +1029,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
     ],
     "photos": [
       {
-        "src": "https://commons.wikimedia.org/wiki/File%3AKappelenbr%C3%BCcke_%C3%BCber_den_Wohlensee_%28Aare%29%2C_Bern-Eymatt_BE_%E2%80%93_Hinterkappelen_BE_20240827-jag9889.jpg",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/4/42/Strassenbr%C3%BCcke_Waldshut%E2%80%93Koblenz_2021.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Strassenbr%C3%BCcke_Waldshut%E2%80%93Koblenz_2021.jpg",
         "credit": "Achilaos / Wikimedia Commons",
         "licence": "CC BY-SA 4.0",
