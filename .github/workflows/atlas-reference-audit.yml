@@ -1,0 +1,121 @@
+name: Atlas reference link audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/atlas-reference-audit.yml'
+      - 'assets/tools/uhpfrc-map/documentation/catalog.js'
+      - 'assets/tools/uhpfrc-map/index.html'
+permissions:
+  contents: read
+concurrency:
+  group: atlas-reference-audit
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate public PDF and original reference links
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, html, json, pathlib, re, time, urllib.error, urllib.parse, urllib.request
+          
+          # Read the data-only catalog. No remote content is executed.
+          root = pathlib.Path('assets/tools/uhpfrc-map')
+          source = (root / 'documentation/catalog.js').read_text(encoding='utf-8')
+          catalog = json.loads(source.split('=', 1)[1].strip().removesuffix(';'))
+          site = 'https://sustainable-concrete-structures.github.io/'
+          atlas = site + 'assets/tools/uhpfrc-map/'
+          targets = {}
+          def add(url, expected_pdf=False, base=site):
+              if not url or not isinstance(url, str):
+                  return
+              url = urllib.parse.urldefrag(urllib.parse.urljoin(base, url))[0]
+              if urllib.parse.urlsplit(url).scheme not in ('https','http'):
+                  return
+              targets[url] = bool(targets.get(url) or expected_pdf)
+          for s in catalog['sources']:
+              add(s['url'], s.get('format') == 'pdf')
+          for d in catalog['documents'].values():
+              add(d.get('pdf'), True)
+              add(d.get('web'))
+              add(d.get('local'), True, atlas)
+          section = (root / 'index.html').read_text(encoding='utf-8')
+          section = section.split('id="view-documentation"', 1)[-1].split('</section>', 1)[0]
+          for url in re.findall(r'href="([^"]+)"', section):
+              url = html.unescape(url)
+              add(url, '.pdf' in url.lower(), atlas)
+          
+          # One worker per host, at most twelve hosts at once. GET a small prefix,
+          # rather than trusting HEAD or treating a redirect to HTML as a PDF.
+          groups = {}
+          for url, pdf in targets.items():
+              groups.setdefault(urllib.parse.urlsplit(url).hostname, []).append((url, pdf))
+          def check(url, pdf):
+              result = {'url':url, 'expected': 'pdf' if pdf else 'web'}
+              try:
+                  req = urllib.request.Request(url, headers={
+                      'User-Agent': 'Mozilla/5.0 (compatible; Swiss-UHPFRC-Atlas-reference-check/1.0)',
+                      'Accept': 'application/pdf,*/*;q=0.8' if pdf else '*/*',
+                      'Range': 'bytes=0-8191',
+                      'Accept-Encoding': 'identity'
+                  })
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      body = response.read(8192)
+                      actual = response.geturl()
+                      mime = response.headers.get_content_type()
+                      code = response.status
+                      result.update(http=code, mime=mime, final=actual)
+                      if pdf:
+                          result['status'] = 'ok' if b'%PDF-' in body[:1024] else 'not-pdf'
+                      elif b'%PDF-' in body[:1024]:
+                          result['status'] = 'ok'
+                          result['mime'] = 'application/pdf'
+                      else:
+                          orig = urllib.parse.urlsplit(url)
+                          dest = urllib.parse.urlsplit(actual)
+                          title = re.search(br'<title[^>]*>(.*?)</title>', body, re.I | re.S)
+                          title = title.group(1).decode('utf-8','replace').strip().lower() if title else ''
+                          if re.search(r'\b(?:404|page not found|seite nicht gefunden|page introuvable)\b', title):
+                              result['status'] = 'soft-404'
+                          elif orig.path.strip('/') and not dest.path.strip('/'):
+                              result['status'] = 'redirect-home'
+                          elif re.search(r'\b(?:access denied|just a moment|verify you are human)\b', title):
+                              result['status'] = 'unavailable'
+                          else:
+                              result['status'] = 'ok'
+              except urllib.error.HTTPError as e:
+                  result.update(http=e.code, final=e.geturl(), status='broken' if e.code in (404,410) else 'unavailable')
+              except Exception as e:
+                  result.update(http=0, status='unavailable', error=str(e)[:130])
+              return result
+          def host_check(items):
+              outputs = []
+              for url, pdf in items:
+                  r = check(url,pdf)
+                  outputs.append(r)
+                  print('ATLAS_LINK ' + json.dumps(r,ensure_ascii=True,separators=(',',':')),flush=True)
+                  time.sleep(0.15)
+              return outputs
+          results = []
+          with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+              for batch in pool.map(host_check,groups.values()):
+                  results.extend(batch)
+          results.sort(key=lambda r:r['url'])
+          summary = {}
+          for r in results:
+              summary[r['status']] = summary.get(r['status'],0)+1
+          complete = {'total':len(results),'summary':summary,'results':results}
+          pathlib.Path('atlas-link-audit.json').write_text(json.dumps(complete,indent=2),encoding='utf-8')
+          print('ATLAS_SUMMARY '+json.dumps({'total':len(results),'summary':summary}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-reference-audit
+          path: atlas-link-audit.json
+          if-no-files-found: warn
