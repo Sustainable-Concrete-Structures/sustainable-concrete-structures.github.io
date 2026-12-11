@@ -88,12 +88,21 @@ function cumulativeInterventions(stats,key){
    return {year:d.year,values:running.slice(),known,count};
  });
 }
+// Keep a zero baseline and choose rounded ticks close to the observed maximum.
+function tightAxis(value,target=6,integer=false){
+ if(!(value>0))return {max:1,step:1,ticks:[0,1]};
+ const raw=value/target,base=10**Math.floor(Math.log10(raw));
+ const step=Math.max(integer?1:0,([1,2,2.5,5,10].find(v=>v>=raw/base)||10)*base);
+ const intervals=Math.max(1,Math.ceil(value/step-1e-10));
+ return {max:intervals*step,step,ticks:Array.from({length:intervals+1},(_,i)=>Number((i*step).toPrecision(12)))};
+}
 function cumulativeChart(id,series,groups,unit,coverageLabel,format=fmt){
  const s=$(id);if(!s)return;s.replaceChildren();
  const w=1100,h=265,left=82,right=24,top=20,bottom=37,plotH=h-top-bottom,plotW=w-left-right;
  const totals=series.map(d=>d.values.reduce((sum,v)=>sum+v,0));
- const max=niceMax(Math.max(0,...totals)),x=i=>left+plotW*i/Math.max(1,series.length-1),y=v=>top+plotH*(1-v/max);
- for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);s.append(svgEl('line',{x1:left,y1:yy,x2:w-right,y2:yy,class:'gridline'}),svgEl('text',{x:left-9,y:yy+4,'text-anchor':'end'},format(v)))}
+ const axis=tightAxis(Math.max(0,...totals),6,unit===' applications'),max=axis.max,x=i=>left+plotW*i/Math.max(1,series.length-1),y=v=>top+plotH*(1-v/max);
+ const axisFormat=axis.step<.1?new Intl.NumberFormat('en-CH',{maximumFractionDigits:Math.min(9,Math.max(2,-Math.floor(Math.log10(axis.step))+1))}).format:format;
+ for(const v of axis.ticks){const yy=y(v);s.append(svgEl('line',{x1:left,y1:yy,x2:w-right,y2:yy,class:'gridline'}),svgEl('text',{x:left-9,y:yy+4,'text-anchor':'end'},axisFormat(v)))}
  const points=values=>values.map((v,i)=>x(i)+','+y(v));
  let lower=series.map(()=>0);
  groups.forEach((g,j)=>{
@@ -129,9 +138,9 @@ function distributionGroups(rows,groups,category,value){
    return {...g,eligible:eligible.length,observations,values};
  });
 }
-function distributionChart(id,groups,unit,logScale=false){
+function distributionChart(id,groups,unit,logScale=false,compact=false){
  const s=$(id);if(!s)return;s.replaceChildren();
- const w=1100,left=232,right=194,top=14,rowH=56,bottom=46,h=top+rowH*groups.length+bottom,plotW=w-left-right,plotH=rowH*groups.length;
+ const w=compact?720:1100,left=compact?176:232,right=compact?126:194,top=14,rowH=56,bottom=46,h=top+rowH*groups.length+bottom,plotW=w-left-right,plotH=rowH*groups.length;
  s.setAttribute('viewBox','0 0 '+w+' '+h);
  const all=groups.flatMap(g=>g.values);
  let low=0,high=niceMax(Math.max(0,...all)),ticks=[];
@@ -141,9 +150,7 @@ function distributionChart(id,groups,unit,logScale=false){
    if(high<=low)high=low+1;
    ticks=Array.from({length:high-low+1},(_,i)=>10**(low+i));
  }else{
-   const target=high/5,pow=10**Math.floor(Math.log10(target)),step=([1,2,5,10].find(v=>v>=target/pow)||10)*pow;
-   high=Math.ceil(high/step)*step;
-   ticks=Array.from({length:Math.round(high/step)+1},(_,i)=>i*step);
+   const axis=tightAxis(Math.max(0,...all),5,unit==='years');high=axis.max;ticks=axis.ticks;
  }
  const x=value=>left+plotW*((logScale?Math.log10(value):value)-low)/(high-low);
  for(const t of ticks){const xx=x(t);s.append(svgEl('line',{x1:xx,y1:top,x2:xx,y2:top+plotH,class:'gridline'}),svgEl('text',{x:xx,y:top+plotH+17,'text-anchor':'middle'},logScale?t.toLocaleString('en-CH',{maximumFractionDigits:8}):fmt(t)))}
@@ -180,7 +187,7 @@ function renderResearchStatistics(rows,stats){
  const groupTotals=rows.filter(p=>hasVolume(p)&&p.volumeScope==='group').length;
  $('volume-distribution-note').textContent='Positive individual application volumes only. '+groupTotals+' combined group total(s) excluded from this distribution; they remain in the cumulative volume. Sample coverage is shown for each intervention type.';
  const history=new Map(rows.map(p=>[p.id,atlasStructureHistory(p)]));
- const ageGroups=[{...byIntervention.strengthening,name:'Strengthening (incl. protection)'},{...byIntervention.protection,name:'Protection only'}];
+ const ageGroups=[{...byIntervention.strengthening,name:'Strengthening (incl. both)'},{...byIntervention.protection,name:'Protection only'}];
  const ageRows=rows.filter(p=>{
    const h=history.get(p.id);
    return !h.newBuild&&!(Number.isFinite(h.constructionYear)&&Number.isFinite(h.interventionYear)&&h.interventionYear<=h.constructionYear);
@@ -189,11 +196,11 @@ function renderResearchStatistics(rows,stats){
    const h=history.get(p.id);
    return !h.estimatedYear&&Number.isFinite(h.constructionYear)&&Number.isFinite(h.interventionYear)?h.interventionYear-h.constructionYear:null;
  });
- distributionChart('age-distribution-chart',age,'years');
+ distributionChart('age-distribution-chart',age,'years',false,true);
  const spans=distributionGroups(rows.filter(isBridge),INTERVENTIONS,category,p=>{
    const v=history.get(p.id).maxSpan;return Number.isFinite(v)&&v>0?v:null;
  });
- distributionChart('span-distribution-chart',spans,'m');
+ distributionChart('span-distribution-chart',spans,'m',false,true);
 }
 
 function roundedSavings(v){return fmt(Math.round(v))}

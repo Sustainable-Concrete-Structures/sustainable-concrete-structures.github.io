@@ -181,3 +181,9 @@
 .document-cover-credit { margin:1rem 0; font-size:.8rem; color:var(--muted); }
 @media(max-width:1050px){.document-covers-proceedings{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(max-width:760px){.document-covers-proceedings{grid-template-columns:repeat(3,minmax(0,1fr));}.document-covers-pair{grid-template-columns:repeat(2,minmax(0,125px));}}
+
+/* Research statistics: compact paired charts on desktop, stacked on smaller screens. */
+.distribution-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.distribution-pair>div{min-width:0}
+.distribution-pair .chart-scroll svg{min-width:540px}
+@media(max-width:1180px){.distribution-pair{grid-template-columns:minmax(0,1fr);gap:0}}
