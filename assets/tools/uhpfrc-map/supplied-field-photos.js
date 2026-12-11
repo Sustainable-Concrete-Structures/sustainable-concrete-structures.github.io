@@ -1,5 +1,4 @@
-// Original project photographs supplied by Numa Bertola; individual credits below.
-// This file adds only the supplied photographs; other atlas data remains unchanged.
+// Contributor-supplied project photographs. Individual credits accompany each image.
 const ATLAS_SUPPLIED_FIELD_PHOTOS = {
   "CH-343": [
     {
@@ -104,6 +103,71 @@ for (const [id, photos] of Object.entries(ATLAS_SUPPLIED_FIELD_PHOTOS)) {
   const incoming = new Set(photos.map(photo => photo.src));
   detail.photos = [...photos, ...detail.photos.filter(photo => !incoming.has(photo.src))];
 }
+const ATLAS_SCHILTZ_ARCHIVE_PHOTOS = {
+  "CH-332": [
+    {
+      src: "photos/ch-332-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "The Aare bridge at Schinznach, viewed along the deck edge and river piers."
+    }
+  ],
+  "CH-LI-VALAIS-FOUNDATIONS": [
+    {
+      src: "photos/ch-li-valais-foundations-vigier-ciment-01.webp",
+      credit: "Vigier Ciment",
+      caption: "Foundation works at the Usine Creux-de-Chippis."
+    }
+  ],
+  "CH-090": [
+    {
+      src: "photos/ch-090-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "Side view of the Estacade des Moulins and its row of supporting columns."
+    },
+    {
+      src: "photos/ch-090-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "Roadway on the Estacade des Moulins, alongside the retaining wall."
+    }
+  ],
+  "CH-233": [
+    {
+      src: "photos/ch-233-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "Information board at the Geissfusssteg showing the bridge cross-section."
+    },
+    {
+      src: "photos/ch-233-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "Side view of the Geissfusssteg spanning the stream."
+    },
+    {
+      src: "photos/ch-233-philippe-schiltz-03.webp",
+      credit: "Philippe Schiltz",
+      caption: "View along the Geissfusssteg deck between the parapets."
+    },
+    {
+      src: "photos/ch-233-philippe-schiltz-04.webp",
+      credit: "Philippe Schiltz",
+      caption: "Detail of the Geissfusssteg parapet at the bridge entrance."
+    },
+    {
+      src: "photos/ch-233-philippe-schiltz-05.webp",
+      credit: "Philippe Schiltz",
+      caption: "The Geissfusssteg deck edge above the stream and stone abutment."
+    }
+  ]
+};
+for (const [id, photos] of Object.entries(ATLAS_SCHILTZ_ARCHIVE_PHOTOS)) {
+  const gallery = ATLAS_DETAILS[id].photos;
+  const existing = new Set(gallery.map(photo => photo.src));
+  for (const photo of photos) {
+    if (!existing.has(photo.src)) {
+      gallery.push({ ...photo, licence: 'Contributor-supplied photograph · copyright retained', licenceURL: null, source: null });
+    }
+  }
+}
+
 ATLAS_META.photos = Object.values(ATLAS_DETAILS).filter(detail => detail.photos.length).length;
 
 // Primary engineering reference covers both adjacent buildings; photograph is attached to Croix d'Or.
