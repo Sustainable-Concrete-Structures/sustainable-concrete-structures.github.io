@@ -8,7 +8,7 @@
 <meta property="og:title" content="Swiss UHPFRC Atlas">
 <meta property="og:description" content="Research inventory of Swiss UHPFRC applications, project evidence and sustainability assessments.">
 <meta property="og:image" content="https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/photos/ferpecle-completed-bertola.webp">
-<link rel="stylesheet" href="styles.css?v=20261211-document-covers">
+<link rel="stylesheet" href="styles.css?v=20261211-statistics-layout">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261211-quality3"></script>
@@ -20,7 +20,7 @@
 <script defer src="atlas-excel.js?v=20261211-quality3"></script>
 <script defer src="documentation/catalog.js?v=20261211-quality3"></script>
 <script defer src="project-documentation.js?v=20261211-quality3"></script>
-<script defer src="app.js?v=20261211-research-statistics"></script>
+<script defer src="app.js?v=20261211-bridge-age"></script>
 </head>
 <body>
 <main>
@@ -110,10 +110,16 @@
 <div class="section-bar"><div><h2 id="distribution-heading">Application and structure distributions</h2><p>Individual observations, interquartile ranges and medians. Whiskers show the minimum and maximum. All charts follow the current filters.</p></div></div>
 <div class="chart-panel"><h3>UHPFRC volume per application by intervention type</h3><div class="chart-scroll"><svg id="volume-distribution-chart" viewBox="0 0 1100 340" role="img" aria-label="Distribution of UHPFRC volumes by intervention type"></svg></div></div>
 <p id="volume-distribution-note" class="small"></p>
-<div class="chart-panel"><h3>Age of existing structures at intervention (years)</h3><div class="chart-scroll"><svg id="age-distribution-chart" viewBox="0 0 1100 172" role="img" aria-label="Age at strengthening or protection-only intervention"></svg></div></div>
-<p class="small">Strengthening includes applications combining strengthening and protection. Age is the intervention year minus the original construction year. New builds, same-year construction and interventions, and provisional ages are excluded; records without both years are not plotted.</p>
-<div class="chart-panel"><h3>Maximum bridge span by intervention type (m)</h3><div class="chart-scroll"><svg id="span-distribution-chart" viewBox="0 0 1100 340" role="img" aria-label="Distribution of maximum bridge spans by intervention type"></svg></div></div>
-<p class="small">Road bridges, railway bridges and footbridges with a recorded maximum span. Total bridge length is not used as a substitute for span.</p>
+<div class="distribution-pair">
+ <div>
+  <div class="chart-panel"><h3>Age of existing bridges at intervention (years)</h3><div class="chart-scroll"><svg id="age-distribution-chart" viewBox="0 0 720 172" role="img" aria-label="Age at strengthening or protection-only intervention"></svg></div></div>
+  <p class="small">Road bridges, railway bridges and footbridges only. Strengthening includes combined strengthening and protection. Age is measured from original construction; new builds, same-year interventions and provisional or missing dates are excluded. The available sample is not representative of the entire bridge inventory.</p>
+ </div>
+ <div>
+  <div class="chart-panel"><h3>Maximum bridge span by intervention type (m)</h3><div class="chart-scroll"><svg id="span-distribution-chart" viewBox="0 0 720 340" role="img" aria-label="Distribution of maximum bridge spans by intervention type"></svg></div></div>
+  <p class="small">Road bridges, railway bridges and footbridges with a recorded maximum span. Total bridge length is not used as a substitute for span.</p>
+ </div>
+</div>
 </section>
 
 <section class="cantonal" id="cantons" aria-labelledby="canton-heading">
