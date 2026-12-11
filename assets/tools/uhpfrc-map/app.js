@@ -18,6 +18,13 @@ const INTERVENTIONS=[
 ];
 const byIntervention=Object.fromEntries(INTERVENTIONS.map(t=>[t.id,t]));
 const interventionOf=p=>byIntervention[p.intervention]||byIntervention.unknown;
+// Statistical presentation only: keep the original project categories and export.
+const STAT_INTERVENTIONS=[
+ {...byIntervention.strengthening,name:'Strengthening (incl. both)'},
+ {...byIntervention.protection,name:'Protection only'},
+ byIntervention.new,byIntervention.unknown
+];
+const statisticsInterventionOf=p=>interventionOf(p).id==='both'?'strengthening':interventionOf(p).id;
 const $=id=>document.getElementById(id);
 const nf=new Intl.NumberFormat('en-CH',{maximumFractionDigits:1});
 const fmt=x=>nf.format(x);
@@ -44,7 +51,7 @@ const years=Array.from({length:Math.max(...datedYears)-firstYear+1},(_,i)=>first
 const index=new Map(records.map(p=>[p.id,p]));
 const mergedProjectAliases={"CH-015":"CH-012","CH-081":"CH-070","CH-214":"CH-259"};
 for(const [oldId,canonicalId] of Object.entries(mergedProjectAliases))if(index.has(canonicalId))index.set(oldId,index.get(canonicalId));
-const grouping=()=>$('group-by').value==='intervention'?INTERVENTIONS:TYPES;
+const grouping=()=>$('group-by').value==='intervention'?STAT_INTERVENTIONS:TYPES;
 let current=[],annual=[],selected=null,activeView='map',sort='photo',pages={grid:0,list:0},profileId=null;
 function projectPoint(lat,lon){return [(lon-5.8)*220+20,(47.85-lat)*320+18]}
 function pathFor(polygons){return polygons.map(poly=>poly.map(ring=>ring.map(([lon,lat],i)=>{const [x,y]=projectPoint(lat,lon);return (i?'L':'M')+x.toFixed(2)+','+y.toFixed(2)}).join(' ')+'Z').join(' ')).join(' ')}
@@ -61,14 +68,14 @@ function renderSummary(rows){const n=rows.length,v=rows.filter(hasVolume).length
   for(const t of categories){const k=rows.filter(p=>getCategory(p)===t.id).length,r=el('div','break-row'),l=el('div','break-label'),s=el('span','');s.append(dot(t),document.createTextNode(t.name));l.append(s,el('b','',k+' · '+(n?(100*k/n).toFixed(1):'0.0')+'%'));const tr=el('div','bar-track'),f=el('div','bar-fill');f.style.width=(n?100*k/n:0)+'%';f.style.background=t.color;tr.append(f);r.append(l,tr);body.append(r)}
  }
  breakdown('breakdown',TYPES,p=>p.type);
- breakdown('intervention-breakdown',INTERVENTIONS,p=>interventionOf(p).id);
+ breakdown('intervention-breakdown',STAT_INTERVENTIONS,statisticsInterventionOf);
 
 }
 function groupStats(rows,categories,getCategory){return categories.map(t=>{const list=rows.filter(p=>getCategory(p)===t.id);return {count:list.length,volume:sumVolume(list),known:list.filter(hasVolume).length}})}
-function summarize(rows){return years.map(year=>{const list=rows.filter(p=>p.interventionYear===year);return {year,count:list.length,known:list.filter(hasVolume).length,volume:sumVolume(list),byType:groupStats(list,TYPES,p=>p.type),byIntervention:groupStats(list,INTERVENTIONS,p=>interventionOf(p).id)}})}
+function summarize(rows){return years.map(year=>{const list=rows.filter(p=>p.interventionYear===year);return {year,count:list.length,known:list.filter(hasVolume).length,volume:sumVolume(list),byType:groupStats(list,TYPES,p=>p.type),byIntervention:groupStats(list,INTERVENTIONS,p=>interventionOf(p).id),byInterventionCombined:groupStats(list,STAT_INTERVENTIONS,statisticsInterventionOf)}})}
 function niceMax(value){if(value<=0)return 1;const pow=10**Math.floor(Math.log10(value)),scaled=value/pow;return (scaled<=1?1:scaled<=2?2:scaled<=5?5:10)*pow}
 function chart(id,stats,key){
- const s=$(id);s.replaceChildren();const groups=grouping(),groupKey=$('group-by').value==='intervention'?'byIntervention':'byType';const w=1100,h=265,left=68,right=15,top=15,bottom=37,plotH=h-top-bottom,plotW=w-left-right,step=plotW/stats.length,barW=Math.min(step*.72,45),max=niceMax(Math.max(0,...stats.map(d=>d[key])));
+ const s=$(id);s.replaceChildren();const groups=grouping(),groupKey=$('group-by').value==='intervention'?'byInterventionCombined':'byType';const w=1100,h=265,left=68,right=15,top=15,bottom=37,plotH=h-top-bottom,plotW=w-left-right,step=plotW/stats.length,barW=Math.min(step*.72,45),max=niceMax(Math.max(0,...stats.map(d=>d[key])));
  for(let i=0;i<=4;i++){const v=max*i/4,y=top+plotH*(1-i/4);s.append(svgEl('line',{x1:left,y1:y,x2:w-right,y2:y,class:'gridline'}),svgEl('text',{x:left-8,y:y+4,'text-anchor':'end'},fmt(v)))}
  stats.forEach((d,i)=>{const x=left+step*i+step/2;let y=top+plotH;
   d[groupKey].forEach((t,j)=>{const v=t[key];if(v>0){const hh=v/max*plotH;y-=hh;const r=svgEl('rect',{x:x-barW/2,y,width:barW,height:hh,fill:groups[j].color,rx:.7});r.append(svgEl('title',{},d.year+' · '+groups[j].name+': '+fmt(v)+(key==='volume'?' m³ ('+t.known+'/'+t.count+' volumes known)':' applications')));s.append(r)}});
@@ -80,10 +87,10 @@ function chart(id,stats,key){
 
 /* Research statistics: use the same filtered selection, dates and classifications as the atlas. */
 function cumulativeInterventions(stats,key){
- const running=INTERVENTIONS.map(()=>0);
+ const running=STAT_INTERVENTIONS.map(()=>0);
  let known=0,count=0;
  return stats.map(d=>{
-   d.byIntervention.forEach((g,i)=>running[i]+=g[key]);
+   d.byInterventionCombined.forEach((g,i)=>running[i]+=g[key]);
    known+=d.known;count+=d.count;
    return {year:d.year,values:running.slice(),known,count};
  });
@@ -214,23 +221,23 @@ function atlasDeckThickness(p){
 function renderResearchStatistics(rows,stats){
  if(!$('cumulative-count-chart'))return;
  const legend=$('cumulative-legend');legend.replaceChildren();
- for(const t of INTERVENTIONS){const l=el('span','');l.append(dot(t),document.createTextNode(t.name));legend.append(l)}
- cumulativeChart('cumulative-count-chart',cumulativeInterventions(stats,'count'),INTERVENTIONS,' applications',null);
- cumulativeChart('cumulative-volume-chart',cumulativeInterventions(stats,'volume'),INTERVENTIONS,' m³','volumes available');
+ for(const t of STAT_INTERVENTIONS){const l=el('span','');l.append(dot(t),document.createTextNode(t.name));legend.append(l)}
+ cumulativeChart('cumulative-count-chart',cumulativeInterventions(stats,'count'),STAT_INTERVENTIONS,' applications',null);
+ cumulativeChart('cumulative-volume-chart',cumulativeInterventions(stats,'volume'),STAT_INTERVENTIONS,' m³','volumes available');
  const dated=rows.filter(p=>Number.isFinite(p.interventionYear));
  $('cumulative-note').textContent=(rows.length-dated.length)+' undated application(s) omitted. Volume includes available recorded and estimated quantities; '+dated.filter(p=>!hasVolume(p)).length+' dated application(s) lack a volume. Group totals are counted once.';
- const category=p=>interventionOf(p).id;
- const volume=distributionGroups(rows,INTERVENTIONS.filter(t=>t.id!=='unknown'),category,p=>hasVolume(p)&&p.volume>0&&p.volumeScope!=='group'?p.volume:null);
+ const category=statisticsInterventionOf;
+ const volume=distributionGroups(rows,STAT_INTERVENTIONS.filter(t=>t.id!=='unknown'),category,p=>hasVolume(p)&&p.volume>0&&p.volumeScope!=='group'?p.volume:null);
  distributionChart('volume-distribution-chart',volume,'m³',true);
  const groupTotals=rows.filter(p=>hasVolume(p)&&p.volumeScope==='group').length;
  $('volume-distribution-note').textContent='Positive individual application volumes only. '+groupTotals+' combined group total(s) excluded from this distribution; they remain in the cumulative volume. Unclassified applications are omitted; sample coverage is shown for each classified intervention type.';
  const history=new Map(rows.map(p=>[p.id,atlasStructureHistory(p)]));
- const ageGroups=[{...byIntervention.strengthening,name:'Strengthening (incl. both)'},{...byIntervention.protection,name:'Protection only'}];
+ const ageGroups=STAT_INTERVENTIONS.filter(t=>['strengthening','protection'].includes(t.id));
  const ageRows=rows.filter(isBridge).filter(p=>{
    const h=history.get(p.id);
    return !h.newBuild&&!(Number.isFinite(h.constructionYear)&&Number.isFinite(h.interventionYear)&&h.interventionYear<=h.constructionYear);
  });
- const twoGroups=p=>['strengthening','both'].includes(category(p))?'strengthening':category(p)==='protection'?'protection':null;
+ const twoGroups=p=>['strengthening','protection'].includes(category(p))?category(p):null;
  const thicknessRows=rows.filter(thicknessCandidate).map(p=>({...p,deckThickness:atlasDeckThickness(p)}));
  const thickness=distributionGroups(thicknessRows,ageGroups,twoGroups,p=>p.deckThickness?.mm??null);
  distributionChart('thickness-distribution-chart',thickness,'mm',false,false,true);
@@ -239,7 +246,7 @@ function renderResearchStatistics(rows,stats){
    return !h.estimatedYear&&Number.isFinite(h.constructionYear)&&Number.isFinite(h.interventionYear)?h.interventionYear-h.constructionYear:null;
  });
  distributionChart('age-distribution-chart',age,'years',false,true);
- const spans=distributionGroups(rows.filter(isBridge),INTERVENTIONS.filter(t=>t.id!=='unknown'),category,p=>{
+ const spans=distributionGroups(rows.filter(isBridge),STAT_INTERVENTIONS.filter(t=>t.id!=='unknown'),category,p=>{
    const v=history.get(p.id).maxSpan;return Number.isFinite(v)&&v>0?v:null;
  });
  distributionChart('span-distribution-chart',spans,'m',false,true);

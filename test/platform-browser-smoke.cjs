@@ -758,6 +758,9 @@ const apps = [
     await metric(page,'#total-count',atlasRows.filter(p=>p.type==='infrastructure').length);
     await page.locator('#structure').selectOption('');
     await page.locator('#group-by').selectOption('intervention');
+    const interventionChartLabels=['Strengthening (incl. both)','Protection only','New construction','Not classified'];
+    assert.deepEqual(await page.locator('#chart-legend > span').allTextContents(),interventionChartLabels);
+    assert.deepEqual(await page.locator('#cumulative-legend > span').allTextContents(),interventionChartLabels);
     await page.locator('#canton-perCapita').click();
     assert.equal(await page.locator('#canton-rows tr').first().getAttribute('data-code'),'SZ');
     assert.equal(await page.locator('#canton-perCapita-head').getAttribute('aria-sort'),'descending');
@@ -808,6 +811,11 @@ const apps = [
     }
     assert.ok(!(await page.locator('#span-distribution-chart text').allTextContents()).includes('Not classified'),'Unclassified span records are not plotted');
     assert.ok(!(await page.locator('#volume-distribution-chart text').allTextContents()).includes('Not classified'),'Unclassified volume records are not plotted');
+    for(const id of ['span-distribution-chart','volume-distribution-chart','age-distribution-chart','thickness-distribution-chart']){
+      const labels=await page.locator('#'+id+' text').allTextContents();
+      assert.equal(labels.filter(x=>x==='Strengthening (incl. both)').length,1,id+' must combine strengthening');
+      assert.ok(!labels.includes('Strengthening + protection')&&!labels.includes('Strengthening'),id+' must not separate strengthening categories');
+    }
     const deckThicknessChecks=await page.evaluate(()=>{
       const values=records.map(p=>({p,t:atlasDeckThickness(p)})).filter(d=>d.t);
       return {n:values.length,allBridge:values.every(d=>['road','rail'].includes(d.p.type)),excluded:values.some(d=>ATLAS_THICKNESS_EXCLUSIONS[d.p.id]),
@@ -826,12 +834,16 @@ const apps = [
       const monotonic=s=>s.every((d,i)=>i===0||d.values.every((v,j)=>v>=s[i-1].values[j]));
       const saving=atlasSavingsTotals(dated);
       return {dated:dated.length,expectedVolume:sumVolume(dated),count:total(count),volume:total(volume),
+        combinedCount:count.at(-1).values[0],expectedCombinedCount:dated.filter(p=>['strengthening','both'].includes(interventionOf(p).id)).length,
+        combinedVolume:volume.at(-1).values[0],expectedCombinedVolume:sumVolume(dated.filter(p=>['strengthening','both'].includes(interventionOf(p).id))),
         monotonic:monotonic(count)&&monotonic(volume),carbon:saving.carbon,cost:saving.cost,known:saving.known};
     });
     assert.equal(cumulativeChecks.count,expectedDated);
     assert.equal(cumulativeChecks.count,cumulativeChecks.dated);
     assert.ok(Math.abs(cumulativeChecks.volume-cumulativeChecks.expectedVolume)<1e-6);
     assert.equal(cumulativeChecks.monotonic,true);
+    assert.equal(cumulativeChecks.combinedCount,cumulativeChecks.expectedCombinedCount);
+    assert.ok(Math.abs(cumulativeChecks.combinedVolume-cumulativeChecks.expectedCombinedVolume)<1e-6);
     assert.match(await page.locator('#savings-chart rect title').last().textContent(),new RegExp(cumulativeChecks.known+'\\s*/'));
     assert.match(await page.locator('#savings-cost-chart rect title').last().textContent(),new RegExp(cumulativeChecks.known+'\\s*/'));
     const bridgeStats=await page.evaluate(()=>({
