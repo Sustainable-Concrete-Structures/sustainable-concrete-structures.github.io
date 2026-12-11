@@ -807,6 +807,7 @@ const apps = [
       assert.doesNotMatch(await page.locator('#'+id).innerHTML(),/NaN|Infinity/);
     }
     assert.ok(!(await page.locator('#span-distribution-chart text').allTextContents()).includes('Not classified'),'Unclassified span records are not plotted');
+    assert.ok(!(await page.locator('#volume-distribution-chart text').allTextContents()).includes('Not classified'),'Unclassified volume records are not plotted');
     const deckThicknessChecks=await page.evaluate(()=>{
       const values=records.map(p=>({p,t:atlasDeckThickness(p)})).filter(d=>d.t);
       return {n:values.length,allBridge:values.every(d=>isBridge(d.p)),excluded:values.some(d=>ATLAS_THICKNESS_EXCLUSIONS[d.p.id]),

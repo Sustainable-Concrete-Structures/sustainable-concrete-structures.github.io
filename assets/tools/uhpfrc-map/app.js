@@ -216,10 +216,10 @@ function renderResearchStatistics(rows,stats){
  const dated=rows.filter(p=>Number.isFinite(p.interventionYear));
  $('cumulative-note').textContent=(rows.length-dated.length)+' undated application(s) omitted. Volume includes available recorded and estimated quantities; '+dated.filter(p=>!hasVolume(p)).length+' dated application(s) lack a volume. Group totals are counted once.';
  const category=p=>interventionOf(p).id;
- const volume=distributionGroups(rows,INTERVENTIONS,category,p=>hasVolume(p)&&p.volume>0&&p.volumeScope!=='group'?p.volume:null);
+ const volume=distributionGroups(rows,INTERVENTIONS.filter(t=>t.id!=='unknown'),category,p=>hasVolume(p)&&p.volume>0&&p.volumeScope!=='group'?p.volume:null);
  distributionChart('volume-distribution-chart',volume,'m³',true);
  const groupTotals=rows.filter(p=>hasVolume(p)&&p.volumeScope==='group').length;
- $('volume-distribution-note').textContent='Positive individual application volumes only. '+groupTotals+' combined group total(s) excluded from this distribution; they remain in the cumulative volume. Sample coverage is shown for each intervention type.';
+ $('volume-distribution-note').textContent='Positive individual application volumes only. '+groupTotals+' combined group total(s) excluded from this distribution; they remain in the cumulative volume. Unclassified applications are omitted; sample coverage is shown for each classified intervention type.';
  const history=new Map(rows.map(p=>[p.id,atlasStructureHistory(p)]));
  const ageGroups=[{...byIntervention.strengthening,name:'Strengthening (incl. both)'},{...byIntervention.protection,name:'Protection only'}];
  const ageRows=rows.filter(isBridge).filter(p=>{
