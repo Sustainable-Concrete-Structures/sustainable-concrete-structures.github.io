@@ -1026,6 +1026,14 @@ const apps = [
     assert.equal(fields.filter(f=>/area/i.test(f)).length,1);
     const dimensions=new Map(projectRows.map(r=>[r[0],[r[7],r[8],r[10]]]));
     assert.deepEqual(dimensions.get('CH-WEB-TAMINA'),['33.2','11','365.2']);
+    assert.deepEqual(historyById.get('CH-372'),['1960','2022','38'],'Nyon construction predates opening');
+    assert.equal(historyById.get('CH-262')[0],'1746','Saint-Jean masonry crossing');
+    assert.equal(historyById.get('CH-296')[0],'','Two approach bridges have different construction years');
+    assert.deepEqual(dimensions.get('CH-010'),['10','7.71','77.1']);
+    assert.deepEqual(dimensions.get('CH-198'),['40.95','12.16','497.952']);
+    for(const id of ['CH-100','CH-382'])assert.deepEqual(dimensions.get(id),['128.1','10.4','1332.24']);
+    for(const id of ['CH-090','CH-141','CH-142','CH-143','CH-148'])assert.equal(dimensions.get(id)[2],'',id+' unresolved deck area');
+    assert.ok(await page.evaluate(()=>['CH-010','CH-039','CH-137','CH-262','CH-382'].every(id=>!atlasDeckThickness(records.find(p=>p.id===id)))));
     assert.deepEqual(dimensions.get('CH-379'),['19','','']);
     assert.deepEqual(dimensions.get('CH-375'),['58.14','7.9','459.306']);
     assert.deepEqual(dimensions.get('CH-287'),['6.6','5.7','37.62']);
