@@ -435,6 +435,11 @@ const apps = [
     await metric(page,'#strengthening-count',onlyStrength+combined);
     assert.equal(strengthCount,onlyStrength+combined);
     assert.match(await page.locator('#strengthening-share').innerText(),new RegExp('^'+Math.round(strengthCount/expectedCount*100)+'%'));
+    const atlasIds=await page.evaluate(()=>records.map(p=>[p.id,p.atlasId]));
+    const numberFor=new Map(atlasIds);
+    const keyFor=new Map(atlasIds.map(([key,id])=>[id,key]));
+    assert.equal(keyFor.size,expectedCount,'Each application has its own Atlas ID');
+    assert.ok(atlasRows.every(p=>Number.isSafeInteger(numberFor.get(p.id))&&numberFor.get(p.id)>0));
     const baseMap = await page.locator('#map-base').inputValue();
     const activeMap = baseMap === 'osm' ? '#osm-map' : '#map';
     const highlights = page.locator('#preview .featured');
@@ -474,7 +479,7 @@ const apps = [
       assert.ok(Math.abs(centres[0]-centres[1])>5);
       await page.locator(selector+' .marker[data-project="CH-058"]').press('Enter');
       await page.locator('#preview .nearby-list a').first().waitFor({state:'visible'});
-      assert.match(await page.locator('#preview').innerText(),/CH-058/);
+      assert.equal(await page.locator('#preview .eyebrow').first().textContent(),'Atlas ID '+numberFor.get('CH-058'));
       assert.ok(await page.locator('#preview .nearby-list a[href*="CH-187"]').count());
       // Panning must leave the preview open. A background click restores the list in place.
       const surface=page.locator(selector);
@@ -753,7 +758,7 @@ const apps = [
           const url=new URL(ref.url,location.href);
           if(url.origin!==location.origin && url.protocol!=='https:') errors.push(p.id+' insecure '+url.href);
           if(seen.has(url.href)) errors.push(p.id+' duplicate '+url.href);
-          if(!exported.has(p.id+' '+url.href)) errors.push(p.id+' missing in Excel '+url.href);
+          if(!exported.has(p.atlasId+' '+url.href)) errors.push(p.id+' missing in Excel '+url.href);
           seen.add(url.href);
         }
       }
@@ -919,7 +924,7 @@ const apps = [
     assert.doesNotMatch(xlsx.toString('utf8'),/linkedin\.com\/(?:company|in|school|showcase)\//i,'no generic LinkedIn sources in Excel');
     const workbookTypes=await page.evaluate(()=>atlasWorkbookSheets(records).find(s=>s.name==='Projects').rows.map(row=>[row[0],row[5]]));
     const exportedTypes=new Map(workbookTypes);
-    for(const p of atlasRows)assert.equal(exportedTypes.get(p.id),structureTypes[p.type],p.id);
+    for(const p of atlasRows)assert.equal(exportedTypes.get(numberFor.get(p.id)),structureTypes[p.type],p.id);
     const citations=await page.evaluate(()=>atlasWorkbookSheets(records).find(s=>s.name==='Sources').links.map(l=>l.url));
     assert.equal(citations.filter(u=>u.includes('7511772223217582080')).length,5,'All five projects in the Stettler photo series cite the same post');
     assert.equal(citations.filter(u=>u.includes('7491070691660767232')).length,1,'The construction start post concerns only the Limpachkanal bridge');
@@ -940,8 +945,21 @@ const apps = [
       return {values,hidden:columns.filter(c=>c.getAttribute('hidden')==='1'&&c.getAttribute('outlineLevel')==='1').map(c=>+c.getAttribute('min'))};
     },xlsx.toString('utf8',xmlStart,xmlEnd+'</worksheet>'.length));
     assert.deepEqual(projectSheet.hidden,Array.from({length:15},(_,i)=>26+i));
-    const [fields,...projectRows]=projectSheet.values;
-    assert.ok(projectRows.every(r=>r.length===40 && r[39].includes('project='+r[0])));
+    const [fields,...numberedRows]=projectSheet.values;
+    assert.ok(numberedRows.every(r=>r.length===40 && new URL(r[39]).searchParams.get('project')===r[0]));
+    const orderedIds=[...keyFor.keys()].sort((a,b)=>a-b);
+    assert.deepEqual(numberedRows.map(r=>+r[0]),orderedIds);
+    const coverage=await page.evaluate(()=>atlasWorkbookSheets(records).map(sheet=>({
+      name:sheet.name,ids:[...new Set(sheet.rows.map(r=>r[0]))],
+      namesMatch:sheet.rows.every(r=>index.get(String(r[0]))?.name===r[1])
+    })));
+    assert.equal(coverage.length,5);
+    for(const sheet of coverage){
+      assert.deepEqual(sheet.ids,orderedIds,sheet.name+' includes all applications in ID order');
+      assert.ok(sheet.namesMatch,sheet.name+' IDs match the project names');
+    }
+    // Keep checking evidence against the original inventory keys.
+    const projectRows=numberedRows.map(r=>[keyFor.get(+r[0]),...r.slice(1)]);
     assert.deepEqual(fields.slice(36),['Additional information','References and provenance','Photo credits and sources','Profile URL']);
     assert.deepEqual(fields.slice(3,5),['Construction\nyear','Intervention\nyear']);
     assert.deepEqual(fields.slice(7,11),['Length\nm','Width\nm','Max span\nm','Bridge area\nm²']);
@@ -951,7 +969,8 @@ const apps = [
     assert.deepEqual(historyById.get('CH-287'),['2021','2021','6.1']);
     assert.ok(!fields.some(f=>/inventory\s+year/i.test(f)));
     assert.deepEqual(historyById.get('CH-413'),['2023','2023','42']);
-    const detailsYears=await page.evaluate(()=>atlasWorkbookSheets(records).find(s=>s.name==='Details').rows.map(r=>[r[0],r[6]]));
+    const detailsYears=await page.evaluate(()=>atlasWorkbookSheets(records).find(s=>s.name==='Details').rows.map(r=>[r.at(-1),r[6],r[0]]));
+    for(const [key,,id] of detailsYears)assert.equal(keyFor.get(id),key);
     const interventionById=new Map(detailsYears);
     assert.equal(detailsYears.filter(r=>r[1]!=null).length,expectedDated);
     assert.equal(interventionById.get('CH-413'),2023);
@@ -1022,10 +1041,15 @@ const apps = [
     assert.equal(await page.locator('.filter-panel').isVisible(),true);
     await metric(page,'#total-count',expectedCount);
     await page.locator('#search').fill('CH-357');
-    const subset=await page.evaluate(()=>atlasWorkbookSheets(sorted()).map(s=>[s.name,s.rows.length,s.rows.every(r=>r[0]==='CH-357')]));
+    const subset=await page.evaluate(()=>atlasWorkbookSheets(sorted()).map(s=>[s.name,s.rows.length,s.rows.every(r=>r[0]===ATLAS_IDS['CH-357'])]));
     assert.deepEqual(subset.slice(0,4),[['Projects',1,true],['Evidence',1,true],['Details',1,true],['Notes',1,true]]);
     assert.ok(subset[4][1]>0&&subset[4][2]);
-    await download(page,'#export-excel');
+    await download(page,'#export-filtered');
+    const allFile=page.waitForEvent('download');
+    await page.locator('#export-excel').click();
+    assert.ok(fs.readFileSync(await (await allFile).path()).includes('autoFilter ref="A3:AN'+(expectedCount+3)+'"'));
+    await page.locator('#search').fill(String(numberFor.get('CH-357')));
+    assert.deepEqual(await page.evaluate(()=>current.map(p=>p.id)),['CH-357']);
     await page.locator('#reset').click();
     const rateFields=['material_cost_chf_m2','uhpfrc_or_partial_works_cost_chf_m2','total_cost_chf_m2','unclassified_reported_cost_chf_m2'];
     const priced=[...rows.values()].filter(r=>rateFields.some(k=>r[k]!==''));
@@ -1041,7 +1065,12 @@ const apps = [
     }
     assert.equal(rows.get('CH-239')[rateFields[3]],'1667.71');
     assert.match(rows.get('CH-407').cost_scope_basis_and_sources,/2,438,258.95/);
-    const evidenceRows=await page.evaluate(()=>atlasWorkbookSheets(sorted()).find(s=>s.name==='Evidence').rows);
+    const findings=await page.evaluate(()=>atlasWorkbookSheets(records).find(s=>s.name==='Evidence').rows);
+    const evidenceRows=findings.map(r=>[keyFor.get(r[0]),...r.slice(1)]);
+    const noData=evidenceRows.filter(r=>r[2]==='No data');
+    assert.ok(noData.every(r=>r.slice(3).every(v=>v==null)));
+    assert.ok(noData.every(r=>evidenceRows.filter(x=>x[0]===r[0]).length===1));
+    for(const r of evidenceRows.filter(r=>r[3]==='GWP'))assert.equal(String(r[11]),rows.get(r[0]).lca_gwp_kgco2e_m2);
     const contextRows=evidenceRows.filter(r=>r[2]==='Context only');
     const amounts=new Map(projectRows.map(r=>[r[0],r]));
     assert.deepEqual(fields.slice(13,17),['Total cost\nCHF','Total cost\nCHF/m²','Partial works\nCHF','Partial works\nCHF/m²']);
@@ -1157,11 +1186,15 @@ const apps = [
     const atlasReferenceCheck = await page.context().newPage();
     try {
       const projectURL = new URL(page.url());
-      for (const [alias,canonical] of [['CH-015','CH-012'],['CH-081','CH-070'],['CH-214','CH-259'],['CH-351','CH-368']]) {
+      for (const [alias,canonical] of [['CH-015','CH-012'],['CH-081','CH-070'],['CH-214','CH-259'],['CH-351','CH-368'],['CH-375','CH-375']]) {
         projectURL.search='?project='+alias;
         await atlasReferenceCheck.goto(projectURL.href,{waitUntil:'domcontentloaded'});
         await atlasReferenceCheck.locator('#profile h1').waitFor({state:'visible'});
-        assert.equal(await atlasReferenceCheck.locator('#profile .eyebrow').innerText(),canonical);
+        const label=atlasReferenceCheck.locator('#profile .eyebrow');
+        assert.equal(await label.textContent(),'Atlas ID '+numberFor.get(canonical));
+        projectURL.search='?project='+numberFor.get(canonical);
+        await atlasReferenceCheck.goto(projectURL.href,{waitUntil:'domcontentloaded'});
+        assert.equal(await label.textContent(),'Atlas ID '+numberFor.get(canonical));
         await metric(atlasReferenceCheck,'#total-count',expectedCount);
       }
       projectURL.search = '?project=CH-068';
