@@ -824,14 +824,16 @@ function renderProfile(p){
 // Preserve editable vector geometry and resolve styles inherited from the page.
 // The study has one emissions estimate per deck. Costs are reported per contract.
 function strengtheningEvidence(rows){
- const bridges=rows.filter(p=>['road','rail'].includes(p.type)&&['strengthening','both'].includes(p.intervention));
+ // The Grenzbrücke source covers a single lane. The workbook area spans three sections.
+ const bridges=rows.filter(p=>p.id!=='CH-331'&&['road','rail'].includes(p.type)&&['strengthening','both'].includes(p.intervention));
  const cost=[],carbon=[];
  for(const p of bridges){
    const m=ATLAS_PROJECT_METRICS[p.id]||{};
    if(m.lca?.scope.startsWith('Realized bridge strengthening')&&m.lca.area>0)
      carbon.push({p,name:p.name,area:m.lca.area,value:m.lca.value});
    // Chillon's shared contract is counted once, under Lac.
-   if(p.id!=='CH-068'&&m.total?.area>0&&Number.isFinite(m.total.value)){
+   // Bollodingen reports the area of carriageway coating only, not the bridge deck.
+   if(p.id!=='CH-068'&&p.id!=='CH-165'&&m.total?.area>0&&Number.isFinite(m.total.value)){
      cost.push({p,name:p.id==='CH-085'?'Viaduc de Chillon · both decks':p.name,...m.total});
    }
  }
