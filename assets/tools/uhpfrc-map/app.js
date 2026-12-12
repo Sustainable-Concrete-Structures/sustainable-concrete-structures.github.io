@@ -114,11 +114,11 @@ function chart(id,stats,key){
 }
 
 /* Research statistics: use the same filtered selection, dates and classifications as the atlas. */
-function cumulativeInterventions(stats,key){
- const running=STAT_INTERVENTIONS.map(()=>0);
+function cumulativeSeries(stats,key,groupKey){
+ const running=stats.length?stats[0][groupKey].map(()=>0):[];
  let known=0,count=0;
  return stats.map(d=>{
-   d.byInterventionCombined.forEach((g,i)=>running[i]+=g[key]);
+   d[groupKey].forEach((g,i)=>running[i]+=g[key]);
    known+=d.known;count+=d.count;
    return {year:d.year,values:running.slice(),known,count};
  });
@@ -133,7 +133,7 @@ function tightAxis(value,target=6,integer=false){
 }
 function cumulativeChart(id,series,groups,unit,coverageLabel,format=fmt){
  const s=$(id);if(!s)return;s.replaceChildren();
- const w=1100,h=265,left=82,right=24,top=20,bottom=37,plotH=h-top-bottom,plotW=w-left-right;
+ const {width:w,height:h}=s.viewBox.baseVal,left=80,right=28,top=18,bottom=36,plotH=h-top-bottom,plotW=w-left-right;
  const totals=series.map(d=>d.values.reduce((sum,v)=>sum+v,0));
  const axis=tightAxis(Math.max(0,...totals),6,unit===' applications'),max=axis.max,x=i=>left+plotW*i/Math.max(1,series.length-1),y=v=>top+plotH*(1-v/max);
  const axisFormat=axis.step<.1?new Intl.NumberFormat('en-CH',{maximumFractionDigits:Math.min(9,Math.max(2,-Math.floor(Math.log10(axis.step))+1))}).format:format;
@@ -150,9 +150,11 @@ function cumulativeChart(id,series,groups,unit,coverageLabel,format=fmt){
    lower=upper;
  });
  if(totals.some(v=>v>0))s.append(svgEl('path',{d:'M'+points(totals).join(' L'),fill:'none',stroke:'#263b39','stroke-width':1.5,'stroke-linejoin':'round'}));
- const tickStep=Math.max(1,Math.ceil(series.length/24));
+ // Space year labels for the half-width panels, keeping both endpoints and every tooltip.
+ const last=series.length-1,intervals=Math.min(last,6);
+ const ticks=new Set(Array.from({length:intervals+1},(_,i)=>Math.round(i*last/Math.max(1,intervals))));
  series.forEach((d,i)=>{
-   if(i%tickStep===0||i===series.length-1)s.append(svgEl('text',{x:x(i),y:h-15,'text-anchor':'middle'},String(d.year)));
+   if(ticks.has(i))s.append(svgEl('text',{x:x(i),y:h-15,'text-anchor':'middle'},String(d.year)));
    const info=[d.year+' · total: '+format(totals[i])+unit,...groups.map((g,j)=>g.name+': '+format(d.values[j])+unit)];
    if(coverageLabel)info.push(d.known+'/'+d.count+' '+coverageLabel);
    const step=plotW/Math.max(1,series.length-1),l=Math.max(left,x(i)-step/2),r=Math.min(w-right,x(i)+step/2);
@@ -260,10 +262,15 @@ function atlasDeckThickness(p){
 
 function renderResearchStatistics(rows,stats){
  if(!$('cumulative-count-chart'))return;
- const legend=$('cumulative-legend');legend.replaceChildren();
- for(const t of STAT_INTERVENTIONS){const l=el('span','');l.append(dot(t),document.createTextNode(t.name));legend.append(l)}
- cumulativeChart('cumulative-count-chart',cumulativeInterventions(stats,'count'),STAT_INTERVENTIONS,' applications',null);
- cumulativeChart('cumulative-volume-chart',cumulativeInterventions(stats,'volume'),STAT_INTERVENTIONS,' m³','volumes available');
+ for(const [prefix,groups,groupKey] of [
+   ['cumulative',STAT_INTERVENTIONS,'byInterventionCombined'],
+   ['cumulative-structure',TYPES,'byType']
+ ]){
+   const legend=$(prefix+'-legend');legend.replaceChildren();
+   for(const t of groups){const l=el('span','');l.append(dot(t),document.createTextNode(t.name));legend.append(l)}
+   cumulativeChart(prefix+'-count-chart',cumulativeSeries(stats,'count',groupKey),groups,' applications',null);
+   cumulativeChart(prefix+'-volume-chart',cumulativeSeries(stats,'volume',groupKey),groups,' m³','volumes available');
+ }
  const dated=rows.filter(p=>Number.isFinite(p.interventionYear));
  $('cumulative-note').textContent=(rows.length-dated.length)+' undated application(s) omitted. Volume includes available recorded and estimated quantities; '+dated.filter(p=>!hasVolume(p)).length+' dated application(s) lack a volume. Group totals are counted once.';
  const category=statisticsInterventionOf;
@@ -947,10 +954,12 @@ function figureSVG(source,title){
  const label=(x,y,value,size=13,weight=400)=>out.append(svgEl('text',{x,y,fill:'#192b2b','font-family':'Arial, sans-serif','font-size':size,'font-weight':weight},value));
  label(16,26,title,17,700);
  let top=40;
- const legendId=source.id==='canton-map'?'canton-legend':source.id.startsWith('cumulative-')?'cumulative-legend':['count-chart','volume-chart'].includes(source.id)?'chart-legend':null;
- if(legendId){
+ const legend=source.id==='canton-map'?$('canton-legend'):
+   source.id.startsWith('cumulative-')?source.closest('section').querySelector('.legend'):
+   ['count-chart','volume-chart'].includes(source.id)?$('chart-legend'):null;
+ if(legend){
    let x=16;
-   for(const item of $(legendId).querySelectorAll(':scope > span')){
+   for(const item of legend.querySelectorAll(':scope > span')){
      const name=item.textContent.trim(),space=34+name.length*8;
      if(x+space>width-12){x=16;top+=23}
      out.append(svgEl('circle',{cx:x+5,cy:top+6,r:5,fill:getComputedStyle(item.firstElementChild).backgroundColor}));
@@ -982,10 +991,10 @@ for(const source of document.querySelectorAll('#view-statistics svg, #deck-compa
  const panel=source.closest('.chart-panel'),heading=panel?.querySelector('h3');
  const button=el('button','figure-export','↓ SVG');
  button.type='button';
- button.setAttribute('aria-label','Download SVG · '+(heading?.textContent||'Canton map'));
+ const chartTitle=()=>source.id.startsWith('cumulative-')?source.getAttribute('aria-label'):heading?.textContent||source.getAttribute('aria-label');
+ button.setAttribute('aria-label','Download SVG · '+(heading?chartTitle():'Canton map'));
  button.onclick=()=>{
-   const title=heading?.textContent||source.getAttribute('aria-label');
-   const url=URL.createObjectURL(new Blob([figureSVG(source,title)],{type:'image/svg+xml;charset=utf-8'}));
+   const url=URL.createObjectURL(new Blob([figureSVG(source,chartTitle())],{type:'image/svg+xml;charset=utf-8'}));
    const link=document.createElement('a');
    link.href=url;
    link.download='swiss-uhpfrc-'+source.id+'.svg';
