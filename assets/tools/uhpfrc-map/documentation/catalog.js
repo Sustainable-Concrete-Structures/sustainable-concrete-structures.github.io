@@ -4133,6 +4133,21 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://ge.ch/grandconseil/data/loisvotee/L13572.pdf#page=1",
    "status": "ok",
    "format": "pdf"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537180944806486016/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://mapcarta.com/fr/W44774865",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.vd.ch/actualites/actualite/news/12224i-inauguration-de-laula-des-cedres-joyau-architectural-entierement-rehabilite",
+   "status": "ok",
+   "format": "web"
   }
  ],
  "documents": {
@@ -11961,6 +11976,15 @@ const ATLAS_DOCUMENTATION = {
    "sources": [
     634,
     635
+   ],
+   "documents": []
+  },
+  "CH-LI-AULA-CEDRES": {
+   "reviewed": "2026-12-12",
+   "sources": [
+    656,
+    657,
+    658
    ],
    "documents": []
   }
