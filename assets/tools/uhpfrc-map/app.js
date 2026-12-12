@@ -30,8 +30,8 @@ const nf=new Intl.NumberFormat('en-CH',{maximumFractionDigits:1});
 const fmt=x=>nf.format(x);
 const hasVolume=p=>Number.isFinite(p.volume);
 const fromMass=p=>hasVolume(p)&&Number.isFinite(p.uhpfrcMassKg)&&p.densityKgM3>0;
-const volumeValue=p=>fromMass(p)?'≈'+p.volume.toFixed(2):fmt(p.volume);
-const volumeLabel=p=>hasVolume(p)?volumeValue(p)+(p.volumeScope==='group'?' m³ combined group':fromMass(p)?' m³ estimated':' m³ recorded'):p.details?.volumeBasis?.includes('programme aggregate')?'Included in group total':'Volume not reported';
+const volumeValue=p=>fromMass(p)?'≈'+p.volume.toFixed(2):(p.volumeEstimated?'≈':'')+fmt(p.volume);
+const volumeLabel=p=>hasVolume(p)?volumeValue(p)+(p.volumeScope==='group'?' m³ combined group':(fromMass(p)||p.volumeEstimated)?' m³ estimated':' m³ recorded'):p.details?.volumeBasis?.includes('programme aggregate')?'Included in group total':'Volume not reported';
 const hasLocation=p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon);
 const sumVolume=rows=>rows.reduce((s,p)=>s+(hasVolume(p)?p.volume:0),0);
 const NS='http://www.w3.org/2000/svg';
@@ -49,7 +49,7 @@ const datedYears=records.map(p=>p.interventionYear).filter(Number.isFinite);
 const firstYear=Math.min(...datedYears);
 const years=Array.from({length:Math.max(...datedYears)-firstYear+1},(_,i)=>firstYear+i);
 const index=new Map(records.map(p=>[p.id,p]));
-const mergedProjectAliases={"CH-015":"CH-012","CH-081":"CH-070","CH-214":"CH-259"};
+const mergedProjectAliases={"CH-015":"CH-012","CH-081":"CH-070","CH-214":"CH-259","CH-351":"CH-368"};
 for(const [oldId,canonicalId] of Object.entries(mergedProjectAliases))if(index.has(canonicalId))index.set(oldId,index.get(canonicalId));
 const grouping=()=>$('group-by').value==='intervention'?STAT_INTERVENTIONS:TYPES;
 let current=[],annual=[],selected=null,activeView='map',sort='photo',pages={grid:0,list:0},profileId=null;
@@ -230,6 +230,7 @@ const ATLAS_THICKNESS_EXCLUSIONS={
  'CH-067':'Chandelar: UHPFRC limited to curbs and sidewalks.',
  'CH-237':'Suhre: full new structural deck, not a protective or strengthening layer.',
  'CH-256':'Brinaz: available area describes the old deck before replacement works.',
+ 'CH-290':'Habsburgbrücke: supplier total includes footways and a carriageway trial.',
  'CH-330':'Weinland: local pier/crossbeam repair, not a deck-wide intervention.',
  'CH-375':'Ferpècle: total volume includes widening, support-system conversion and crossbeams.',
  'CH-386':'NB74: curb protection only.'

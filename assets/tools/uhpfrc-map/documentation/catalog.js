@@ -4228,6 +4228,11 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://rsju.jura.ch/fr/viewdocument.html?Download=1&id=39358&idn=9554&v=1#page=7",
    "status": "ok",
    "format": "pdf"
+  },
+  {
+   "url": "https://www.anliker.ch/referenzen/erneuerungsbau/referenz-erneuerungsbau-kantonsschule-freudenberg-zuerich",
+   "status": "ok",
+   "format": "web"
   }
  ],
  "documents": {
@@ -9499,8 +9504,10 @@ const ATLAS_DOCUMENTATION = {
    ]
   },
   "CH-313": {
-   "reviewed": "2026-12-11",
-   "sources": [],
+   "reviewed": "2026-12-12",
+   "sources": [
+    675
+   ],
    "documents": []
   },
   "CH-314": {
@@ -9967,11 +9974,6 @@ const ATLAS_DOCUMENTATION = {
      ]
     }
    ]
-  },
-  "CH-351": {
-   "reviewed": "2026-12-11",
-   "sources": [],
-   "documents": []
   },
   "CH-352": {
    "reviewed": "2026-12-11",
