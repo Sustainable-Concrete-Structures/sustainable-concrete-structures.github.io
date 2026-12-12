@@ -628,7 +628,7 @@ const apps = [
     await page.locator('#reset').click();
     // Check the register itself, including local deck repairs and non-deck work.
     for(const [role,ids] of [
-      ['both',['CH-155','CH-196','CH-277','CH-359','CH-360','CH-361','CH-376','CH-380','CH-MUEHL-ST','CH-LI-PORT']],
+      ['both',['CH-155','CH-196','CH-277','CH-359','CH-360','CH-361','CH-376','CH-380','CH-MUEHL-ST','CH-LI-PORT','CH-LI-AULA-CEDRES']],
       ['strengthening',['CH-170']],
       ['protection',['CH-386']]
     ]){
@@ -799,7 +799,8 @@ const apps = [
     assert.equal(await page.locator('#canton-rows tr').first().getAttribute('data-code'),'SZ');
     assert.equal(await page.locator('#canton-perCapita-head').getAttribute('aria-sort'),'descending');
     assert.match(await page.locator('#canton-summary').innerText(),nationalRate(expectedCount));
-    assert.match(await page.locator('#canton-detail').innerText(),/28\.81 per 100,000 residents/);
+    const schwyzRate=(atlasRows.filter(p=>p.canton==='SZ').length*100000/170072).toFixed(2);
+    assert.ok((await page.locator('#canton-detail').innerText()).split('\n').includes(schwyzRate+' per 100,000 residents'));
     assert.match(await page.locator('#canton-map path[data-code="ZG"]').getAttribute('aria-label'),/0\.00 per 100,000 residents/);
     const desktopSize=page.viewportSize();
     await page.setViewportSize({width:390,height:844});
@@ -964,7 +965,8 @@ const apps = [
     for(const [id,built,finished] of [
       ['CH-240','2020','2020'],['CH-460','',''],['CH-326','1910','2022'],['CH-354','2023','2023'],
       ['CH-084','1921','2016'],['CH-223','1977','2020'],['CH-LI-PORT','1938','2022'],
-      ['CH-LI-BIEL-METT','','2022'],['CH-LI-UNITH','1982','2026'],['CH-LI-AULA-CEDRES','1962','2026'],['CH-LI-VERNIER','2025','2025']
+      ['CH-LI-BIEL-METT','','2022'],['CH-LI-UNITH','1982','2026'],['CH-LI-AULA-CEDRES','1962','2026'],
+      ['CH-LI-ERVERATTE','','2026'],['CH-LI-HUESENBACH','2025','2025'],['CH-LI-KOBIBODEN','2025','2025'],['CH-LI-PRAILLON','1950','2025'],['CH-LI-VERNIER','2025','2025']
     ])assert.deepEqual(historyById.get(id).slice(0,2),[built,finished],id+' end of works');
     assert.deepEqual(historyById.get('CH-085'),['1969','2014','104']);
     assert.deepEqual(historyById.get('CH-068'),['1969','2015','104']);
