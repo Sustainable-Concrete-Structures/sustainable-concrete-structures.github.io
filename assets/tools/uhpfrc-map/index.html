@@ -11,16 +11,16 @@
 <link rel="stylesheet" href="styles.css?v=20261212-atlas-shares">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script defer src="data.js?v=20261212-aula-protection"></script>
-<script defer src="atlas-details.js?v=20261212-aula-protection"></script>
+<script defer src="data.js?v=20261212-quantity-review"></script>
+<script defer src="atlas-details.js?v=20261212-quantity-review"></script>
 <script defer src="photo-enrichment.js?v=20261212-wipkingen"></script>
 <script defer src="supplied-field-photos.js?v=20261211-schiltz-gallery"></script>
-<script defer src="atlas-research.js?v=20261212-project-reports"></script>
+<script defer src="atlas-research.js?v=20261212-quantity-review"></script>
 <script defer src="atlas-project-metrics.js?v=20261211-deck-costs"></script>
 <script defer src="atlas-excel.js?v=20261212-intervention-years"></script>
-<script defer src="documentation/catalog.js?v=20261212-project-reports"></script>
+<script defer src="documentation/catalog.js?v=20261212-quantity-review"></script>
 <script defer src="project-documentation.js?v=20261211-quality3"></script>
-<script defer src="app.js?v=20261212-project-reports"></script>
+<script defer src="app.js?v=20261212-quantity-review"></script>
 </head>
 <body>
 <main>
@@ -96,7 +96,7 @@
 <p class="muted">New builds show the same year for construction and intervention. For existing structures, intervention year records the UHPFRC work. Open a project for date sources and provisional estimates.</p><div class="table-wrap"><table><thead><tr><th>Project</th><th>Canton</th><th>Construction year</th><th>Intervention year</th><th>Max span (m)</th><th>Structure</th><th>Intervention</th><th>Volume (m³)</th><th>Location</th></tr></thead><tbody id="project-table"></tbody></table></div><div id="list-pagination" class="pagination"></div>
 </section>
 <section class="view" role="tabpanel" id="view-statistics" hidden aria-label="Statistics">
-<div class="section-bar"><div><h2>Annual applications and UHPFRC volumes</h2><p>Charts use the intervention year. Strengthening includes strengthening + protection. Volumes include estimates from reported masses at 2,600 kg/m³.</p></div><button id="timeline-open">▶ Map timeline</button><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
+<div class="section-bar"><div><h2>Annual applications and UHPFRC volumes</h2><p>Charts use the intervention year. Strengthening includes strengthening + protection. For the same scope of work, contractor and supplier quantities take precedence over engineering estimates. Volumes include estimates from reported masses at 2,600 kg/m³.</p></div><button id="timeline-open">▶ Map timeline</button><label class="inline-label">Group by <select id="group-by"><option value="intervention">Intervention</option><option value="type">Structure type</option></select></label></div>
 <div id="chart-legend" class="legend"></div>
 <div class="chart-panel"><h3>Applications per intervention year</h3><div class="chart-scroll"><svg id="count-chart" viewBox="0 0 1100 265" role="img" aria-label="Applications per intervention year"></svg></div></div>
 <div class="chart-panel"><h3>UHPFRC volume per intervention year (m³)</h3><div class="chart-scroll"><svg id="volume-chart" viewBox="0 0 1100 265" role="img" aria-label="UHPFRC volume per intervention year"></svg></div></div>
@@ -119,7 +119,7 @@
 <div class="distribution-pair">
  <div>
   <div class="chart-panel"><h3>Equivalent mean UHPFRC thickness on bridge decks (mm)</h3><div class="chart-scroll"><svg id="thickness-distribution-chart" viewBox="0 0 720 172" role="img" aria-label="Equivalent UHPFRC thickness by strengthening or protection-only intervention"></svg></div></div>
-  <p class="small">Road and railway bridges only. All strengthening applications eligible for the savings analysis are assumed deck-related. Each point is 1,000 × available UHPFRC volume (m³) / independently documented bridge deck area (m²); this is an equivalent mean thickness, not necessarily the local as-built layer thickness. Deck-associated curbs, joints and other elements may contribute to total volume. Ferpècle is omitted from plotted thickness because its 70 m³ includes extensive widening and crossbeams (152 mm equivalent). Group totals, known partial/local-only protection repairs and areas inferred from assumed thickness are excluded. Hover over a point for its volume and area.</p>
+  <p class="small">Road and railway bridges only. All strengthening applications eligible for the savings analysis are assumed deck-related. Each point is 1,000 × available UHPFRC volume (m³) / independently documented bridge deck area (m²); this is an equivalent mean thickness, not necessarily the local as-built layer thickness. Deck-associated curbs, joints and other elements may contribute to total volume. Ferpècle is omitted from plotted thickness because its 70 m³ includes extensive widening and crossbeams (152 mm equivalent). Habsburgbrücke is excluded because its total includes a carriageway trial. Group totals, known partial/local-only protection repairs and areas inferred from assumed thickness are excluded. Hover over a point for its volume and area.</p>
  </div>
  <div>
   <div class="chart-panel"><h3>Original construction year of existing bridges</h3><div class="chart-scroll"><svg id="construction-year-distribution-chart" viewBox="0 0 720 172" role="img" aria-label="Original construction year by strengthening or protection-only intervention"></svg></div></div>

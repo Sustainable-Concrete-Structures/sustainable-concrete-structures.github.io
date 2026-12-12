@@ -542,8 +542,13 @@ const apps = [
     const applicationTerms=["Prefabricated elements","Deck waterproofing","Surface protection / repair","Widening","Structural strengthening","Wearing surface","Joint connection","New construction / new element","Function not documented","Curb waterproofing","Waterproofing","Composite structure","New curbs","Curb protection / repair"];
     const usedApplications=await page.evaluate(()=>records.map(p=>p.details.application));
     assert.ok(usedApplications.every(values=>values.length && values.every(value=>applicationTerms.includes(value))),'Every record uses the controlled function vocabulary');
-    for(const id of ['CH-015','CH-081','CH-214'])assert.ok(!atlasRows.some(p=>p.id===id),'Duplicate inventory ID consolidated: '+id);
+    for(const id of ['CH-015','CH-081','CH-214','CH-351'])assert.ok(!atlasRows.some(p=>p.id===id),'Duplicate inventory ID consolidated: '+id);
     assert.equal(atlasRows.find(p=>p.id==='CH-070').volume,69);
+    for(const [id,m3] of [['CH-071',100],['CH-180',8],['CH-215',3.9],['CH-237',2.5],['CH-290',42],['CH-331',950],['CH-368',65]]){
+      assert.equal(atlasRows.find(p=>p.id===id).volume,m3,id);
+    }
+    assert.equal(atlasRows.find(p=>p.id==='CH-368').intervention,'both');
+    assert.equal(atlasRows.find(p=>p.id==='CH-116').intervention,'protection');
     assert.equal(atlasRows.find(p=>p.id==='CH-394').volume,165);
     assert.equal(atlasRows.find(p=>p.id==='CH-402').volume,null);
     assert.equal(atlasRows.find(p=>p.id==='CH-403').volume,null);
@@ -894,7 +899,8 @@ const apps = [
     }));
     assert.equal(bridgeStats.footbridges,0);
     assert.equal(bridgeStats.rail,7);
-    assert.equal(Math.round(bridgeStats.totals.area),150050);
+    // Revised 70 mm proxies for Weidenholz, Habsburg, Schrähbach and Wil add 15.73 m³ / 0.07 m.
+    assert.equal(Math.round(bridgeStats.totals.area),150275);
     const savingsFile=page.waitForEvent('download');
     await page.locator('#export-savings').click();
     const savingsCSV=fs.readFileSync(await (await savingsFile).path(),'utf8');
@@ -950,7 +956,9 @@ const apps = [
     assert.equal(interventionById.get('CH-413'),2023);
     assert.equal(interventionById.get('CH-085'),2014);
     for(const [id,year] of detailsYears)assert.equal(String(year??''),historyById.get(id)[1],id+' dates match on both sheets');
-    assert.equal(projectRows.filter(r=>/carte test, projets réalisés, G\d+/.test(r[29])).length,369);
+    assert.equal(projectRows.filter(r=>/carte test, projets réalisés, G\d+/.test(r[29])).length,368);
+    const finhautSources=projectRows.find(r=>r[0]==='CH-368')[29];
+    for(const cell of ['G347','G357'])assert.ok(finhautSources.includes(cell));
     assert.doesNotMatch(xlsx.toString('utf8'),/inventory (?:year|date)/i);
     const newBuildIds=new Set(await page.evaluate(()=>records.filter(p=>atlasStructureHistory(p).newBuild).map(p=>p.id)));
     const builds=projectRows.filter(r=>newBuildIds.has(r[0]));
@@ -1125,7 +1133,7 @@ const apps = [
     const atlasReferenceCheck = await page.context().newPage();
     try {
       const projectURL = new URL(page.url());
-      for (const [alias,canonical] of [['CH-015','CH-012'],['CH-081','CH-070'],['CH-214','CH-259']]) {
+      for (const [alias,canonical] of [['CH-015','CH-012'],['CH-081','CH-070'],['CH-214','CH-259'],['CH-351','CH-368']]) {
         projectURL.search='?project='+alias;
         await atlasReferenceCheck.goto(projectURL.href,{waitUntil:'domcontentloaded'});
         await atlasReferenceCheck.locator('#profile h1').waitFor({state:'visible'});
