@@ -799,7 +799,8 @@ const apps = [
     assert.equal(await page.locator('#canton-rows tr').first().getAttribute('data-code'),'SZ');
     assert.equal(await page.locator('#canton-perCapita-head').getAttribute('aria-sort'),'descending');
     assert.match(await page.locator('#canton-summary').innerText(),nationalRate(expectedCount));
-    assert.match(await page.locator('#canton-detail').innerText(),/28\.81 per 100,000 residents/);
+    const schwyzRate=(atlasRows.filter(p=>p.canton==='SZ').length*100000/170072).toFixed(2);
+    assert.ok((await page.locator('#canton-detail').innerText()).split('\n').includes(schwyzRate+' per 100,000 residents'));
     assert.match(await page.locator('#canton-map path[data-code="ZG"]').getAttribute('aria-label'),/0\.00 per 100,000 residents/);
     const desktopSize=page.viewportSize();
     await page.setViewportSize({width:390,height:844});
