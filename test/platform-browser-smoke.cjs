@@ -479,7 +479,7 @@ const apps = [
       assert.ok(Math.abs(centres[0]-centres[1])>5);
       await page.locator(selector+' .marker[data-project="CH-058"]').press('Enter');
       await page.locator('#preview .nearby-list a').first().waitFor({state:'visible'});
-      assert.match(await page.locator('#preview').innerText(),/CH-058/);
+      assert.equal(await page.locator('#preview .eyebrow').first().textContent(),'Atlas ID '+numberFor.get('CH-058'));
       assert.ok(await page.locator('#preview .nearby-list a[href*="CH-187"]').count());
       // Panning must leave the preview open. A background click restores the list in place.
       const surface=page.locator(selector);
@@ -1186,7 +1186,7 @@ const apps = [
     const atlasReferenceCheck = await page.context().newPage();
     try {
       const projectURL = new URL(page.url());
-      for (const [alias,canonical] of [['CH-015','CH-012'],['CH-081','CH-070'],['CH-214','CH-259'],['CH-351','CH-368']]) {
+      for (const [alias,canonical] of [['CH-015','CH-012'],['CH-081','CH-070'],['CH-214','CH-259'],['CH-351','CH-368'],['CH-375','CH-375']]) {
         projectURL.search='?project='+alias;
         await atlasReferenceCheck.goto(projectURL.href,{waitUntil:'domcontentloaded'});
         await atlasReferenceCheck.locator('#profile h1').waitFor({state:'visible'});
