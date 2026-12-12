@@ -4273,6 +4273,96 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://www.texfy.ch/de/ausschreibungen/54a54ea9-e623-4a8f-ae83-a936f94565af",
    "status": "ok",
    "format": "web"
+  },
+  {
+   "url": "https://www.emchberger.ch/fr/reference/passerelle-du-martinet?division=72",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://expydoc.com/doc/5258471/die-rheinbr%C3%BCcke-koblenz-waldshut-verbindet-die",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.lindau.ch/_docn/1185461/2016-04.pdf#page=12",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://de.wikipedia.org/wiki/Tavanasa-Br%C3%BCcke",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.gr.ch/DE/institutionen/verwaltung/diem/tba/dokumentation/Dokumentation%20TBAinfos%20PDF/tba-info-160930_vorderrheinbruecke-danis_de.pdf#page=2",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=46",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://www.karl-gotsch.de/Album/CH_Bern.htm",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://fri-memoria.bcu-fribourg.ch/uploads/r/bcu-fribourg/b/c/8/bc80d3d18d38a840413f97aa96e15485eca8322361bcf06d91869fbf6cfcba44/Pro_Fribourg_112_1996_r.pdf#page=30",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://fribourg.ch/fr/fribourg/architecture-et-monuments/pont-de-saint-jean/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.ville-fribourg.ch/sites/default/files/inline-files/Message43_PontSain-Jean.pdf#page=4",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://www.einsiedeln.ch/verwaltung/mitteilungen/aktuelle-mitteilungen?m=4162",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://alte-spinnerei.ch/dokumente/Kulturerbe-Spinnereibruecke_Argumentarium.pdf#page=47",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://www.espazium.ch/de/aktuelles/substanz-konserviert-bruecken-eschikofen",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://bau-referenzen.ch/projekt/12455/ersatz-suhrebrucke-reitnau-moosleerau",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://engineering-group.ch/mpdf/createPDF/a1-nyon--duillier--refection-du-pont-sur-lasse#page=1",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://bau-referenzen.ch/projekt/15249/passerelle-du-leman",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.cvr.ch/schweizer-bahnbruecken.html?file=files%2Freferenzen%2FSBB_SchweizerBahnbruecken.pdf#page=12",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://static1.squarespace.com/static/5c9a1bdb809d8e7a7aa65e62/t/660ec0fb44271c07e0c81857/1712242942319/2024_Bericht-Rechnung-web.pdf#page=5",
+   "status": "ok",
+   "format": "pdf"
   }
  ],
  "documents": {
@@ -6732,14 +6822,15 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-083": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     90,
     314,
     364,
     365,
     366,
-    436
+    436,
+    684
    ],
    "documents": [
     {
@@ -7075,11 +7166,12 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-100": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     23,
     48,
-    267
+    267,
+    685
    ],
    "documents": [
     {
@@ -7158,8 +7250,10 @@ const ATLAS_DOCUMENTATION = {
    ]
   },
   "CH-108": {
-   "reviewed": "2026-12-11",
-   "sources": [],
+   "reviewed": "2026-12-12",
+   "sources": [
+    686
+   ],
    "documents": []
   },
   "CH-109": {
@@ -7386,8 +7480,11 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-137": {
-   "reviewed": "2026-12-11",
-   "sources": [],
+   "reviewed": "2026-12-12",
+   "sources": [
+    687,
+    688
+   ],
    "documents": []
   },
   "CH-138": {
@@ -7433,7 +7530,7 @@ const ATLAS_DOCUMENTATION = {
    ]
   },
   "CH-141": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     76,
     90,
@@ -7443,7 +7540,8 @@ const ATLAS_DOCUMENTATION = {
     458,
     460,
     562,
-    641
+    641,
+    689
    ],
    "documents": [
     {
@@ -7452,7 +7550,8 @@ const ATLAS_DOCUMENTATION = {
      "evidence": "boli",
      "sources": [
       458,
-      460
+      460,
+      689
      ]
     },
     {
@@ -7466,7 +7565,7 @@ const ATLAS_DOCUMENTATION = {
    ]
   },
   "CH-142": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     76,
     90,
@@ -7476,7 +7575,8 @@ const ATLAS_DOCUMENTATION = {
     458,
     460,
     562,
-    641
+    641,
+    689
    ],
    "documents": [
     {
@@ -7485,7 +7585,8 @@ const ATLAS_DOCUMENTATION = {
      "evidence": "mettlen",
      "sources": [
       458,
-      460
+      460,
+      689
      ]
     },
     {
@@ -7499,7 +7600,7 @@ const ATLAS_DOCUMENTATION = {
    ]
   },
   "CH-143": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     76,
     90,
@@ -7509,7 +7610,8 @@ const ATLAS_DOCUMENTATION = {
     458,
     460,
     562,
-    641
+    641,
+    689
    ],
    "documents": [
     {
@@ -7518,7 +7620,8 @@ const ATLAS_DOCUMENTATION = {
      "evidence": "linden",
      "sources": [
       458,
-      460
+      460,
+      689
      ]
     },
     {
@@ -7673,11 +7776,12 @@ const ATLAS_DOCUMENTATION = {
    ]
   },
   "CH-149": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     21,
     37,
-    557
+    557,
+    690
    ],
    "documents": [
     {
@@ -8972,11 +9076,14 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-262": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     29,
     113,
-    601
+    601,
+    691,
+    692,
+    693
    ],
    "documents": [
     {
@@ -8984,7 +9091,8 @@ const ATLAS_DOCUMENTATION = {
      "page": 18,
      "evidence": "pont saint jean",
      "sources": [
-      601
+      601,
+      693
      ]
     }
    ]
@@ -9176,12 +9284,13 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-282": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     401,
     414,
     425,
-    500
+    500,
+    694
    ],
    "documents": [
     {
@@ -9302,8 +9411,10 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-290": {
-   "reviewed": "2026-12-11",
-   "sources": [],
+   "reviewed": "2026-12-12",
+   "sources": [
+    695
+   ],
    "documents": []
   },
   "CH-291": {
@@ -9362,8 +9473,10 @@ const ATLAS_DOCUMENTATION = {
    ]
   },
   "CH-296": {
-   "reviewed": "2026-12-11",
-   "sources": [],
+   "reviewed": "2026-12-12",
+   "sources": [
+    696
+   ],
    "documents": []
   },
   "CH-297": {
@@ -9959,9 +10072,10 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-346": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
-    220
+    220,
+    697
    ],
    "documents": [
     {
@@ -10225,9 +10339,10 @@ const ATLAS_DOCUMENTATION = {
    ]
   },
   "CH-372": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
-    642
+    642,
+    698
    ],
    "documents": []
   },
@@ -10359,11 +10474,12 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-382": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     23,
     48,
-    267
+    267,
+    685
    ],
    "documents": [
     {
@@ -10447,8 +10563,10 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-388": {
-   "reviewed": "2026-12-11",
-   "sources": [],
+   "reviewed": "2026-12-12",
+   "sources": [
+    699
+   ],
    "documents": []
   },
   "CH-389": {
@@ -10499,9 +10617,10 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-394": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
-    640
+    640,
+    700
    ],
    "documents": []
   },
@@ -10620,9 +10739,10 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-408": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
-    186
+    186,
+    701
    ],
    "documents": []
   },
