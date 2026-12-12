@@ -679,13 +679,14 @@ const apps = [
     await page.locator('#to').selectOption('2024');
     await metric(page,'#total-count',expected2024);
     await page.locator('[data-view=statistics]').click();
-    assert.equal(await page.locator('#view-statistics .figure-export').count(),12);
+    assert.equal(await page.locator('#view-statistics .figure-export').count(),14);
     const svgFiles=await page.evaluate(()=>Array.from(document.querySelectorAll('#view-statistics svg'),source=>{
       const xml=figureSVG(source,source.getAttribute('aria-label'));
       const doc=new DOMParser().parseFromString(xml,'image/svg+xml');
+      if(source.id.startsWith('cumulative-structure-') && !TYPES.every(t=>[...doc.querySelectorAll("text")].some(label=>label.textContent===t.name)))return false;
       return doc.documentElement.localName==='svg' && !doc.querySelector('parsererror') && !!doc.querySelector('text');
     }));
-    assert.ok(svgFiles.length===12 && svgFiles.every(Boolean));
+    assert.ok(svgFiles.length===14 && svgFiles.every(Boolean));
     const statsOrder=await page.locator('#view-statistics').evaluate(section=>
       Array.from(section.querySelectorAll('#count-chart, #volume-chart, #export, #cantons, #savings-heading'),node=>node.id));
     assert.deepEqual(statsOrder,['count-chart','volume-chart','export','cantons','savings-heading'],'Annual statistics precede the canton comparison and savings');
@@ -801,11 +802,22 @@ const apps = [
     assert.deepEqual(await page.locator('#chart-legend > span').allTextContents(),typeLabels);
     await page.locator('#structure').selectOption('infrastructure');
     await metric(page,'#total-count',atlasRows.filter(p=>p.type==='infrastructure').length);
+    assert.equal(await page.locator('#cumulative-structure-count-chart path[fill-opacity]').count(),1);
     await page.locator('#structure').selectOption('');
     await page.locator('#group-by').selectOption('intervention');
     const interventionChartLabels=['Strengthening (incl. both)','Protection only','New construction','Not classified'];
     assert.deepEqual(await page.locator('#chart-legend > span').allTextContents(),interventionChartLabels);
     assert.deepEqual(await page.locator('#cumulative-legend > span').allTextContents(),interventionChartLabels);
+    assert.deepEqual(await page.locator('#cumulative-structure-legend > span').allTextContents(),typeLabels);
+    const checkCumulativeLayout=async columns=>{
+      const pairs=await page.locator('.cumulative-pair').evaluateAll(nodes=>nodes.map(pair=>({
+        columns:getComputedStyle(pair).gridTemplateColumns.split(' ').length,
+        fits:[...pair.querySelectorAll('.chart-scroll')].every(box=>box.scrollWidth<=box.clientWidth+1)
+      })));
+      assert.equal(pairs.length,3);
+      for(const pair of pairs)assert.deepEqual(pair,{columns,fits:true});
+    };
+    await checkCumulativeLayout(2);
     await page.locator('#canton-perCapita').click();
     assert.equal(await page.locator('#canton-rows tr').first().getAttribute('data-code'),'SZ');
     assert.equal(await page.locator('#canton-perCapita-head').getAttribute('aria-sort'),'descending');
@@ -815,6 +827,7 @@ const apps = [
     assert.match(await page.locator('#canton-map path[data-code="ZG"]').getAttribute('aria-label'),/0\.00 per 100,000 residents/);
     const desktopSize=page.viewportSize();
     await page.setViewportSize({width:390,height:844});
+    await checkCumulativeLayout(1);
     for(const selector of ['.canton-toggle','.canton-ranking','#cantons']){
       assert.ok(await page.locator(selector).evaluate(el=>el.scrollWidth<=el.clientWidth+1),selector+' fits the mobile viewport');
     }
@@ -850,7 +863,7 @@ const apps = [
     await metric(page,'#savings-count',76);
     assert.equal(await page.locator('#savings-annual-table, #savings-total').count(),0,'Annual savings table has been removed');
     assert.match(await page.locator('#savings-coverage').innerText(),/68 \/ 76 quantified/);
-    for(const id of ['cumulative-count-chart','cumulative-volume-chart','volume-distribution-chart','thickness-distribution-chart','construction-year-distribution-chart','age-distribution-chart','span-distribution-chart','savings-chart','savings-cost-chart']){
+    for(const id of ['cumulative-count-chart','cumulative-volume-chart','cumulative-structure-count-chart','cumulative-structure-volume-chart','volume-distribution-chart','thickness-distribution-chart','construction-year-distribution-chart','age-distribution-chart','span-distribution-chart','savings-chart','savings-cost-chart']){
       assert.equal(await page.locator('#'+id).isVisible(),true,id+' is visible');
       assert.ok(await page.locator('#'+id+' title').count()>0,id+' contains plotted data');
       assert.doesNotMatch(await page.locator('#'+id).innerHTML(),/NaN|Infinity/);
@@ -881,15 +894,21 @@ const apps = [
     assert.ok(Math.abs(deckThicknessChecks.gamsen.mm-25/520*1000)<1e-7);
     const cumulativeChecks=await page.evaluate(()=>{
       const stats=summarize(records),dated=records.filter(p=>Number.isFinite(p.interventionYear));
-      const count=cumulativeInterventions(stats,'count'),volume=cumulativeInterventions(stats,'volume');
+      const count=cumulativeSeries(stats,'count','byInterventionCombined'),volume=cumulativeSeries(stats,'volume','byInterventionCombined');
+      const typeCounts=cumulativeSeries(stats,'count','byType'),typeVolumes=cumulativeSeries(stats,'volume','byType');
+      const typeMatch=typeCounts.every((d,i)=>TYPES.every((type,j)=>{
+        const rows=dated.filter(p=>p.type===type.id && p.interventionYear<=d.year);
+        return d.values[j]===rows.length && Math.abs(typeVolumes[i].values[j]-sumVolume(rows))<1e-6;
+      }));
       const total=s=>s.at(-1).values.reduce((sum,v)=>sum+v,0);
       const monotonic=s=>s.every((d,i)=>i===0||d.values.every((v,j)=>v>=s[i-1].values[j]));
       const saving=atlasSavingsTotals(dated);
-      return {dated:dated.length,expectedVolume:sumVolume(dated),count:total(count),volume:total(volume),
+      return {typeMatch,dated:dated.length,expectedVolume:sumVolume(dated),count:total(count),volume:total(volume),
         combinedCount:count.at(-1).values[0],expectedCombinedCount:dated.filter(p=>['strengthening','both'].includes(interventionOf(p).id)).length,
         combinedVolume:volume.at(-1).values[0],expectedCombinedVolume:sumVolume(dated.filter(p=>['strengthening','both'].includes(interventionOf(p).id))),
         monotonic:monotonic(count)&&monotonic(volume),carbon:saving.carbon,cost:saving.cost,known:saving.known};
     });
+    assert.equal(cumulativeChecks.typeMatch,true);
     assert.equal(cumulativeChecks.count,expectedDated);
     assert.equal(cumulativeChecks.count,cumulativeChecks.dated);
     assert.ok(Math.abs(cumulativeChecks.volume-cumulativeChecks.expectedVolume)<1e-6);
