@@ -565,10 +565,11 @@ const apps = [
       assert.ok(Math.abs(p.volume-mass/2600)<1e-8);
       const exported=await page.evaluate(id=>{
         const project=records.find(p=>p.id===id);
-        return atlasWorkbookSheets([project]).find(s=>s.name==='Projects').rows[0];
+        const {headers,rows}=atlasWorkbookSheets([project]).find(s=>s.name==='Projects');
+        return {volume:rows[0][headers.indexOf('UHPFRC\nm³')],notes:rows[0][headers.indexOf('Additional information')]};
       },id);
-      assert.equal(exported[11],p.volume);
-      assert.match(exported[28],/estimated from mass at 2,600 kg\/m³/);
+      assert.equal(exported.volume,p.volume);
+      assert.match(exported.notes,/estimated from mass at 2,600 kg\/m³/);
     }
     const recordedVolume=atlasRows.reduce((total,record)=>total+(Number.isFinite(record.volume)?record.volume:0),0);
     assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-recordedVolume)<0.11,'rendered volume equals sum of recorded inventory volumes');
