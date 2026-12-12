@@ -899,7 +899,8 @@ const apps = [
     }));
     assert.equal(bridgeStats.footbridges,0);
     assert.equal(bridgeStats.rail,7);
-    assert.equal(Math.round(bridgeStats.totals.area),150050);
+    // Revised 70 mm proxies for Weidenholz, Habsburg, Schrähbach and Wil add 15.73 m³ / 0.07 m.
+    assert.equal(Math.round(bridgeStats.totals.area),150275);
     const savingsFile=page.waitForEvent('download');
     await page.locator('#export-savings').click();
     const savingsCSV=fs.readFileSync(await (await savingsFile).path(),'utf8');
