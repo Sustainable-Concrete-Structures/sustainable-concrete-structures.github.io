@@ -4233,6 +4233,46 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://www.anliker.ch/referenzen/erneuerungsbau/referenz-erneuerungsbau-kantonsschule-freudenberg-zuerich",
    "status": "ok",
    "format": "web"
+  },
+  {
+   "url": "https://stadt.winterthur.ch/themen/bauen-umwelt/staedtische-bauprojekte/hochbauten/aktuelle-projekte/forstwerkhof-eschenberg",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://stadt.winterthur.ch/gemeinde/verwaltung/technische-betriebe/stadtgruen-winterthur/laufende-projekte/forstwerkhof-ersatzneubau/weitere-informationen/verpflichtungskredit-von-6-830-000-franken-fuer-ersatzneubau-forstwerkhoefe-vom-17-04-2024.pdf",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://www.vs.ch/web/communication/w/route-cantonale-entre-le-fregnoley-et-lourtier",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.valdebagnes.ch/_docn/6867025/Panneaux_SDM_calendrier_travaux_Fregnoley_v3_2307_%28ID_388378%29.pdf",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://fr.linkedin.com/posts/element-ag-schweiz_pr%C3%A9fabrication-g%C3%A9niecivil-pont-activity-7505565367881166848-seS-",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://radiochablais.ch/infos/chablais/101341-securite-renforcee-sur-la-rc-111-le-demi-pont-de-chernat-sera-remplace-dici-2027",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://so.ch/startseite/aktuell/aktuell/news/solothurn-sbb-unterfuehrung-schoengruen-wird-saniert/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.texfy.ch/de/ausschreibungen/54a54ea9-e623-4a8f-ae83-a936f94565af",
+   "status": "ok",
+   "format": "web"
   }
  ],
  "documents": {
@@ -5551,6 +5591,24 @@ const ATLAS_DOCUMENTATION = {
    "pdf": "https://rsju.jura.ch/fr/viewdocument.html?Download=1&id=39358&idn=9554&v=1",
    "web": "https://www.jura.ch/fr/Autorites/Administration/DEC/SIN/Infos-routes/Infos-routes.html",
    "pages": 16,
+   "verification": "publisher PDF viewed"
+  },
+  "winterthur-2024-34": {
+   "title": "Ersatzneubau Forstwerkhof · Verpflichtungskredit, Parl. 2024.34",
+   "creator": "Stadt Winterthur",
+   "year": 2024,
+   "pdf": "https://stadt.winterthur.ch/gemeinde/verwaltung/technische-betriebe/stadtgruen-winterthur/laufende-projekte/forstwerkhof-ersatzneubau/weitere-informationen/verpflichtungskredit-von-6-830-000-franken-fuer-ersatzneubau-forstwerkhoefe-vom-17-04-2024.pdf",
+   "web": "https://stadt.winterthur.ch/themen/bauen-umwelt/staedtische-bauprojekte/hochbauten/aktuelle-projekte/forstwerkhof-eschenberg",
+   "pages": 12,
+   "verification": "publisher PDF viewed"
+  },
+  "fregnoley-phases-2025": {
+   "title": "Phases de travaux – Torrent du Fregnoley",
+   "creator": "Service de la mobilité du Valais / Commune de Val de Bagnes",
+   "year": 2025,
+   "pdf": "https://www.valdebagnes.ch/_docn/6867025/Panneaux_SDM_calendrier_travaux_Fregnoley_v3_2307_%28ID_388378%29.pdf",
+   "web": "https://www.vs.ch/web/communication/w/route-cantonale-entre-le-fregnoley-et-lourtier",
+   "pages": 1,
    "verification": "publisher PDF viewed"
   }
  },
@@ -11477,10 +11535,11 @@ const ATLAS_DOCUMENTATION = {
    ]
   },
   "CH-SO-2026": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     222,
-    242
+    682,
+    683
    ],
    "documents": []
   },
@@ -12138,6 +12197,48 @@ const ATLAS_DOCUMENTATION = {
   "CH-LI-PRAILLON": {
    "sources": [
     663
+   ],
+   "documents": [],
+   "reviewed": "2026-12-12"
+  },
+  "CH-LI-ESCHENBERG": {
+   "sources": [
+    676,
+    677
+   ],
+   "documents": [
+    {
+     "doc": "winterthur-2024-34",
+     "page": 1,
+     "evidence": "Ersatzneubau Forstwerkhof, Projekt-Nr. 13328",
+     "sources": [
+      677
+     ]
+    }
+   ],
+   "reviewed": "2026-12-12"
+  },
+  "CH-LI-FREGNOLEY": {
+   "sources": [
+    678,
+    679
+   ],
+   "documents": [
+    {
+     "doc": "fregnoley-phases-2025",
+     "page": 1,
+     "evidence": "Torrent du Fregnoley, construction de la galerie",
+     "sources": [
+      679
+     ]
+    }
+   ],
+   "reviewed": "2026-12-12"
+  },
+  "CH-LI-CHERNAT": {
+   "sources": [
+    680,
+    681
    ],
    "documents": [],
    "reviewed": "2026-12-12"

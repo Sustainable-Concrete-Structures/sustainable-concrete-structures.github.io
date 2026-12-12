@@ -711,6 +711,36 @@ const ATLAS_PROJECT_METRICS = {
 // amountField selects a reported CHF amount for Projects independently of the unit rate.
 // A missing cost area never triggers a fallback to the bridge area.
 const ATLAS_COST_CONTEXT = {
+  "CH-LI-ESCHENBERG": [
+    {
+      "label": "Approved credit",
+      "amount": 6830000,
+      "amountField": "budget",
+      "amountNote": "Construction credit only",
+      "scope": "Construction credit for the depot. The city estimates CHF 7,730,000 including CHF 900,000 for design. These figures overlap.",
+      "source": "Stadt Winterthur, Forstwerkhof Eschenberg, 2024.34 | https://stadt.winterthur.ch/themen/bauen-umwelt/staedtische-bauprojekte/hochbauten/aktuelle-projekte/forstwerkhof-eschenberg"
+    }
+  ],
+  "CH-LI-CHERNAT": [
+    {
+      "label": "Estimate",
+      "amount": 5900000,
+      "amountField": "budget",
+      "amountNote": "Project estimate incl. VAT",
+      "scope": "Replacement project including ancillary road works, fees and VAT. The deck area is unknown.",
+      "source": "Canton du Valais, message 267625, costs and financing. Radio Chablais | https://radiochablais.ch/infos/chablais/101341-securite-renforcee-sur-la-rc-111-le-demi-pont-de-chernat-sera-remplace-dici-2027"
+    }
+  ],
+  "CH-SO-2026": [
+    {
+      "label": "Shared contract",
+      "amount": 889857.8,
+      "amountField": "contract",
+      "amountNote": "Both bridges incl. VAT",
+      "scope": "Award to Marti AG Solothurn for both structures including concrete repairs, steelwork and waterproofing. The 290 m² applies only to waterproofing.",
+      "source": "SIMAP 25797, award published via TEXFY | https://www.texfy.ch/de/ausschreibungen/54a54ea9-e623-4a8f-ae83-a936f94565af"
+    }
+  ],
   "CH-085": [
     {
       "label": "Workbook",
