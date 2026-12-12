@@ -584,7 +584,7 @@ const apps = [
     assert.equal(await page.locator('#sort-list').inputValue(),'intervention');
     assert.ok(page.url().includes('sort=intervention'));
     assert.equal(await page.locator('#missing-year,#photos-only').count(),0);
-    assert.equal(await page.evaluate(()=>current.filter(missingInterventionYear).length),8);
+    assert.equal(await page.evaluate(()=>current.filter(missingInterventionYear).length),expectedCount-expectedDated);
     const registerHeaders=await page.locator('#view-list thead th').allTextContents();
     assert.deepEqual(registerHeaders,['Project','Canton','Construction year','Intervention year','Max span (m)','Structure','Intervention','Volume (m³)','Location']);
     assert.equal(await page.locator('#project-table tr').first().locator('td').count(),registerHeaders.length);
@@ -932,9 +932,13 @@ const apps = [
     const newBuildIds=new Set(await page.evaluate(()=>records.filter(p=>atlasStructureHistory(p).newBuild).map(p=>p.id)));
     const builds=projectRows.filter(r=>newBuildIds.has(r[0]));
     assert.equal(builds.length,newBuildIds.size);
-    assert.deepEqual(builds.filter(r=>!r[3]).map(r=>r[0]).sort(),['CH-460','CH-461','CH-WEB-SCHILTHORN-GOODS'],'Only the three known undated new builds lack a year');
+    assert.deepEqual(builds.filter(r=>!r[3]).map(r=>r[0]).sort(),['CH-460','CH-461'],'Only the two undated new builds lack a year');
     for(const r of builds)assert.equal(r[3],r[4],r[0]+' new build shares construction and intervention year');
-    assert.equal(projectRows.filter(r=>!r[4]).length,8);
+    assert.equal(projectRows.filter(r=>!r[4]).length,expectedCount-expectedDated);
+    for(const [id,year] of [
+      ['CH-WEB-BROC',2024],['CH-LI-AMTSHAUS-II',2025],['CH-WEB-SCHILTHORN-GOODS',2025],
+      ['CH-LI-CHANDELAR-2026',2026],['CH-WEB-RESAG',2026],['CH-LI-VALAIS-FOUNDATIONS',2026]
+    ])assert.equal(interventionById.get(id),year,id+' confirmed intervention year');
     for(const [id,built,finished] of [
       ['CH-240','2020','2020'],['CH-460','',''],['CH-326','1910','2022'],['CH-354','2023','2023'],
       ['CH-084','1921','2016'],['CH-223','1977','2020'],['CH-LI-PORT','1938','2022'],
