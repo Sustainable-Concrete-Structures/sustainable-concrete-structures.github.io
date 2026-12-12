@@ -315,10 +315,9 @@ const ATLAS_DOCUMENTATION = {
    "format": "web"
   },
   {
-   "url": "https://commons.wikimedia.org/wiki/File:Wipkinger_Viadukt_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg",
+   "url": "https://equibridges.ch/wp-content/uploads/2021/01/Aschwanden_Partner_UHFB_Bruecke_Wetzikon_DE.pdf",
    "status": "ok",
-   "http": 200,
-   "format": "web"
+   "format": "pdf"
   },
   {
    "url": "https://commons.wikimedia.org/wiki/File:Wipkingerbr%C3%BCcke_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg",
@@ -4132,11 +4131,6 @@ const ATLAS_DOCUMENTATION = {
   },
   {
    "url": "https://ge.ch/grandconseil/data/loisvotee/L13572.pdf#page=1",
-   "status": "ok",
-   "format": "pdf"
-  },
-  {
-   "url": "https://equibridges.ch/wp-content/uploads/2021/01/Aschwanden_Partner_UHFB_Bruecke_Wetzikon_DE.pdf",
    "status": "ok",
    "format": "pdf"
   }
@@ -8153,7 +8147,7 @@ const ATLAS_DOCUMENTATION = {
   "CH-208": {
    "reviewed": "2026-12-12",
    "sources": [
-    656
+    52
    ],
    "documents": []
   },
@@ -10498,7 +10492,6 @@ const ATLAS_DOCUMENTATION = {
   "CH-411": {
    "reviewed": "2026-12-11",
    "sources": [
-    52,
     80,
     257,
     301,

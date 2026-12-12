@@ -198,11 +198,6 @@ const ATLAS_PHOTO_ENRICHMENT = {
   "CH-411": {
     "references": [
       {
-        "label": "Photograph, date and reuse terms",
-        "url": "https://commons.wikimedia.org/wiki/File:Wipkinger_Viadukt_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg",
-        "kind": "Licensed photograph"
-      },
-      {
         "label": "Brühwiler (2025) – Figure 4, construction photographs in open-access paper",
         "url": "https://doi.org/10.1080/15732479.2025.2524808",
         "kind": "CC BY 4.0 publication; photo extraction pending"
@@ -219,14 +214,6 @@ const ATLAS_PHOTO_ENRICHMENT = {
       }
     ],
     "photos": [
-      {
-        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Wipkinger_Viadukt_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg/960px-Wipkinger_Viadukt_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg",
-        "credit": "Jag9889 / Wikimedia Commons",
-        "licence": "CC BY-SA 4.0",
-        "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "source": "https://commons.wikimedia.org/wiki/File:Wipkinger_Viadukt_%C3%BCber_die_Limmat%2C_Stadt_Z%C3%BCrich_20180908-jag9889.jpg",
-        "caption": "2018-09-08 · railway viaduct before 2024 rehabilitation"
-      },
       {
         "src": "photos/wipkinger-viadukt-completed-2025.jpg",
         "source": "https://www.espazium.ch/de/aktuelles/uhfb-instandsetzung-wipkinger-viadukt",
