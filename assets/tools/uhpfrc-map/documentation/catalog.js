@@ -4134,6 +4134,11 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://ge.ch/grandconseil/data/loisvotee/L13572.pdf#page=1",
    "status": "ok",
    "format": "pdf"
+  },
+  {
+   "url": "https://equibridges.ch/wp-content/uploads/2021/01/Aschwanden_Partner_UHFB_Bruecke_Wetzikon_DE.pdf",
+   "status": "ok",
+   "format": "pdf"
   }
  ],
  "documents": {
@@ -8146,8 +8151,10 @@ const ATLAS_DOCUMENTATION = {
    ]
   },
   "CH-208": {
-   "reviewed": "2026-12-11",
-   "sources": [],
+   "reviewed": "2026-12-12",
+   "sources": [
+    656
+   ],
    "documents": []
   },
   "CH-209": {
