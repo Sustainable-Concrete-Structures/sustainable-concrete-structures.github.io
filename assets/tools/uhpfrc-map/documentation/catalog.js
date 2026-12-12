@@ -4143,6 +4143,86 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://www.vd.ch/actualites/actualite/news/12224i-inauguration-de-laula-des-cedres-joyau-architectural-entierement-rehabilite",
    "status": "ok",
    "format": "web"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531304019751837696/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7529558990087946240/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7396235902123122688/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7376326313718063104/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7346430837422219266/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7335965992063234048/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.jura.ch/fr/Autorites/Administration/DEC/SIN/Infos-routes/Infos-routes.html",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.zentralbahn.ch/de/kennenlernen/bauprojekte/abgeschlossene-bauprojekte/bauprojekte-berner-oberland-herbst-2025",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://foellmi.ch/einsiedeln-kobiboden-schraegseilbruecke-aus-beton/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7458168780616208384/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7450124556784140289/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7385193033136308225/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7400067535599063041/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7387502355933708288/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7515669415376556033/",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7393686895794311168/",
+   "status": "ok",
+   "format": "web"
   }
  ],
  "documents": {
@@ -5453,6 +5533,13 @@ const ATLAS_DOCUMENTATION = {
    "pages": 2,
    "pdf": "https://ge.ch/grandconseil/data/loisvotee/L13572.pdf",
    "verification": "publisher PDF viewed"
+  },
+  "jura-2026-12-233": {
+   "title": "Journal officiel du canton du Jura, no 12, p. 233 · Pleujouse, pont sur l’Erveratte",
+   "creator": "République et Canton du Jura, Service des infrastructures",
+   "year": 2026,
+   "pdf": "https://rsju.jura.ch/fr/viewdocument.html?Download=1&id=39358&idn=9554&v=1",
+   "web": "https://www.jura.ch/fr/Autorites/Administration/DEC/SIN/Infos-routes/Infos-routes.html"
   }
  },
  "projects": {
@@ -10827,10 +10914,11 @@ const ATLAS_DOCUMENTATION = {
    ]
   },
   "CH-431": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     100,
-    139
+    139,
+    667
    ],
    "documents": []
   },
@@ -11204,10 +11292,11 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-456": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     100,
-    139
+    139,
+    667
    ],
    "documents": []
   },
@@ -11321,7 +11410,7 @@ const ATLAS_DOCUMENTATION = {
    ]
   },
   "CH-MUEHL-ST": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     137,
     141,
@@ -11329,7 +11418,8 @@ const ATLAS_DOCUMENTATION = {
     227,
     541,
     544,
-    555
+    555,
+    668
    ],
    "documents": []
   },
@@ -11456,10 +11546,11 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-WEB-BUEHLGRABEN": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     211,
-    611
+    611,
+    669
    ],
    "documents": [
     {
@@ -11690,11 +11781,13 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-LI-SEPEY": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     109,
     525,
-    586
+    586,
+    670,
+    671
    ],
    "documents": [
     {
@@ -11776,12 +11869,13 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-LI-PIED-CRET": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     7,
     106,
     530,
-    539
+    539,
+    672
    ],
    "documents": []
   },
@@ -11917,10 +12011,11 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-WEB-OLTEN-PASSERELLE": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-12",
    "sources": [
     223,
-    235
+    235,
+    673
    ],
    "documents": []
   },
@@ -11981,6 +12076,60 @@ const ATLAS_DOCUMENTATION = {
     657
    ],
    "documents": []
+  },
+  "CH-LI-ERVERATTE": {
+   "sources": [
+    658,
+    664
+   ],
+   "documents": [
+    {
+     "doc": "jura-2026-12-233",
+     "page": 7,
+     "evidence": "Réfection du Pont sur l’Erveratte, Pleujouse, routes cantonales 1526 et 1512. The notice identifies the site and work period.",
+     "sources": [
+      664
+     ]
+    }
+   ],
+   "reviewed": "2026-12-12"
+  },
+  "CH-LI-ROSIERS": {
+   "sources": [
+    659
+   ],
+   "documents": [],
+   "reviewed": "2026-12-12"
+  },
+  "CH-LI-HUESENBACH": {
+   "sources": [
+    660,
+    665
+   ],
+   "documents": [],
+   "reviewed": "2026-12-12"
+  },
+  "CH-LI-ARCHEO-GE": {
+   "sources": [
+    661
+   ],
+   "documents": [],
+   "reviewed": "2026-12-12"
+  },
+  "CH-LI-KOBIBODEN": {
+   "sources": [
+    662,
+    666
+   ],
+   "documents": [],
+   "reviewed": "2026-12-12"
+  },
+  "CH-LI-PRAILLON": {
+   "sources": [
+    663
+   ],
+   "documents": [],
+   "reviewed": "2026-12-12"
   }
  },
  "linkAudit": {

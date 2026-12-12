@@ -808,7 +808,20 @@ function renderProfile(p){
  const d=p.details,root=$('profile');root.replaceChildren();root.hidden=false;$('atlas-browser').hidden=true;document.title=p.name+' · Swiss UHPFRC Atlas';
  const nav=el('div','profile-nav'),back=el('button','','← Back to atlas'),share=el('button','','Copy project link');back.onclick=()=>{showBrowser();syncUrl(true)};share.onclick=async()=>{const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('project',p.id);try{await navigator.clipboard.writeText(u.href);share.textContent='Link copied'}catch{share.textContent='Shareable link: '+p.id;window.prompt('Copy this project link:',u.href)}};nav.append(back,el('span','eyebrow',p.id),share);root.append(nav,el('h1','',p.name));const meta=el('div','profile-meta');meta.append(el('span','',locationText(p)),el('span','',String(yearText(p))),el('span','',byType[p.type]?.name),tag(p));root.append(meta);
  const layout=el('div','profile-layout'),gallery=el('div','gallery');
- if(d.photos.length){for(const photo of d.photos){const fig=el('figure');fig.append(photoBox(p,photo,false));const cap=el('figcaption');cap.append(document.createTextNode(photoDisplayCaption(photo)+' · © / source: '),photo.source?external(photo.source,photoDisplayCredit(photo)+' ↗'):document.createTextNode(photoDisplayCredit(photo)));const licence=photoDisplayLicence(photo);if(licence)cap.append(document.createTextNode(' · '),photo.licenceURL?external(photo.licenceURL,licence):document.createTextNode(licence));fig.append(cap);gallery.append(fig)}}else{gallery.append(photoBox(p),el('p','small','No project photograph currently available. Project references, where known, are listed below.'))}
+ const photoReports=d.references.filter(ref=>ref.photoCredit);
+ if(d.photos.length){for(const photo of d.photos){const fig=el('figure');fig.append(photoBox(p,photo,false));const cap=el('figcaption');cap.append(document.createTextNode(photoDisplayCaption(photo)+' · © / source: '),photo.source?external(photo.source,photoDisplayCredit(photo)+' ↗'):document.createTextNode(photoDisplayCredit(photo)));const licence=photoDisplayLicence(photo);if(licence)cap.append(document.createTextNode(' · '),photo.licenceURL?external(photo.licenceURL,licence):document.createTextNode(licence));fig.append(cap);gallery.append(fig)}}else if(!photoReports.length){gallery.append(photoBox(p),el('p','small','No project photograph currently available. Project references, where known, are listed below.'))}
+ if(photoReports.length){
+  const block=el('section','panel project-photo-reports');
+  block.append(el('h3','','Project photos at source'));
+  for(const ref of photoReports){
+   const link=external(ref.url,ref.photoCredit+' ↗');
+   link.setAttribute('aria-label','View photos from '+ref.label);
+   const line=el('p','');
+   line.append(link,document.createTextNode(ref.url.includes('linkedin.com/')?' · LinkedIn':''));
+   block.append(line);
+  }
+  gallery.append(block);
+ }
  const facts=el('div','profile-data');facts.append(el('h3','','Application and function'));const desc=[d.projectDescription,d.datasheetNote,p.interventionNote,p.note,d.archiveNote].filter(Boolean);if(desc.length){for(const t of [...new Set(desc)])facts.append(el('p','',t))}else facts.append(el('p','muted','Detailed project description not documented.'));if(d.application.length)facts.append(el('p','', 'Recorded applications: '+d.application.join('; ')+'.'));if(d.applicationSpecific)facts.append(el('p','small','Application detail: '+d.applicationSpecific+'.'));if(d.applicationNote)facts.append(el('p','quality-note',d.applicationNote));if(d.roleNote)facts.append(el('p','quality-note',d.roleNote));facts.append(el('h3','','Project data'),factGrid([
  ['Location',locationText(p)],['Coordinates',hasLocation(p)?p.lat.toFixed(5)+', '+p.lon.toFixed(5)+' ('+locationPrecision(p).toLowerCase()+')':null],['Construction year',h.constructionYear],['Intervention year',h.interventionYear??'Unknown'],...(d.status?[['Project status',d.status]]:[]),...(d.completionYear?[['Project completion',d.completionYear]]:[]),['Structure',byType[p.type]?.name],['Intervention',interventionOf(p).name],['UHPFRC volume'+(d.volumeBasis?' ('+d.volumeBasis+')':''),hasVolume(p)?volumeValue(p)+' m³':null],
  ...(geometry?.length!=null?[[isBridge(p)?'Bridge length':'Structure length',dimension(geometry.length)+' m']]:[]),

@@ -964,7 +964,8 @@ const apps = [
     for(const [id,built,finished] of [
       ['CH-240','2020','2020'],['CH-460','',''],['CH-326','1910','2022'],['CH-354','2023','2023'],
       ['CH-084','1921','2016'],['CH-223','1977','2020'],['CH-LI-PORT','1938','2022'],
-      ['CH-LI-BIEL-METT','','2022'],['CH-LI-UNITH','1982','2026'],['CH-LI-AULA-CEDRES','1962','2026'],['CH-LI-VERNIER','2025','2025']
+      ['CH-LI-BIEL-METT','','2022'],['CH-LI-UNITH','1982','2026'],['CH-LI-AULA-CEDRES','1962','2026'],
+      ['CH-LI-ERVERATTE','','2026'],['CH-LI-HUESENBACH','2025','2025'],['CH-LI-KOBIBODEN','2025','2025'],['CH-LI-PRAILLON','1950','2025'],['CH-LI-VERNIER','2025','2025']
     ])assert.deepEqual(historyById.get(id).slice(0,2),[built,finished],id+' end of works');
     assert.deepEqual(historyById.get('CH-085'),['1969','2014','104']);
     assert.deepEqual(historyById.get('CH-068'),['1969','2015','104']);
