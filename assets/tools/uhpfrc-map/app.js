@@ -59,11 +59,37 @@ for(const c of CANTONS){const path=svgEl('path',{d:pathFor(c.polygons),class:'ca
 const cities=[['Geneva',46.204,6.143],['Lausanne',46.52,6.63],['Neuchâtel',46.99,6.93],['Bern',46.948,7.447],['Basel',47.56,7.59],['Zurich',47.38,8.54],['Lucerne',47.05,8.31],['St. Gallen',47.42,9.37],['Chur',46.85,9.53],['Sion',46.23,7.36],['Lugano',46.00,8.95],['Fribourg',46.80,7.15],['Bellinzona',46.19,9.02]];
 for(const [name,lat,lon] of cities){const [x,y]=projectPoint(lat,lon);$('labels').append(svgEl('text',{x:x+8,y:y-9,class:'city-label'},name))}
 for(const [name,lat,lon] of [['FRANCE',46.85,6.02],['GERMANY',47.77,8.0],['ITALY',45.87,9.55],['AUSTRIA',47.12,10.22]]){const [x,y]=projectPoint(lat,lon);$('labels').append(svgEl('text',{x,y,class:'country-label','text-anchor':'middle'},name))}
-function renderSummary(rows){const n=rows.length,v=rows.filter(hasVolume).length,s=rows.filter(p=>['strengthening','both'].includes(interventionOf(p).id)).length,dated=rows.map(p=>p.interventionYear).filter(Number.isFinite);
- $('total-count').textContent=fmt(n);$('total-volume').textContent=v?fmt(sumVolume(rows))+' m³':'—';$('strengthening-count').textContent=fmt(s);$('photo-count').textContent=rows.filter(p=>p.details.photos.length).length;
+function summaryValues(rows){
+ return {
+  'total-count':rows.length,
+  'total-volume':rows.some(hasVolume)?sumVolume(rows):null,
+  'strengthening-count':rows.filter(p=>statisticsInterventionOf(p)==='strengthening').length,
+  'photo-count':rows.filter(p=>p.details.photos.length).length
+ };
+}
+const atlasTotals=summaryValues(records);
+function atlasShare(value,total){
+ const percent=100*value/total;
+ if(percent>0&&percent<0.1)return '<0.1%';
+ if(percent>99.9&&percent<100)return '>99.9%';
+ return fmt(percent)+'%';
+}
+function renderSummary(rows){
+ const filteredView=!useFullInventory()&&hasFilters();
+ const values=filteredView?summaryValues(rows):atlasTotals;
+ const n=rows.length,v=rows.filter(hasVolume).length,s=values['strengthening-count'],dated=rows.map(p=>p.interventionYear).filter(Number.isFinite);
+ for(const [id,value] of Object.entries(values)){
+  const unit=id==='total-volume'?' m³':'',total=atlasTotals[id],comparison=$(id+'-atlas');
+  $(id).textContent=value===null?'—':fmt(value)+unit;
+  comparison.hidden=!filteredView;
+  if(!filteredView)continue;
+  const label=total===null?'—':fmt(total)+unit;
+  comparison.textContent=value===null||!total?'Atlas total '+label:atlasShare(value,total)+' of '+label+' in the Atlas';
+ }
  $('period').textContent=dated.length?Math.min(...dated)+'–'+Math.max(...dated)+(n-dated.length?' · '+(n-dated.length)+' undated':''):'No dated records';
  const converted=rows.filter(fromMass).length;
- $('volume-coverage').textContent=v+' / '+n+(n?' ('+(100*v/n).toFixed(0)+'%)':'')+(converted?' · '+converted+' from mass':'');$('strengthening-share').textContent=n?(100*s/n).toFixed(0)+'% of selected · incl. combined protection':'No selected applications';
+ $('volume-coverage').textContent=n?'Volume known for '+v+' of '+n+' ('+(100*v/n).toFixed(0)+'%)'+(converted?' · '+converted+' from mass':''):'No selected applications';
+ $('strengthening-share').textContent=n?(100*s/n).toFixed(0)+'% of selected · incl. combined protection':'No selected applications';
  function breakdown(id,categories,getCategory){const body=$(id);body.replaceChildren();
   for(const t of categories){const k=rows.filter(p=>getCategory(p)===t.id).length,r=el('div','break-row'),l=el('div','break-label'),s=el('span','');s.append(dot(t),document.createTextNode(t.name));l.append(s,el('b','',k+' · '+(n?(100*k/n).toFixed(1):'0.0')+'%'));const tr=el('div','bar-track'),f=el('div','bar-fill');f.style.width=(n?100*k/n:0)+'%';f.style.background=t.color;tr.append(f);r.append(l,tr);body.append(r)}
  }
@@ -463,6 +489,7 @@ const searchWords=s=>normalize(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const cantonAliases={GE:'Geneva Genève Genf Ginevra',LU:'Lucerne Luzern',ZH:'Zurich Zürich Zurigo',FR:'Fribourg Freiburg',VS:'Valais Wallis',BE:'Bern Berne',BS:'Basel Bâle Basilea',BL:'Basel-Landschaft Bâle-Campagne',GR:'Graubünden Grisons Grigioni',TI:'Ticino Tessin'};
 const projectAliases={'CH-146':'Pont de Bramois Torrent de Verbier Le Châble','CH-342':'Maillartbrücke Maillart Aarebrücke Aarburg','CH-375':'Pont de Ferpècle Pont sur la Borgne','CH-192':'Kriessern Mäder Kriessern-Mäders','CH-023':'Pont des Vernettes PI RC 601','CH-287':'Pont de l’Aiguillon Baulmes'};
 const searchTokens=new Map(records.map(p=>{const d=p.details,h=atlasStructureHistory(p),g=atlasBridgeGeometry(p.id);return [p.id,searchWords([p.name,p.id,p.details.mergedRecords?.join(' '),p.place,p.canton,cantonNames[p.canton],cantonAliases[p.canton],projectAliases[p.id],p.note,p.interventionNote,d.projectDescription,d.datasheetNote,d.archiveNote,d.projectAuthor,d.contractor,d.supplier,d.client,d.product,d.materialClass,d.application?.join(' '),h.note,g?.source].filter(Boolean).join(' '))]}));
+function hasFilters(){return fieldIds.some(id=>$(id).value.trim())}
 function filtered(){
  const q=searchWords($('search').value),from=+$('from').value,to=+$('to').value;
  return records.filter(p=>{
@@ -509,7 +536,7 @@ function renderActive(){
  for(const v of viewNames)$('view-'+v).hidden=v!==activeView;
  if(activeView==='lca'){drawDeckComparison()}else if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
 }
-function refresh(updateURL=true){timelineYear=null;pauseTimeline();current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications';if(!profileId)renderActive();if(updateURL)syncUrl();}
+function refresh(updateURL=true){timelineYear=null;pauseTimeline();current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications'+(hasFilters()&&records.length?' ('+atlasShare(current.length,records.length)+')':'');if(!profileId)renderActive();if(updateURL)syncUrl();}
 for(const id of fieldIds)$(id).addEventListener(id==='search'?'input':'change',()=>{if(+$('from').value>+$('to').value&&$('from').value&&$('to').value){if(id==='from')$('to').value=$('from').value;else $('from').value=$('to').value}refresh()});
 $('reset').onclick=()=>{for(const id of fieldIds){$(id).value=''}selected=null;resetMap();refresh()};
 for(const id of ['sort-grid','sort-list'])$(id).onchange=()=>{sort=$(id).value;$('sort-grid').value=$('sort-list').value=sort;pages={grid:0,list:0};renderActive();syncUrl()};

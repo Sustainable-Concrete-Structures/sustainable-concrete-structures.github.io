@@ -567,6 +567,26 @@ const apps = [
     }
     const recordedVolume=atlasRows.reduce((total,record)=>total+(Number.isFinite(record.volume)?record.volume:0),0);
     assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-recordedVolume)<0.11,'rendered volume equals sum of recorded inventory volumes');
+    const comparisons=page.locator('.metrics .atlas-share:visible');
+    assert.equal(await comparisons.count(),0);
+    await page.locator('#search').fill('kälin');
+    assert.equal(await comparisons.count(),4);
+    const selection=await page.evaluate(()=>filtered().map(p=>p.id));
+    assert.ok(selection.length>0&&selection.length<expectedCount);
+    const selectedVolume=atlasRows.reduce((sum,p)=>sum+(selection.includes(p.id)&&Number.isFinite(p.volume)?p.volume:0),0);
+    for(const [id,total] of [['total-count',expectedCount],['total-volume',recordedVolume],['strengthening-count',strengthCount],['photo-count',photographed]]){
+      const selected=id==='total-volume'?selectedVolume:Number(await page.locator('#'+id).innerText());
+      const comparison=await page.locator('#'+id+'-atlas').innerText();
+      const [share,denominator]=comparison.split('% of ');
+      assert.ok(Math.abs(Number(share)-100*selected/total)<0.051,comparison);
+      assert.ok(Math.abs(parseFloat(denominator.replace(/[^0-9.]/g,''))-total)<0.051,comparison);
+    }
+    await page.locator('#search').fill('zzznomatchingatlasproject');
+    assert.equal(await page.locator('#total-volume').innerText(),'—');
+    assert.match(await page.locator('#total-volume-atlas').innerText(),/^Atlas total /);
+    assert.match(await page.locator('#total-count-atlas').innerText(),/^0% of /);
+    await page.locator('#reset').click();
+    assert.equal(await comparisons.count(),0);
     await page.locator('[data-view=list]').click();
     assert.equal(await page.locator('#sort-list option, #sort-grid option').filter({hasText:/Inventory year/}).count(),0);
     await page.locator('#sort-list').selectOption('updated-asc');
