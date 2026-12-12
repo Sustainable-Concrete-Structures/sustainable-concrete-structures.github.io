@@ -5593,7 +5593,7 @@ const ATLAS_DOCUMENTATION = {
    "pages": 16,
    "verification": "publisher PDF viewed"
   },
-  "winterthur-2024-34": {
+  "publisher-winterthur-2024-34": {
    "title": "Ersatzneubau Forstwerkhof · Verpflichtungskredit, Parl. 2024.34",
    "creator": "Stadt Winterthur",
    "year": 2024,
@@ -5602,7 +5602,7 @@ const ATLAS_DOCUMENTATION = {
    "pages": 12,
    "verification": "publisher PDF viewed"
   },
-  "fregnoley-phases-2025": {
+  "publisher-fregnoley-phases-2025": {
    "title": "Phases de travaux – Torrent du Fregnoley",
    "creator": "Service de la mobilité du Valais / Commune de Val de Bagnes",
    "year": 2025,
@@ -12208,7 +12208,7 @@ const ATLAS_DOCUMENTATION = {
    ],
    "documents": [
     {
-     "doc": "winterthur-2024-34",
+     "doc": "publisher-winterthur-2024-34",
      "page": 1,
      "evidence": "Ersatzneubau Forstwerkhof, Projekt-Nr. 13328",
      "sources": [
@@ -12225,7 +12225,7 @@ const ATLAS_DOCUMENTATION = {
    ],
    "documents": [
     {
-     "doc": "fregnoley-phases-2025",
+     "doc": "publisher-fregnoley-phases-2025",
      "page": 1,
      "evidence": "Torrent du Fregnoley, construction de la galerie",
      "sources": [
