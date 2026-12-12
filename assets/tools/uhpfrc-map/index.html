@@ -17,10 +17,11 @@
 <script defer src="supplied-field-photos.js?v=20261211-schiltz-gallery"></script>
 <script defer src="atlas-research.js?v=20261212-project-sheets"></script>
 <script defer src="atlas-project-metrics.js?v=20261212-project-sheets"></script>
-<script defer src="atlas-excel.js?v=20261212-chf-amounts"></script>
+<script defer src="atlas-ids.js?v=20261212-ids"></script>
+<script defer src="atlas-excel.js?v=20261212-ids"></script>
 <script defer src="documentation/catalog.js?v=20261212-project-sheets"></script>
 <script defer src="project-documentation.js?v=20261211-quality3"></script>
-<script defer src="app.js?v=20261212-quantity-review"></script>
+<script defer src="app.js?v=20261212-ids"></script>
 </head>
 <body>
 <main>
@@ -42,10 +43,11 @@
 <button id="tab-map" data-view="map" role="tab" aria-controls="view-map" class="tab active" aria-selected="true" aria-pressed="true" tabindex="0">Map</button><button id="tab-grid" data-view="grid" role="tab" aria-controls="view-grid" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Project atlas</button><button id="tab-list" data-view="list" role="tab" aria-controls="view-list" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Project register</button><button id="tab-statistics" data-view="statistics" role="tab" aria-controls="view-statistics" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Statistics</button><button id="tab-lca" data-view="lca" role="tab" aria-controls="view-lca" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">LCA / LCC</button>
 <button id="tab-documentation" data-view="documentation" role="tab" aria-controls="view-documentation" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Documentation</button>
 </div>
-<div class="project-downloads"><button id="export-excel" class="subtle">↓ Excel</button></div>
+<div class="project-downloads"><button id="export-excel" class="subtle" title="Download every application on all five worksheets">↓ Excel · All</button>
+<button id="export-filtered" class="subtle" hidden>↓ Excel · Filtered</button></div>
 </div>
 <div class="filter-panel" style="align-items:end" aria-label="Shared project filters">
-<label class="search-label">Search projects<input id="search" type="search" placeholder="Name, location, office, ID…" autocomplete="off"></label>
+<label class="search-label">Search projects<input id="search" type="search" placeholder="Name, place, office, Atlas ID…" autocomplete="off"></label>
 <label>Canton<select id="canton"><option value="">All cantons</option></select></label>
 <label>Structure<select id="structure"><option value="">All types</option></select></label>
 <label>Intervention<select id="intervention"><option value="">All functions</option></select></label>
