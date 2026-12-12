@@ -831,10 +831,9 @@ const ATLAS_TECHNICAL_ENRICHMENT = {
       "thickness": "80 mm deck slab; 40 mm edge elements",
       "client": "Groupe E",
       "projectAuthor": "Damien Metry / sd ingénierie fribourg sa",
-      "quantityNote": "18 m³ total, including deck and edges (Metry, 2025, p. 15).",
-      "yearNote": "The engineering-office video (published 23 January 2023) identifies casting on the night of 28–29 July, suggesting 2022; execution year is not explicitly stated."
+      "quantityNote": "18 m³ total, including deck and edges (Metry, 2025, p. 15)."
     },
-    "description": "The century-old reinforced-concrete arch bridge (1919–1920 in the source) was retained. The reinforced UHPFRC deck acts as a structural tie connected to the spandrel walls, strengthens the arch under asymmetric traffic loads, and prevents water ingress. The project accommodated exceptional transport of 50 t transformers. Total intervention duration was approximately six months with a five-day bridge closure. Reported actual intervention cost: CHF 490,000 (CHF 2,980/m² of roadway); this is separate from the atlas's standard LCA/LCC screening estimate. The project video credits Implenia and Holcim for execution.",
+    "description": "The reinforced UHPFRC deck acts as a structural tie connected to the spandrel walls, strengthens the arch under asymmetric traffic loads, and prevents water ingress. The project accommodated exceptional transport of 50 t transformers. Total intervention duration was approximately six months with a five-day bridge closure. The reported intervention cost was CHF 490,000 (CHF 2,980/m² of roadway). The project video credits Implenia and Holcim for execution.",
     "references": [
       {
         "label": "Metry, D. (2025) — Renforcement et remise en état du Pont de l’usine électrique de Broc, Journée CFUP, pp. 9–15",
@@ -2193,7 +2192,7 @@ const ATLAS_STRUCTURE_HISTORY = {
   "CH-LI-WETZIKON": {"constructionYear":2026,"maxSpan":13.8,"sources":[["Stadt Wetzikon, Stadtratsbeschluss 2025/150, Aabachbrücke Sandweg, p. 2"]],"note":"The municipal design dates to 2025. Installation was recorded in 2026."},
   "CH-MUEHL-ST": {"constructionYear":1959,"maxSpan":47.7,"sources":[["INGPHI, Pont de Mühlebach, Stalden","https://ingphi.ch/projets/muhlebach-brucke/"]],"note":"Structural span between the inclined legs."},
   "CH-SO-2026": {"constructionYear":1857,"sources":[["SBB, Aarebrücke Solothurn, notice of rehabilitation","https://sbbdata.prospective.ch/251131AnwohnerschreibenSoWest.pdf#page=3"]],"note":"First in service in 1857. Widened in 1926–27."},
-  "CH-WEB-BROC": {"constructionYear":1920,"maxSpan":21.5,"note":"The source dates construction to 1919–20. Arch span on PDF p. 27. The year of UHPFRC casting remains uncertain.","sources":[["Journée CFUP 2025, PDF p. 21","https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=21"]]},
+  "CH-WEB-BROC": {"constructionYear":1920,"maxSpan":21.5,"note":"The source dates construction to 1919–20. Arch span on PDF p. 27.","sources":[["Journée CFUP 2025, PDF p. 21","https://www.heia-fr.ch/media/4lvnjc5n/tagungsband_uhfb_2025_druck-aktualisiert-16.pdf#page=21"]]},
   "CH-WEB-BUEHLGRABEN": {"constructionYear":2025,"sources":[["Brückenersatz Bühlgraben, Sigriswil, October 2025","https://www.weissappetito.com/einblicke/brueckenersatz-buehlgraben-sigriswil/"]],"note":"Replacement of an earlier crossing."},
   "CH-WEB-CRISSIER-RC179": {"constructionYear":2024,"maxSpan":36,"sources":[["Commune de Crissier, passerelle RC 179","https://www.crissier.ch/crissier-officiel/services-communaux/urbanisme-police-des-constructions/projets-durbanisme/#:~:text=Passerelle%20%E2%80%93%20RC%20179"]],"note":"Published design span."},
   "CH-WEB-MERIAN": {"constructionYear":1901,"sources":[["KIBAG, Instandsetzung Peter-Merian-Brücke, Basel","https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Instandsetzung%20Peter%2DMerian%2DBr%C3%BCcke%2C%20Basel"]]},
