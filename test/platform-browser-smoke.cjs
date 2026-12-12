@@ -565,10 +565,11 @@ const apps = [
       assert.ok(Math.abs(p.volume-mass/2600)<1e-8);
       const exported=await page.evaluate(id=>{
         const project=records.find(p=>p.id===id);
-        return atlasWorkbookSheets([project]).find(s=>s.name==='Projects').rows[0];
+        const {headers,rows}=atlasWorkbookSheets([project]).find(s=>s.name==='Projects');
+        return {volume:rows[0][headers.indexOf('UHPFRC\nm³')],notes:rows[0][headers.indexOf('Additional information')]};
       },id);
-      assert.equal(exported[11],p.volume);
-      assert.match(exported[28],/estimated from mass at 2,600 kg\/m³/);
+      assert.equal(exported.volume,p.volume);
+      assert.match(exported.notes,/estimated from mass at 2,600 kg\/m³/);
     }
     const recordedVolume=atlasRows.reduce((total,record)=>total+(Number.isFinite(record.volume)?record.volume:0),0);
     assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-recordedVolume)<0.11,'rendered volume equals sum of recorded inventory volumes');
@@ -926,7 +927,7 @@ const apps = [
     assert.ok(citations.some(u=>u.endsWith('AHADUR-UHFB.pdf#page=10')),'Wipkingerbrücke has a direct brochure page');
     assert.ok(citations.some(u=>u.includes('7442922305317437441')),'Uerikon has its own post');
     assert.equal(await page.locator('#export-projects').count(),0,'One project download');
-    assert.ok(xlsx.includes('autoFilter ref="A3:AF'+(atlasRows.length+3)+'"'),'Filter covers all 32 project fields');
+    assert.ok(xlsx.includes('autoFilter ref="A3:AN'+(atlasRows.length+3)+'"'),'Filter covers all 40 project fields');
     // The Atlas writes uncompressed XLSX entries. Check the actual saved sheet and column outline.
     const xmlStart=xlsx.indexOf('<worksheet '),xmlEnd=xlsx.indexOf('</worksheet>',xmlStart);
     assert.ok(xmlStart>=0 && xmlEnd>xmlStart);
@@ -938,10 +939,10 @@ const apps = [
         Array.from(row.querySelectorAll('c'),c=>c.textContent));
       return {values,hidden:columns.filter(c=>c.getAttribute('hidden')==='1'&&c.getAttribute('outlineLevel')==='1').map(c=>+c.getAttribute('min'))};
     },xlsx.toString('utf8',xmlStart,xmlEnd+'</worksheet>'.length));
-    assert.deepEqual(projectSheet.hidden,Array.from({length:15},(_,i)=>18+i));
+    assert.deepEqual(projectSheet.hidden,Array.from({length:15},(_,i)=>26+i));
     const [fields,...projectRows]=projectSheet.values;
-    assert.ok(projectRows.every(r=>r.length===32 && r[31].includes('project='+r[0])));
-    assert.deepEqual(fields.slice(28),['Additional information','References and provenance','Photo credits and sources','Profile URL']);
+    assert.ok(projectRows.every(r=>r.length===40 && r[39].includes('project='+r[0])));
+    assert.deepEqual(fields.slice(36),['Additional information','References and provenance','Photo credits and sources','Profile URL']);
     assert.deepEqual(fields.slice(3,5),['Construction\nyear','Intervention\nyear']);
     assert.deepEqual(fields.slice(7,11),['Length\nm','Width\nm','Max span\nm','Bridge area\nm²']);
     assert.equal(projectRows.find(r=>r[0]==='CH-WEB-TAMINA')[1],'Taminabrücke (Bad Ragaz)');
@@ -956,8 +957,8 @@ const apps = [
     assert.equal(interventionById.get('CH-413'),2023);
     assert.equal(interventionById.get('CH-085'),2014);
     for(const [id,year] of detailsYears)assert.equal(String(year??''),historyById.get(id)[1],id+' dates match on both sheets');
-    assert.equal(projectRows.filter(r=>/carte test, projets réalisés, G\d+/.test(r[29])).length,368);
-    const finhautSources=projectRows.find(r=>r[0]==='CH-368')[29];
+    assert.equal(projectRows.filter(r=>/carte test, projets réalisés, G\d+/.test(r[37])).length,368);
+    const finhautSources=projectRows.find(r=>r[0]==='CH-368')[37];
     for(const cell of ['G347','G357'])assert.ok(finhautSources.includes(cell));
     assert.doesNotMatch(xlsx.toString('utf8'),/inventory (?:year|date)/i);
     const newBuildIds=new Set(await page.evaluate(()=>records.filter(p=>atlasStructureHistory(p).newBuild).map(p=>p.id)));
@@ -998,13 +999,13 @@ const apps = [
     for(const [id,area] of assessedAreas)assert.equal(Number(dimensions.get(id)[2]),area,id+' LCA denominator');
     assert.equal(await page.evaluate(()=>atlasSavings(records.find(p=>p.id==='CH-375')).area),459.306);
     const rows=new Map(projectRows.map(r=>[r[0],{
-      lca_gwp_kgco2e_m2:r[12],material_cost_chf_m2:r[13],uhpfrc_or_partial_works_cost_chf_m2:r[14],
-      total_cost_chf_m2:r[15],unclassified_reported_cost_chf_m2:r[16],cost_scope_basis_and_sources:r[26]
+      lca_gwp_kgco2e_m2:r[12],material_cost_chf_m2:r[18],uhpfrc_or_partial_works_cost_chf_m2:r[16],
+      total_cost_chf_m2:r[14],unclassified_reported_cost_chf_m2:r[20],cost_scope_basis_and_sources:r[34]
     }]));
     assert.equal(rows.size,expectedCount);
     assert.ok(!rows.has('CH-LI-LUZERN-BAHNHOF'),'Excluded street furniture must stay out of the workbook');
-    assert.equal(fields.length,32,'Condensed project register keeps 32 columns');
-    assert.equal(fields[26],'Cost scope, basis and sources');
+    assert.equal(fields.length,40,'Project register includes amounts alongside rates');
+    assert.equal(fields[34],'Cost scope, basis and sources');
     assert.equal(rows.get('CH-307').lca_gwp_kgco2e_m2,'130.41');
     assert.equal(rows.get('CH-413').lca_gwp_kgco2e_m2,'1087.14');
     assert.equal(rows.get('CH-083').material_cost_chf_m2,'496.82');
@@ -1042,7 +1043,22 @@ const apps = [
     assert.match(rows.get('CH-407').cost_scope_basis_and_sources,/2,438,258.95/);
     const evidenceRows=await page.evaluate(()=>atlasWorkbookSheets(sorted()).find(s=>s.name==='Evidence').rows);
     const contextRows=evidenceRows.filter(r=>r[2]==='Context only');
-    assert.equal(contextRows.filter(r=>r[4]===4650000).length,1,'Merged tender recorded once');
+    const amounts=new Map(projectRows.map(r=>[r[0],r]));
+    assert.deepEqual(fields.slice(13,17),['Total cost\nCHF','Total cost\nCHF/m²','Partial works\nCHF','Partial works\nCHF/m²']);
+    assert.deepEqual(amounts.get('CH-407').slice(13,15),['2438258.95','']);
+    assert.deepEqual(amounts.get('CH-307').slice(13,17),['27600000','972.52','5000000','227.27']);
+    assert.equal(amounts.get('CH-083')[17],'19500');
+    assert.equal(amounts.get('CH-101')[13],'','Approved credit is not a final cost');
+    assert.equal(amounts.get('CH-101')[22],'5450000');
+    assert.equal(amounts.get('CH-350')[13],'','A rate alone does not establish a total');
+    assert.equal(amounts.get('CH-068')[21],'');
+    assert.equal(amounts.get('CH-085')[21],'68000000');
+    assert.equal(projectRows.filter(r=>r[21]==='4650000').length,1);
+    for(const r of evidenceRows.filter(r=>r[10])){
+      const j=fields.indexOf(r[10]+'\nCHF');
+      assert.ok(j>=0 && amounts.get(r[0])[j]===String(r[4]),r[0]+' '+r[10]+' matches evidence');
+    }
+    assert.equal(evidenceRows.filter(r=>r[4]===4650000).length,1,'Merged tender recorded once');
     assert.equal(evidenceRows.filter(r=>r[4]===68000000).length,1,'Chillon amount recorded once');
     assert.ok(contextRows.some(r=>r[0]==='CH-222'&&r[4]===78900&&r[5]===35&&r[6]===2254.29));
     assert.ok(evidenceRows.some(r=>r[0]==='CH-222'&&r[3]==='Total cost'&&r[4]===155463&&r[5]===36.6795));
