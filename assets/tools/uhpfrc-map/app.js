@@ -230,6 +230,11 @@ function distributionChart(id,groups,unit,logScale=false,compact=false,showMean=
 /* Observed equivalent thickness from independently sourced deck surface and UHPFRC
  * quantity. Never use atlasSavings() areas: those can be inferred from 70 mm. */
 const ATLAS_THICKNESS_EXCLUSIONS={
+ 'CH-010':'La Morge includes widening and UHPFRC edge elements.',
+ 'CH-039':'Valtschiel has a documented 30 mm layer. Its treated width is unconfirmed.',
+ 'CH-137':'Versell has only secondary inventory dimensions and no confirmed treated width.',
+ 'CH-262':'Saint-Jean has only a maximum overall width. The treated width is unconfirmed.',
+ 'CH-382':'Koblenz includes two external footways. The treated width is unconfirmed.',
  'CH-063':'Moudon: partial waterproofing only; full bridge area is incompatible.',
  'CH-067':'Chandelar: UHPFRC limited to curbs and sidewalks.',
  'CH-237':'Suhre: full new structural deck, not a protective or strengthening layer.',

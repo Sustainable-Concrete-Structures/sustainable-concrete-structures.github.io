@@ -1197,6 +1197,74 @@ const ATLAS_SAVINGS_MODEL=Object.freeze({replacementGwp:1000,interventionGwp:165
 // Length and width follow the documented project boundary.
 // Assessed bridges use the full-precision LCA denominator as their single area.
 const ATLAS_BRIDGE_GEOMETRY = {
+  "CH-039": {
+    "length": 60,
+    "width": 3.6,
+    "area": 216.0,
+    "basis": "Nominal plan area calculated from the overall length and width. The main arch spans 43.2 m.",
+    "source": "Brückenweb BAS 128367, Valtschielbrücke",
+    "url": "https://www.brueckenweb.de/de/bruecke/128367"
+  },
+  "CH-107": {
+    "length": 78,
+    "width": 12,
+    "area": 936,
+    "basis": "Nominal plan area of the permanent bridge, 78 × 12 m. The UHPFRC work concerned local elements.",
+    "source": "SIA Genève, Visite du Pont de Carouge, 2016",
+    "url": "https://www.ge.sia.ch/sites/ge.sia.ch/files/SIA_Visite_Pont%20de%20Carouge.pdf"
+  },
+  "CH-137": {
+    "length": 85,
+    "width": 4.4,
+    "area": 374.0,
+    "basis": "Nominal plan area from secondary inventory dimensions for the 1928 Versell bridge (entry b).",
+    "source": "Tavanasa-Brücke, bridge comparison table, entry b, German Wikipedia",
+    "url": "https://de.wikipedia.org/wiki/Tavanasa-Br%C3%BCcke"
+  },
+  "CH-149": {
+    "length": 174,
+    "width": 9,
+    "area": 1566,
+    "basis": "Nominal plan area from the bridge inventory, 174 × 9 m. The width at the time of the joint work has not been independently verified.",
+    "source": "Karl Gotsch, Brücken in Bern und Umgebung, Kappelenbrücke",
+    "url": "https://www.karl-gotsch.de/Album/CH_Bern.htm"
+  },
+  "CH-157": {
+    "length": 89,
+    "width": 6.72,
+    "area": 598.08,
+    "basis": "Nominal design area after widening, including the pedestrian route. The canton specifies a change from 5.80 to 6.72 m. As-built width unconfirmed.",
+    "source": "Kanton Bern, Ey-Brücke, Büren an der Aare",
+    "url": "https://www.rrgr-service.apps.be.ch/api/gr/documents/document/815936d6804f44acb6ff4a33b2f60cb0-332/1/2017.RRGR.706-Vortrag-D-160384.pdf#page=2"
+  },
+  "CH-198": {
+    "length": 40.95,
+    "width": 12.16,
+    "area": 497.952,
+    "basis": "Nominal plan area using the length of zone II (Pont) and the full width after the 1990 widening. Both approaches are excluded.",
+    "source": "Ville de Gland, préavis 41, Pont de la Vy-Creuse",
+    "url": "https://www.gland.ch/fileadmin/documents/pdf/Conseil_communal/2016-2021/preavis/preavis_41_assainissement-pont-Vy-Creuse.pdf#page=2"
+  },
+  "CH-262": {
+    "length": 61,
+    "width": 6,
+    "area": 366,
+    "basis": "Nominal upper bound on plan area using the maximum overall width of 6 m. The carriageway is 5 m wide. The treated area is unknown.",
+    "source": "Fribourg Tourisme, Pont de Saint-Jean, dimensions",
+    "url": "https://fribourg.ch/fr/fribourg/architecture-et-monuments/pont-de-saint-jean/"
+  },
+  "CH-394": {
+    "length": 193,
+    "basis": "Length of the Reuss crossing alone. The UHPFRC volume covers several structures.",
+    "source": "Schweizer Bahnbrücken, no. 52, Reussbrücke Mellingen",
+    "url": "https://www.cvr.ch/schweizer-bahnbruecken.html?file=files%2Freferenzen%2FSBB_SchweizerBahnbruecken.pdf#page=12"
+  },
+  "CH-293": {
+    "length": 245,
+    "basis": "Overall bridge length reported by Canton Aargau.",
+    "source": "Kanton Aargau, Baustart an der Hochbrücke in Baden, 2021",
+    "url": "https://www.ag.ch/de/medien/medienmitteilungen?mm=baustart-an-der-hochbruecke-in-baden-am-8-maerz-2021-b4b9aa6e-4cee-4530-9676-692649b219a6_de"
+  },
   "CH-LI-KOBIBODEN": {
     "length": 70,
     "basis": "Overall length of the cable-stayed footbridge.",
@@ -1239,11 +1307,12 @@ const ATLAS_BRIDGE_GEOMETRY = {
     "url": "https://www.espazium.ch/de/aktuelles/lokal-verankert"
   },
   "CH-100": {
-    "length": 128,
-    "width": 6.36,
-    "basis": "Carriageway width only. The adjoining pedestrian areas are excluded from this width.",
-    "source": "Kanton Aargau, Ersatz Rheinquerung Waldshut–Koblenz, phase 1",
-    "url": "https://www.ag.ch/media/kanton-aargau/bvu/mobilitaet-und-verkehr/gesamtverkehrsplanung/gvk-raum-zurzibiet/04-ersatz-rheinquerung-waldshut-koblenz-phase-1-250603.pdf#page=12"
+    "length": 128.1,
+    "width": 10.4,
+    "area": 1332.24,
+    "basis": "Nominal plan area of the same crossing for both interventions. The 7 m roadway section and two 1.70 m footways give 10.40 m overall. The canton reports 6.36 m of clear carriageway.",
+    "source": "AeschliMag, Rheinbrücke Koblenz–Waldshut, bridge dimensions",
+    "url": "https://expydoc.com/doc/5258471/die-rheinbr%C3%BCcke-koblenz-waldshut-verbindet-die"
   },
   "CH-230": {
     "length": 40,
@@ -1260,11 +1329,12 @@ const ATLAS_BRIDGE_GEOMETRY = {
     "url": "https://kibag.ch/baustoffe/ultrafeste-baustoffe/uhnyt-uhfb-baustoff#:~:text=Instandsetzung%20imd%20Verst%C3%A4rkung%20Isentobelbr%C3%BCcke%2C%20Oberiberg"
   },
   "CH-382": {
-    "length": 128,
-    "width": 6.36,
-    "basis": "Carriageway width only. The adjoining pedestrian areas are excluded from this width.",
-    "source": "Kanton Aargau, Ersatz Rheinquerung Waldshut–Koblenz, phase 1",
-    "url": "https://www.ag.ch/media/kanton-aargau/bvu/mobilitaet-und-verkehr/gesamtverkehrsplanung/gvk-raum-zurzibiet/04-ersatz-rheinquerung-waldshut-koblenz-phase-1-250603.pdf#page=12"
+    "length": 128.1,
+    "width": 10.4,
+    "area": 1332.24,
+    "basis": "Nominal plan area of the same crossing for both interventions. The 7 m roadway section and two 1.70 m footways give 10.40 m overall. The canton reports 6.36 m of clear carriageway.",
+    "source": "AeschliMag, Rheinbrücke Koblenz–Waldshut, bridge dimensions",
+    "url": "https://expydoc.com/doc/5258471/die-rheinbr%C3%BCcke-koblenz-waldshut-verbindet-die"
   },
   "CH-144": {
     "width": 29,
@@ -1465,7 +1535,7 @@ const ATLAS_BRIDGE_GEOMETRY = {
   },
   "CH-148": {
     "length": 826,
-    "basis": "Combined length of the two parallel decks, 404 m and 422 m. Each has a maximum span of 104 m.",
+    "basis": "Combined length of the two parallel decks, 404 m and 422 m. Each has a maximum span of 104 m. FIP (1974, p. 38) gives a 13 m original width for the downstream bridge alone. The current combined area remains unconfirmed.",
     "source": "INGPHI, Ponts sur la Paudèze, technical data",
     "url": "https://ingphi.ch/projets/ponts-sur-la-paudeze/"
   },
@@ -1674,8 +1744,11 @@ const ATLAS_BRIDGE_GEOMETRY = {
   },
   "CH-010": {
     "length": 10,
-    "basis": "Overall length. The published cross section distinguishes the widened deck from the original crossing.",
-    "source": "Pont sur la Morge (Sion), 2004, Fig. 6"
+    "width": 7.71,
+    "area": 77.1,
+    "basis": "Nominal plan area after widening, 10 × 7.71 m including edge elements. The original deck was 6.50 m wide and the widened clear width is 7.04 m.",
+    "source": "Denarié, Wuest & Putallaz, Tracés 17 (2005), p. 8, Fig. 6b",
+    "url": "https://doi.org/10.5169/seals-99405"
   },
   "CH-016": {
     "width": 2.5,
@@ -2023,6 +2096,18 @@ function atlasSavingsTotals(rows){
 const ATLAS_CROSSING_REVIEW = new Set(["CH-LI-CHERNAT","CH-LI-ERVERATTE","CH-LI-HUESENBACH","CH-LI-KOBIBODEN","CH-LI-PRAILLON","CH-009","CH-010","CH-012","CH-014","CH-015","CH-016","CH-017","CH-018","CH-019","CH-020","CH-021","CH-022","CH-023","CH-024","CH-025","CH-026","CH-027","CH-028","CH-029","CH-030","CH-032","CH-033","CH-034","CH-035","CH-036","CH-037","CH-038","CH-039","CH-040","CH-041","CH-042","CH-043","CH-044","CH-045","CH-047","CH-049","CH-050","CH-051","CH-052","CH-053","CH-054","CH-055","CH-056","CH-058","CH-059","CH-060","CH-061","CH-062","CH-063","CH-064","CH-065","CH-066","CH-067","CH-068","CH-070","CH-072","CH-073","CH-074","CH-075","CH-076","CH-078","CH-079","CH-080","CH-081","CH-082","CH-083","CH-084","CH-085","CH-087","CH-089","CH-090","CH-091","CH-092","CH-093","CH-096","CH-097","CH-098","CH-100","CH-101","CH-102","CH-103","CH-104","CH-105","CH-107","CH-108","CH-110","CH-111","CH-112","CH-113","CH-114","CH-117","CH-118","CH-120","CH-122","CH-123","CH-125","CH-128","CH-129","CH-130","CH-131","CH-132","CH-134","CH-135","CH-136","CH-137","CH-140","CH-141","CH-142","CH-143","CH-144","CH-145","CH-146","CH-147","CH-148","CH-149","CH-150","CH-151","CH-152","CH-153","CH-154","CH-155","CH-157","CH-158","CH-159","CH-160","CH-161","CH-162","CH-163","CH-164","CH-165","CH-167","CH-170","CH-172","CH-173","CH-174","CH-175","CH-176","CH-177","CH-179","CH-180","CH-181","CH-182","CH-183","CH-184","CH-185","CH-187","CH-188","CH-189","CH-190","CH-191","CH-192","CH-193","CH-195","CH-196","CH-197","CH-198","CH-201","CH-203","CH-204","CH-205","CH-206","CH-208","CH-209","CH-210","CH-211","CH-212","CH-217","CH-218","CH-220","CH-222","CH-223","CH-226","CH-228","CH-229","CH-230","CH-232","CH-233","CH-234","CH-236","CH-237","CH-238","CH-239","CH-241","CH-242","CH-243","CH-244","CH-245","CH-246","CH-247","CH-253","CH-256","CH-257","CH-258","CH-260","CH-261","CH-262","CH-263","CH-264","CH-265","CH-266","CH-267","CH-268","CH-269","CH-272","CH-273","CH-276","CH-277","CH-278","CH-282","CH-283","CH-285","CH-287","CH-288","CH-290","CH-291","CH-292","CH-293","CH-294","CH-295","CH-296","CH-297","CH-298","CH-299","CH-300","CH-303","CH-306","CH-307","CH-308","CH-309","CH-312","CH-315","CH-316","CH-317","CH-318","CH-319","CH-320","CH-321","CH-322","CH-323","CH-324","CH-326","CH-328","CH-329","CH-330","CH-331","CH-332","CH-333","CH-334","CH-338","CH-339","CH-340","CH-341","CH-342","CH-343","CH-344","CH-345","CH-346","CH-347","CH-349","CH-350","CH-352","CH-353","CH-354","CH-355","CH-356","CH-358","CH-359","CH-360","CH-361","CH-362","CH-366","CH-368","CH-369","CH-370","CH-371","CH-372","CH-373","CH-374","CH-375","CH-376","CH-379","CH-380","CH-382","CH-384","CH-385","CH-386","CH-387","CH-388","CH-389","CH-390","CH-391","CH-392","CH-393","CH-394","CH-401","CH-402","CH-403","CH-406","CH-407","CH-408","CH-409","CH-410","CH-411","CH-412","CH-413","CH-414","CH-415","CH-416","CH-417","CH-418","CH-420","CH-424","CH-426","CH-428","CH-430","CH-432","CH-433","CH-434","CH-435","CH-436","CH-437","CH-438","CH-439","CH-440","CH-441","CH-442","CH-443","CH-444","CH-445","CH-446","CH-447","CH-448","CH-449","CH-450","CH-451","CH-452","CH-453","CH-454","CH-455","CH-457","CH-458","CH-459","CH-462","CH-ERSTFELD","CH-GLUR","CH-HIRSCH","CH-LI-A6-SPIEZ-THUN","CH-LI-BIEL-METT","CH-LI-CHANDELAR-2026","CH-LI-FREZILLON","CH-LI-KAEMMI","CH-LI-LIMPACH","CH-LI-PENEY","CH-LI-PIED-CRET","CH-LI-PORT","CH-LI-SCHULHAUS","CH-LI-SEPEY","CH-LI-VERNIER","CH-LI-WETZIKON","CH-MUEHL-ST","CH-ROCHE","CH-SO-2026","CH-WEB-BROC","CH-WEB-BUEHLGRABEN","CH-WEB-CRISSIER-RC179","CH-WEB-MERIAN","CH-WEB-MUNOT","CH-WEB-RIEDSORT","CH-WEB-SCHEEREN","CH-WEB-STANS","CH-WEB-TAMINA","CH-WEB-WILDENWEG","CH-WEB-WURENLINGEN","CH-WEB-OLTEN-PASSERELLE","CH-WEB-BIBERHOELLE","CH-WEB-WOLHUSEN-MUEHLEKANAL"]);
 const ATLAS_CROSSING_UNCLEAR = new Set(["CH-SO-2026","CH-020","CH-030","CH-098","CH-110","CH-111","CH-128","CH-130","CH-193","CH-204","CH-218","CH-268","CH-315","CH-324","CH-338","CH-341","CH-358","CH-359","CH-360","CH-361","CH-389","CH-417","CH-418","CH-LI-A6-SPIEZ-THUN","CH-WEB-WILDENWEG","CH-058","CH-373","CH-316"]);
 const ATLAS_STRUCTURE_HISTORY = {
+  "CH-090": {"constructionYear":2015,"note":"The project sheet dates construction of the piled reinforced concrete viaduct to 2015.","sources":[["RC 422 Cronay–Menthue, engineering project sheet 10100, dates de réalisation"]]},
+  "CH-108": {"constructionYear":1971,"note":"The year refers to the Grafstal overpass across the A1.","sources":[["ASTRA, Instandsetzung Überführung Grafstal, Lindauer, April 2016, p. 12","https://www.lindau.ch/_docn/1185461/2016-04.pdf#page=12"]]},
+  "CH-137": {"constructionYear":1928,"maxSpan":50.8,"note":"The Versell bridge opened in July 1928. The adjacent Danis crossing opened in 2016.","sources":[["Tiefbauamt Graubünden, Vorderrheinbrücke Danis, 2016, p. 2","https://www.gr.ch/DE/institutionen/verwaltung/diem/tba/dokumentation/Dokumentation%20TBAinfos%20PDF/tba-info-160930_vorderrheinbruecke-danis_de.pdf#page=2"]]},
+  "CH-262": {"constructionYear":1746,"maxSpan":21,"note":"The present stone arches replaced an earlier wooden crossing in 1746.","sources":[["Ville de Fribourg, Message 43, Pont Saint-Jean, p. 4","https://www.ville-fribourg.ch/sites/default/files/inline-files/Message43_PontSain-Jean.pdf#page=4"],["Pro Fribourg 112, Pont de Saint-Jean, maximum width, p. 30","https://fri-memoria.bcu-fribourg.ch/uploads/r/bcu-fribourg/b/c/8/bc80d3d18d38a840413f97aa96e15485eca8322361bcf06d91869fbf6cfcba44/Pro_Fribourg_112_1996_r.pdf#page=30"]]},
+  "CH-290": {"constructionYear":1941,"note":"The construction date comes from the caption identifying the Habsburgbrücke in Windisch.","sources":[["IG Kulturerbe alte Spinnerei, Spinnereibrücke, 2024, p. 47","https://alte-spinnerei.ch/dokumente/Kulturerbe-Spinnereibruecke_Argumentarium.pdf#page=47"]]},
+  "CH-372": {"constructionYear":1960,"maxSpan":38,"note":"Built in 1960, opened in 1963 and widened in 1987. Four spans range from 30 to 38 m.","sources":[["Engineering Group, A1 Nyon–Duillier, Réfection du pont sur l’Asse","https://engineering-group.ch/mpdf/createPDF/a1-nyon--duillier--refection-du-pont-sur-lasse#page=1"]]},
+  "CH-394": {"constructionYear":1877,"maxSpan":60,"note":"The original Mellingen crossing dates to 1877. It was modified in 1932 and received a twin-track superstructure in 1973. These dates apply only to the Reuss crossing within the contract.","sources":[["Schweizer Bahnbrücken, no. 52, Reussbrücke Mellingen","https://www.cvr.ch/schweizer-bahnbruecken.html?file=files%2Freferenzen%2FSBB_SchweizerBahnbruecken.pdf#page=12"]]},
+  "CH-296": {"maxSpan":19.08,"note":"The first approach bridge dates to 1885. The second was built in 1911 to replace a span lost in 1910. This record covers both structures.","sources":[["TEC21, Substanz konserviert, Thurbrücke Eschikofen, 2021","https://www.espazium.ch/de/aktuelles/substanz-konserviert-bruecken-eschikofen"]]},
+  "CH-147": {"constructionYear":2018,"note":"Construction ran from June 2017 to February 2018.","sources":[["Dénériaz, Passerelle Champ-Barby à La Tour-de-Trême","https://www.deneriaz.ch/?cpt_portfolio=passerelle-champ-barby-bfup-a-la-tour-de-treme"]]},
+  "CH-346": {"constructionYear":2022,"note":"The supplier dates the new B-187 crossing to 2022.","sources":[["Element AG Tafers, Ersatz Suhrebrücke Reitnau–Moosleerau","https://bau-referenzen.ch/projekt/12455/ersatz-suhrebrucke-reitnau-moosleerau"]]},
+  "CH-388": {"constructionYear":2023,"note":"The supplier dates the new footbridge at Le Bouveret to 2023.","sources":[["Element AG Tafers, Passerelle du Léman, Le Bouveret","https://bau-referenzen.ch/projekt/15249/passerelle-du-leman"]]},
+  "CH-408": {"constructionYear":2023,"note":"Construction began in August 2022 and the new bridge opened on 25 August 2023.","sources":[["Bezirk Schwende-Rüte, Bericht 2023/2024, Haslerstegbrücke, p. 5","https://static1.squarespace.com/static/5c9a1bdb809d8e7a7aa65e62/t/660ec0fb44271c07e0c81857/1712242942319/2024_Bericht-Rechnung-web.pdf#page=5"]]},
   "CH-368": {"maxSpan":28,"note":"Sollertia, Finhaut, RC 400, project 100144. Longest of the four spans."},
   "CH-LI-PRAILLON": {"constructionYear":1950,"note":"Original construction year reported by Sollertia SA."},
   "CH-431": {"constructionYear":1924,"note":"Original construction year reported by SmartUp – Vicat."},
@@ -2061,7 +2146,7 @@ const ATLAS_STRUCTURE_HISTORY = {
   "CH-079": {"constructionYear":1948,"sources":[["Ville de Lausanne, bulletin du Conseil communal, estacade du Léman","https://www.lausanne.ch/.binaryData/website/path/lausanne/officiel/conseil-communal/bulletins/bulletins-2013/contentAutogenerated/autogeneratedContainer/col1/00/linkList/01111/websitedownload/BCC-12-26.02.13-part-1.2017-12-22-11-44-26.pdf#page=26"]],"note":"Built in 1946–48."},
   "CH-080": {"constructionYear":1895,"sources":[["Commune du Chenit, PV 17 February 2014, p. 5","https://www.communeduchenit.ch/wp-content/uploads/2014/01/PV2014_0217.pdf#page=5"]],"note":"Original masonry arch."},
   "CH-081": {"constructionYear":1972,"maxSpan":32,"note":"The 27.60 m suspended girder lies within the 32 m main span.","sources":[["Journée CFUP 2015, PDF p. 105","https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=105"],["Journée CFUP 2015, p. 106, Jupiterstrasse Egghölzli","https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=106"]]},
-  "CH-083": {"maxSpan":15.3,"sources":[["Journée CFUP 2015, PDF p. 86","https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=86"]]},
+  "CH-083": {"maxSpan":15.3,"sources":[["Journée CFUP 2015, PDF p. 86","https://www.heia-fr.ch/media/32ujkndm/gesamt-tagungsband-uhfb-2015.pdf#page=86"],["Emch+Berger, Passerelle du Martinet","https://www.emchberger.ch/fr/reference/passerelle-du-martinet?division=72"]],"constructionYear":2015,"note":"The design engineer dates construction of the footbridge to 2015."},
   "CH-084": {"constructionYear":1921,"sources":[["Bertola, Küpfer & Brühwiler, supplementary case-study table, p. 24","https://infoscience.epfl.ch/bitstreams/b0b0fdd7-58e1-4327-bec0-0e20b0bc16bb/download#page=24"],["E. Brühwiler, Guillermaux bridge technical report, arch geometry"],["Ville de Payerne, Rapport de gestion 2016, p. 69","https://www.payerne.ch/wp-content/uploads/2020/12/rapport-de-gestion-2016-web.pdf#page=69"]],"maxSpan":27.6,"interventionYear":2016,"note":"The arch span is often rounded to 28 m. The case study reports UHPFRC work in 2014. The municipality records the end of bridge rehabilitation in 2016."},
   "CH-085": {"constructionYear":1969,"sources":[["Bertola, Küpfer & Brühwiler, supplementary case-study table, p. 24","https://infoscience.epfl.ch/bitstreams/b0b0fdd7-58e1-4327-bec0-0e20b0bc16bb/download#page=24"],["FEDRO, seismic assessment of Swiss national road bridges, p. 16","https://www.astra.admin.ch/dam/astra/fr/dokumente/abteilung_strasseninfrastrukturallgemein/ablkaerungen-erdbebensicherheit-2020.pdf.download.pdf/Abkl%C3%A4rungen%20zur%20Erdbebensicherheit%20der%20Br%C3%BCckenbauwerke%20der%20Nationalstrassen%20-%20Abschlussbericht%202020.pdf#page=16"],["OFROU, Viaducs de Chillon, phases 3a and 3b","https://a9-vennes-villeneuve.ofrou.ch/index00ac.html?aid=110"]],"maxSpan":104,"interventionYear":2014,"note":"OFROU dates the Lac intervention to 2014 and the Montagne intervention to 2015."},
   "CH-087": {"constructionYear":1908,"maxSpan":12,"sources":[["Espazium, Hebeltobelbrücke Uznach","https://www.espazium.ch/de/aktuelles/lokal-verankert"],["Hebeltobelbrücke, original dimensions","https://www.sg.ch/kultur/denkmalpflege/Leitfaden/_jcr_content/Par/sgch_downloadlist_co_1402061800/DownloadListPar/sgch_download_1418884763.ocFile/Beispielhafte%20Renovationen%202015.pdf#page=26"]],"note":"Spans of 9, 12 and 9 m."},
@@ -2076,14 +2161,14 @@ const ATLAS_STRUCTURE_HISTORY = {
   "CH-123": {"constructionYear":1916,"sources":[["Zentralbahn, Information Bauarbeiten, Brienz West, October 2017"]],"note":"Original structure year. The 2017 work replaced the deck."},
   "CH-125": {"constructionYear":1970,"sources":[["Canton de Neuchâtel, PS de la gare de Corcelles-Peseux","https://www.ne.ch/communiques-de-presse/passage-superieur-gare-corcelles-peseux-assainissement-de-louvrage-et-remplacement-de-la-couche-de-roulement"]],"note":"Constructed between 1968 and 1970."},
   "CH-140": {"constructionYear":2018,"maxSpan":25.4,"note":"Main timber girder span.","sources":[["Emch+Berger, Gletschersand-Brücke","https://www.emchberger.ch/de/referenz/gletschersand-bruecke"]]},
-  "CH-141": {"maxSpan":42,"sources":[["S&P, N04/24, span schedule for both carriageways, p. 2","https://www.sp-reinforcement.ch/sites/default/files/field_project_file/2024/04/15/122222/case_study_2018_03_n04_ep_kuessnacht_brunnen_abschnitt_2.pdf#page=2"]]},
-  "CH-142": {"note":"The two Mettlen decks have different spans. The inventory does not identify this carriageway.","sources":[["S&P, N04/24, span schedule, p. 2","https://www.sp-reinforcement.ch/sites/default/files/field_project_file/2024/04/15/122222/case_study_2018_03_n04_ep_kuessnacht_brunnen_abschnitt_2.pdf#page=2"]]},
-  "CH-143": {"maxSpan":42,"sources":[["S&P, N04/24, span schedule for both carriageways, p. 2","https://www.sp-reinforcement.ch/sites/default/files/field_project_file/2024/04/15/122222/case_study_2018_03_n04_ep_kuessnacht_brunnen_abschnitt_2.pdf#page=2"]]},
+  "CH-141": {"maxSpan":42,"sources":[["S&P, N04/24, span schedule for both carriageways, p. 2","https://www.sp-reinforcement.ch/sites/default/files/field_project_file/2024/04/15/122222/case_study_2018_03_n04_ep_kuessnacht_brunnen_abschnitt_2.pdf#page=2"],["Müller et al., Verstärkung und Abdichtung der Brücken Boli, Mettlen und Linden, Journée UHFB 2019","https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=46"]],"note":"Built between 1974 and 1976. The two 10 m wide decks measure 288 m towards Altdorf (2,880 m²) and 332 m towards Zürich (3,320 m²). The 2018 record does not specify the direction."},
+  "CH-142": {"note":"The two Mettlen decks have different spans. Built between 1974 and 1976. The two 10 m wide decks measure 122 m towards Altdorf (1,220 m²) and 152 m towards Zürich (1,520 m²). The 2018 record does not specify the direction.","sources":[["S&P, N04/24, span schedule, p. 2","https://www.sp-reinforcement.ch/sites/default/files/field_project_file/2024/04/15/122222/case_study_2018_03_n04_ep_kuessnacht_brunnen_abschnitt_2.pdf#page=2"],["Müller et al., Verstärkung und Abdichtung der Brücken Boli, Mettlen und Linden, Journée UHFB 2019","https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=46"]]},
+  "CH-143": {"maxSpan":42,"sources":[["S&P, N04/24, span schedule for both carriageways, p. 2","https://www.sp-reinforcement.ch/sites/default/files/field_project_file/2024/04/15/122222/case_study_2018_03_n04_ep_kuessnacht_brunnen_abschnitt_2.pdf#page=2"],["Müller et al., Verstärkung und Abdichtung der Brücken Boli, Mettlen und Linden, Journée UHFB 2019","https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=46"]],"note":"Built between 1974 and 1976. The two 10 m wide decks measure 526 m towards Altdorf (5,260 m²) and 536 m towards Zürich (5,360 m²). The 2018 record does not specify the direction."},
   "CH-144": {"constructionYear":1964,"sources":[["Ville de Lausanne, Pont de Sévelin","https://www.lausanne.ch/.binaryData/website/path/lausanne/officiel/conseil-communal/bulletins/bulletins-2017/contentAutogenerated/autogeneratedContainer/col1/00/linkList/01117/websitedownload/BCC_09_II_Pr%C3%A9avis_06.12.2017_Voutat.2020-11-03-15-28-47.pdf#page=169"]]},
   "CH-145": {"maxSpan":26.52,"sources":[["Journée CFUP 2019, PDF p. 180","https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=180"]]},
   "CH-146": {"constructionYear":1969,"sources":[["Bertola, Küpfer & Brühwiler, supplementary case-study table, p. 24","https://infoscience.epfl.ch/bitstreams/b0b0fdd7-58e1-4327-bec0-0e20b0bc16bb/download#page=24"],["Journée CFUP 2019, PDF p. 34","https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=34"]],"maxSpan":16,"note":"Three central spans of 16 m and two end spans of 15 m."},
   "CH-148": {"constructionYear":1973,"maxSpan":104,"note":"Built in 1971–73 and opened in 1974.","sources":[["FIP, Les ponts sur la Paudèze, 1974, p. 38","https://fib-ch.epfl.ch/pubs/FIP/FIP_NewYork_1974.pdf#page=38"]]},
-  "CH-149": {"constructionYear":1920,"sources":[["Schutzverband Wohlensee, Brücken am Wohlensee, pp. 3–6","https://www.schutzverband-wohlensee.ch/Downloads?download=44#page=3"]],"note":"New concrete arch built in 1919–20 and widened in 1976. The 38.16 m span belongs to the previous timber crossing."},
+  "CH-149": {"constructionYear":1920,"sources":[["Schutzverband Wohlensee, Brücken am Wohlensee, pp. 3–6","https://www.schutzverband-wohlensee.ch/Downloads?download=44#page=3"]],"note":"New concrete arch built in 1919–20 and widened in 1976. The 38.16 m span belongs to the previous timber crossing.","maxSpan":44.3},
   "CH-150": {"constructionYear":2018,"maxSpan":47,"sources":[["Boiron, Journée CFUP 2019, p. 136","https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=136"],["MOB, Pont du Lanciau, Rossinière","https://www.sottas.ch/portfolio_page/mob-pont-du-lanciau/"],["TRACÉS, MOB, 2018 line possession and replacement of the Lanciau bridge","https://www.espazium.ch/de/node/11464"]],"note":"The 47 m span is the reported value for the 2018 replacement. The 47.40 m figure in the engineering article describes the former bridge."},
   "CH-151": {"constructionYear":1904,"maxSpan":15,"sources":[["TRACÉS, Chemin de fer Montreux–Oberland bernois, viaduc des Riz","https://www.espazium.ch/fr/actualites/chemin-de-fer-montreux-oberland-bernois-renovation-dune-ligne-ferroviaire-centenaire"],["Marti, Viaduc des Riz et Pont sur la Frasse","https://www.martisa.ch/fr/Pages/News/Viaduc-des-Riz-et-Pont-sur-la-Frasse.aspx"]],"note":"The two masonry arches span 15 m and 13.50 m. The alignment changed in 1941. Original construction attributed to the 1904 line."},
   "CH-152": {"constructionYear":1904,"maxSpan":15,"sources":[["TRACÉS, MOB Pont sur la Frasse","https://www.espazium.ch/de/node/11464"]],"note":"Three masonry arches of 14, 15 and 15 m."},
@@ -2120,7 +2205,7 @@ const ATLAS_STRUCTURE_HISTORY = {
   "CH-273": {"constructionYear":2021,"maxSpan":22.5,"note":"Clear span over the railway.","sources":[["IABSE Prague 2022, Chaumény footbridge","https://doi.org/10.2749/prague.2022.0285"]]},
   "CH-276": {"constructionYear":2021,"sources":[["Emch+Berger, Biberist Ost, Fabrikkanalbrücke","https://www.emchberger.ch/de/referenz/umbau-bahnhoefe-biberist-ost-und-gerlafingen-fabrikkanalbruecke?division=78"]],"note":"A new single-span bridge was installed on new abutments. Only overall length is reported."},
   "CH-278": {"constructionYear":2021,"maxSpan":15.4,"note":"The 15.40 m structural span is rounded to 16 m in general descriptions.","sources":[["Untersuchung von UHPC-Holz-Verbund, Rigiaa bridge, p. 92","https://www.dlubal.com/pl/webfile/003049/3586599/000470.pdf?hash=47d4e8abcfad049469f5d4f1a4ed661a6fbffd3e#page=92"]]},
-  "CH-282": {"maxSpan":18.6,"sources":[["Journée CFUP 2023, PDF p. 17","https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=17"]]},
+  "CH-282": {"maxSpan":18.6,"sources":[["Journée CFUP 2023, PDF p. 17","https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=17"],["Bezirk Einsiedeln, Obere Allmeind, Fussgängerbrücke über die Alp","https://www.einsiedeln.ch/verwaltung/mitteilungen/aktuelle-mitteilungen?m=4162"]],"constructionYear":2021,"note":"The municipality dates the footbridge serving Obere Allmeind to 2021."},
   "CH-283": {"constructionYear":2021,"maxSpan":50,"note":"Approximate central span of the completed footbridge.","sources":[["Journée CFUP 2023, PDF p. 88","https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=88"]]},
   "CH-287": {"constructionYear":2021,"maxSpan":6.1,"note":"The new UHPFRC trough, 6.60 m overall length and 6.10 m structural span, replaced the 1978 deck in 2021. The masonry abutments dating to 1893 were retained.","sources":[["Journée CFUP 2023, PDF p. 63","https://www.heia-fr.ch/media/j4ufefb0/gesamt-tagungsband-uhfb-2023.pdf#page=63"]]},
   "CH-292": {"constructionYear":1978,"sources":[["Kanton Aargau, Limmatbrücke B-069, Turgi–Untersiggenthal","https://www.ag.ch/de/medien/medienmitteilungen?mm=bauarbeiten-ab-7-september-2020-bei-limmatbruecke-zwischen-turgi-und-untersiggenthal-3b49ee1b-d204-4fbf-9cf5-f13a8df0b276_de"]],"note":"Date based on the original waterproofing and surfacing."},
