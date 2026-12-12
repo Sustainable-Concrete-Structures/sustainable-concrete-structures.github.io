@@ -4140,11 +4140,6 @@ const ATLAS_DOCUMENTATION = {
    "format": "web"
   },
   {
-   "url": "https://mapcarta.com/fr/W44774865",
-   "status": "ok",
-   "format": "web"
-  },
-  {
    "url": "https://www.vd.ch/actualites/actualite/news/12224i-inauguration-de-laula-des-cedres-joyau-architectural-entierement-rehabilite",
    "status": "ok",
    "format": "web"
@@ -11983,8 +11978,7 @@ const ATLAS_DOCUMENTATION = {
    "reviewed": "2026-12-12",
    "sources": [
     656,
-    657,
-    658
+    657
    ],
    "documents": []
   }
