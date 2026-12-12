@@ -4223,6 +4223,11 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7393686895794311168/",
    "status": "ok",
    "format": "web"
+  },
+  {
+   "url": "https://rsju.jura.ch/fr/viewdocument.html?Download=1&id=39358&idn=9554&v=1#page=7",
+   "status": "ok",
+   "format": "pdf"
   }
  ],
  "documents": {
@@ -5534,12 +5539,14 @@ const ATLAS_DOCUMENTATION = {
    "pdf": "https://ge.ch/grandconseil/data/loisvotee/L13572.pdf",
    "verification": "publisher PDF viewed"
   },
-  "jura-2026-12-233": {
+  "publisher-jura-2026-12-233": {
    "title": "Journal officiel du canton du Jura, no 12, p. 233 · Pleujouse, pont sur l’Erveratte",
    "creator": "République et Canton du Jura, Service des infrastructures",
    "year": 2026,
    "pdf": "https://rsju.jura.ch/fr/viewdocument.html?Download=1&id=39358&idn=9554&v=1",
-   "web": "https://www.jura.ch/fr/Autorites/Administration/DEC/SIN/Infos-routes/Infos-routes.html"
+   "web": "https://www.jura.ch/fr/Autorites/Administration/DEC/SIN/Infos-routes/Infos-routes.html",
+   "pages": 16,
+   "verification": "publisher PDF viewed"
   }
  },
  "projects": {
@@ -12080,15 +12087,17 @@ const ATLAS_DOCUMENTATION = {
   "CH-LI-ERVERATTE": {
    "sources": [
     658,
-    664
+    664,
+    674
    ],
    "documents": [
     {
-     "doc": "jura-2026-12-233",
+     "doc": "publisher-jura-2026-12-233",
      "page": 7,
      "evidence": "Réfection du Pont sur l’Erveratte, Pleujouse, routes cantonales 1526 et 1512. The notice identifies the site and work period.",
      "sources": [
-      664
+      664,
+      674
      ]
     }
    ],
