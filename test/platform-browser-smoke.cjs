@@ -628,7 +628,7 @@ const apps = [
     await page.locator('#reset').click();
     // Check the register itself, including local deck repairs and non-deck work.
     for(const [role,ids] of [
-      ['both',['CH-155','CH-196','CH-277','CH-359','CH-360','CH-361','CH-376','CH-380','CH-MUEHL-ST','CH-LI-PORT']],
+      ['both',['CH-155','CH-196','CH-277','CH-359','CH-360','CH-361','CH-376','CH-380','CH-MUEHL-ST','CH-LI-PORT','CH-LI-AULA-CEDRES']],
       ['strengthening',['CH-170']],
       ['protection',['CH-386']]
     ]){
