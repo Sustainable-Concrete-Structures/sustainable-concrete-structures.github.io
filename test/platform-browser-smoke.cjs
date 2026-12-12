@@ -1052,6 +1052,14 @@ const apps = [
     assert.equal(amounts.get('CH-101')[22],'5450000');
     assert.equal(amounts.get('CH-350')[13],'','A rate alone does not establish a total');
     assert.equal(amounts.get('CH-068')[21],'');
+    assert.equal(amounts.get('CH-SO-2026')[21],'889857.8');
+    assert.deepEqual(historyById.get('CH-SO-2026'),['','2026','']);
+    assert.deepEqual(dimensions.get('CH-SO-2026'),['','','']);
+    assert.deepEqual(dimensions.get('CH-LI-CHERNAT'),['116','','']);
+    assert.equal(amounts.get('CH-LI-CHERNAT')[11],'','Planned volume excluded');
+    assert.equal(amounts.get('CH-LI-CHERNAT')[22],'5900000');
+    assert.equal(amounts.get('CH-LI-ESCHENBERG')[22],'6830000');
+    assert.equal(amounts.get('CH-LI-FREGNOLEY')[22],'');
     assert.equal(amounts.get('CH-085')[21],'68000000');
     assert.equal(projectRows.filter(r=>r[21]==='4650000').length,1);
     for(const r of evidenceRows.filter(r=>r[10])){
