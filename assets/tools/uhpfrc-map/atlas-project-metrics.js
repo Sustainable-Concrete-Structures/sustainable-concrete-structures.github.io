@@ -51,7 +51,9 @@ const ATLAS_PROJECT_METRICS = {
       "basis": "68,000,000 CHF / 50,000 m² across CH-085 and CH-068.",
       "source": "FEDRO 2020 seismic safety report, §8.3, p.16 | https://www.astra.admin.ch/dam/astra/fr/dokumente/abteilung_strasseninfrastrukturallgemein/ablkaerungen-erdbebensicherheit-2020.pdf.download.pdf/Abkl%C3%A4rungen%20zur%20Erdbebensicherheit%20der%20Br%C3%BCckenbauwerke%20der%20Nationalstrassen%20-%20Abschlussbericht%202020.pdf#page=16",
       "area": 50000,
-      "amount": 68000000
+      "amount": 68000000,
+      "amountField": "contract",
+      "amountNote": "Both decks · shared contract"
     },
     "works": {
       "value": 230,
@@ -72,7 +74,8 @@ const ATLAS_PROJECT_METRICS = {
       "scope": "Shared cost of rehabilitation of both viaducts, including seismic works; common rate using combined area, not two separate CHF 68m costs",
       "basis": "68,000,000 CHF / 50,000 m² across both viaducts. The shared amount is recorded once under CH-085.",
       "source": "FEDRO 2020 seismic safety report, §8.3, p.16 | https://www.astra.admin.ch/dam/astra/fr/dokumente/abteilung_strasseninfrastrukturallgemein/ablkaerungen-erdbebensicherheit-2020.pdf.download.pdf/Abkl%C3%A4rungen%20zur%20Erdbebensicherheit%20der%20Br%C3%BCckenbauwerke%20der%20Nationalstrassen%20-%20Abschlussbericht%202020.pdf#page=16",
-      "area": 50000
+      "area": 50000,
+      "amountNote": "Both decks · CHF under CH-085"
     }
   },
   "CH-247": {
@@ -229,7 +232,8 @@ const ATLAS_PROJECT_METRICS = {
       "scope": "Whole works, reported approximate unit cost",
       "basis": "Published approximate roadway rate. Workbook P13 derives CHF 1,170,000 from Q13 × 780 m². This is a calculation, not an independent invoice.",
       "source": "Journée CFUP 2019, PDF p. 43 | https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=43; Bertola, UHPFRC_sustainability.xlsx, Calculation, row 13; columns P–Q",
-      "area": 780
+      "area": 780,
+      "amountNote": "Only the total rate is published"
     },
     "works": {
       "value": 251.28205128205127,
@@ -704,7 +708,8 @@ const ATLAS_PROJECT_METRICS = {
 };
 
 // Comparisons, credits, shared contracts and sums with no matching area.
-// These must never become selected rates simply because they have an amount.
+// amountField selects a reported CHF amount for Projects independently of the unit rate.
+// A missing cost area never triggers a fallback to the bridge area.
 const ATLAS_COST_CONTEXT = {
   "CH-085": [
     {
@@ -848,7 +853,9 @@ const ATLAS_COST_CONTEXT = {
       "area": 12,
       "scope": "FEDRO record for the pilot. Approximate treated area explains the small difference from the published rate.",
       "basis": "CHF 27,000 / approx. 12 m²",
-      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, Chlosterstrasse"
+      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, Chlosterstrasse",
+      "amountField": "works",
+      "amountNote": "FEDRO amount · published rate from a separate source"
     }
   ],
   "CH-342": [
@@ -868,7 +875,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 4800000,
       "scope": "Both A9 bridges including utilities and joints. The 5,000 m² site area and 1,410 m² waterproofing area have different scopes.",
       "basis": "CHF 4,800,000",
-      "source": "PraderLosinger, Avançon, 21-1168, p. 1 | FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, row 31"
+      "source": "PraderLosinger, Avançon, 21-1168, p. 1 | FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, row 31",
+      "amountField": "contract"
     }
   ],
   "CH-247": [
@@ -886,7 +894,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 4650000,
       "scope": "Boli, Mettlen and Linden, 2018–19. The merged CHF 4.65m tender is recorded once under CH-141. No single-deck allocation.",
       "basis": "CHF 4,650,000 / (6,925 + 3,120 + 13,840 m²) gives CHF 194.68/m² across the group. The register cites approx. CHF 260/m². Difference unresolved.",
-      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J50:J52"
+      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J50:J52",
+      "amountField": "contract"
     }
   ],
   "CH-142": [
@@ -894,7 +903,8 @@ const ATLAS_COST_CONTEXT = {
       "label": "Shared tender",
       "scope": "Boli, Mettlen and Linden, 2018–19. The merged CHF 4.65m tender is recorded once under CH-141. No single-deck allocation.",
       "basis": "CHF 4,650,000 / (6,925 + 3,120 + 13,840 m²) gives CHF 194.68/m² across the group. The register cites approx. CHF 260/m². Difference unresolved.",
-      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J50:J52"
+      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J50:J52",
+      "amountField": "contract"
     }
   ],
   "CH-143": [
@@ -902,7 +912,8 @@ const ATLAS_COST_CONTEXT = {
       "label": "Shared tender",
       "scope": "Boli, Mettlen and Linden, 2018–19. The merged CHF 4.65m tender is recorded once under CH-141. No single-deck allocation.",
       "basis": "CHF 4,650,000 / (6,925 + 3,120 + 13,840 m²) gives CHF 194.68/m² across the group. The register cites approx. CHF 260/m². Difference unresolved.",
-      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J50:J52"
+      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J50:J52",
+      "amountField": "contract"
     }
   ],
   "CH-183": [
@@ -910,7 +921,8 @@ const ATLAS_COST_CONTEXT = {
       "label": "Shared tender",
       "scope": "Boli, Mettlen and Linden, 2018–19. The merged CHF 4.65m tender is recorded once under CH-141. No single-deck allocation.",
       "basis": "CHF 4,650,000 / (6,925 + 3,120 + 13,840 m²) gives CHF 194.68/m² across the group. The register cites approx. CHF 260/m². Difference unresolved.",
-      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J50:J52"
+      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J50:J52",
+      "amountField": "contract"
     }
   ],
   "CH-184": [
@@ -918,7 +930,8 @@ const ATLAS_COST_CONTEXT = {
       "label": "Shared tender",
       "scope": "Boli, Mettlen and Linden, 2018–19. The merged CHF 4.65m tender is recorded once under CH-141. No single-deck allocation.",
       "basis": "CHF 4,650,000 / (6,925 + 3,120 + 13,840 m²) gives CHF 194.68/m² across the group. The register cites approx. CHF 260/m². Difference unresolved.",
-      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J50:J52"
+      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J50:J52",
+      "amountField": "contract"
     }
   ],
   "CH-185": [
@@ -926,7 +939,8 @@ const ATLAS_COST_CONTEXT = {
       "label": "Shared tender",
       "scope": "Boli, Mettlen and Linden, 2018–19. The merged CHF 4.65m tender is recorded once under CH-141. No single-deck allocation.",
       "basis": "CHF 4,650,000 / (6,925 + 3,120 + 13,840 m²) gives CHF 194.68/m² across the group. The register cites approx. CHF 260/m². Difference unresolved.",
-      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J50:J52"
+      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J50:J52",
+      "amountField": "contract"
     }
   ],
   "CH-093": [
@@ -935,7 +949,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 450000,
       "scope": "Champ-Coco works. No matching surface in the register.",
       "basis": "CHF 450,000",
-      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J24"
+      "source": "FEDRO, FG-K - LISTE des projets CFUP.xlsx, ASTRA-Projekte UHFB, 4 October 2024, J24",
+      "amountField": "works"
     }
   ],
   "CH-407": [
@@ -944,7 +959,9 @@ const ATLAS_COST_CONTEXT = {
       "amount": 2438258.95,
       "scope": "Approved gross expenditure including approach road works, before CHF 731,300 reimbursement. No matching reference area verified.",
       "basis": "CHF 2,438,258.95",
-      "source": "Winterthur, Stadtrat 2026/216, 25 February 2026 | https://stadt.winterthur.ch/stadtratsbeschluesse/beschluesse-des-stadtrats/stadtratssitzung-vom-25-februar-2026/stadtratssitzung-vom-25-februar-2026/2026-216-abrechnung-der-gebunden-erklaerten-ausgaben-projekt-nr-5007370-flugplatzstrasse-bruecke-ueber-sbb-instandsetzung-minderkosten/%40%40download/file/2026_216%20%28Abrechnung%20der%20gebunden%20erkl%C3%A4rten%20Ausgaben%20Projekt%20Nr.%205007370%20Flugplatzstr%29.pdf#page=2"
+      "source": "Winterthur, Stadtrat 2026/216, 25 February 2026 | https://stadt.winterthur.ch/stadtratsbeschluesse/beschluesse-des-stadtrats/stadtratssitzung-vom-25-februar-2026/stadtratssitzung-vom-25-februar-2026/2026-216-abrechnung-der-gebunden-erklaerten-ausgaben-projekt-nr-5007370-flugplatzstrasse-bruecke-ueber-sbb-instandsetzung-minderkosten/%40%40download/file/2026_216%20%28Abrechnung%20der%20gebunden%20erkl%C3%A4rten%20Ausgaben%20Projekt%20Nr.%205007370%20Flugplatzstr%29.pdf#page=2",
+      "amountField": "total",
+      "amountNote": "Gross final account incl. approaches"
     }
   ],
   "CH-273": [
@@ -953,7 +970,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 1500000,
       "scope": "Municipal figure during construction. No final area and account verified together.",
       "basis": "CHF 1,500,000",
-      "source": "Montreux, Vivre à Montreux, February 2021, p. 7 | https://www.montreux.ch/fileadmin/documents/commune-de-montreux.ch/images/Vivre_a_Montreux/VAM51-fe__vrier2021.pdf#page=7"
+      "source": "Montreux, Vivre à Montreux, February 2021, p. 7 | https://www.montreux.ch/fileadmin/documents/commune-de-montreux.ch/images/Vivre_a_Montreux/VAM51-fe__vrier2021.pdf#page=7",
+      "amountField": "interim"
     }
   ],
   "CH-101": [
@@ -962,7 +980,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 5450000,
       "scope": "Approved credit for the viaduct. The final works account was unavailable.",
       "basis": "CHF 5,450,000",
-      "source": "Canton de Vaud, Grand Conseil, 2 May 2017, p. 126 | https://www.vd.ch/fileadmin/user_upload/organisation/gc/Compil_OJ_GC/compil_oj_gc_02mai17.pdf#page=126"
+      "source": "Canton de Vaud, Grand Conseil, 2 May 2017, p. 126 | https://www.vd.ch/fileadmin/user_upload/organisation/gc/Compil_OJ_GC/compil_oj_gc_02mai17.pdf#page=126",
+      "amountField": "budget"
     }
   ],
   "CH-LI-PENEY": [
@@ -970,7 +989,8 @@ const ATLAS_COST_CONTEXT = {
       "label": "Approved credit",
       "amount": 13981000,
       "scope": "Approved investment credit including VAT and escalation for strengthening, compliance and widening. Actual expenditure unavailable.",
-      "source": "Canton Geneva, Law 13572, 21 March 2025, Art. 1 | https://ge.ch/grandconseil/data/loisvotee/L13572.pdf#page=1"
+      "source": "Canton Geneva, Law 13572, 21 March 2025, Art. 1 | https://ge.ch/grandconseil/data/loisvotee/L13572.pdf#page=1",
+      "amountField": "budget"
     }
   ],
   "CH-059": [
@@ -979,7 +999,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 630000,
       "scope": "Structural works. No matching area verified.",
       "basis": "CHF 630,000",
-      "source": "Boss & Associés, Estacade des Combes, p. 1"
+      "source": "Boss & Associés, Estacade des Combes, p. 1",
+      "amountField": "works"
     }
   ],
   "CH-079": [
@@ -988,7 +1009,9 @@ const ATLAS_COST_CONTEXT = {
       "amount": 1400000,
       "scope": "Includes the retaining wall. The viaduct share is unknown.",
       "basis": "CHF 1,400,000",
-      "source": "J.-M. Luisoni, Estacades du Léman, 2014, p. 1"
+      "source": "J.-M. Luisoni, Estacades du Léman, 2014, p. 1",
+      "amountField": "contract",
+      "amountNote": "Contract incl. retaining wall"
     }
   ],
   "CH-306": [
@@ -997,7 +1020,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 500000,
       "scope": "Footbridge project. The 23 m span alone does not establish a deck area.",
       "basis": "CHF 500,000",
-      "source": "Basler & Hofmann, Weinbergliweg, p. 1"
+      "source": "Basler & Hofmann, Weinbergliweg, p. 1",
+      "amountField": "total"
     }
   ],
   "CH-330": [
@@ -1006,7 +1030,9 @@ const ATLAS_COST_CONTEXT = {
       "amount": 780735.95,
       "scope": "Construction excluding VAT, CHF 840,852.60 including VAT. The 260 m² figure refers to formwork.",
       "basis": "CHF 780,735.95",
-      "source": "DSP / INGE Wy+, Doku VoMa Brücke Weinland West, 18 November 2022, pp. 6–7"
+      "source": "DSP / INGE Wy+, Doku VoMa Brücke Weinland West, 18 November 2022, pp. 6–7",
+      "amountField": "total",
+      "amountNote": "Final account excl. VAT and design"
     },
     {
       "label": "Design fees",
@@ -1022,7 +1048,9 @@ const ATLAS_COST_CONTEXT = {
       "amount": 13000000,
       "scope": "Includes retaining walls and CHF 11m of construction works. The local treatment covers only 540 m².",
       "basis": "CHF 13,000,000",
-      "source": "Aegerter & Bosshardt, Erhaltungsprojekt Osttangente Basel, p. 1"
+      "source": "Aegerter & Bosshardt, Erhaltungsprojekt Osttangente Basel, p. 1",
+      "amountField": "total",
+      "amountNote": "Project incl. retaining walls"
     }
   ],
   "CH-291": [
@@ -1031,7 +1059,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 155000,
       "scope": "Bridge B-252. No verified area matching the contract.",
       "basis": "CHF 155,000",
-      "source": "Implenia, Süessbach B-252, Windisch, 2021, p. 1"
+      "source": "Implenia, Süessbach B-252, Windisch, 2021, p. 1",
+      "amountField": "contract"
     }
   ],
   "CH-292": [
@@ -1040,7 +1069,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 1100000,
       "scope": "UHPFRC treatment covers part of the footway. No separate amount for this work.",
       "basis": "CHF 1,100,000",
-      "source": "KSL Ingenieure, Limmatbrücke B-069, Turgi, p. 1"
+      "source": "KSL Ingenieure, Limmatbrücke B-069, Turgi, p. 1",
+      "amountField": "total"
     }
   ],
   "CH-248": [
@@ -1049,7 +1079,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 5500000,
       "scope": "Cable duct benches of variable width. No comparable surface area established.",
       "basis": "CHF 5,500,000",
-      "source": "Implenia, UHFB EHS Bankett Schöneichtunnel, 2021, p. 1"
+      "source": "Implenia, UHFB EHS Bankett Schöneichtunnel, 2021, p. 1",
+      "amountField": "contract"
     }
   ],
   "CH-358": [
@@ -1058,7 +1089,9 @@ const ATLAS_COST_CONTEXT = {
       "amount": 6720000,
       "scope": "Excluding VAT. Includes GENILAC and promenade works. No package price for the 2,400 m² treatment.",
       "basis": "CHF 6,720,000",
-      "source": "Implenia, Quai du Seujet, 22-0395, p. 1"
+      "source": "Implenia, Quai du Seujet, 22-0395, p. 1",
+      "amountField": "total",
+      "amountNote": "Project incl. promenade works"
     },
     {
       "label": "City share",
@@ -1074,7 +1107,9 @@ const ATLAS_COST_CONTEXT = {
       "amount": 1049000,
       "scope": "Includes masonry work. The reported 1,850 m² refers to scaffolding.",
       "basis": "CHF 1,049,000",
-      "source": "Walo, Lehnenviadukt Rhonewald II, Kandergrund, 2018, p. 1"
+      "source": "Walo, Lehnenviadukt Rhonewald II, Kandergrund, 2018, p. 1",
+      "amountField": "contract",
+      "amountNote": "Contract incl. masonry"
     }
   ],
   "CH-060": [
@@ -1083,7 +1118,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 540000,
       "scope": "Includes culvert works. The contractor reference is dated 2013. The intervention year is 2014. No separate structure sum.",
       "basis": "CHF 540,000",
-      "source": "Marti, Unterführung Karrengasse, 2013, p. 1"
+      "source": "Marti, Unterführung Karrengasse, 2013, p. 1",
+      "amountField": "contract"
     }
   ],
   "CH-088": [
@@ -1092,7 +1128,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 780000,
       "scope": "Landfill works. No matching area verified.",
       "basis": "CHF 780,000",
-      "source": "Marti, ZAKU Deponie Eielen, 2015, p. 1"
+      "source": "Marti, ZAKU Deponie Eielen, 2015, p. 1",
+      "amountField": "contract"
     }
   ],
   "CH-032": [
@@ -1101,7 +1138,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 1150000,
       "scope": "One contract for CH-032, CH-035. Recorded once under CH-032. No individual allocations.",
       "basis": "CHF 1,150,000 combined.",
-      "source": "Implenia, Ormont-Dessous & Ormont-Dessus, RC 706, 2012, p. 1"
+      "source": "Implenia, Ormont-Dessous & Ormont-Dessus, RC 706, 2012, p. 1",
+      "amountField": "contract"
     }
   ],
   "CH-035": [
@@ -1109,7 +1147,8 @@ const ATLAS_COST_CONTEXT = {
       "label": "Shared contract",
       "scope": "One contract for CH-032, CH-035. Recorded once under CH-032. No individual allocations.",
       "basis": "CHF 1,150,000 combined.",
-      "source": "Implenia, Ormont-Dessous & Ormont-Dessus, RC 706, 2012, p. 1"
+      "source": "Implenia, Ormont-Dessous & Ormont-Dessus, RC 706, 2012, p. 1",
+      "amountField": "contract"
     }
   ],
   "CH-043": [
@@ -1118,7 +1157,8 @@ const ATLAS_COST_CONTEXT = {
       "amount": 680000,
       "scope": "One contract for CH-043, CH-044, CH-045. Recorded once under CH-043. No individual allocations.",
       "basis": "CHF 680,000 combined.",
-      "source": "Implenia, Estacades RC 716, 2013, p. 1"
+      "source": "Implenia, Estacades RC 716, 2013, p. 1",
+      "amountField": "contract"
     }
   ],
   "CH-044": [
@@ -1126,7 +1166,8 @@ const ATLAS_COST_CONTEXT = {
       "label": "Shared contract",
       "scope": "One contract for CH-043, CH-044, CH-045. Recorded once under CH-043. No individual allocations.",
       "basis": "CHF 680,000 combined.",
-      "source": "Implenia, Estacades RC 716, 2013, p. 1"
+      "source": "Implenia, Estacades RC 716, 2013, p. 1",
+      "amountField": "contract"
     }
   ],
   "CH-045": [
@@ -1134,7 +1175,8 @@ const ATLAS_COST_CONTEXT = {
       "label": "Shared contract",
       "scope": "One contract for CH-043, CH-044, CH-045. Recorded once under CH-043. No individual allocations.",
       "basis": "CHF 680,000 combined.",
-      "source": "Implenia, Estacades RC 716, 2013, p. 1"
+      "source": "Implenia, Estacades RC 716, 2013, p. 1",
+      "amountField": "contract"
     }
   ],
   "CH-LI-PORT": [
@@ -1142,7 +1184,8 @@ const ATLAS_COST_CONTEXT = {
       "label": "Reported cost",
       "amount": 6500000,
       "scope": "Approximately CHF 6.5 million for the rehabilitation. Excludes the separate pedestrian and cycle bridge.",
-      "source": "Canton Bern, TBA update, December 2021 | https://www.bvd.be.ch/de/start/dienstleistungen/newsletter-tba-update/tba-update-dezember-2021.html"
+      "source": "Canton Bern, TBA update, December 2021 | https://www.bvd.be.ch/de/start/dienstleistungen/newsletter-tba-update/tba-update-dezember-2021.html",
+      "amountField": "total"
     }
   ],
   "CH-295": [
@@ -1150,7 +1193,8 @@ const ATLAS_COST_CONTEXT = {
       "label": "Reported cost",
       "amount": 1740000,
       "scope": "Approximate rehabilitation cost reported by a member of the engineering team. No final account available.",
-      "source": "Baublatt, Schrähbachbrücke rehabilitation | https://www.baublatt.ch/baubranche/europaeische-tage-des-denkmals-unterwegs-im-kraftwerk-waegital-in-siebnen-34976"
+      "source": "Baublatt, Schrähbachbrücke rehabilitation | https://www.baublatt.ch/baubranche/europaeische-tage-des-denkmals-unterwegs-im-kraftwerk-waegital-in-siebnen-34976",
+      "amountField": "total"
     }
   ],
   "CH-347": [
@@ -1158,7 +1202,8 @@ const ATLAS_COST_CONTEXT = {
       "label": "Estimate",
       "amount": 235000,
       "scope": "Rehabilitation estimate including prior work. The approved spending limit was CHF 250,000.",
-      "source": "Canton Solothurn, RRB 2022/699, §2.3 | https://rrb.so.ch/beschlussnummer/2022_699/download/8a4cc2a5ec31444f8021d576862987e3/#page=2"
+      "source": "Canton Solothurn, RRB 2022/699, §2.3 | https://rrb.so.ch/beschlussnummer/2022_699/download/8a4cc2a5ec31444f8021d576862987e3/#page=2",
+      "amountField": "budget"
     }
   ],
   "CH-362": [
@@ -1166,7 +1211,26 @@ const ATLAS_COST_CONTEXT = {
       "label": "Expenditure",
       "amount": 1514233.6,
       "scope": "City expenditure through 31 December 2023 for comprehensive rehabilitation, account I5100691.",
-      "source": "City of Bern, 2023 accounts, volume 1, §11.8.1 | https://www.bern.ch/themen/stadt-recht-und-politik/finanzen/rechnung/archiv-jahresberichte/archiv-2020-bis-2021/2023/jb-hrm-band-1-2023-web-mai-2024.pdf#page=146"
+      "source": "City of Bern, 2023 accounts, volume 1, §11.8.1 | https://www.bern.ch/themen/stadt-recht-und-politik/finanzen/rechnung/archiv-jahresberichte/archiv-2020-bis-2021/2023/jb-hrm-band-1-2023-web-mai-2024.pdf#page=146",
+      "amountField": "interim",
+      "amountNote": "Spending through 2023"
+    }
+  ],
+  "CH-WEB-HUNDSRUGGEN": [
+    {
+      "label": "Construction sum",
+      "amount": 200000,
+      "amountField": "total",
+      "scope": "Approximate cost of the full footbridge rehabilitation. The contractor reports CHF 0.2 million.",
+      "source": "Specogna Bau AG, Brücke Hundsruggen, 2024 | https://specogna-bau.ch/leistungen/betoninstandsetzung/",
+      "amountNote": "Approx. construction sum"
+    },
+    {
+      "label": "Approved credit",
+      "amount": 147000,
+      "amountField": "budget",
+      "scope": "Municipal credit for rehabilitation. The initial budget was CHF 130,000.",
+      "source": "Gemeinde Niederhasli via Nau.ch, Haslibach bridge rehabilitation | https://www.nau.ch/ort/bulach/niederhasli-grunes-licht-fur-bruckensanierung-haslibach-66725416"
     }
   ]
 };
@@ -1183,7 +1247,7 @@ function atlasProjectMetrics(id) {
     return v ? [label + ': ' + describeCost(v)] : [];
   });
   const context = (ATLAS_COST_CONTEXT[id] || []).map(v =>
-    'Context only · ' + v.label + (v.value != null ? ' (' + number(v.value) + ' CHF/m²)' : '') + ': ' + describeCost(v));
+    (v.amountField ? 'CHF evidence · ' : 'Context only · ') + v.label + (v.value != null ? ' (' + number(v.value) + ' CHF/m²)' : '') + ': ' + describeCost(v));
   function describeCost(v) {
     const amount = v.amount != null ? 'CHF ' + v.amount.toLocaleString('en-US') : '';
     const area = v.area != null ? v.area.toLocaleString('en-US',{maximumFractionDigits:5}) + ' m²' : '';

@@ -1,4 +1,4 @@
-// Projects opens in compact form. Its column outline exposes all 32 register fields.
+// Projects opens in compact form. Its column outline exposes the full register.
 // Use one row per application in Projects and Details, one per source or finding elsewhere.
 function atlasWorkbookSheets(projects) {
   const sheets = [];
@@ -13,17 +13,18 @@ function atlasWorkbookSheets(projects) {
     };
   }
   const main = sheet('Projects', 'Swiss UHPFRC Atlas  /  '+projects.length+(projects.length===1?' application':' applications'),
-    'Dataset revision: 2026-12-12. Cite: Bertola, Schiltz & Brühwiler (2026), Swiss UHPFRC Atlas. https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/. Use the final year of work; Details lists date sources. Individual sources and photos retain their copyrights.',
-    ['Atlas ID','Project','Canton','Construction\nyear','Intervention\nyear','Structure','Intervention','Length\nm','Width\nm','Max span\nm','Bridge area\nm²','UHPFRC\nm³','GWP\nkg CO₂e/m²','Material only\nCHF/m²','Partial works\nCHF/m²','Total cost\nCHF/m²','Unclear scope\nCHF/m²',
+    'Dataset revision: 2026-12-12. Cite: Bertola, Schiltz & Brühwiler (2026), Swiss UHPFRC Atlas. https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/. CHF amounts can overlap. Evidence gives the work scope and cost area for each rate. Blank cells mean unavailable. Individual sources and photos retain their copyrights.',
+    ['Atlas ID','Project','Canton','Construction\nyear','Intervention\nyear','Structure','Intervention','Length\nm','Width\nm','Max span\nm','Bridge area\nm²','UHPFRC\nm³','GWP\nkg CO₂e/m²','Total cost\nCHF','Total cost\nCHF/m²','Partial works\nCHF','Partial works\nCHF/m²','Material only\nCHF','Material only\nCHF/m²','Unclear scope\nCHF','Unclear scope\nCHF/m²',
+     'Contract or tender\nCHF','Budget or estimate\nCHF','Interim amount\nCHF','Amount basis',
      'Locality','Completion year','Latitude','Longitude','Material class','Product','Layer thickness','Application functions',
      'LCA method and source','Cost scope, basis and sources','Project team','Additional information','References and provenance','Photo credits and sources','Profile URL'],
-    [16,34,11,16,17,21,24,13,12,14,16,14,16,16,17,15,18,23,17,15,15,19,24,22,34,62,72,48,70,72,62,55],
-    {2:'center',3:'center',4:'center',7:'area',8:'area',9:'area',10:'area',11:'volume',12:'rate',13:'rate',14:'rate',15:'rate',16:'rate',18:'center',19:'coord',20:'coord'});
-  sheets[0].compactColumns = 17;
+    [16,34,11,16,17,21,24,13,12,14,16,14,16,20,16,19,17,18,17,19,18,21,22,20,33,23,17,15,15,19,24,22,34,62,72,48,70,72,62,55],
+    {2:'center',3:'center',4:'center',7:'area',8:'area',9:'area',10:'area',11:'volume',...Object.fromEntries(Array.from({length:12},(_,i)=>[12+i,'rate'])),26:'center',27:'coord',28:'coord'});
+  sheets[0].compactColumns = 25;
   const evidence = sheet('Evidence', 'LCA and cost evidence',
-    'GWP uses the bridge area in Projects. Cost areas apply only to the stated work package and may differ from the bridge area. Amounts can overlap.',
-    ['Atlas ID','Project','Use','Measure','Amount\nCHF','Cost area\nm²','Cost rate\nCHF/m²','Scope','Calculation basis','Source and links'],
-    [16,28,16,19,19,15,16,43,38,44], {4:'rate',5:'area',6:'rate'});
+    'GWP uses the bridge area in Projects. Cost areas apply only to the stated scope. Amounts can overlap. The last column identifies the CHF field in Projects.',
+    ['Atlas ID','Project','Use','Measure','Amount\nCHF','Cost area\nm²','Cost rate\nCHF/m²','Scope','Calculation basis','Source and links','Projects amount field'],
+    [16,28,16,19,19,15,16,43,38,44,23], {4:'rate',5:'area',6:'rate'});
   const details = sheet('Details', 'Application details',
     'Annual statistics use the intervention year. Completion refers to the project. Filter Bridge review for missing spans, construction years and uncertain cases.',
     ['Atlas ID','Project','Locality','Latitude','Longitude','Precision','Intervention year','Completion year','Material and product','Layer thickness','Date and span notes','Dimension notes','Treatment scope','Functions','Bridge review'],
@@ -35,6 +36,7 @@ function atlasWorkbookSheets(projects) {
     'Filter by Atlas ID or source type. Use the links to open the original source or document. Credits and reuse conditions accompany each photograph.',
     ['Atlas ID','Project','Source type','Reference or credit','Link'],[16,33,29,76,19], {});
   const labels = {lca:'GWP',material:'Material only',works:'Partial works',total:'Total cost',unclear:'Unclear scope'};
+  const amountLabels = {...labels,contract:'Contract or tender',budget:'Budget or estimate',interim:'Interim amount'};
   const join = values => [...new Set(values.filter(Boolean))].join(' | ');
   for (const p of projects) {
     const d = p.details, {team, notes:additional, profile} = atlasExportInfo(p);
@@ -50,8 +52,26 @@ function atlasWorkbookSheets(projects) {
     const photos=join(d.photos.map(photo=>[photo.credit,photo.licence,photo.source].filter(Boolean).join(' · ')));
     const [gwp,material,works,total,unclear,lcaNote,costNote] = atlasProjectMetrics(p.id);
     const key = [p.id,p.name];
+    // Keep unit rates and monetary evidence independent, even when a bridge has a known area.
+    const selected = Object.entries(ATLAS_PROJECT_METRICS[p.id] || {}).map(([k,v])=>
+      [labels[k],v,'Projects',k==='lca'?null:v.amountField||k]);
+    const context = (ATLAS_COST_CONTEXT[p.id] || []).map(v=>
+      [v.label,v,v.amountField && v.amount!=null?'Amount only':'Context only',v.amountField]);
+    const findings = [...selected,...context];
+    const sums = {}, basis = [];
+    for(const [measure,v,use,field] of findings){
+      if(!field)continue;
+      if(Number.isFinite(v.amount)){
+        if(sums[field]!=null)throw Error('Multiple selected CHF amounts for '+p.id+' / '+field);
+        sums[field]=v.amount;
+      }
+      if(v.amountNote)basis.push(v.amountNote);
+      else if(v.amountField)basis.push(v.amount==null?'Shared amount · see Evidence':measure);
+      else if(v.amount!=null && /approximate/i.test(v.scope))basis.push(measure+' · approximate');
+    }
     main([...key,p.canton,history.constructionYear,history.interventionYear,byType[p.type]?.name || p.type,interventionOf(p).name,
-      geometry?.length,geometry?.width,history.maxSpan,geometry?.area,p.volume,gwp,material,works,total,unclear,p.place,d.completionYear,p.lat,p.lon,d.materialClass,d.product,
+      geometry?.length,geometry?.width,history.maxSpan,geometry?.area,p.volume,gwp,sums.total,total,sums.works,works,sums.material,material,
+      sums.unclear,unclear,sums.contract,sums.budget,sums.interim,join(basis),p.place,d.completionYear,p.lat,p.lon,d.materialClass,d.product,
       d.thickness,d.application.join('; '),lcaNote,costNote,team,[additional,history.note,dimensionNotes,d.treatedSurface].filter(Boolean).join(' | '),provenance,photos,profile],profile);
     const bridgeReview=!isBridge(p)||!ATLAS_CROSSING_REVIEW.has(p.id) ? null
       : ATLAS_CROSSING_UNCLEAR.has(p.id) ? 'Check crossing scope'
@@ -64,16 +84,14 @@ function atlasWorkbookSheets(projects) {
     const ref = (type,description,url) => sources([...key,type,description,url?'Open source':null],url,4);
     for(const [source,url] of history.sources)ref('Dates and span',source,url);
     if(geometry?.source)ref('Bridge dimensions',geometry.source,geometry.url);
-    const selected = Object.entries(ATLAS_PROJECT_METRICS[p.id] || {}).map(([k,v])=>[labels[k],v,'Projects']);
-    const context = (ATLAS_COST_CONTEXT[p.id] || []).map(v=>[v.label,v,'Context only']);
-    for (const [measure,v,use] of [...selected,...context]) {
+    for (const [measure,v,use,field] of findings) {
       const urls = v.source.match(/https?:\/\/[^\s;|]+/g) || [];
       let source = v.source;
       for (const url of urls) source = source.replace(url,'').replace(/ *\| *(?=;|$)/g,'');
       source = source.replace(/(?: *\| *)+$/,'').replace(/\s+\| +\|/g,'');
       const rate = measure==='GWP' || v.value==null ? null : Number(v.value.toFixed(2));
-      evidence([...key,use,measure,v.amount,measure==='GWP'?null:v.area,rate,v.scope,v.basis,source],urls[0],9);
-      urls.forEach(url=>ref(use==='Projects' ? measure : 'Context · '+measure,source,url));
+      evidence([...key,use,measure,v.amount,measure==='GWP'?null:v.area,rate,v.scope,v.basis,source,field && v.amount!=null?amountLabels[field]:null],urls[0],9);
+      urls.forEach(url=>ref(use==='Context only' ? 'Context · '+measure : measure,source,url));
     }
     const inventory = [['Inventory',p.source],['Volume',p.volumeSource],['Classification',p.categorySource]]
       .filter(([,v])=>v).map(([label,v])=>label+' · '+v);
@@ -167,7 +185,7 @@ function atlasExcelFile(sheets) {
       (s.compactColumns?'<sheetFormatPr defaultRowHeight="15" outlineLevelCol="1"/>':'')+
       '<cols>'+columns+'</cols>'+
       '<sheetData>'+row(1,32,cell(s.title,'A1',1))+row(2,31,cell(s.note,'A2',2))+
-      row(3,40,s.headers.map((v,k)=>cell(v,col(k)+3,i===0&&k>=12&&k<visible?4:3)).join(''))+body.join('')+'</sheetData>'+
+      row(3,48,s.headers.map((v,k)=>cell(v,col(k)+3,i===0&&[12,13,15,17,19,21,22,23].includes(k)?4:3)).join(''))+body.join('')+'</sheetData>'+
       '<autoFilter ref="A3:'+end+last+'"/><mergeCells count="2"><mergeCell ref="A1:'+titleEnd+'1"/><mergeCell ref="A2:'+titleEnd+'2"/></mergeCells>'+
       hyperlinks+'<pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
   });
