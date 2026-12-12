@@ -544,7 +544,7 @@ const apps = [
     assert.ok(usedApplications.every(values=>values.length && values.every(value=>applicationTerms.includes(value))),'Every record uses the controlled function vocabulary');
     for(const id of ['CH-015','CH-081','CH-214','CH-351'])assert.ok(!atlasRows.some(p=>p.id===id),'Duplicate inventory ID consolidated: '+id);
     assert.equal(atlasRows.find(p=>p.id==='CH-070').volume,69);
-    for(const [id,m3] of [['CH-071',100],['CH-180',8],['CH-215',3.9],['CH-237',2.5],['CH-290',42],['CH-331',950],['CH-368',65]]){
+    for(const [id,m3] of [['CH-071',100],['CH-091',3.5],['CH-180',8],['CH-215',3.9],['CH-237',2.5],['CH-290',42],['CH-331',950],['CH-368',65]]){
       assert.equal(atlasRows.find(p=>p.id===id).volume,m3,id);
     }
     assert.equal(atlasRows.find(p=>p.id==='CH-368').intervention,'both');
