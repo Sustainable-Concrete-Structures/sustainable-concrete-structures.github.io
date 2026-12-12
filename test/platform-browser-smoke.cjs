@@ -770,7 +770,9 @@ const apps = [
     await metric(page,'#total-count',expected2024);
     assert.match(await page.locator('#canton-summary').innerText(),new RegExp(expected2024+' matching applications'));
     await page.locator('#canton-perCapita').click();
-    assert.match(await page.locator('#canton-summary').innerText(),new RegExp((expected2024*100000/9127125).toFixed(2).replace('.','\\.')+' per 100,000 residents'));
+    const nationalPopulation=9127125; // FSO STATPOP, 31 December 2025
+    const nationalRate=count=>new RegExp('Swiss average '+(count*100000/nationalPopulation).toFixed(2).replace('.','\\.')+' per 100,000 residents$');
+    assert.match(await page.locator('#canton-summary').innerText(),nationalRate(expected2024));
     await page.locator('#canton-density').click();
     await page.locator('[data-view=list]').click();
     assert.equal(await page.locator('#from').inputValue(),'2024');
@@ -796,7 +798,7 @@ const apps = [
     await page.locator('#canton-perCapita').click();
     assert.equal(await page.locator('#canton-rows tr').first().getAttribute('data-code'),'SZ');
     assert.equal(await page.locator('#canton-perCapita-head').getAttribute('aria-sort'),'descending');
-    assert.match(await page.locator('#canton-summary').innerText(),/5\.53 per 100,000 residents/);
+    assert.match(await page.locator('#canton-summary').innerText(),nationalRate(expectedCount));
     assert.match(await page.locator('#canton-detail').innerText(),/28\.81 per 100,000 residents/);
     assert.match(await page.locator('#canton-map path[data-code="ZG"]').getAttribute('aria-label'),/0\.00 per 100,000 residents/);
     const desktopSize=page.viewportSize();
@@ -819,7 +821,7 @@ const apps = [
     assert.equal(csvCantons.length,27);
     assert.ok(csvCantons[0].endsWith('"permanent_residents_2025","projects_per_100000_residents"'));
     const cantonData=csvCantons.slice(1).map(row=>row.replaceAll('"','').split(','));
-    assert.equal(cantonData.reduce((sum,row)=>sum+Number(row[8]),0),9127125);
+    assert.equal(cantonData.reduce((sum,row)=>sum+Number(row[8]),0),nationalPopulation);
     for(const row of cantonData)assert.equal(Number(row[9]),Number((Number(row[2])*100000/Number(row[8])).toFixed(6)));
     assert.equal(csvCantons.slice(1).reduce((total,r)=>total+Number(r.split(',')[2].replaceAll('"','')),0),expectedCount);
     assert.ok(csvCantons.some(r=>r.startsWith('"BS","Basel-Stadt","5","36.95"')));
@@ -962,7 +964,7 @@ const apps = [
     for(const [id,built,finished] of [
       ['CH-240','2020','2020'],['CH-460','',''],['CH-326','1910','2022'],['CH-354','2023','2023'],
       ['CH-084','1921','2016'],['CH-223','1977','2020'],['CH-LI-PORT','1938','2022'],
-      ['CH-LI-BIEL-METT','','2022'],['CH-LI-UNITH','1982','2026'],['CH-LI-VERNIER','2025','2025']
+      ['CH-LI-BIEL-METT','','2022'],['CH-LI-UNITH','1982','2026'],['CH-LI-AULA-CEDRES','1962','2026'],['CH-LI-VERNIER','2025','2025']
     ])assert.deepEqual(historyById.get(id).slice(0,2),[built,finished],id+' end of works');
     assert.deepEqual(historyById.get('CH-085'),['1969','2014','104']);
     assert.deepEqual(historyById.get('CH-068'),['1969','2015','104']);
