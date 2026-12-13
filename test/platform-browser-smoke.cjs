@@ -1248,6 +1248,69 @@ const apps = [
     assert.equal(await page.locator('#export-excel').isVisible(),true);
     await page.locator('[data-view=statistics]').click();
     assert.equal(await page.locator('.filter-panel').isVisible(),true);
+    // The heatmap uses separate functions so each cell opens an exact register filter.
+    await page.locator('#reset').click();
+    assert.equal(await page.locator('#atlas-heat tbody tr').count(),6);
+    await metric(page,'#atlas-heat tfoot td:last-child',expectedCount);
+    await page.locator('#heat-mode').selectOption('volume');
+    assert.equal(await page.locator('#atlas-heat tfoot td:last-child').innerText(),await page.evaluate(()=>fmt(sumVolume(records))));
+    await page.locator('#heat-mode').selectOption('share');
+    assert.equal(await page.locator('#atlas-heat tfoot td:last-child').innerText(),'100%');
+    await page.locator('#heat-mode').selectOption('count');
+    await page.locator('#canton').selectOption('VD');
+    const heatRoad=await page.evaluate(()=>records.filter(p=>p.canton==='VD'&&p.type==='road'&&p.intervention==='both').length);
+    assert.ok(heatRoad>0);
+    await metric(page,'[data-cell="road-both"]',heatRoad);
+    await page.locator('[data-cell="road-both"]').click();
+    assert.equal(await page.locator('#view-list').isVisible(),true);
+    assert.equal(await page.locator('#canton').inputValue(),'VD');
+    assert.equal(await page.locator('#intervention').inputValue(),'both');
+    await metric(page,'#total-count',heatRoad);
+    await page.locator('#project-table .pick-project').first().click();
+    await page.locator('#reset').click();
+    await page.locator('#tray-open').click();
+    assert.equal(await page.locator('#compare-table .compare-project').count(),1);
+    await page.locator('#compare-clear').click();
+    await page.locator('#compare-example').click();
+    await page.locator('#compare-query').fill('#'+numberFor.get('CH-010'));
+    await page.locator('#compare-add').click();
+    assert.equal(await page.locator('#compare-add').isDisabled(),true);
+    await page.reload();
+    await page.locator('#compare-table .compare-project').first().waitFor({state:'visible'});
+    assert.equal(await page.locator('#compare-table .compare-project').count(),4);
+    assert.equal(await page.locator('#compare-table .photo').count(),4);
+    assert.match(await page.locator('#compare-table').innerText(),/Pont sur la Morge/);
+    await page.locator('#compare-table .compare-tools button').first().click();
+    assert.equal(await page.locator('#compare-table .compare-project').count(),3);
+    await page.locator('#compare-clear').click();
+    await page.locator('#tab-benchmark').click();
+    const matches450=await page.evaluate(()=>records.filter(p=>p.type==='road'&&['strengthening','both'].includes(p.intervention)&&
+      atlasBridgeGeometry(p.id)?.area>=225&&atlasBridgeGeometry(p.id)?.area<=900).length);
+    assert.ok(matches450>0);
+    assert.equal(await page.locator('#bench-rows tr').count(),matches450);
+    await page.locator('#bench-volume').fill('31.5');
+    assert.match(await page.locator('#bench-summary').innerText(),/70 mm/);
+    await page.locator('#bench-length').fill('0');
+    assert.equal(await page.locator('#bench-results').isVisible(),false);
+    await page.locator('#bench-reset').click();
+    await page.locator('#bench-range').selectOption('near');
+    assert.ok(await page.evaluate(()=>[...document.querySelectorAll('#bench-rows [data-pick]')].every(b=>{
+      const area=atlasBridgeGeometry(index.get(b.dataset.pick).id).area;
+      return area>=337.5&&area<=562.5;
+    })));
+    await page.locator('#bench-rows [data-pick]').first().click();
+    await page.locator('#tray-open').click();
+    assert.equal(await page.locator('#compare-table .compare-project').count(),1);
+    await page.locator('#compare-clear').click();
+    await page.locator('#compare-example').click();
+    await page.setViewportSize({width:390,height:844});
+    for(const view of ['compare','benchmark','statistics']){
+      await page.locator('#tab-'+view).click();
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),view+' fits mobile viewport');
+    }
+    await page.setViewportSize(atlasViewport);
+    await page.locator('#tab-compare').click();
+    await page.locator('#compare-clear').click();
     await page.locator('[data-view=lca]').click();
     return '#lca-new-designs';
   }],
