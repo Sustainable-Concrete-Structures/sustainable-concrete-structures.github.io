@@ -8,7 +8,7 @@
 <meta property="og:title" content="Swiss UHPFRC Atlas">
 <meta property="og:description" content="Research inventory of Swiss UHPFRC applications, project evidence and sustainability assessments.">
 <meta property="og:image" content="https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/photos/ferpecle-completed-bertola.webp">
-<link rel="stylesheet" href="styles.css?v=20261214-guide">
+<link rel="stylesheet" href="styles.css?v=20261214-laws">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261212-project-sheets"></script>
@@ -276,7 +276,7 @@
     </div>
     <figure>
       <a href="guide/fresh-uhpfrc-schiltz.webp" target="_blank" rel="noopener"><img src="guide/fresh-uhpfrc-schiltz.webp" width="1920" height="1088" alt="Fresh UHPFRC flowing around steel reinforcing bars above the rough surface of an existing concrete deck." loading="lazy"></a>
-      <figcaption>Placing UHPFRC around reinforcing bars. Photo © Philippe Schiltz</figcaption>
+      <figcaption>Placing fresh UHPFRC around the new steel rebars. Photo © Philippe Schiltz</figcaption>
     </figure>
   </div>
   <div class="guide-row guide-mix">
@@ -296,10 +296,76 @@
     <p>ASTRA reports these typical values for steel-fibre UHPFRC. They vary with the mix, fibre orientation and curing conditions.</p>
     <dl>
       <div><dt>Peak tensile strength</dt><dd><strong>7–14 MPa</strong>The greatest pulling stress the material can carry.</dd></div>
-      <div><dt>Stretch at peak tension</dt><dd><strong>2–5 mm per metre</strong>How much a one-metre length can stretch before reaching peak tensile strength.</dd></div>
+      <div><dt>Tensile strain at peak stress</dt><dd><strong>2–5‰</strong>This strain (<i>ε</i><sub>Utu</sub>) corresponds to an elongation of 0.2–0.5% relative to the original length.</dd></div>
       <div><dt>Mean compressive strength</dt><dd><strong>120–200 MPa</strong>Resistance to crushing. Values above 150 MPa usually require heat treatment.</dd></div>
       <div><dt>Elastic modulus</dt><dd><strong>45–50 GPa</strong>A measure of stiffness. A higher value means less deformation under the same stress.</dd></div>
     </dl>
+    <p>These simplified curves show how UHPFRC responds to pulling and squeezing. They describe the UHPFRC itself, including its short steel fibres. The contribution of steel rebars is calculated separately.</p>
+    <div class="guide-laws">
+      <figure>
+        <h3>Tensile constitutive law</h3>
+        <svg viewBox="0 0 440 244" role="img" aria-labelledby="tension-title tension-description">
+          <title id="tension-title">UHPFRC in tension</title>
+          <desc id="tension-description">Stress rises linearly to the elastic limit, then more slowly to peak tensile strength. After the peak, stress falls as a single crack opens. The two horizontal axes measure strain and crack opening respectively.</desc>
+          <text x="12" y="23">Tensile stress</text>
+          <path class="law-grid" d="M47 58H204V190 M47 90H65V190 M257 58H277"/>
+          <path class="law-axes" d="M47 40V190H220 M257 40V190H426"/>
+          <path class="law-area" d="M47 190L65 90L204 58V190Z M257 58L411 190H257Z"/>
+          <path class="law-line" d="M47 190L65 90L204 58 M257 58L411 190"/>
+          <g class="law-points"><circle cx="65" cy="90" r="4"/><circle cx="204" cy="58" r="4"/><circle cx="257" cy="58" r="4"/><circle cx="411" cy="190" r="4"/></g>
+          <g class="law-symbols">
+            <text x="24" y="63">f<tspan dy="4">Utu</tspan></text>
+            <text x="24" y="95">f<tspan dy="4">Ute</tspan></text>
+            <text x="233" y="63">f<tspan dy="4">Utu</tspan></text>
+            <text x="204" y="210">ε<tspan dy="4">Utu</tspan></text>
+            <text x="47" y="211">0</text><text x="257" y="211">0</text>
+            <text x="378" y="210">0.5 w<tspan dy="4">Ut,max</tspan></text>
+          </g>
+          <g class="law-stages">
+            <text x="137" y="111">Hardening</text>
+            <text x="102" y="160">Elastic</text>
+            <path d="M71 155H55"/>
+            <text x="366" y="96">Softening</text>
+          </g>
+          <text x="132" y="238" text-anchor="middle">Strain</text>
+          <text x="337" y="238" text-anchor="middle">Crack opening</text>
+        </svg>
+        <figcaption>As the material stretches, steel fibres bridge fine cracks. The stress it carries continues to rise until it reaches its peak. Then one crack widens and the fibres gradually pull out, so the stress falls.</figcaption>
+        <a class="guide-source" href="documentation/files/astra-82022-fr.pdf#page=14" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022 · Fig. 3.2</a>
+      </figure>
+      <figure>
+        <h3>Compressive constitutive law</h3>
+        <svg viewBox="0 0 440 244" role="img" aria-labelledby="compression-title compression-description">
+          <title id="compression-title">UHPFRC in compression</title>
+          <desc id="compression-description">Compression is shown as a positive magnitude. Stress rises in proportion to shortening, then remains constant until the limiting strain at one and a half times the strain at the start of the plateau.</desc>
+          <text x="12" y="23">Compressive stress</text>
+          <path class="law-grid" d="M47 58H277V190 M392 58V190"/>
+          <path class="law-axes" d="M47 40V190H426"/>
+          <path class="law-area" d="M47 190L277 58H392V190Z"/>
+          <path class="law-line" d="M47 190L277 58H392"/>
+          <g class="law-points"><circle cx="277" cy="58" r="4"/><circle cx="392" cy="58" r="4"/></g>
+          <g class="law-symbols">
+            <text x="24" y="63">f<tspan dy="4">Uck</tspan></text>
+            <text x="47" y="211">0</text>
+            <text x="277" y="210">f<tspan dy="4">Uck</tspan><tspan dy="-4"> / E</tspan><tspan dy="4">U</tspan></text>
+            <text x="392" y="210">ε<tspan dy="4">Ucu</tspan></text>
+          </g>
+          <g class="law-stages">
+            <text x="137" y="110">Elastic</text>
+            <text x="334" y="91">Plateau</text>
+          </g>
+          <text x="235" y="238" text-anchor="middle">Compressive strain</text>
+        </svg>
+        <figcaption>As the material shortens, the compressive stress rises. In this simplified model, the stress then stays constant over a short range of further shortening. The plateau ends at the limiting strain.</figcaption>
+        <a class="guide-source" href="documentation/files/astra-82022-fr.pdf#page=15" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022 · Fig. 3.4</a>
+      </figure>
+    </div>
+    <details class="guide-model">
+      <summary>How to read the symbols</summary>
+      <p>The initial slope of both stress–strain curves is the elastic modulus <i>E</i><sub>U</sub>. The sketches use different scales and show compression as positive.</p>
+      <p><b>Tension.</b> At the elastic limit <i>f</i><sub>Ute</sub>, strain hardening begins. The stress reaches <i>f</i><sub>Utu</sub> at strain <i>ε</i><sub>Utu</sub>. The second graph starts at that same stress, with zero crack opening. In ASTRA’s linear approximation, the stress falls to zero at half the maximum crack opening <i>w</i><sub>Ut,max</sub>.</p>
+      <p><b>Compression.</b> The plateau starts at a strain of <i>f</i><sub>Uck</sub> / <i>E</i><sub>U</sub>, where <i>f</i><sub>Uck</sub> is the characteristic compressive strength. In the illustrated model, the limiting strain is <i>ε</i><sub>Ucu</sub> = 1.5 <i>f</i><sub>Uck</sub> / <i>E</i><sub>U</sub>.</p>
+    </details>
     <p class="guide-source">Source · <a href="documentation/files/astra-82022-fr.pdf#page=13" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022 (2023, v1.01), Fig. 3.1 and pp. 13–15 (PDF, FR)</a>. These ranges describe material tests. Engineers use project-specific values for design.</p>
   </section>
   <div class="guide-row guide-method">
@@ -307,13 +373,14 @@
       <h2>How does the Swiss method strengthen a bridge?</h2>
       <p>The idea is to keep the sound concrete and bond a thin layer of UHPFRC to it. The bond lets the old deck and the new layer bend together and share the load.</p>
       <h3>Protection</h3>
-      <p>A continuous layer, typically about <strong>30 mm</strong> on a road deck, limits how much water and de-icing salt can reach the existing reinforcement. This slows corrosion.</p>
+      <p>A continuous layer, typically about <strong>30 mm</strong> on a road deck, limits how much water and de-icing salt can reach the existing reinforcement. This slows corrosion. A layer used solely for protection usually needs no additional rebars.</p>
       <h3>Strengthening and protection</h3>
-      <p>Where the deck needs more capacity, engineers can add steel bars within a thicker layer. ASTRA illustrates a reinforced layer of <strong>40 mm or more</strong>. Over a supporting beam, for example, the top of the deck stretches under traffic. The fibres and bars there carry part of that pull, increasing the deck’s resistance to bending.</p>
+      <p><strong>For structural strengthening, we add steel reinforcing bars (rebars) inside the new UHPFRC layer.</strong> The bars run in the directions where the deck needs extra tensile strength. ASTRA illustrates a reinforced layer of <strong>40 mm or more</strong>.</p>
+      <p>Over a supporting beam, for example, the top of the deck stretches under traffic. The new rebars and fibres take up part of that tension and increase the deck’s resistance to bending.</p>
       <h3>How crews build the layer</h3>
       <ol>
         <li>Use high-pressure water to remove weak concrete and roughen the surface so the new layer can bond.</li>
-        <li>Install any additional reinforcing bars, then place and level the UHPFRC.</li>
+        <li>For strengthening, fix the new steel rebars in position. Place the UHPFRC around the bars and level the surface.</li>
         <li>Protect the fresh layer from drying as it hardens, then lay the asphalt road surface.</li>
       </ol>
       <p class="guide-source"><a href="documentation/files/astra-82022-fr.pdf#page=33" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022, pp. 33–35</a> · <a href="documentation/files/astra-82022-fr.pdf#page=38" target="_blank" rel="noopener" hreflang="fr">Deck strengthening, Fig. 5.9</a></p>
