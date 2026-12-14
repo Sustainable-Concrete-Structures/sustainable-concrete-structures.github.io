@@ -1239,7 +1239,11 @@ const apps = [
     assert.match(await execution.locator('aside').innerText(),/SN EN 1542/);
     assert.equal(await execution.locator('a[href*="astra-82022-fr.pdf#page="]').count(),7);
     const guideImages=guide.locator('figure img');
-    assert.equal(await guideImages.count(),3);
+    assert.equal(await guideImages.count(),6);
+    assert.equal(await guide.locator('.guide-method figure img[src^="guide/bruehwiler-2026-"]').count(),3);
+    assert.equal(await guide.locator('.guide-method a[href$="astra-82022-fr.pdf#page=41"]').count(),1);
+    assert.equal(await execution.locator('figure img[src="guide/bridge-intervention-bertola.webp"]').count(),1);
+    assert.equal(await execution.locator('aside dl > div').count(),3);
     for (const image of await guideImages.all()) {
       await image.scrollIntoViewIfNeeded();
       await image.evaluate(img=>img.decode());

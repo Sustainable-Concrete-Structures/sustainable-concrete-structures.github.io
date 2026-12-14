@@ -8,7 +8,7 @@
 <meta property="og:title" content="Swiss UHPFRC Atlas">
 <meta property="og:description" content="Research inventory of Swiss UHPFRC applications, project evidence and sustainability assessments.">
 <meta property="og:image" content="https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/photos/ferpecle-completed-bertola.webp">
-<link rel="stylesheet" href="styles.css?v=20261214-execution">
+<link rel="stylesheet" href="styles.css?v=20261214-figures">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261212-project-sheets"></script>
@@ -384,25 +384,48 @@
     </details>
     <p class="guide-source">Tensile strain and elastic modulus · <a href="documentation/files/astra-82022-fr.pdf#page=13" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022 (2023, v1.01), Fig. 3.1 and pp. 13–15 (PDF, FR)</a>. The characteristic strength ranges are indicative Atlas values.</p>
   </section>
-  <div class="guide-row guide-method">
-    <div class="guide-copy">
-      <h2>The Swiss method for bridge deck strengthening</h2>
+  <section class="guide-row guide-method" aria-labelledby="guide-method-title">
+    <div class="guide-copy guide-method-intro">
+      <h2 id="guide-method-title">The Swiss method for bridge deck strengthening</h2>
       <p>A cast-in-place UHPFRC overlay bonds to the prepared surface of the existing reinforced concrete slab. Shear transfer across the interface enables the overlay and slab to act as a composite section.</p>
-      <p>For UHPFRC–concrete composite members, <strong>SIA/TS 2052:2026</strong> covers structural analysis and design in §4.3 and detailing in §5.4. Section 5.2 addresses reinforcement layout.</p>
+    </div>
+    <div class="guide-copy">
       <h3>Waterproofing and protection</h3>
-      <p>A continuous UHPFRC layer, typically <strong>30 mm</strong> thick on a road bridge deck, provides waterproofing without additional reinforcing bars. The detailing of construction joints, deck edges and transitions is critical to maintaining a continuous barrier against chloride ingress.</p>
+      <p>A continuous UHPFRC layer, typically <strong>30 mm</strong> thick on a road bridge deck, provides waterproofing without additional reinforcing bars. Construction joints, deck edges and transitions must maintain a continuous barrier against chloride ingress.</p>
       <h3>Structural strengthening and waterproofing</h3>
-      <p><strong>For structural strengthening, we add steel reinforcing bars (rebars) within the UHPFRC overlay.</strong> The bars supplement the steel fibres and increase the tensile strength of the additional UHPFRC layer. They are oriented along the principal tensile force directions.</p>
+      <p><strong>For structural strengthening, we add steel reinforcing bars (rebars) within the UHPFRC overlay.</strong> The bars supplement the steel fibres and increase the tensile resistance of the reinforced layer (R-UHPFRC) along their axes.</p>
       <p>ASTRA illustrates the reinforced overlay in <a href="documentation/files/astra-82022-fr.pdf#page=33" target="_blank" rel="noopener" hreflang="fr">Fig. 5.1b</a>. For bridge deck strengthening, <a href="https://infoscience.epfl.ch/server/api/core/bitstreams/564131dd-e937-4736-a9ab-b80585b242af/content#page=1" target="_blank" rel="noopener" hreflang="fr">Brühwiler et al.</a> describe an overlay thickness of <strong>40–80 mm</strong>. The required thickness depends on reinforcement layout, cover and structural demand.</p>
-      <p>In a continuous slab over a longitudinal girder, negative transverse bending moments induce tension at the top of the deck. Transverse rebars and the surrounding UHPFRC carry additional tensile force in this zone, increasing the flexural resistance of the composite section.</p>
-      <p class="guide-source"><a href="documentation/files/astra-82022-fr.pdf#page=33" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022, pp. 33–35</a> · <a href="documentation/files/astra-82022-fr.pdf#page=38" target="_blank" rel="noopener" hreflang="fr">Deck strengthening, Fig. 5.9</a> · <a href="https://shop.sia.ch/4dd27d92-53ae-4318-a3c6-d9cb2a1d69af/D/DownloadAnhang#page=3" target="_blank" rel="noopener" hreflang="de">SIA/TS 2052:2026 contents (PDF, DE)</a></p>
-      <a class="guide-link" href="/research-themes/#regenerative-strengthening">Research on regenerative strengthening of concrete bridges <span aria-hidden="true">→</span></a>
     </div>
     <figure>
-      <a href="guide/bridge-intervention-bertola.webp" target="_blank" rel="noopener"><img src="guide/bridge-intervention-bertola.webp" width="1430" height="1100" alt="Hydrodemolition, rebar installation, UHPFRC placement, curing and asphalt surfacing. The cross-sections show the bonded overlay in green." loading="lazy"></a>
-      <figcaption>Typical mix constituents, construction sequence and cross-sections of strengthened decks. Illustration © Numa Bertola · <a href="guide/bridge-intervention-bertola.webp" target="_blank" rel="noopener">View full size</a></figcaption>
+      <a href="guide/bruehwiler-2026-sections.jpg" target="_blank" rel="noopener"><img src="guide/bruehwiler-2026-sections.jpg" width="1372" height="455" alt="A protective UHPFRC layer at least 25 mm thick and two reinforced overlays at least 40 mm thick, one extending around the existing top bars." loading="lazy"></a>
+      <figcaption><strong>Fig. 1.</strong> The protective layer (a) contains steel fibres. The strengthening layers (b) also contain new steel rebars. The dimensions shown are minimum thicknesses for these configurations. · <a href="guide/bruehwiler-2026-sections.jpg" target="_blank" rel="noopener">View full size</a></figcaption>
     </figure>
-  </div>
+    <div class="guide-copy">
+      <h3>Transverse strengthening of the deck slab</h3>
+      <p>Where the slab spans between longitudinal girders, negative transverse bending moments over the girder webs put the top of the slab in tension. Transverse rebars in the overlay carry tensile force together with the UHPFRC, increasing the slab’s flexural resistance over the webs.</p>
+      <p class="guide-source"><a href="documentation/files/astra-82022-fr.pdf#page=38" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022, Fig. 5.9</a></p>
+    </div>
+    <figure>
+      <a href="guide/bruehwiler-2026-deck.jpg" target="_blank" rel="noopener"><img src="guide/bruehwiler-2026-deck.jpg" width="1441" height="261" alt="Transverse section through the deck with red bars crossing each girder web in the hogging zones." loading="lazy"></a>
+      <figcaption><strong>Fig. 2.</strong> Transverse rebars (red) extend across each web. The overlay continues through the sagging zone between the webs. · <a href="guide/bruehwiler-2026-deck.jpg" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+    <div class="guide-copy">
+      <h3>Longitudinal strengthening of continuous girders</h3>
+      <p>Over intermediate piers, negative longitudinal bending moments put the top flange of the girder in tension. Longitudinal rebars in the overlay form a tension chord with the UHPFRC. The additional tensile force increases the girder’s flexural resistance over the supports.</p>
+      <p>In the box girder example in Fig. 3, the overlay thickens locally from <strong>50 mm</strong> in the span to <strong>60–120 mm</strong> over the supports to accommodate the longitudinal reinforcement.</p>
+      <p>Before relying on moment redistribution from the spans to the supports at the ultimate limit state, the designer must verify that the strengthened sections have sufficient ductility.</p>
+      <p class="guide-source"><a href="documentation/files/astra-82022-fr.pdf#page=41" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022, Fig. 5.11 (French)</a></p>
+    </div>
+    <figure>
+      <a href="guide/bruehwiler-2026-girder.jpg" target="_blank" rel="noopener"><img src="guide/bruehwiler-2026-girder.jpg" width="1441" height="902" alt="Longitudinal bars over the intermediate piers of a continuous bridge and box girder cross-sections showing the participating width and overlay thickness at the support and in the span." loading="lazy"></a>
+      <figcaption><strong>Fig. 3.</strong> Longitudinal reinforcement over the piers (top) and box girder sections at a support and within a span (bottom). · <a href="guide/bruehwiler-2026-girder.jpg" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+    <div class="guide-copy guide-method-notes">
+      <p class="guide-source">Figures 1–3 © 2026 Eugen Brühwiler, <a href="https://doi.org/10.1080/10168664.2026.2669563" target="_blank" rel="noopener">UHPFRC “Upcycling” of Deficient Reinforced Concrete Bridges</a>, <i>Structural Engineering International</i>, 36(4), 619–624. Reproduced without modification under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+      <p class="guide-source">For UHPFRC–concrete composite members, <a href="https://shop.sia.ch/4dd27d92-53ae-4318-a3c6-d9cb2a1d69af/D/DownloadAnhang#page=3" target="_blank" rel="noopener" hreflang="de">SIA/TS 2052:2026</a> covers structural analysis and design in §4.3, reinforcement layout in §5.2 and detailing in §5.4. See also <a href="documentation/files/astra-82022-fr.pdf#page=33" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022, pp. 33–35</a>.</p>
+      <a class="guide-link" href="/research-themes/#regenerative-strengthening">Research on regenerative strengthening of concrete bridges <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
   <section class="guide-execution" aria-labelledby="guide-execution-title">
     <div class="guide-copy">
       <h3 id="guide-execution-title">Construction sequence for a bridge deck overlay</h3>
@@ -415,15 +438,25 @@
       </ol>
       <p class="guide-source">ASTRA 82022 (2023, v1.01) · <a href="documentation/files/astra-82022-fr.pdf#page=48" target="_blank" rel="noopener" hreflang="fr">Joints §5.3.2</a> · <a href="documentation/files/astra-82022-fr.pdf#page=81" target="_blank" rel="noopener" hreflang="fr">Placement §§7.2–7.3</a> · <a href="documentation/files/astra-82022-fr.pdf#page=85" target="_blank" rel="noopener" hreflang="fr">Curing §7.5 and Table 7.1</a> · <a href="documentation/files/astra-82022-fr.pdf#page=50" target="_blank" rel="noopener" hreflang="fr">Surfacing §5.4.2</a></p>
     </div>
+    <figure>
+      <a href="guide/bridge-intervention-bertola.webp" target="_blank" rel="noopener"><img src="guide/bridge-intervention-bertola.webp" width="1430" height="1100" alt="Hydrodemolition, rebar installation, UHPFRC placement, curing and asphalt surfacing. The cross-sections show the bonded overlay in green." loading="lazy"></a>
+      <figcaption>Typical mix constituents, construction sequence and cross-sections of strengthened decks. Illustration © Numa Bertola · <a href="guide/bridge-intervention-bertola.webp" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
     <aside aria-labelledby="guide-checks-title">
       <h3 id="guide-checks-title">Site quality checks</h3>
       <dl>
-        <dt>Substrate roughness</dt>
-        <dd>Measure the mean texture depth using the sand patch method. ASTRA specifies <strong>3–5 mm</strong> after high-pressure water jetting and <strong>1–2 mm</strong> after sandblasting. <a href="documentation/files/astra-82022-fr.pdf#page=81" target="_blank" rel="noopener" hreflang="fr">§7.3</a></dd>
-        <dt>Fresh UHPFRC</dt>
-        <dd>Before placement, check workability with the Abrams cone. Measure the spread <strong>1 and 5 minutes</strong> after lifting the cone. <a href="documentation/files/astra-82022-fr.pdf#page=81" target="_blank" rel="noopener" hreflang="fr">§7.2</a></dd>
-        <dt>Bond to the existing concrete</dt>
-        <dd>Perform pull-off tests to SN EN 1542 once the overlay is at least <strong>7 days</strong> old. ASTRA requires failure within the concrete substrate and a pull-off strength <strong>greater than 1.5 MPa</strong>. <a href="documentation/files/astra-82022-fr.pdf#page=83" target="_blank" rel="noopener" hreflang="fr">§7.3</a></dd>
+        <div>
+          <dt>Substrate roughness</dt>
+          <dd>Measure the mean texture depth using the sand patch method. ASTRA specifies <strong>3–5 mm</strong> after high-pressure water jetting and <strong>1–2 mm</strong> after sandblasting. <a href="documentation/files/astra-82022-fr.pdf#page=81" target="_blank" rel="noopener" hreflang="fr">§7.3</a></dd>
+        </div>
+        <div>
+          <dt>Fresh UHPFRC</dt>
+          <dd>Before placement, check workability with the Abrams cone. Measure the spread <strong>1 and 5 minutes</strong> after lifting the cone. <a href="documentation/files/astra-82022-fr.pdf#page=81" target="_blank" rel="noopener" hreflang="fr">§7.2</a></dd>
+        </div>
+        <div>
+          <dt>Bond to the existing concrete</dt>
+          <dd>Perform pull-off tests to SN EN 1542 once the overlay is at least <strong>7 days</strong> old. ASTRA requires failure within the concrete substrate and a pull-off strength <strong>greater than 1.5 MPa</strong>. <a href="documentation/files/astra-82022-fr.pdf#page=83" target="_blank" rel="noopener" hreflang="fr">§7.3</a></dd>
+        </div>
       </dl>
     </aside>
   </section>

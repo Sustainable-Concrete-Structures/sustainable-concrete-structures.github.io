@@ -326,10 +326,18 @@ body:has(#compare-tray:not([hidden])) main{padding-bottom:95px}
 .guide-properties dt{font-weight:650}
 .guide-properties dd{margin:0;font-size:14px}
 .guide-properties strong{display:block;color:var(--accent);font-size:clamp(21px,1.9vw,28px);line-height:1.25;margin:5px 0 8px;letter-spacing:-.03em}
+.guide-method{row-gap:clamp(22px,3vw,40px)}
+.guide-method-intro,.guide-method-notes{grid-column:1/-1}
+.guide-method .guide-copy h3:first-child,.guide-method-notes p:first-child{margin-top:0}
+.guide-method-notes{border-top:1px solid var(--line);padding-top:18px}
+.guide-method figcaption strong{color:var(--ink)}
 @media(max-width:1100px){
  .guide-properties dl{grid-template-columns:repeat(2,minmax(0,1fr))}
- .guide-method{grid-template-columns:1fr}
- .guide-method figure{max-width:850px;margin:auto}
+}
+@media(max-width:940px){
+ .guide-method{grid-template-columns:minmax(0,1fr)}
+ .guide-method figure{width:100%;max-width:850px;margin:auto}
+ .guide-method figure+.guide-copy{border-top:1px solid var(--line);padding-top:20px}
 }
 @media(max-width:800px){
  .guide-row{grid-template-columns:1fr;gap:18px}
@@ -369,13 +377,17 @@ body:has(#compare-tray:not([hidden])) main{padding-bottom:95px}
 @media(max-width:1000px){.guide-terms dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.guide-terms dl{grid-template-columns:1fr}}
 
-.guide-execution{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:start;gap:clamp(20px,3vw,40px);padding:28px 0;border-top:1px solid var(--line)}
+.guide-execution{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:clamp(20px,3vw,40px);padding:28px 0;border-top:1px solid var(--line)}
 .guide-execution .guide-copy h3,.guide-execution aside h3{margin:0 0 .75em;font-size:19px;color:var(--ink)}
 .guide-execution .guide-copy li+li{margin-top:.8em}
-.guide-execution aside{background:#eaf2ef;border-radius:var(--radius);padding:clamp(16px,2vw,26px)}
-.guide-execution dl{margin:0}
+.guide-execution>figure{align-self:center;width:100%;max-width:850px;margin:auto}
+.guide-execution aside{grid-column:1/-1;background:#eaf2ef;border-radius:var(--radius);padding:clamp(16px,2vw,26px)}
+.guide-execution dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,36px);margin:0}
 .guide-execution dt{color:var(--accent);font-weight:700}
 .guide-execution dd{margin:4px 0 0;font-size:14px}
-.guide-execution dd+dt{margin-top:16px;border-top:1px solid #c1d9d2;padding-top:12px}
 .guide-execution .guide-source{margin-top:16px}
-@media(max-width:900px){.guide-execution{grid-template-columns:1fr;padding:20px 0}}
+@media(max-width:940px){
+ .guide-execution{grid-template-columns:minmax(0,1fr);padding:20px 0}
+ .guide-execution dl{grid-template-columns:minmax(0,1fr);gap:14px}
+ .guide-execution dl>div+div{border-top:1px solid #c1d9d2;padding-top:12px}
+}
