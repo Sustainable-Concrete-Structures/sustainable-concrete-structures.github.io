@@ -129,7 +129,7 @@
  </div>
  <div class="bench-inputs panel" id="bench-inputs">
   <label>Structure<select id="bench-type"><option value="road">Road bridges</option><option value="rail">Railway bridges</option><option value="footbridge">Footbridges</option></select></label>
-  <label>Intervention<select id="bench-role"><option value="strengthening">Strengthening incl. both</option><option value="protection">Protection only</option><option value="new">New construction</option><option value="">All interventions</option></select></label>
+  <label>Intervention<select id="bench-role"><option value="strengthening">Strengthening</option><option value="protection">Protection only</option><option value="new">New construction</option><option value="">All interventions</option></select></label>
   <label>Length (m)<input id="bench-length" type="number" step="any" min="0" required value="50"></label>
   <label>Width (m)<input id="bench-width" type="number" step="any" min="0" required value="9"></label>
   <label>Deck layer (m³)<input id="bench-volume" type="number" step="any" min="0" placeholder="Optional"></label>
@@ -144,7 +144,7 @@
   </div>
  </div>
  <details class="explore-note"><summary>How the benchmark works</summary>
-  <p>Deck area is length × width. Matches use the same structure type and selected function, ordered by absolute area difference. Strengthening includes combined protection. Each application counts separately. Areas may be calculated from dimensions. Areas inferred from volume and upper bounds are excluded.</p>
+  <p>Deck area is length × width. Matches use the same structure type and selected function, ordered by absolute area difference. Strengthening includes projects that combine strengthening and protection. Each application counts separately. Areas may be calculated from dimensions. Areas inferred from volume and upper bounds are excluded.</p>
   <p>For a deck-wide layer, equivalent thickness in mm is 1,000 × layer volume / deck area. Enter only the volume for that layer. Reference thicknesses use the Atlas deck coverage checks. Costs and emissions use the strengthening study selection and its project-specific denominators. A shared Chillon contract is counted once. Each median requires at least three eligible values. These are descriptive comparisons, not design recommendations.</p>
  </details>
 </section>
