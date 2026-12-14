@@ -300,3 +300,41 @@ body:has(#compare-tray:not([hidden])) main{padding-bottom:95px}
  #tray-open{padding:8px}
  .heat-section label{width:100%}
 }
+
+/* What is UHPFRC? */
+.material-guide{max-width:1340px;margin:0 auto;line-height:1.6}
+.guide-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:clamp(24px,4vw,70px);align-items:center;padding:clamp(24px,3vw,46px) 0}
+.guide-mix{border-top:1px solid var(--line);grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+.guide-mix figure{grid-area:1/1}
+.guide-copy h2{font-size:clamp(23px,2.1vw,31px);text-wrap:balance}
+.guide-copy h3{margin-top:1em;color:var(--accent)}
+.guide-copy p,.guide-properties p{margin-top:.65em}
+.guide-copy h3+p{margin-top:.2em}
+.guide-copy ol{margin:.35em 0 0;padding-left:1.4em}
+.guide-copy li+li{margin-top:.25em}
+.guide-copy li::marker{font-weight:700;color:var(--accent)}
+.guide-link{display:inline-block;margin-top:1em;font-weight:650}
+.material-guide figure{margin:0;min-width:0}
+.material-guide figure>a{display:block;cursor:zoom-in}
+.material-guide img{display:block;width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line)}
+.material-guide figcaption,.guide-source{font-size:13px;color:var(--muted);line-height:1.5;margin-top:8px}
+.material-guide a{text-decoration:underline;text-underline-offset:3px}
+.material-guide a:hover{text-decoration-thickness:2px}
+.guide-properties{padding:clamp(18px,2.5vw,36px);background:#eaf2ef;border-radius:var(--radius)}
+.guide-properties dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:1.4em 0}
+.guide-properties dl>div{border-top:1px solid #a7c7bd;padding-top:12px}
+.guide-properties dt{font-weight:650}
+.guide-properties dd{margin:0;font-size:14px}
+.guide-properties strong{display:block;color:var(--accent);font-size:clamp(21px,1.9vw,28px);line-height:1.25;margin:5px 0 8px;letter-spacing:-.03em}
+@media(max-width:1100px){
+ .guide-properties dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .guide-method{grid-template-columns:1fr}
+ .guide-method figure{max-width:850px;margin:auto}
+}
+@media(max-width:800px){
+ .guide-row{grid-template-columns:1fr;gap:18px}
+ .guide-mix figure{grid-area:auto}
+}
+@media(max-width:520px){
+ .guide-properties dl{grid-template-columns:1fr;gap:14px}
+}

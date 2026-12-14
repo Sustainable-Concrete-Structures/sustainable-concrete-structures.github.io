@@ -421,7 +421,7 @@ const apps = [
     const expectedCount=atlasRows.length, expectedDated=atlasRows.filter(p=>Number.isFinite(p.year)).length,
       expected2024=atlasRows.filter(p=>p.year===2024).length;
     await metric(page,'#total-count',expectedCount);
-    const atlasTabOrder=['map','grid','list','statistics','lca','compare','benchmark','documentation'];
+    const atlasTabOrder=['map','grid','list','statistics','lca','compare','benchmark','uhpfrc','documentation'];
     const checkAtlasOrder=async()=>{
       const tabs=await page.locator('.tabs [role=tab]').evaluateAll(nodes=>nodes.map(node=>{
         const {top,left}=node.getBoundingClientRect();
@@ -1206,6 +1206,22 @@ const apps = [
     assert.match(page.url(),/view=lca/);
     await page.reload();
     await page.locator('#view-lca').waitFor({state:'visible'});
+    const guideViewport = page.viewportSize();
+    const guide = page.locator('#view-uhpfrc');
+    await page.getByRole('tab',{name:'What is UHPFRC?',exact:true}).click();
+    assert.match(page.url(), /view=uhpfrc/);
+    await page.reload();
+    await guide.waitFor({state:'visible'});
+    assert.equal(await page.locator('.filter-panel, .metrics, .project-downloads').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
+    assert.equal(await guide.locator('a[href="/research-themes/#regenerative-strengthening"]').count(),1);
+    assert.equal(await guide.locator('a[href="/assets/tools/uhpfrc-mix/"]').count(),1);
+    const guideImages=guide.locator('figure img');
+    assert.equal(await guideImages.count(),3);
+    await guideImages.evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+    assert.ok(await guideImages.evaluateAll(images=>images.every(img=>img.naturalWidth>0&&img.alt&&img.closest('a').href===img.src)));
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'UHPFRC guide fits mobile viewport');
+    await page.setViewportSize(guideViewport);
     const documentation = page.locator('#view-documentation');
     await page.getByRole('tab',{name:'Documentation',exact:true}).click();
     assert.match(page.url(), /view=documentation/);
@@ -1252,6 +1268,10 @@ const apps = [
       assert.equal(await documentation.evaluate(node=>node.scrollWidth<=node.clientWidth),true);
     }
     await page.setViewportSize(atlasViewport);
+    await page.goBack();
+    await guide.waitFor({state:'visible'});
+    assert.equal(await documentation.isVisible(),false);
+    assert.equal(await page.locator('#tab-uhpfrc').getAttribute('aria-selected'),'true');
     await page.goBack();
     await page.locator('#view-lca').waitFor({state:'visible'});
     assert.equal(await documentation.isVisible(),false);
