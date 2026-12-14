@@ -1232,6 +1232,12 @@ const apps = [
     assert.match(await guide.locator('.guide-method').innerText(),/add steel reinforcing bars \(rebars\)/);
     await guide.locator('.guide-model summary').click();
     await guide.locator('.guide-model p').first().waitFor({state:'visible'});
+    const execution=guide.locator('.guide-execution');
+    assert.equal(await execution.locator('ol > li').count(),5);
+    assert.match(await execution.locator('ol').innerText(),/70% of its mean 28-day compressive strength/);
+    assert.match(await execution.locator('ol').innerText(),/5–7 days/);
+    assert.match(await execution.locator('aside').innerText(),/SN EN 1542/);
+    assert.equal(await execution.locator('a[href*="astra-82022-fr.pdf#page="]').count(),7);
     const guideImages=guide.locator('figure img');
     assert.equal(await guideImages.count(),3);
     for (const image of await guideImages.all()) {
