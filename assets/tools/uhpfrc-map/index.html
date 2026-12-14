@@ -11,15 +11,15 @@
 <link rel="stylesheet" href="styles.css?v=20261214-methodology">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script defer src="data.js?v=20261212-project-sheets"></script>
-<script defer src="atlas-details.js?v=20261214-cfup-offices"></script>
+<script defer src="data.js?v=20261214-procurement"></script>
+<script defer src="atlas-details.js?v=20261214-procurement"></script>
 <script defer src="photo-enrichment.js?v=20261214-n05"></script>
 <script defer src="supplied-field-photos.js?v=20261214-schiltz-gallery"></script>
-<script defer src="atlas-research.js?v=20261212-bridge-records"></script>
-<script defer src="atlas-project-metrics.js?v=20261212-project-sheets"></script>
-<script defer src="atlas-ids.js?v=20261212-ids"></script>
-<script defer src="atlas-excel.js?v=20261212-ids"></script>
-<script defer src="documentation/catalog.js?v=20261214-pied-du-cret"></script>
+<script defer src="atlas-research.js?v=20261214-procurement"></script>
+<script defer src="atlas-project-metrics.js?v=20261214-procurement"></script>
+<script defer src="atlas-ids.js?v=20261214-procurement"></script>
+<script defer src="atlas-excel.js?v=20261214-procurement"></script>
+<script defer src="documentation/catalog.js?v=20261214-procurement"></script>
 <script defer src="project-documentation.js?v=20261211-quality3"></script>
 <script defer src="atlas-explore.js?v=20261214-adaptive"></script>
 <script defer src="app.js?v=20261214-methodology"></script>
@@ -29,7 +29,7 @@
 <header class="masthead">
 <nav class="applet-tabs" aria-label="Tool navigation"><a href="/tools/#uhpfrc-map">← Tools &amp; Data</a><a href="/">Sustainable Concrete Structures Laboratory</a><a href="code-and-papers.html">Code &amp; Papers</a></nav>
 <div class="hero"><div><div class="eyebrow">RESEARCH ATLAS / SWITZERLAND</div><h1>Swiss UHPFRC Atlas</h1><p>Explore ultra-high-performance fibre-reinforced cementitious composite (UHPFRC) applications since 2003 in Switzerland. Applications range from bridges to buildings and from strengthening to new designs.</p></div><a class="button primary" href="#contribute" id="submit-link">+ Submit a project or correction</a></div>
-<div class="provenance-top">Developed by Numa Bertola, Philippe Schiltz and Eugen Brühwiler. · Dataset revision: 12 December 2026 · <a href="code-and-papers.html#atlas-provenance">Citation and reuse</a></div>
+<div class="provenance-top">Developed by Numa Bertola, Philippe Schiltz and Eugen Brühwiler. · Dataset revision: 14 December 2026 · <a href="code-and-papers.html#atlas-provenance">Citation and reuse</a></div>
 </header>
 <noscript><p>Enable JavaScript to explore the atlas.</p></noscript>
 <section class="metrics" aria-label="Atlas summary" aria-live="polite">
@@ -481,6 +481,21 @@
       <p class="method-note" id="method-volume-note"></p>
     </section>
   </div>
+  <section class="method-quantities" id="method-procurement">
+    <h3>From tender to construction</h3>
+    <p>A tender describes the intended work. A contract award identifies the successful bidder. To check execution, we look for a project record, site photographs, a construction report or confirmation from the owner, engineer or contractor. We check the installed quantity separately. Proposed applications remain outside the inventory until there is evidence of execution.</p>
+    <div class="method-case">
+      <div>
+        <h4>Additional works on an existing project</h4>
+        <p>At <a href="?view=methodology&amp;project=439">Pont des Availles</a>, the 2024 inventory cites photographs and engineering correspondence. Valais also reports rehabilitation in 2024. The August 2025 notice covers additional work. We count the original application once and retain the inventory quantity of 30 m³.</p>
+      </div>
+      <div>
+        <h4>Quantities specified at tender</h4>
+        <p>At <a href="?view=methodology&amp;project=445">PS RC Genolier</a>, ASTRA recorded work in progress. The municipality subsequently reported a change to the strengthening design. The tender specified 14 m³. Without a verified final quantity, we leave the volume blank and omit the associated savings estimate.</p>
+        <p><a href="code-and-papers.html#procurement-review">Review of tenders and pending projects</a></p>
+      </div>
+    </div>
+  </section>
   <section class="method-quantities">
     <h3>How we reconcile dimensions and quantities</h3>
     <p>We first check whether the sources cover the same structure, phase and elements. A difference can arise from the boundary of the work, rounding or the measurement method. The examples below link to the project evidence.</p>
