@@ -359,3 +359,12 @@ body:has(#compare-tray:not([hidden])) main{padding-bottom:95px}
 .guide-model p{font-size:14px;max-width:90ch}
 @media(max-width:940px){.guide-laws{grid-template-columns:1fr}}
 @media(max-width:520px){.guide-laws{margin-inline:-10px}.guide-laws figure{padding:12px}.guide-laws svg{width:calc(100% + 16px)}}
+
+.guide-terms{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,2vw,26px)}
+.guide-terms dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;margin:12px 0 16px}
+.guide-terms dt{color:var(--accent);font-weight:700}
+.guide-terms dd{margin:3px 0 0;overflow-wrap:anywhere;line-height:1.45}
+.guide-terms .guide-source{border-top:1px solid var(--line);padding-top:12px}
+.guide-terms+.guide-mix{border-top:0}
+@media(max-width:1000px){.guide-terms dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.guide-terms dl{grid-template-columns:1fr}}

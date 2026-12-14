@@ -8,7 +8,7 @@
 <meta property="og:title" content="Swiss UHPFRC Atlas">
 <meta property="og:description" content="Research inventory of Swiss UHPFRC applications, project evidence and sustainability assessments.">
 <meta property="og:image" content="https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/photos/ferpecle-completed-bertola.webp">
-<link rel="stylesheet" href="styles.css?v=20261214-laws">
+<link rel="stylesheet" href="styles.css?v=20261214-terminology">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261212-project-sheets"></script>
@@ -269,38 +269,52 @@
   <div class="guide-row">
     <div class="guide-copy">
       <h2>What is UHPFRC?</h2>
-      <p><strong>Ultra-high-performance fibre-reinforced concrete</strong> (UHPFRC) combines a dense cement-based mix with short fibres, usually made of steel. On Swiss bridges, a layer just a few centimetres thick can protect the existing deck and help it carry heavier loads.</p>
-      <h3>Why do the fibres matter?</h3>
-      <p>When a bridge deck bends, one side stretches. Ordinary concrete cracks easily when stretched. In UHPFRC, short steel fibres bridge tiny cracks and keep transferring force across them. In a strain-hardening mix, the material can carry more force even as fine cracks form.</p>
-      <p>Short fibres are mixed into the grey material in the photograph. The larger steel bars add strength in the directions where the deck needs it most.</p>
+      <p><strong>Ultra-high-performance fibre-reinforced cementitious composite (UHPFRC)</strong> combines a dense cementitious matrix with short, dispersed fibres, typically steel. In Swiss bridge rehabilitation, a bonded UHPFRC overlay provides deck waterproofing and, with additional reinforcing bars, increases the load-bearing capacity of the existing slab.</p>
+      <h3>Tensile strain hardening</h3>
+      <p>At first cracking of the cementitious matrix, steel fibres bridge the microcracks and transfer tensile stresses across them. As strain increases, additional microcracks form and remain finely distributed. This mechanism enables <strong>tensile strain hardening</strong>, during which the composite sustains increasing tensile stress up to <i>f</i><sub>Utu</sub>. Beyond this peak, deformation localises in a dominant crack and fibre pull-out governs the softening response.</p>
+      <h3>Watertightness in service</h3>
+      <p>The dense matrix limits capillary transport, while fibre bridging restricts microcrack opening. Together, these mechanisms limit the ingress of water and chlorides from de-icing salts and protect the reinforcement in the underlying concrete against corrosion.</p>
+      <p>For a bonded, strain-hardening overlay, ASTRA uses a <strong>service tensile strain limit of 1.0‰</strong> for watertightness. The assessment accounts for restrained shrinkage and traffic-induced strains. This limit is lower than the strain at peak tensile stress (2–5‰).</p>
+      <p class="guide-source"><a href="documentation/files/astra-82022-fr.pdf#page=12" hreflang="fr" target="_blank" rel="noopener">ASTRA 82022, §3.1.1</a> · <a href="documentation/files/astra-82022-fr.pdf#page=30" hreflang="fr" target="_blank" rel="noopener">Serviceability verification, §4.5.3</a></p>
     </div>
     <figure>
       <a href="guide/fresh-uhpfrc-schiltz.webp" target="_blank" rel="noopener"><img src="guide/fresh-uhpfrc-schiltz.webp" width="1920" height="1088" alt="Fresh UHPFRC flowing around steel reinforcing bars above the rough surface of an existing concrete deck." loading="lazy"></a>
-      <figcaption>Placing fresh UHPFRC around the new steel rebars. Photo © Philippe Schiltz</figcaption>
+      <figcaption>Placement of fresh UHPFRC around additional steel reinforcement on a prepared concrete substrate. Photo © Philippe Schiltz</figcaption>
     </figure>
   </div>
+  <section class="guide-terms" aria-labelledby="guide-terms-title">
+    <h3 id="guide-terms-title">Terminology in technical references</h3>
+    <dl>
+      <div><dt>French · CFUP</dt><dd lang="fr">Composite cimentaire fibré ultra-performant</dd></div>
+      <div><dt>French · BFUP</dt><dd lang="fr">Béton fibré à ultra-hautes performances</dd></div>
+      <div><dt>German · UHFB</dt><dd lang="de">Zementgebundener Ultra-Hochleistungs-Faserverbund-Baustoff</dd></div>
+      <div><dt>US English · UHPC</dt><dd lang="en-US">Ultra-high performance concrete</dd></div>
+    </dl>
+    <p class="guide-source">The term UHPC covers a broader range of materials. For structural applications, verify the specified tensile response and strain capacity. See <a href="documentation/files/astra-82022-fr.pdf#page=3" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022 (FR)</a>, <a href="documentation/files/astra-82022-de.pdf#page=10" target="_blank" rel="noopener" hreflang="de">ASTRA 82022 (DE)</a> and <a href="https://highways.dot.gov/media/34276" target="_blank" rel="noopener">FHWA-HRT-23-077 (US)</a>.</p>
+  </section>
   <div class="guide-row guide-mix">
     <div class="guide-copy">
-      <h2>What goes into the mix?</h2>
-      <p>In the mix shown here, fine sand replaces coarse gravel. Tiny particles of silica fume fill the gaps between cement grains. A water-reducing additive helps the mix flow with very little water. This leaves few connected pores through which water and de-icing salts can reach the steel inside the deck.</p>
-      <p>Cement and steel fibres contribute to the carbon footprint. Try changing their quantities to see how emissions per cubic metre change.</p>
-      <a class="guide-link" href="/assets/tools/uhpfrc-mix/">Explore the environmental impact of a mix <span aria-hidden="true">→</span></a>
+      <h2>Mix design and durability</h2>
+      <p>In the illustrated formulation, graded fine sand, cement and silica fume maximise particle packing. A superplasticiser maintains workability at a low water-to-cement ratio. The resulting matrix has low connected porosity and very low permeability.</p>
+      <p>Fibre content and orientation govern the post-cracking tensile response. The casting direction, flow distance and layer thickness influence fibre orientation, so the assessment of tensile performance should account for the placement method.</p>
+      <p>The mix calculator quantifies how cement and steel fibre dosages, production emission factors and the transport allowance affect global warming potential per cubic metre of UHPFRC.</p>
+      <a class="guide-link" href="/assets/tools/uhpfrc-mix/">Assess the environmental impact of a UHPFRC mix <span aria-hidden="true">→</span></a>
     </div>
     <figure>
       <a href="guide/mix-comparison-bertola.webp" target="_blank" rel="noopener"><img src="guide/mix-comparison-bertola.webp" width="958" height="430" alt="Conventional concrete contains coarse aggregate. The illustrated UHPFRC mix contains fine sand, cement, silica fume, water and short steel fibres." loading="lazy"></a>
-      <figcaption>Example mixes for conventional concrete and UHPFRC. Illustration © Numa Bertola</figcaption>
+      <figcaption>Representative constituents of conventional concrete and steel-fibre UHPFRC. Illustration © Numa Bertola</figcaption>
     </figure>
   </div>
   <section class="guide-properties" aria-labelledby="guide-props">
     <h2 id="guide-props">How does UHPFRC behave?</h2>
-    <p>ASTRA reports these typical values for steel-fibre UHPFRC. They vary with the mix, fibre orientation and curing conditions.</p>
+    <p>ASTRA reports the following typical mechanical properties for steel-fibre UHPFRC. The values depend on mix design, fibre orientation and curing conditions.</p>
     <dl>
-      <div><dt>Peak tensile strength</dt><dd><strong>7–14 MPa</strong>The greatest pulling stress the material can carry.</dd></div>
-      <div><dt>Tensile strain at peak stress</dt><dd><strong>2–5‰</strong>This strain (<i>ε</i><sub>Utu</sub>) corresponds to an elongation of 0.2–0.5% relative to the original length.</dd></div>
-      <div><dt>Mean compressive strength</dt><dd><strong>120–200 MPa</strong>Resistance to crushing. Values above 150 MPa usually require heat treatment.</dd></div>
-      <div><dt>Elastic modulus</dt><dd><strong>45–50 GPa</strong>A measure of stiffness. A higher value means less deformation under the same stress.</dd></div>
+      <div><dt>Tensile strength</dt><dd><strong>7–14 MPa</strong>Peak stress <i>f</i><sub>Utu</sub> in uniaxial tension, reached at the end of strain hardening.</dd></div>
+      <div><dt>Tensile strain at peak stress</dt><dd><strong>2–5‰</strong>Strain <i>ε</i><sub>Utu</sub> (0.2–0.5%) at the onset of crack localisation.</dd></div>
+      <div><dt>Mean compressive strength</dt><dd><strong>120–200 MPa</strong>Compressive strengths above 150 MPa generally require heat treatment.</dd></div>
+      <div><dt>Elastic modulus</dt><dd><strong>45–50 GPa</strong>Initial slope <i>E</i><sub>U</sub> of the stress–strain relationship in uniaxial tension and compression.</dd></div>
     </dl>
-    <p>These simplified curves show how UHPFRC responds to pulling and squeezing. They describe the UHPFRC itself, including its short steel fibres. The contribution of steel rebars is calculated separately.</p>
+    <p>The idealised constitutive laws below describe the fibre-reinforced composite. Section analysis accounts separately for the contribution of the steel rebars.</p>
     <div class="guide-laws">
       <figure>
         <h3>Tensile constitutive law</h3>
@@ -330,7 +344,7 @@
           <text x="132" y="238" text-anchor="middle">Strain</text>
           <text x="337" y="238" text-anchor="middle">Crack opening</text>
         </svg>
-        <figcaption>As the material stretches, steel fibres bridge fine cracks. The stress it carries continues to rise until it reaches its peak. Then one crack widens and the fibres gradually pull out, so the stress falls.</figcaption>
+        <figcaption>The bilinear stress–strain law represents the elastic and strain-hardening phases. After crack localisation, the stress–crack opening law describes tensile softening as the fibres progressively debond and pull out.</figcaption>
         <a class="guide-source" href="documentation/files/astra-82022-fr.pdf#page=14" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022 · Fig. 3.2</a>
       </figure>
       <figure>
@@ -356,39 +370,39 @@
           </g>
           <text x="235" y="238" text-anchor="middle">Compressive strain</text>
         </svg>
-        <figcaption>As the material shortens, the compressive stress rises. In this simplified model, the stress then stays constant over a short range of further shortening. The plateau ends at the limiting strain.</figcaption>
+        <figcaption>The elastic–perfectly plastic idealisation comprises a linear branch up to the characteristic compressive strength and a constant-stress plateau up to the ultimate compressive strain.</figcaption>
         <a class="guide-source" href="documentation/files/astra-82022-fr.pdf#page=15" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022 · Fig. 3.4</a>
       </figure>
     </div>
     <details class="guide-model">
-      <summary>How to read the symbols</summary>
-      <p>The initial slope of both stress–strain curves is the elastic modulus <i>E</i><sub>U</sub>. The sketches use different scales and show compression as positive.</p>
-      <p><b>Tension.</b> At the elastic limit <i>f</i><sub>Ute</sub>, strain hardening begins. The stress reaches <i>f</i><sub>Utu</sub> at strain <i>ε</i><sub>Utu</sub>. The second graph starts at that same stress, with zero crack opening. In ASTRA’s linear approximation, the stress falls to zero at half the maximum crack opening <i>w</i><sub>Ut,max</sub>.</p>
+      <summary>Constitutive parameters and strain limits</summary>
+      <p>The initial slope of both stress–strain curves is the elastic modulus <i>E</i><sub>U</sub>. The diagrams use independent scales and show compressive stress and strain as positive magnitudes.</p>
+      <p><b>Tension.</b> At the elastic limit <i>f</i><sub>Ute</sub>, strain hardening begins. The stress reaches <i>f</i><sub>Utu</sub> at strain <i>ε</i><sub>Utu</sub>. The post-peak branch starts at this stress with zero localised crack opening. In ASTRA’s linear approximation, the stress falls to zero at half the maximum crack opening <i>w</i><sub>Ut,max</sub>.</p>
       <p><b>Compression.</b> The plateau starts at a strain of <i>f</i><sub>Uck</sub> / <i>E</i><sub>U</sub>, where <i>f</i><sub>Uck</sub> is the characteristic compressive strength. In the illustrated model, the limiting strain is <i>ε</i><sub>Ucu</sub> = 1.5 <i>f</i><sub>Uck</sub> / <i>E</i><sub>U</sub>.</p>
     </details>
-    <p class="guide-source">Source · <a href="documentation/files/astra-82022-fr.pdf#page=13" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022 (2023, v1.01), Fig. 3.1 and pp. 13–15 (PDF, FR)</a>. These ranges describe material tests. Engineers use project-specific values for design.</p>
+    <p class="guide-source">Source · <a href="documentation/files/astra-82022-fr.pdf#page=13" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022 (2023, v1.01), Fig. 3.1 and pp. 13–15 (PDF, FR)</a>. Structural design requires project-specific characteristic and design values.</p>
   </section>
   <div class="guide-row guide-method">
     <div class="guide-copy">
-      <h2>How does the Swiss method strengthen a bridge?</h2>
-      <p>The idea is to keep the sound concrete and bond a thin layer of UHPFRC to it. The bond lets the old deck and the new layer bend together and share the load.</p>
-      <h3>Protection</h3>
-      <p>A continuous layer, typically about <strong>30 mm</strong> on a road deck, limits how much water and de-icing salt can reach the existing reinforcement. This slows corrosion. A layer used solely for protection usually needs no additional rebars.</p>
-      <h3>Strengthening and protection</h3>
-      <p><strong>For structural strengthening, we add steel reinforcing bars (rebars) inside the new UHPFRC layer.</strong> The bars run in the directions where the deck needs extra tensile strength. ASTRA illustrates a reinforced layer of <strong>40 mm or more</strong>.</p>
-      <p>Over a supporting beam, for example, the top of the deck stretches under traffic. The new rebars and fibres take up part of that tension and increase the deck’s resistance to bending.</p>
-      <h3>How crews build the layer</h3>
+      <h2>The Swiss method for bridge deck strengthening</h2>
+      <p>A cast-in-place UHPFRC overlay bonds to the prepared surface of the existing reinforced concrete slab. Shear transfer across the interface enables the overlay and slab to act as a composite section.</p>
+      <h3>Waterproofing and protection</h3>
+      <p>A continuous UHPFRC layer, typically <strong>30 mm</strong> thick on a road bridge deck, provides waterproofing without additional reinforcing bars. The detailing of construction joints, deck edges and transitions is critical to maintaining a continuous barrier against chloride ingress.</p>
+      <h3>Structural strengthening and waterproofing</h3>
+      <p><strong>For structural strengthening, we add steel reinforcing bars (rebars) within the UHPFRC overlay.</strong> The bars supplement the dispersed steel fibres and follow the principal tensile force directions. ASTRA illustrates a reinforced overlay of <strong>40 mm or more</strong>. The required thickness depends on the bar arrangement, cover and structural demand.</p>
+      <p>In a continuous slab over a longitudinal girder, negative transverse bending moments induce tension at the top of the deck. Transverse rebars and the surrounding UHPFRC carry additional tensile force in this zone, increasing the flexural resistance of the composite section.</p>
+      <h3>Construction sequence</h3>
       <ol>
-        <li>Use high-pressure water to remove weak concrete and roughen the surface so the new layer can bond.</li>
-        <li>For strengthening, fix the new steel rebars in position. Place the UHPFRC around the bars and level the surface.</li>
-        <li>Protect the fresh layer from drying as it hardens, then lay the asphalt road surface.</li>
+        <li>Remove unsound concrete by hydrodemolition. Roughen and clean the substrate to ensure bond.</li>
+        <li>For strengthening, fix the new steel rebars at the specified spacing and cover. Pre-wet the substrate and remove standing water before casting.</li>
+        <li>Place and finish the UHPFRC, then start curing immediately. Install the asphalt surfacing once the specified curing and surface preparation requirements are met.</li>
       </ol>
-      <p class="guide-source"><a href="documentation/files/astra-82022-fr.pdf#page=33" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022, pp. 33–35</a> · <a href="documentation/files/astra-82022-fr.pdf#page=38" target="_blank" rel="noopener" hreflang="fr">Deck strengthening, Fig. 5.9</a></p>
-      <a class="guide-link" href="/research-themes/#regenerative-strengthening">Our research on strengthening concrete bridges <span aria-hidden="true">→</span></a>
+      <p class="guide-source"><a href="documentation/files/astra-82022-fr.pdf#page=33" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022, pp. 33–35</a> · <a href="documentation/files/astra-82022-fr.pdf#page=38" target="_blank" rel="noopener" hreflang="fr">Deck strengthening, Fig. 5.9</a> · <a href="documentation/files/astra-82022-fr.pdf#page=81" target="_blank" rel="noopener" hreflang="fr">Execution, §§7.3–7.5</a></p>
+      <a class="guide-link" href="/research-themes/#regenerative-strengthening">Research on regenerative strengthening of concrete bridges <span aria-hidden="true">→</span></a>
     </div>
     <figure>
-      <a href="guide/bridge-intervention-bertola.webp" target="_blank" rel="noopener"><img src="guide/bridge-intervention-bertola.webp" width="1430" height="1100" alt="From premix to bridge deck. Crews prepare the old concrete, add reinforcing bars, place and cure the new layer, then pave the deck. Green marks the UHPFRC in the bridge sections." loading="lazy"></a>
-      <figcaption>From mixing to a finished bridge deck. Quantities shown are examples. Illustration © Numa Bertola · <a href="guide/bridge-intervention-bertola.webp" target="_blank" rel="noopener">View full size</a></figcaption>
+      <a href="guide/bridge-intervention-bertola.webp" target="_blank" rel="noopener"><img src="guide/bridge-intervention-bertola.webp" width="1430" height="1100" alt="Hydrodemolition, rebar installation, UHPFRC placement, curing and asphalt surfacing. The cross-sections show the bonded overlay in green." loading="lazy"></a>
+      <figcaption>Typical mix constituents, construction sequence and cross-sections of strengthened decks. Illustration © Numa Bertola · <a href="guide/bridge-intervention-bertola.webp" target="_blank" rel="noopener">View full size</a></figcaption>
     </figure>
   </div>
 </section>
