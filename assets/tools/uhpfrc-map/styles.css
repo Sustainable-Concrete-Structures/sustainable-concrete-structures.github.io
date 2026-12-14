@@ -368,3 +368,14 @@ body:has(#compare-tray:not([hidden])) main{padding-bottom:95px}
 .guide-terms+.guide-mix{border-top:0}
 @media(max-width:1000px){.guide-terms dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.guide-terms dl{grid-template-columns:1fr}}
+
+.guide-execution{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:start;gap:clamp(20px,3vw,40px);padding:28px 0;border-top:1px solid var(--line)}
+.guide-execution .guide-copy h3,.guide-execution aside h3{margin:0 0 .75em;font-size:19px;color:var(--ink)}
+.guide-execution .guide-copy li+li{margin-top:.8em}
+.guide-execution aside{background:#eaf2ef;border-radius:var(--radius);padding:clamp(16px,2vw,26px)}
+.guide-execution dl{margin:0}
+.guide-execution dt{color:var(--accent);font-weight:700}
+.guide-execution dd{margin:4px 0 0;font-size:14px}
+.guide-execution dd+dt{margin-top:16px;border-top:1px solid #c1d9d2;padding-top:12px}
+.guide-execution .guide-source{margin-top:16px}
+@media(max-width:900px){.guide-execution{grid-template-columns:1fr;padding:20px 0}}
