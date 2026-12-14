@@ -1267,7 +1267,7 @@ const apps = [
     await methodView.getByRole('link',{name:'Suhre footbridge'}).click();
     await page.locator('#profile').waitFor({state:'visible'});
     assert.match(await page.locator('#profile').innerText(),/Suhre/);
-    await page.getByRole('button',{name:'Back to atlas',exact:false}).click();
+    await page.goBack();
     await methodView.waitFor({state:'visible'});
     await page.setViewportSize(guideViewport);
     const documentation = page.locator('#view-documentation');
@@ -1316,6 +1316,9 @@ const apps = [
       assert.equal(await documentation.evaluate(node=>node.scrollWidth<=node.clientWidth),true);
     }
     await page.setViewportSize(atlasViewport);
+    await page.goBack();
+    await methodView.waitFor({state:'visible'});
+    assert.equal(await page.locator('#tab-methodology').getAttribute('aria-selected'),'true');
     await page.goBack();
     await guide.waitFor({state:'visible'});
     assert.equal(await documentation.isVisible(),false);
