@@ -1285,29 +1285,38 @@ const apps = [
     await page.locator('#compare-clear').click();
     await page.locator('#tab-benchmark').click();
     assert.equal(await page.locator('#bench-volume').count(),0);
-    assert.equal(await page.locator('#bench-range').inputValue(),'near');
+    assert.equal(await page.locator('#bench-range').count(),0);
     assert.equal(await page.locator('#bench-role option[value=strengthening]').textContent(),'Strengthening');
-    const matches450=await page.evaluate(()=>records.filter(p=>p.type==='road'&&['strengthening','both'].includes(p.intervention)&&
-      atlasBridgeGeometry(p.id)?.area>=315&&atlasBridgeGeometry(p.id)?.area<=585).map(p=>p.atlasId).sort());
-    assert.ok(matches450.length>0);
+    assert.equal(await page.locator('#bench-role option[value=""]').count(),0);
+    assert.deepEqual(await page.evaluate(()=>[49.99,50,200,200.01,null].map(bridgeBand)),['Short','Medium','Medium','Large',null]);
     const benchmarkIds=()=>page.locator('#bench-rows [data-pick]').evaluateAll(buttons=>buttons.map(b=>+b.dataset.pick).sort());
+    const matches450=await page.evaluate(()=>records.filter(p=>{
+      const g=atlasBridgeGeometry(p.id);
+      return p.type==='road'&&['strengthening','both'].includes(p.intervention)&&g?.length>=50&&g.length<=200&&g.area>=315&&g.area<=585;
+    }).map(p=>p.atlasId).sort());
+    assert.ok(matches450.length>=3);
     assert.deepEqual(await benchmarkIds(),matches450);
     await page.locator('#bench-length').fill('0');
     assert.equal(await page.locator('#bench-results').isVisible(),false);
-    await page.locator('#bench-range').selectOption('technique');
-    assert.equal(await page.locator('#bench-length').isVisible(),false);
-    assert.equal(await page.locator('#bench-width').isVisible(),false);
-    await page.locator('#bench-technique').selectOption('Prefabricated elements');
-    const prefabricated=await page.evaluate(()=>records.filter(p=>p.type==='road'&&['strengthening','both'].includes(p.intervention)&&
-      p.details.application.includes('Prefabricated elements')).map(p=>p.atlasId).sort());
-    assert.ok(prefabricated.length>0);
-    assert.deepEqual(await benchmarkIds(),prefabricated);
+    await page.locator('#bench-length').fill('1000');
+    assert.match(await page.locator('#bench-status').innerText(),/Large.*full length group/);
+    const largeIds=await page.evaluate(()=>records.filter(p=>p.type==='road'&&['strengthening','both'].includes(p.intervention)&&
+      atlasBridgeGeometry(p.id)?.length>200).map(p=>p.atlasId).sort());
+    assert.ok(largeIds.length>0);
+    assert.deepEqual(await benchmarkIds(),largeIds);
+    await page.locator('#bench-technique').selectOption('Deck waterproofing');
+    const waterproofed=await page.evaluate(()=>records.filter(p=>p.type==='road'&&['strengthening','both'].includes(p.intervention)&&
+      atlasBridgeGeometry(p.id)?.length>200&&p.details.application.includes('Deck waterproofing')).map(p=>p.atlasId).sort());
+    assert.ok(waterproofed.length>0);
+    assert.deepEqual(await benchmarkIds(),waterproofed);
+    await page.locator('#bench-width').fill('');
+    assert.equal(await page.locator('#bench-difference').isVisible(),false);
     await page.reload();
     await page.locator('#bench-technique').waitFor({state:'visible'});
-    assert.equal(await page.locator('#bench-technique').inputValue(),'Prefabricated elements');
-    assert.deepEqual(await benchmarkIds(),prefabricated);
+    assert.equal(await page.locator('#bench-technique').inputValue(),'Deck waterproofing');
+    assert.deepEqual(await benchmarkIds(),waterproofed);
     await page.locator('#bench-reset').click();
-    assert.equal(await page.locator('#bench-technique').isVisible(),false);
+    assert.equal(await page.locator('#bench-technique').inputValue(),'');
     assert.deepEqual(await benchmarkIds(),matches450);
     await page.locator('#bench-rows [data-pick]').first().click();
     await page.locator('#tray-open').click();

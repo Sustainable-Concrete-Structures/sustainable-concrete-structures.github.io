@@ -8,7 +8,7 @@
 <meta property="og:title" content="Swiss UHPFRC Atlas">
 <meta property="og:description" content="Research inventory of Swiss UHPFRC applications, project evidence and sustainability assessments.">
 <meta property="og:image" content="https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/photos/ferpecle-completed-bertola.webp">
-<link rel="stylesheet" href="styles.css?v=20261214-benchmark">
+<link rel="stylesheet" href="styles.css?v=20261214-adaptive">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261212-project-sheets"></script>
@@ -21,7 +21,7 @@
 <script defer src="atlas-excel.js?v=20261212-ids"></script>
 <script defer src="documentation/catalog.js?v=20261212-bridge-records"></script>
 <script defer src="project-documentation.js?v=20261211-quality3"></script>
-<script defer src="atlas-explore.js?v=20261214-benchmark"></script>
+<script defer src="atlas-explore.js?v=20261214-adaptive"></script>
 <script defer src="app.js?v=20261213-explore"></script>
 </head>
 <body>
@@ -124,29 +124,29 @@
 </section>
 <section class="view" role="tabpanel" id="view-benchmark" hidden aria-labelledby="tab-benchmark">
  <div class="section-bar">
-  <div><h2>Benchmark a bridge</h2><p>Find bridges with a similar deck area or the same UHPFRC application technique.</p></div>
+  <div><h2>Benchmark a bridge</h2><p>Compare bridges of the same type, intervention and length group. Add a width to prioritise similar deck areas.</p></div>
   <button id="bench-reset">Reset example</button>
  </div>
  <div class="bench-inputs panel" id="bench-inputs">
   <label>Structure<select id="bench-type"><option value="road">Road bridges</option><option value="rail">Railway bridges</option><option value="footbridge">Footbridges</option></select></label>
-  <label>Intervention<select id="bench-role"><option value="strengthening">Strengthening</option><option value="protection">Protection only</option><option value="new">New construction</option><option value="">All interventions</option></select></label>
-  <label>Match by<select id="bench-range"><option value="near">Deck area (±30%)</option><option value="technique">Similar technique</option></select></label>
+  <label>Intervention<select id="bench-role"><option value="strengthening">Strengthening</option><option value="protection">Protection only</option><option value="new">New construction</option></select></label>
   <label>Length (m)<input id="bench-length" type="number" step="any" min="0" required value="50"></label>
-  <label>Width (m)<input id="bench-width" type="number" step="any" min="0" required value="9"></label>
-  <label id="bench-technique-field" hidden>UHPFRC application<select id="bench-technique"></select></label>
+  <label>Width (m)<input id="bench-width" type="number" step="any" min="0" placeholder="Optional" value="9"></label>
+  <label id="bench-technique-field">Technique<select id="bench-technique"><option value="">Any technique</option></select></label>
  </div>
  <p id="bench-status" class="explore-note" role="status"></p>
  <div id="bench-results" hidden>
   <div id="bench-summary" class="bench-summary"></div>
   <div class="section-bar"><div><h3 id="bench-heading">Closest matches by deck area</h3><p id="bench-caption"></p></div><button id="bench-export">↓ Excel · Matches</button></div>
   <div class="table-wrap" role="region" aria-label="Matching bridges" tabindex="0">
-   <table id="bench-table"><thead><tr><th>Application</th><th>Deck area (m²)</th><th id="bench-difference">Difference</th><th>Equivalent layer (mm)</th><th>GWP (kg CO₂e/m²)</th><th>Total cost (CHF/m²)</th><th>Compare</th></tr></thead><tbody id="bench-rows"></tbody></table>
+   <table id="bench-table"><thead><tr><th>Application</th><th>Length (m)</th><th>Deck area (m²)</th><th id="bench-difference">Area difference</th><th>Equivalent layer (mm)</th><th>GWP (kg CO₂e/m²)</th><th>Total cost (CHF/m²)</th><th>Compare</th></tr></thead><tbody id="bench-rows"></tbody></table>
   </div>
  </div>
  <details class="explore-note"><summary>How the benchmark works</summary>
   <p>Strengthening includes projects that combine strengthening and protection. Each application counts separately.</p>
-  <p>Deck area matches fall within ±30% of length × width. The Atlas uses reported areas or areas calculated from dimensions. It excludes upper bounds and areas inferred from volume.</p>
-  <p>Similar technique matches share the selected application tag, regardless of deck size. The tag describes how UHPFRC was used. Construction methods may vary within a group. Missing values appear as a dash and are excluded from medians.</p>
+  <p>The Atlas groups bridges by recorded length. Short bridges are under 50 m, medium bridges are 50–200 m and large bridges exceed 200 m. These are working thresholds for comparison. Projects without a known length are excluded. Combined lengths are labelled in the table.</p>
+  <p>With a width, the benchmark first looks for deck areas within ±30% of length × width. If fewer than three match, or if width is left blank, it shows the full length group. The structure, intervention and optional application tag stay fixed.</p>
+  <p>Technique uses the recorded UHPFRC application. Construction details may differ. Deck areas come from project records or dimensions. Upper bounds and areas inferred from volume are excluded. A dash indicates missing data.</p>
   <p>Equivalent thickness uses the deck layer volume divided by the corresponding area, converted to millimetres. Costs and emissions use the strengthening study selection and its project-specific denominators. A shared Chillon contract is counted once. Each median requires at least three eligible values. These are descriptive comparisons, not design recommendations.</p>
  </details>
 </section>
