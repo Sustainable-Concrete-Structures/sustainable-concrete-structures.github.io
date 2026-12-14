@@ -16,7 +16,7 @@ function atlasWorkbookSheets(projects) {
     };
   }
   const main = sheet('Projects', 'Swiss UHPFRC Atlas  /  '+projects.length+(projects.length===1?' application':' applications'),
-    'Updated 12 December 2026. Bertola, Schiltz & Brühwiler (2026), Swiss UHPFRC Atlas. https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/. Details lists former IDs. Blank cells indicate unavailable data. CHF amounts may overlap. Sources and photos retain their copyrights.',
+    'Updated 14 December 2026. Bertola, Schiltz & Brühwiler (2026), Swiss UHPFRC Atlas. https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/. Details lists former IDs. Blank cells indicate unavailable data. CHF amounts may overlap. Sources and photos retain their copyrights.',
     ['Atlas ID','Project','Canton','Construction\nyear','Intervention\nyear','Structure','Intervention','Length\nm','Width\nm','Max span\nm','Bridge area\nm²','UHPFRC\nm³','GWP\nkg CO₂e/m²','Total cost\nCHF','Total cost\nCHF/m²','Partial works\nCHF','Partial works\nCHF/m²','Material only\nCHF','Material only\nCHF/m²','Unclear scope\nCHF','Unclear scope\nCHF/m²',
      'Contract or tender\nCHF','Budget or estimate\nCHF','Interim amount\nCHF','Amount basis',
      'Locality','Completion year','Latitude','Longitude','Material class','Product','Layer thickness','Application functions',

@@ -568,7 +568,7 @@ const apps = [
     assert.equal(atlasRows.find(p=>p.id==='CH-402').volume,null);
     assert.equal(atlasRows.find(p=>p.id==='CH-403').volume,null);
     const examples={building:['CH-259','CH-WEB-MUERREN-BLM'],road:['CH-343'],rail:['CH-432','CH-440'],footbridge:['CH-154','CH-428'],
-      infrastructure:['CH-LI-UERIKON','CH-168','CH-400','CH-462','CH-MAST-SO','CH-207','CH-099'],other:['CH-327']};
+      infrastructure:['CH-LI-UERIKON','CH-168','CH-400','CH-MAST-SO','CH-207','CH-099'],other:['CH-327']};
     for(const [type,ids] of Object.entries(examples)){
       for(const id of ids)assert.equal(atlasRows.find(p=>p.id===id)?.type,type,id);
     }
@@ -713,7 +713,7 @@ const apps = [
     assert.ok(Math.abs(thicknessChecks.fallback.cost-750000)<1e-7);
     assert.equal(thicknessChecks.fallback.method,'70 mm equivalent');
     assert.match(thicknessChecks.fallback.basis,/0\.07 m/);
-    assert.ok(Math.abs(thicknessChecks.tender.area-200)<1e-7,'Genolier tender uses the same fallback thickness');
+    assert.equal(thicknessChecks.tender.area,null,'Unverified tender quantities cannot provide a savings area');
     assert.equal(thicknessChecks.documented.area,440,'documented areas are preserved');
     assert.equal(thicknessChecks.projectSpecific.area,4500,'documented 40 mm layer thickness is preserved');
     const newBridgeData=await page.evaluate(()=>({
@@ -872,7 +872,7 @@ const apps = [
     await download(page,'#export');
     await metric(page,'#savings-count',76);
     assert.equal(await page.locator('#savings-annual-table, #savings-total').count(),0,'Annual savings table has been removed');
-    assert.match(await page.locator('#savings-coverage').innerText(),/68 \/ 76 quantified/);
+    assert.match(await page.locator('#savings-coverage').innerText(),/67 \/ 76 quantified/);
     for(const id of ['cumulative-count-chart','cumulative-volume-chart','cumulative-structure-count-chart','cumulative-structure-volume-chart','volume-distribution-chart','thickness-distribution-chart','construction-year-distribution-chart','age-distribution-chart','span-distribution-chart','savings-chart','savings-cost-chart']){
       assert.equal(await page.locator('#'+id).isVisible(),true,id+' is visible');
       assert.ok(await page.locator('#'+id+' title').count()>0,id+' contains plotted data');
@@ -935,7 +935,7 @@ const apps = [
     assert.equal(bridgeStats.footbridges,0);
     assert.equal(bridgeStats.rail,7);
     // Revised 70 mm proxies for Weidenholz, Habsburg, Schrähbach and Wil add 15.73 m³ / 0.07 m.
-    assert.equal(Math.round(bridgeStats.totals.area),150275);
+    assert.equal(Math.round(bridgeStats.totals.area),150075);
     const savingsFile=page.waitForEvent('download');
     await page.locator('#export-savings').click();
     const savingsCSV=fs.readFileSync(await (await savingsFile).path(),'utf8');
@@ -1121,9 +1121,10 @@ const apps = [
     assert.equal(amounts.get('CH-SO-2026')[21],'889857.8');
     assert.deepEqual(historyById.get('CH-SO-2026'),['','2026','']);
     assert.deepEqual(dimensions.get('CH-SO-2026'),['','','']);
-    assert.deepEqual(dimensions.get('CH-LI-CHERNAT'),['116','','']);
-    assert.equal(amounts.get('CH-LI-CHERNAT')[11],'','Planned volume excluded');
-    assert.equal(amounts.get('CH-LI-CHERNAT')[22],'5900000');
+    for(const id of ['CH-452','CH-LI-CHERNAT','CH-462']) assert.ok(!amounts.has(id),'Pending project excluded from workbook: '+id);
+    for(const id of ['CH-451','CH-457','CH-458','CH-459']) assert.equal(amounts.get(id)[11],'','Unverified design volume excluded: '+id);
+    assert.equal(amounts.get('CH-436')[11],'30','Availles retains the original inventory volume');
+    assert.equal(await page.evaluate(()=>[444,493,514].some(id=>index.has(String(id)))),false);
     assert.equal(amounts.get('CH-LI-ESCHENBERG')[22],'6830000');
     assert.equal(amounts.get('CH-LI-FREGNOLEY')[22],'');
     assert.equal(amounts.get('CH-085')[21],'68000000');
@@ -1260,8 +1261,8 @@ const apps = [
     assert.equal(await page.locator('.filter-panel, .metrics, .project-downloads').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
     assert.equal(await methodView.locator('#method-coverage dd').count(),4);
     assert.ok((await methodView.locator('#method-coverage dd').nth(1).innerText()).includes(atlasRows.filter(p=>Number.isFinite(p.volume)).length+' / '+expectedCount));
-    assert.equal(await methodView.locator('.method-case a').count(),6);
-    assert.ok(await methodView.locator('.method-case a').evaluateAll(links=>links.every(a=>index.has(new URL(a.href).searchParams.get('project')))));
+    assert.equal(await methodView.locator('.method-case a[href*="project="]').count(),8);
+    assert.ok(await methodView.locator('.method-case a[href*="project="]').evaluateAll(links=>links.every(a=>index.has(new URL(a.href).searchParams.get('project')))));
     await page.setViewportSize({width:390,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Atlas methodology fits mobile viewport');
     await methodView.getByRole('link',{name:'Suhre footbridge'}).click();

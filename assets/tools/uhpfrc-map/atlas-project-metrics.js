@@ -721,16 +721,6 @@ const ATLAS_COST_CONTEXT = {
       "source": "Stadt Winterthur, Forstwerkhof Eschenberg, 2024.34 | https://stadt.winterthur.ch/themen/bauen-umwelt/staedtische-bauprojekte/hochbauten/aktuelle-projekte/forstwerkhof-eschenberg"
     }
   ],
-  "CH-LI-CHERNAT": [
-    {
-      "label": "Estimate",
-      "amount": 5900000,
-      "amountField": "budget",
-      "amountNote": "Project estimate incl. VAT",
-      "scope": "Replacement project including ancillary road works, fees and VAT. The deck area is unknown.",
-      "source": "Canton du Valais, message 267625, costs and financing. Radio Chablais | https://radiochablais.ch/infos/chablais/101341-securite-renforcee-sur-la-rc-111-le-demi-pont-de-chernat-sera-remplace-dici-2027"
-    }
-  ],
   "CH-SO-2026": [
     {
       "label": "Shared contract",

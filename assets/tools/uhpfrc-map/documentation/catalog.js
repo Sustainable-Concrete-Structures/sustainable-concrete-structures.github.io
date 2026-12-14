@@ -2179,9 +2179,8 @@ const ATLAS_DOCUMENTATION = {
    "format": "web"
   },
   {
-   "url": "https://www.faovd.ch/trafic-routier?page=3#:~:text=Passage%20sup%C3%A9rieur%20des%20Coudres",
+   "url": "https://www.vs.ch/es/web/rapport-annuel-2024/mobilite-territoire-et-environnement",
    "status": "ok",
-   "http": 200,
    "format": "web"
   },
   {
@@ -3235,9 +3234,8 @@ const ATLAS_DOCUMENTATION = {
    "format": "pdf"
   },
   {
-   "url": "https://www.hta-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=75",
+   "url": "https://www.duillier.ch/N532/jeudi-19-septembre-2024.html#page=4",
    "status": "ok",
-   "http": 206,
    "format": "pdf"
   },
   {
@@ -4255,12 +4253,12 @@ const ATLAS_DOCUMENTATION = {
    "format": "pdf"
   },
   {
-   "url": "https://fr.linkedin.com/posts/element-ag-schweiz_pr%C3%A9fabrication-g%C3%A9niecivil-pont-activity-7505565367881166848-seS-",
+   "url": "https://www.duillier.ch/N1376/jeudi-12-decembre-2024.html#page=3",
    "status": "ok",
-   "format": "web"
+   "format": "pdf"
   },
   {
-   "url": "https://radiochablais.ch/infos/chablais/101341-securite-renforcee-sur-la-rc-111-le-demi-pont-de-chernat-sera-remplace-dici-2027",
+   "url": "https://www.astra.admin.ch/de/a1-bern-ende-bausaison-2024-sanierung-worblentalbruecken",
    "status": "ok",
    "format": "web"
   },
@@ -11158,9 +11156,10 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-436": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-14",
    "sources": [
-    648
+    648,
+    332
    ],
    "documents": []
   },
@@ -11429,11 +11428,13 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-451": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-14",
    "sources": [
     250,
     251,
-    273
+    273,
+    508,
+    680
    ],
    "documents": [
     {
@@ -11455,18 +11456,12 @@ const ATLAS_DOCUMENTATION = {
     }
    ]
   },
-  "CH-452": {
-   "reviewed": "2026-12-11",
-   "sources": [
-    332
-   ],
-   "documents": []
-  },
   "CH-453": {
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-14",
    "sources": [
     274,
-    564
+    564,
+    681
    ],
    "documents": []
   },
@@ -11526,22 +11521,6 @@ const ATLAS_DOCUMENTATION = {
    "reviewed": "2026-12-11",
    "sources": [],
    "documents": []
-  },
-  "CH-462": {
-   "reviewed": "2026-12-11",
-   "sources": [
-    508
-   ],
-   "documents": [
-    {
-     "doc": "29483144456c",
-     "page": 75,
-     "evidence": "voutages du gobe",
-     "sources": [
-      508
-     ]
-    }
-   ]
   },
   "CH-GLUR": {
    "reviewed": "2026-12-11",
@@ -12360,14 +12339,6 @@ const ATLAS_DOCUMENTATION = {
      ]
     }
    ],
-   "reviewed": "2026-12-12"
-  },
-  "CH-LI-CHERNAT": {
-   "sources": [
-    680,
-    681
-   ],
-   "documents": [],
    "reviewed": "2026-12-12"
   }
  },
