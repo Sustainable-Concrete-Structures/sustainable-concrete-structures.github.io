@@ -3066,7 +3066,7 @@ const ATLAS_PHOTO_ENRICHMENT = {
         "src": "photos/cfup-2023-0065.jpg",
         "credit": "Guignard et al. (2023) — conference publication; individual photographer not identified",
         "licence": "Supplied conference photograph · copyright retained; reuse licence not independently established",
-        "caption": "Viaduct NB72 at Alfermée on the N5.",
+        "caption": "N05 viaduct NB72 at Tüscherz–Alfermée alongside the railway line (Fig. 1, p. 22).",
         "source": "https://www.heia-fr.ch/media/ui2poppj/gesamt-tagungsband-uhfb-2023.pdf#page=32"
       }
     ],
