@@ -1215,6 +1215,12 @@ const apps = [
     assert.equal(await page.locator('.filter-panel, .metrics, .project-downloads').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
     assert.equal(await guide.locator('a[href="/research-themes/#regenerative-strengthening"]').count(),1);
     assert.equal(await guide.locator('a[href="/assets/tools/uhpfrc-mix/"]').count(),1);
+    const laws=guide.locator('.guide-laws svg[role="img"]');
+    assert.equal(await laws.count(),2);
+    assert.deepEqual(await laws.locator('title').allTextContents(),['UHPFRC in tension','UHPFRC in compression']);
+    assert.match(await guide.locator('.guide-method').innerText(),/add steel reinforcing bars \(rebars\)/);
+    await guide.locator('.guide-model summary').click();
+    await guide.locator('.guide-model p').first().waitFor({state:'visible'});
     const guideImages=guide.locator('figure img');
     assert.equal(await guideImages.count(),3);
     await guideImages.evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
