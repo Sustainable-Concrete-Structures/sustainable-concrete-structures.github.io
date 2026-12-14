@@ -1,6 +1,42 @@
 // Photographs from project websites, publications and supplied archives.
 // The credit identifies the photographer or, where unnamed, the source.
 const ATLAS_PHOTO_ENRICHMENT = {
+  "CH-LI-PIED-CRET": {
+    "references": [
+      {
+        "label": "Marti · Viaduc du Pied du Crêt, UHPFRC mixing and deck placement photographs",
+        "url": "https://www.linkedin.com/posts/construction-gaezniecivil-innovation-ugcPost-7515279306252713985-Njyl/",
+        "kind": "Project photographs"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/pied-du-cret-marti-placement.webp",
+        "credit": "Marti",
+        "source": "https://www.linkedin.com/posts/construction-gaezniecivil-innovation-ugcPost-7515279306252713985-Njyl/",
+        "licence": "Project photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Spreading fresh UHPFRC across the deck of the Viaduc du Pied du Crêt in Le Locle."
+      },
+      {
+        "src": "photos/pied-du-cret-marti-screeding.webp",
+        "credit": "Marti",
+        "source": "https://www.linkedin.com/posts/construction-gaezniecivil-innovation-ugcPost-7515279306252713985-Njyl/",
+        "licence": "Project photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Levelling the UHPFRC waterproofing layer with a vibrating screed."
+      },
+      {
+        "src": "photos/pied-du-cret-marti-mixing.webp",
+        "credit": "Marti",
+        "source": "https://www.linkedin.com/posts/construction-gaezniecivil-innovation-ugcPost-7515279306252713985-Njyl/",
+        "licence": "Project photograph · copyright retained",
+        "licenceURL": null,
+        "caption": "Charging the on-site mixer with SmartUp premix alongside the viaduct."
+      }
+    ],
+    "fields": {}
+  },
   "CH-263": {
     "references": [],
     "photos": [],
