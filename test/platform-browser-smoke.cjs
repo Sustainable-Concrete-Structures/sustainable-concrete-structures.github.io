@@ -1284,20 +1284,31 @@ const apps = [
     assert.equal(await page.locator('#compare-table .compare-project').count(),3);
     await page.locator('#compare-clear').click();
     await page.locator('#tab-benchmark').click();
+    assert.equal(await page.locator('#bench-volume').count(),0);
+    assert.equal(await page.locator('#bench-range').inputValue(),'near');
+    assert.equal(await page.locator('#bench-role option[value=strengthening]').textContent(),'Strengthening');
     const matches450=await page.evaluate(()=>records.filter(p=>p.type==='road'&&['strengthening','both'].includes(p.intervention)&&
-      atlasBridgeGeometry(p.id)?.area>=225&&atlasBridgeGeometry(p.id)?.area<=900).length);
-    assert.ok(matches450>0);
-    assert.equal(await page.locator('#bench-rows tr').count(),matches450);
-    await page.locator('#bench-volume').fill('31.5');
-    assert.match(await page.locator('#bench-summary').innerText(),/70 mm/);
+      atlasBridgeGeometry(p.id)?.area>=315&&atlasBridgeGeometry(p.id)?.area<=585).map(p=>p.atlasId).sort());
+    assert.ok(matches450.length>0);
+    const benchmarkIds=()=>page.locator('#bench-rows [data-pick]').evaluateAll(buttons=>buttons.map(b=>+b.dataset.pick).sort());
+    assert.deepEqual(await benchmarkIds(),matches450);
     await page.locator('#bench-length').fill('0');
     assert.equal(await page.locator('#bench-results').isVisible(),false);
+    await page.locator('#bench-range').selectOption('technique');
+    assert.equal(await page.locator('#bench-length').isVisible(),false);
+    assert.equal(await page.locator('#bench-width').isVisible(),false);
+    await page.locator('#bench-technique').selectOption('Prefabricated elements');
+    const prefabricated=await page.evaluate(()=>records.filter(p=>p.type==='road'&&['strengthening','both'].includes(p.intervention)&&
+      p.details.application.includes('Prefabricated elements')).map(p=>p.atlasId).sort());
+    assert.ok(prefabricated.length>0);
+    assert.deepEqual(await benchmarkIds(),prefabricated);
+    await page.reload();
+    await page.locator('#bench-technique').waitFor({state:'visible'});
+    assert.equal(await page.locator('#bench-technique').inputValue(),'Prefabricated elements');
+    assert.deepEqual(await benchmarkIds(),prefabricated);
     await page.locator('#bench-reset').click();
-    await page.locator('#bench-range').selectOption('near');
-    assert.ok(await page.evaluate(()=>[...document.querySelectorAll('#bench-rows [data-pick]')].every(b=>{
-      const area=atlasBridgeGeometry(index.get(b.dataset.pick).id).area;
-      return area>=337.5&&area<=562.5;
-    })));
+    assert.equal(await page.locator('#bench-technique').isVisible(),false);
+    assert.deepEqual(await benchmarkIds(),matches450);
     await page.locator('#bench-rows [data-pick]').first().click();
     await page.locator('#tray-open').click();
     assert.equal(await page.locator('#compare-table .compare-project').count(),1);
