@@ -3,8 +3,8 @@
 // keep comparisons reproducible when the register is sorted or filtered.
 const comparisonLimit=4;
 let comparison=[];
-const benchFields=['type','role','length','width','volume','range'];
-const benchDefaults={type:'road',role:'strengthening',length:'50',width:'9',volume:'',range:'double'};
+const benchFields=['type','role','range','length','width','technique'];
+const benchDefaults={type:'road',role:'strengthening',range:'near',length:'50',width:'9',technique:''};
 const preciseNumber=new Intl.NumberFormat('en-CH',{maximumFractionDigits:4});
 function exploreNumber(value){
   return Number.isFinite(value)?preciseNumber.format(value):'—';
@@ -16,6 +16,10 @@ function readExploreUrl(u){
   if(!$('heat-mode').value)$('heat-mode').value='count';
   for(const key of benchFields){
     const input=$('bench-'+key);
+    if(key==='technique'){
+      fillTechniques(u.searchParams.get('bench-technique'));
+      continue;
+    }
     const value=u.searchParams.get('bench-'+key)??benchDefaults[key];
     input.value=value;
     if(input.tagName==='SELECT' && input.selectedIndex<0)input.value=benchDefaults[key];
@@ -25,6 +29,7 @@ function writeExploreUrl(u){
   if(comparison.length)u.searchParams.set('compare',comparison.map(p=>p.atlasId).join(','));
   if($('heat-mode').value!=='count')u.searchParams.set('heat',$('heat-mode').value);
   for(const key of benchFields){
+    if(key==='technique'&&$('bench-range').value!=='technique')continue;
     const value=$('bench-'+key).value;
     if(value!==benchDefaults[key])u.searchParams.set('bench-'+key,value);
   }
@@ -184,24 +189,44 @@ function renderHeatmap(rows){
 
 // Use the same evidence rules as the existing deck thickness and LCA charts.
 // Never back-calculate an area from a volume or assume a missing value is zero.
-function benchmarkPeers(type,role,area,range){
-  const [low,high]=range==='near'?[0.75,1.25]:range==='double'?[0.5,2]:[0,Infinity];
-  const candidates=records.filter(p=>p.type===type&&(!role||statisticsInterventionOf(p)===role));
-  const eligible=candidates.filter(p=>{
-    const g=atlasBridgeGeometry(p.id);
-    return Number.isFinite(g?.area)&&g.area>0&&!/upper bound/i.test(g.basis||'');
-  });
+function benchmarkGroup(type,role){
+  return records.filter(p=>p.type===type&&(!role||statisticsInterventionOf(p)===role));
+}
+function techniqueTags(p){
+  return p.details.application.filter(tag=>tag!=='Function not documented'&&!p.details.uncertainApplications?.includes(tag));
+}
+function fillTechniques(preferred){
+  const select=$('bench-technique');
+  const projects=benchmarkGroup($('bench-type').value,$('bench-role').value);
+  const counts=new Map();
+  for(const p of projects)for(const tag of techniqueTags(p))counts.set(tag,(counts.get(tag)||0)+1);
+  const tags=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b));
+  select.replaceChildren(...tags.map(tag=>option(tag,tag+' ('+counts.get(tag)+')')));
+  select.disabled=!tags.length;
+  if(!tags.length)select.append(option('','No documented techniques'));
+  if(counts.has(preferred))select.value=preferred;
+}
+function benchmarkArea(p){
+  const g=atlasBridgeGeometry(p.id);
+  return Number.isFinite(g?.area)&&g.area>0&&!/upper bound/i.test(g.basis||'')?g.area:null;
+}
+function benchmarkPeers(type,role,area,range,technique){
+  const byTechnique=range==='technique';
+  const candidates=benchmarkGroup(type,role);
+  const eligible=candidates.filter(p=>byTechnique?techniqueTags(p).length>0:benchmarkArea(p)!=null);
   const matches=eligible.filter(p=>{
-    const a=atlasBridgeGeometry(p.id).area;
-    return a>=low*area&&a<=high*area;
+    if(byTechnique)return techniqueTags(p).includes(technique);
+    const a=benchmarkArea(p);
+    return a>=0.7*area&&a<=1.3*area;
   });
   const evidence=strengtheningEvidence(matches);
   const rates=key=>new Map(evidence[key].map(d=>[d.p.id,d.value]));
   const carbon=rates('carbon'),cost=rates('cost');
   const peers=matches.map(p=>{
-    const a=atlasBridgeGeometry(p.id).area;
-    return {p,area:a,difference:(a-area)/area,layer:atlasDeckThickness(p)?.mm,carbon:carbon.get(p.id),cost:cost.get(p.id)};
-  }).sort((a,b)=>Math.abs(a.difference)-Math.abs(b.difference)||a.p.atlasId-b.p.atlasId);
+    const a=benchmarkArea(p);
+    return {p,area:a,difference:byTechnique?null:(a-area)/area,layer:atlasDeckThickness(p)?.mm,carbon:carbon.get(p.id),cost:cost.get(p.id)};
+  }).sort((a,b)=>(byTechnique?(b.p.interventionYear??0)-(a.p.interventionYear??0):
+    Math.abs(a.difference)-Math.abs(b.difference))||a.p.atlasId-b.p.atlasId);
   return {peers,eligible:eligible.length,total:candidates.length};
 }
 function benchmarkSummary(peers,key){
@@ -211,49 +236,59 @@ function benchmarkSummary(peers,key){
 function renderBenchmark(){
   const input=key=>$('bench-'+key);
   const length=input('length').valueAsNumber,width=input('width').valueAsNumber;
-  const volume=input('volume').valueAsNumber,area=length*width;
+  const area=length*width,byTechnique=input('range').value==='technique';
+  for(const key of ['length','width']){
+    input(key).parentElement.hidden=byTechnique;
+    input(key).disabled=byTechnique;
+  }
+  $('bench-technique-field').hidden=!byTechnique;
   const status=$('bench-status'),results=$('bench-results'),body=$('bench-rows'),summary=$('bench-summary');
   results.hidden=true;body.replaceChildren();summary.replaceChildren();
   $('bench-export').onclick=null;
-  if(!(length>0&&width>0&&Number.isFinite(area)&&area>0)){
+  if(!byTechnique&&!(length>0&&width>0&&Number.isFinite(area)&&area>0)){
     status.textContent='Enter a positive length and width in metres.';return;
   }
-  if(input('volume').validity.badInput||input('volume').value!==''&&!(volume>0&&Number.isFinite(1000*volume/area))){
-    status.textContent='Enter a positive deck layer volume or leave it blank.';return;
-  }
-  const {peers,eligible,total}=benchmarkPeers(input('type').value,input('role').value,area,input('range').value);
-  status.textContent=peers.length+' matches for '+exploreNumber(area)+' m². '+eligible+' of '+total+' applications in this group have an eligible area.';
+  const technique=input('technique').value;
+  const {peers,eligible,total}=benchmarkPeers(input('type').value,input('role').value,area,input('range').value,technique);
+  const count=peers.length+(peers.length===1?' match':' matches');
+  const bounds=byTechnique?'':exploreNumber(area*0.7)+'–'+exploreNumber(area*1.3)+' m²';
+  status.textContent=byTechnique?count+' across all deck sizes. '+eligible+' of '+total+' applications have a recorded technique.':
+    count+' within '+bounds+'. '+eligible+' of '+total+' applications have an eligible area.';
   if(!peers.length){
-    status.textContent+=eligible?' Try a wider area range.':' Try another structure or intervention.';
+    status.textContent+=!byTechnique&&total?' Try Similar technique to include other sizes.':' Try another structure or intervention.';
     return;
   }
   results.hidden=false;
-  const ownLayer=Number.isFinite(volume)?1000*volume/area:null;
+  $('bench-heading').textContent=byTechnique?technique:'Closest matches by deck area';
+  $('bench-caption').textContent=byTechnique?'Most recent interventions first. Bridges with unknown deck areas are included.':
+    'Bars show deck area on a common scale. The vertical line marks your bridge.';
+  $('bench-difference').textContent=byTechnique?'Intervention year':'Difference';
   function stat(label,main,note){
     const block=el('div');
     block.append(el('span','',label),el('strong','',main),el('small','',note));summary.append(block);
   }
-  stat('Your deck',exploreNumber(area)+' m²',ownLayer==null?'Enter volume to compare thickness':fmt(ownLayer)+' mm equivalent layer');
+  if(byTechnique)stat('Applications',fmt(peers.length),'All deck sizes');
+  else stat('Your deck',exploreNumber(area)+' m²',bounds);
   for(const [key,label,unit] of [['area','Median deck','m²'],['layer','Median layer','mm'],['carbon','Median GWP','kg CO₂e/m²'],['cost','Median cost','CHF/m²']]){
     const {n,median}=benchmarkSummary(peers,key);
     let note=n+' of '+peers.length+' matches';
     if(median==null)note+=n?' · fewer than 3 values':' · no data';
-    else if(key==='layer'&&ownLayer!=null){
-      const diff=100*(ownLayer/median-1);
-      note+=' · yours '+(diff>0?'+':'')+fmt(diff)+'%';
-    }
     stat(label,median==null?'—':fmt(median)+' '+unit,note);
   }
-  const max=Math.max(area,...peers.map(d=>d.area));
+  const max=byTechnique?null:Math.max(area,...peers.map(d=>d.area));
   for(const d of peers){
     const tr=body.insertRow(),p=d.p,name=tr.insertCell();
-    name.append(makeLink(p,p.name),el('div','small',[p.canton,p.interventionYear,interventionOf(p).name].filter(Boolean).join(' · ')));
-    const size=tr.insertCell(),bar=el('div','bench-bar'),fill=el('i'),target=el('b');
-    fill.style.width=100*d.area/max+'%';target.style.left=100*area/max+'%';
-    bar.setAttribute('aria-hidden','true');bar.append(fill,target);
-    size.append(document.createTextNode(exploreNumber(d.area)),bar);
-    size.title=atlasBridgeGeometry(p.id).basis||'';
-    tr.insertCell().textContent=(d.difference>0?'+':'')+fmt(100*d.difference)+'%';
+    name.append(makeLink(p,p.name),el('div','small',[p.canton,byTechnique?null:p.interventionYear,interventionOf(p).name].filter(Boolean).join(' · ')));
+    const size=tr.insertCell();
+    size.textContent=exploreNumber(d.area);
+    size.title=atlasBridgeGeometry(p.id)?.basis||'';
+    if(byTechnique)tr.insertCell().textContent=p.interventionYear??'—';
+    else{
+      const bar=el('div','bench-bar'),fill=el('i'),target=el('b');
+      fill.style.width=100*d.area/max+'%';target.style.left=100*area/max+'%';
+      bar.setAttribute('aria-hidden','true');bar.append(fill,target);size.append(bar);
+      tr.insertCell().textContent=(d.difference>0?'+':'')+fmt(100*d.difference)+'%';
+    }
     for(const key of ['layer','carbon','cost'])tr.insertCell().textContent=fmtOrDash(d[key]);
     tr.insertCell().append(compareButton(p));
   }
@@ -279,9 +314,13 @@ function initExplore(){
     comparison=[];$('compare-query').value='';renderComparison();updateCompareControls();syncUrl();
   };
   $('heat-mode').onchange=()=>{renderHeatmap(current);syncUrl()};
-  $('bench-inputs').oninput=()=>{renderBenchmark();syncUrl()};
+  $('bench-inputs').oninput=e=>{
+    if(['bench-type','bench-role'].includes(e.target.id))fillTechniques($('bench-technique').value);
+    renderBenchmark();syncUrl();
+  };
   $('bench-reset').onclick=()=>{
     for(const key of benchFields)$('bench-'+key).value=benchDefaults[key];
+    fillTechniques();
     renderBenchmark();syncUrl();
   };
 }
