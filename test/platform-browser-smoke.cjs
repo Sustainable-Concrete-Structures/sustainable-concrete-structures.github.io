@@ -1253,7 +1253,7 @@ const apps = [
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'UHPFRC guide fits mobile viewport');
     await page.setViewportSize(guideViewport);
     const methodView=page.locator('#view-methodology');
-    await page.getByRole('tab',{name:'Methodology',exact:true}).click();
+    await page.getByRole('tab',{name:'Atlas methodology',exact:true}).click();
     assert.match(page.url(), /view=methodology/);
     await page.reload();
     await methodView.waitFor({state:'visible'});
@@ -1263,7 +1263,7 @@ const apps = [
     assert.equal(await methodView.locator('.method-case a').count(),6);
     assert.ok(await methodView.locator('.method-case a').evaluateAll(links=>links.every(a=>index.has(new URL(a.href).searchParams.get('project')))));
     await page.setViewportSize({width:390,height:844});
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Methodology fits mobile viewport');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Atlas methodology fits mobile viewport');
     await methodView.getByRole('link',{name:'Suhre footbridge'}).click();
     await page.locator('#profile').waitFor({state:'visible'});
     assert.match(await page.locator('#profile').innerText(),/Suhre/);
