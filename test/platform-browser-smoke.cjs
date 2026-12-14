@@ -1215,6 +1215,9 @@ const apps = [
     assert.equal(await page.locator('.filter-panel, .metrics, .project-downloads').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
     assert.equal(await guide.locator('a[href="/research-themes/#regenerative-strengthening"]').count(),1);
     assert.equal(await guide.locator('a[href="/assets/tools/uhpfrc-mix/"]').count(),1);
+    assert.deepEqual(await guide.locator('.guide-terms dt').allTextContents(),['French · CFUP','French · BFUP','German · UHFB','US English · UHPC']);
+    assert.match(await guide.locator('.guide-copy').first().innerText(),/service tensile strain limit of 1[.]0‰/);
+    assert.match(await guide.locator('.guide-properties dl').innerText(),/2–5‰/);
     const laws=guide.locator('.guide-laws svg[role="img"]');
     assert.equal(await laws.count(),2);
     assert.deepEqual(await laws.locator('title').allTextContents(),['UHPFRC in tension','UHPFRC in compression']);
@@ -1223,7 +1226,10 @@ const apps = [
     await guide.locator('.guide-model p').first().waitFor({state:'visible'});
     const guideImages=guide.locator('figure img');
     assert.equal(await guideImages.count(),3);
-    await guideImages.evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+    for (const image of await guideImages.all()) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img=>img.decode());
+    }
     assert.ok(await guideImages.evaluateAll(images=>images.every(img=>img.naturalWidth>0&&img.alt&&img.closest('a').href===img.src)));
     await page.setViewportSize({width:390,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'UHPFRC guide fits mobile viewport');
