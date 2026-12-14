@@ -421,7 +421,7 @@ const apps = [
     const expectedCount=atlasRows.length, expectedDated=atlasRows.filter(p=>Number.isFinite(p.year)).length,
       expected2024=atlasRows.filter(p=>p.year===2024).length;
     await metric(page,'#total-count',expectedCount);
-    const atlasTabOrder=['map','grid','list','statistics','lca','compare','benchmark','uhpfrc','documentation'];
+    const atlasTabOrder=['map','grid','list','statistics','lca','compare','benchmark','uhpfrc','methodology','documentation'];
     const checkAtlasOrder=async()=>{
       const tabs=await page.locator('.tabs [role=tab]').evaluateAll(nodes=>nodes.map(node=>{
         const {top,left}=node.getBoundingClientRect();
@@ -1251,6 +1251,24 @@ const apps = [
     assert.ok(await guideImages.evaluateAll(images=>images.every(img=>img.naturalWidth>0&&img.alt&&img.closest('a').href===img.src)));
     await page.setViewportSize({width:390,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'UHPFRC guide fits mobile viewport');
+    await page.setViewportSize(guideViewport);
+    const methodView=page.locator('#view-methodology');
+    await page.getByRole('tab',{name:'Methodology',exact:true}).click();
+    assert.match(page.url(), /view=methodology/);
+    await page.reload();
+    await methodView.waitFor({state:'visible'});
+    assert.equal(await page.locator('.filter-panel, .metrics, .project-downloads').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
+    assert.equal(await methodView.locator('#method-coverage dd').count(),4);
+    assert.ok((await methodView.locator('#method-coverage dd').nth(1).innerText()).includes(atlasRows.filter(p=>Number.isFinite(p.volume)).length+' / '+expectedCount));
+    assert.equal(await methodView.locator('.method-case a').count(),6);
+    assert.ok(await methodView.locator('.method-case a').evaluateAll(links=>links.every(a=>index.has(new URL(a.href).searchParams.get('project')))));
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Methodology fits mobile viewport');
+    await methodView.getByRole('link',{name:'Suhre footbridge'}).click();
+    await page.locator('#profile').waitFor({state:'visible'});
+    assert.match(await page.locator('#profile').innerText(),/Suhre/);
+    await page.getByRole('button',{name:'Back to atlas',exact:false}).click();
+    await methodView.waitFor({state:'visible'});
     await page.setViewportSize(guideViewport);
     const documentation = page.locator('#view-documentation');
     await page.getByRole('tab',{name:'Documentation',exact:true}).click();

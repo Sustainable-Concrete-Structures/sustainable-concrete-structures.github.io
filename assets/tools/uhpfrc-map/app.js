@@ -541,11 +541,37 @@ function showBrowser(){profileId=null;$('profile').hidden=true;$('atlas-browser'
 function switchView(v,push=true){activeView=v;showBrowser();if(push)syncUrl(true)}
 function useFullInventory(){return ['lca','compare','benchmark'].includes(activeView)}
 document.querySelectorAll('[data-view]').forEach(b=>{b.onclick=()=>switchView(b.dataset.view);b.onkeydown=e=>{const tabs=[...document.querySelectorAll('.tabs [data-view]')],i=tabs.indexOf(b);const next=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(next>=0){e.preventDefault();tabs[next].focus();switchView(tabs[next].dataset.view)}}});
+function renderMethodCoverage(){
+ const list=$('method-coverage');
+ if(list.childElementCount)return;
+ const bridges=records.filter(isBridge);
+ const volumes=records.filter(hasVolume);
+ const estimated=volumes.filter(p=>fromMass(p)||p.volumeEstimated).length;
+ const grouped=volumes.filter(p=>p.volumeScope==='group').length;
+ const datedBridges=bridges.filter(p=>{
+   const h=atlasStructureHistory(p);
+   return Number.isFinite(h.constructionYear)&&!h.estimatedYear;
+ });
+ const areas=bridges.filter(p=>atlasBridgeGeometry(p.id)?.area>0);
+ for(const [label,n,total] of [
+   ['Intervention year · all applications',datedYears.length,records.length],
+   ['UHPFRC volume · all applications',volumes.length,records.length],
+   ['Construction year · bridge applications',datedBridges.length,bridges.length],
+   ['Bridge area · bridge applications',areas.length,bridges.length]
+ ]){
+   const row=el('div'),count=el('dd','',fmt(n)+' / '+fmt(total)+' ('+(total?atlasShare(n,total):'—')+')');
+   const track=el('span','coverage-track'),fill=el('span');
+   track.setAttribute('aria-hidden','true');
+   fill.style.width=(total?100*n/total:0)+'%';
+   track.append(fill);count.append(track);row.append(el('dt','',label),count);list.append(row);
+ }
+ $('method-volume-note').textContent='Provisional construction years are excluded. Bridge applications include road, railway and pedestrian bridges. Of the '+fmt(volumes.length)+' volume entries, '+fmt(estimated)+' are flagged as estimates and '+fmt(grouped)+' cover groups of structures.';
+}
 function renderActive(){
  if(activeView!=='map'){timelineYear=null;pauseTimeline()}
  $('timeline-open').disabled=!current.some(p=>Number.isFinite(p.interventionYear));
  document.querySelectorAll('[data-view]').forEach(b=>{const a=b.dataset.view===activeView;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));b.setAttribute('aria-selected',String(a));b.tabIndex=a?0:-1});
- const reading = activeView === 'documentation' || activeView === 'uhpfrc';
+ const reading = ['documentation','uhpfrc','methodology'].includes(activeView);
  const exploring=['compare','benchmark'].includes(activeView);
  document.querySelector('.project-downloads').hidden = reading || exploring;
  document.querySelector('.filter-panel').hidden = reading || useFullInventory();
@@ -555,7 +581,7 @@ function renderActive(){
  $('export-filtered').hidden=useFullInventory()||!current.length||current.length===records.length;
  $('export-filtered').title='Download '+current.length+' matching applications on all five worksheets';
  for(const v of viewNames)$('view-'+v).hidden=v!==activeView;
- if(activeView==='compare')renderComparison();else if(activeView==='benchmark')renderBenchmark();else if(activeView==='lca'){drawDeckComparison()}else if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
+ if(activeView==='methodology')renderMethodCoverage();else if(activeView==='compare')renderComparison();else if(activeView==='benchmark')renderBenchmark();else if(activeView==='lca'){drawDeckComparison()}else if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
 }
 function refresh(updateURL=true){timelineYear=null;pauseTimeline();current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications'+(hasFilters()&&records.length?' ('+atlasShare(current.length,records.length)+')':'');if(!profileId)renderActive();if(updateURL)syncUrl();}
 for(const id of fieldIds)$(id).addEventListener(id==='search'?'input':'change',()=>{if(+$('from').value>+$('to').value&&$('from').value&&$('to').value){if(id==='from')$('to').value=$('from').value;else $('from').value=$('to').value}refresh()});

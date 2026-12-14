@@ -391,3 +391,36 @@ body:has(#compare-tray:not([hidden])) main{padding-bottom:95px}
  .guide-execution dl{grid-template-columns:minmax(0,1fr);gap:14px}
  .guide-execution dl>div+div{border-top:1px solid #c1d9d2;padding-top:12px}
 }
+
+/* Atlas methodology */
+.atlas-method{max-width:1340px;margin:0 auto;line-height:1.6;overflow-wrap:anywhere}
+.atlas-method a{text-decoration:underline;text-underline-offset:3px}
+.atlas-method h2{font-size:clamp(24px,2.1vw,31px);text-wrap:balance}
+.atlas-method h3{font-size:20px;line-height:1.35}
+.atlas-method h4,.method-reading dt{margin:0;color:var(--accent);font-weight:700;font-size:16px}
+.atlas-method p,.method-reading dd{margin:.55em 0 0}
+.method-intro{padding:clamp(22px,3vw,40px) 0}
+.method-intro p,.method-quantities>p{max-width:90ch;color:var(--muted)}
+.method-overview,.method-case{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4vw,70px)}
+.method-overview{align-items:start;padding-bottom:30px}
+.method-coverage,.method-trace{border-radius:var(--radius);background:#eaf2ef;padding:clamp(18px,2vw,28px)}
+.method-coverage p{font-size:14px}
+.method-coverage dl{display:grid;gap:14px;margin:20px 0}
+.method-coverage dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;position:relative;padding-bottom:11px;font-size:14px}
+.method-coverage dd{font-weight:650;font-variant-numeric:tabular-nums;margin:0;color:var(--accent)}
+.coverage-track{position:absolute;bottom:0;left:0;width:100%;height:6px;border-radius:4px;background:#ccdeda;overflow:hidden}
+.coverage-track span{display:block;height:100%;background:#237b6a;border-radius:inherit}
+.method-coverage .method-note{font-size:13px;color:#425c55}
+.method-quantities,.method-reading{border-top:1px solid var(--line);padding:26px 0}
+.method-quantities>p{margin-bottom:20px}
+.method-case{border-top:1px solid var(--line);padding:20px 0}
+.method-case:last-child{padding-bottom:0}
+.method-case>div+div{border-left:3px solid #a7c7bd;padding-left:18px;align-self:center}
+.method-case p:first-child{margin-top:0}
+.method-reading dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.7vw,40px);margin:18px 0 0}
+.method-trace{margin-bottom:28px}
+@media(max-width:1000px){
+ .method-overview,.method-case,.method-reading dl{grid-template-columns:minmax(0,1fr)}
+ .method-case{gap:14px}
+ .method-case>div+div{padding-left:12px}
+}

@@ -8,7 +8,7 @@
 <meta property="og:title" content="Swiss UHPFRC Atlas">
 <meta property="og:description" content="Research inventory of Swiss UHPFRC applications, project evidence and sustainability assessments.">
 <meta property="og:image" content="https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/photos/ferpecle-completed-bertola.webp">
-<link rel="stylesheet" href="styles.css?v=20261214-figures">
+<link rel="stylesheet" href="styles.css?v=20261214-methodology">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261212-project-sheets"></script>
@@ -22,7 +22,7 @@
 <script defer src="documentation/catalog.js?v=20261212-bridge-records"></script>
 <script defer src="project-documentation.js?v=20261211-quality3"></script>
 <script defer src="atlas-explore.js?v=20261214-adaptive"></script>
-<script defer src="app.js?v=20261214-guide"></script>
+<script defer src="app.js?v=20261214-methodology"></script>
 </head>
 <body>
 <main>
@@ -50,6 +50,7 @@
 <button id="tab-compare" data-view="compare" role="tab" aria-controls="view-compare" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Compare</button>
 <button id="tab-benchmark" data-view="benchmark" role="tab" aria-controls="view-benchmark" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Benchmark</button>
 <button id="tab-uhpfrc" data-view="uhpfrc" role="tab" aria-controls="view-uhpfrc" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">What is UHPFRC?</button>
+<button id="tab-methodology" data-view="methodology" role="tab" aria-controls="view-methodology" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Methodology</button>
 <button id="tab-documentation" data-view="documentation" role="tab" aria-controls="view-documentation" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Documentation</button>
 </div>
 <div class="project-downloads"><button id="export-excel" class="subtle" title="Download every application on all five worksheets">↓ Excel · All</button>
@@ -461,6 +462,81 @@
     </aside>
   </section>
 </section>
+<section class="view atlas-method" role="tabpanel" id="view-methodology" hidden aria-labelledby="tab-methodology">
+  <header class="method-intro">
+    <h2>How the Atlas was built</h2>
+    <p>Each Atlas ID identifies a documented UHPFRC application. One bridge can have several interventions, and a single contract can cover several bridges. Application counts therefore differ from counts of individual structures.</p>
+  </header>
+  <div class="method-overview">
+    <section>
+      <h3>From the original inventory to the Atlas</h3>
+      <p>The Laboratory for Maintenance and Safety of Structures at EPFL (MCS) compiled the <a href="https://www.epfl.ch/labs/mcs/mcs-laboratory-for-maintenance-and-safety-of-structures/uhpfrc-map-switzerland/" target="_blank" rel="noopener">original Swiss inventory</a> with contributions from engineers, contractors and suppliers. The Sustainable Concrete Structures Laboratory matched the application register with the classified map, Swiss Federal Railways (SBB) records and archived project sheets.</p>
+      <p>We compared names, locations, dates and work descriptions against owner reports, contractor and supplier records, technical papers such as the <a href="https://doi.org/10.3389/fbuil.2021.769686" target="_blank" rel="noopener">2021 Swiss bridge review</a> and <a href="?view=documentation">conference proceedings</a>. We reviewed renamed projects and nearby sites, merged duplicate accounts of the same work and retained distinct structures or phases where the evidence supports them.</p>
+      <p>The Atlas is an incomplete inventory of Swiss buildings and infrastructure. It excludes furniture, planters and tree pits. Projects with public documentation are easier to identify. Differences between cantons or years may therefore reflect reporting practices as well as adoption.</p>
+    </section>
+    <section class="method-coverage">
+      <h3>Data coverage across the full Atlas</h3>
+      <p>Counts show how many applications have a value in each group, regardless of the active filters. A recorded value may still be approximate.</p>
+      <dl id="method-coverage"></dl>
+      <p class="method-note" id="method-volume-note"></p>
+    </section>
+  </div>
+  <section class="method-quantities">
+    <h3>How we reconcile dimensions and quantities</h3>
+    <p>We first check whether the sources cover the same structure, phase and elements. A difference can arise from the boundary of the work, rounding or the measurement method. The examples below link to the project evidence.</p>
+    <div class="method-case">
+      <div>
+        <h4>Bridge area and treated area</h4>
+        <p>We use the documented area where available. For a nominal rectangular deck, we calculate plan area as <strong>length × width</strong>. The dimension notes explain which measurements were available. Clear roadway width, overall deck width and the width after widening can differ. For bridges assessed in the LCA, we retain the study’s area at full precision.</p>
+      </div>
+      <div>
+        <p>At <a href="?view=methodology&amp;project=55">Jupiterbrücke</a>, the engineers reported <strong>1,160 m²</strong>. The rounded dimensions give 62 × 18.5 = 1,147 m². We retained the reported area.</p>
+        <p>At <a href="?view=methodology&amp;project=97">Pont de Carouge</a>, 78 × 12 = <strong>936 m²</strong> describes the whole deck. Only local elements received UHPFRC.</p>
+      </div>
+    </div>
+    <div class="method-case">
+      <div>
+        <h4>Placed, supplied and estimated volumes</h4>
+        <p>For the same scope, we prefer a confirmed placed quantity to a delivery quantity. Contractor or supplier figures generally take precedence over design estimates. Where a source gives only mass, we estimate volume as <strong>mass ÷ assumed density</strong>. The symbol ≈ flags approximate or calculated volumes.</p>
+      </div>
+      <div>
+        <p>At the <a href="?view=methodology&amp;project=221">Suhre footbridge</a>, Pegrila placed <strong>2.5 m³</strong> and KIBAG reported supplying 4 m³. The Atlas uses 2.5 m³. The difference alone cannot establish waste.</p>
+        <p>At <a href="?view=methodology&amp;project=464">Amtshaus II</a>, the supplier reported 54,000 kg. Assuming 2,600 kg/m³ gives <strong>≈ 20.77 m³</strong>. A higher actual density would imply a smaller volume.</p>
+      </div>
+    </div>
+    <div class="method-case">
+      <div>
+        <h4>Overlapping quantities</h4>
+        <p>We count a shared programme volume once and leave unsupported individual allocations blank. Group totals contribute to cumulative volume but are excluded from the distribution of individual volumes and from deck thickness calculations.</p>
+      </div>
+      <div>
+        <p>At <a href="?view=methodology&amp;project=371">Heitersberg Ost</a>, Walo reported <strong>165 m³</strong> across the programme. KIBAG reported 140 m³ for two of its bridges. The scopes overlap, so we count 165 m³ once. The figures do not establish how much went into the third bridge.</p>
+      </div>
+    </div>
+    <div class="method-case">
+      <div>
+        <h4>Equivalent deck thickness</h4>
+        <p>For eligible road and railway decks, the thickness chart uses <strong>1,000 × volume (m³) ÷ area (m²)</strong> to obtain an equivalent mean in millimetres. It requires an independently documented area. Variable thickness and material in joints or kerbs can affect the result.</p>
+      </div>
+      <div>
+        <p>At <a href="?view=methodology&amp;project=70">Viaduc de Moudon</a>, 130 m³ divided by the full 2,500 m² deck would give <strong>52 mm</strong>. Only part of the deck was waterproofed. We exclude this ratio from the thickness chart because the area and volume describe different extents.</p>
+      </div>
+    </div>
+  </section>
+  <section class="method-reading">
+    <h3>Interpreting the statistics</h3>
+    <dl>
+      <div><dt>Dates and locations</dt><dd>Annual charts use the intervention year, taking the end of the works when known. Undated applications remain in the register. A new structure shares its construction and intervention year. Bridge age distributions exclude provisional construction dates. Approximate map points may identify only the locality.</dd></div>
+      <div><dt>Classification and missing data</dt><dd>We classify structure type and intervention separately. For the intervention breakdowns, we group combined protection and strengthening with strengthening. Unresolved cases can remain unclassified. Missing quantities remain unknown. Volume totals sum available values and may understate the actual volume.</dd></div>
+      <div><dt>Carbon and cost estimates</dt><dd>The <a href="?view=statistics">savings analysis</a> uses a documented area or a project-specific proxy where available. Otherwise, it divides volume by a nominal layer thickness, assuming <strong>70 mm</strong> when unknown. This equivalent area is confined to the savings calculation. At a fixed volume, doubling the assumed thickness halves the inferred area and the estimated savings. The <a href="?view=lca">LCA / LCC studies</a> use their own project boundaries.</dd></div>
+    </dl>
+  </section>
+  <section class="method-trace">
+    <h3>Check a value or suggest a correction</h3>
+    <p>Open a project’s <strong>References and data provenance</strong> section. In the Excel download, match the Atlas ID across <strong>Projects</strong>, <strong>Details</strong> for dimensions and dates, <strong>Notes</strong> for quantity decisions, <strong>Evidence</strong> for LCA and costs, and <strong>Sources</strong> for references. For a correction, include the project ID, source, units and extent of the work.</p>
+    <p><a href="?view=list">Project register</a> · <a href="code-and-papers.html#duplicate-review">Inventory reconciliation</a> · <a href="code-and-papers.html#atlas-provenance">Citation and reuse</a> · <a href="#contribute" class="open-contribute">Submit a correction</a></p>
+  </section>
+</section>
 <section class="view" role="tabpanel" id="view-documentation" hidden aria-labelledby="documentation-heading">
   <div class="section-bar"><h2 id="documentation-heading">Documentation</h2></div>
   <div class="documentation-grid">
@@ -550,7 +626,7 @@
 <label class="wide">Photograph URL, author and reuse permission / licence (optional)<textarea name="photo" rows="2"></textarea></label><label class="wide">Your contact details (optional)<input name="contact"></label>
 </div><div class="form-actions"><button id="send-submission" class="primary" type="submit">Open email draft</button><button id="copy-submission" type="button">Copy submission text</button><span id="submission-status" role="status"></span></div></form>
 </section>
-<footer><div><strong>Swiss UHPFRC Atlas</strong><p>The Sustainable Concrete Structures Laboratory expanded the original MCS–EPFL inventory using archived application sheets and public sources. Coverage is incomplete. Filters, charts and downloads use the intervention year. The register also shows the original construction year. Project status, quantities and location accuracy vary.</p></div><div><a href="code-and-papers.html#atlas-provenance">Data provenance &amp; method ↗</a><a href="#contribute" class="open-contribute">Contribute a project</a><a href="/case-studies/">Laboratory case studies</a></div></footer>
+<footer><div><strong>Swiss UHPFRC Atlas</strong><p>The Sustainable Concrete Structures Laboratory expanded the original MCS–EPFL inventory using archived application sheets and public sources. Coverage is incomplete. Filters, charts and downloads use the intervention year. The register also shows the original construction year. Project status, quantities and location accuracy vary.</p></div><div><a href="?view=methodology">How the Atlas was built</a><a href="#contribute" class="open-contribute">Contribute a project</a><a href="/case-studies/">Laboratory case studies</a></div></footer>
 </main>
 </body>
 </html>
