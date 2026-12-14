@@ -3,8 +3,8 @@
 // keep comparisons reproducible when the register is sorted or filtered.
 const comparisonLimit=4;
 let comparison=[];
-const benchFields=['type','role','range','length','width','technique'];
-const benchDefaults={type:'road',role:'strengthening',range:'near',length:'50',width:'9',technique:''};
+const benchFields=['type','role','length','width','technique'];
+const benchDefaults={type:'road',role:'strengthening',length:'50',width:'9',technique:''};
 const preciseNumber=new Intl.NumberFormat('en-CH',{maximumFractionDigits:4});
 function exploreNumber(value){
   return Number.isFinite(value)?preciseNumber.format(value):'—';
@@ -29,7 +29,6 @@ function writeExploreUrl(u){
   if(comparison.length)u.searchParams.set('compare',comparison.map(p=>p.atlasId).join(','));
   if($('heat-mode').value!=='count')u.searchParams.set('heat',$('heat-mode').value);
   for(const key of benchFields){
-    if(key==='technique'&&$('bench-range').value!=='technique')continue;
     const value=$('bench-'+key).value;
     if(value!==benchDefaults[key])u.searchParams.set('bench-'+key,value);
   }
@@ -190,104 +189,125 @@ function renderHeatmap(rows){
 // Use the same evidence rules as the existing deck thickness and LCA charts.
 // Never back-calculate an area from a volume or assume a missing value is zero.
 function benchmarkGroup(type,role){
-  return records.filter(p=>p.type===type&&(!role||statisticsInterventionOf(p)===role));
+  return records.filter(p=>p.type===type&&statisticsInterventionOf(p)===role);
 }
 function techniqueTags(p){
   return p.details.application.filter(tag=>tag!=='Function not documented'&&!p.details.uncertainApplications?.includes(tag));
 }
+function bridgeBand(length){
+  if(!Number.isFinite(length)||length<=0)return null;
+  return length<50?'Short':length<=200?'Medium':'Large';
+}
+const bandLabels={Short:'Short · under 50 m',Medium:'Medium · 50–200 m',Large:'Large · over 200 m'};
+function benchmarkLength(p){
+  // For Chillon use the physical length in the Atlas geometry notes.
+  if(p.id==='CH-068')return 2120;
+  return atlasBridgeGeometry(p.id)?.length;
+}
 function fillTechniques(preferred){
   const select=$('bench-technique');
   const projects=benchmarkGroup($('bench-type').value,$('bench-role').value);
-  const counts=new Map();
-  for(const p of projects)for(const tag of techniqueTags(p))counts.set(tag,(counts.get(tag)||0)+1);
-  const tags=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b));
-  select.replaceChildren(...tags.map(tag=>option(tag,tag+' ('+counts.get(tag)+')')));
-  select.disabled=!tags.length;
-  if(!tags.length)select.append(option('','No documented techniques'));
-  if(counts.has(preferred))select.value=preferred;
+  const band=bridgeBand($('bench-length').valueAsNumber);
+  const tags=new Set(),counts=new Map();
+  for(const p of projects){
+    for(const tag of techniqueTags(p)){
+      tags.add(tag);
+      if(band&&bridgeBand(benchmarkLength(p))===band)counts.set(tag,(counts.get(tag)||0)+1);
+    }
+  }
+  const available=[...tags].filter(tag=>counts.has(tag)||tag===preferred).sort((a,b)=>a.localeCompare(b));
+  select.replaceChildren(option('','Any technique'),...available.map(tag=>option(tag,tag+' ('+(counts.get(tag)||0)+')')));
+  select.disabled=!available.length;
+  if(tags.has(preferred))select.value=preferred;
 }
 function benchmarkArea(p){
   const g=atlasBridgeGeometry(p.id);
   return Number.isFinite(g?.area)&&g.area>0&&!/upper bound/i.test(g.basis||'')?g.area:null;
 }
-function benchmarkPeers(type,role,area,range,technique){
-  const byTechnique=range==='technique';
-  const candidates=benchmarkGroup(type,role);
-  const eligible=candidates.filter(p=>byTechnique?techniqueTags(p).length>0:benchmarkArea(p)!=null);
-  const matches=eligible.filter(p=>{
-    if(byTechnique)return techniqueTags(p).includes(technique);
+const benchmarkMinimum=3;
+function benchmarkPeers(type,role,length,width,technique=''){
+  const band=bridgeBand(length);
+  const area=width>0?length*width:null;
+  const sameBand=benchmarkGroup(type,role).filter(p=>band&&bridgeBand(benchmarkLength(p))===band&&
+    (!technique||techniqueTags(p).includes(technique)));
+  const close=area==null?[]:sameBand.filter(p=>{
     const a=benchmarkArea(p);
-    return a>=0.7*area&&a<=1.3*area;
+    return a!=null&&a>=0.7*area&&a<=1.3*area;
   });
+  const focused=close.length>=benchmarkMinimum;
+  const matches=focused?close:sameBand;
   const evidence=strengtheningEvidence(matches);
   const rates=key=>new Map(evidence[key].map(d=>[d.p.id,d.value]));
   const carbon=rates('carbon'),cost=rates('cost');
   const peers=matches.map(p=>{
     const a=benchmarkArea(p);
-    return {p,area:a,difference:byTechnique?null:(a-area)/area,layer:atlasDeckThickness(p)?.mm,carbon:carbon.get(p.id),cost:cost.get(p.id)};
-  }).sort((a,b)=>(byTechnique?(b.p.interventionYear??0)-(a.p.interventionYear??0):
-    Math.abs(a.difference)-Math.abs(b.difference))||a.p.atlasId-b.p.atlasId);
-  return {peers,eligible:eligible.length,total:candidates.length};
+    return {p,area:a,length:benchmarkLength(p),difference:area==null||a==null?null:(a-area)/area,
+      layer:atlasDeckThickness(p)?.mm,carbon:carbon.get(p.id),cost:cost.get(p.id)};
+  });
+  const rank=d=>area==null?Math.abs(d.length-length):d.difference==null?Infinity:Math.abs(d.difference);
+  peers.sort((a,b)=>rank(a)-rank(b)||Math.abs(a.length-length)-Math.abs(b.length-length)||a.p.atlasId-b.p.atlasId);
+  return {peers,band,area,focused,close:close.length,total:sameBand.length};
 }
 function benchmarkSummary(peers,key){
   const values=peers.map(d=>d[key]).filter(Number.isFinite).sort((a,b)=>a-b);
-  return {n:values.length,median:values.length>=3?quantile(values,0.5):null};
+  return {n:values.length,median:values.length>=benchmarkMinimum?quantile(values,0.5):null};
 }
 function renderBenchmark(){
   const input=key=>$('bench-'+key);
   const length=input('length').valueAsNumber,width=input('width').valueAsNumber;
-  const area=length*width,byTechnique=input('range').value==='technique';
-  for(const key of ['length','width']){
-    input(key).parentElement.hidden=byTechnique;
-    input(key).disabled=byTechnique;
-  }
-  $('bench-technique-field').hidden=!byTechnique;
   const status=$('bench-status'),results=$('bench-results'),body=$('bench-rows'),summary=$('bench-summary');
   results.hidden=true;body.replaceChildren();summary.replaceChildren();
   $('bench-export').onclick=null;
-  if(!byTechnique&&!(length>0&&width>0&&Number.isFinite(area)&&area>0)){
-    status.textContent='Enter a positive length and width in metres.';return;
+  if(!bridgeBand(length)||input('width').validity.badInput||
+    (input('width').value!==''&&!(width>0&&Number.isFinite(length*width)&&length*width>0))){
+    status.textContent='Enter a positive length. Width may be left blank.';return;
   }
   const technique=input('technique').value;
-  const {peers,eligible,total}=benchmarkPeers(input('type').value,input('role').value,area,input('range').value,technique);
+  const {peers,band,area,focused,close,total}=benchmarkPeers(input('type').value,input('role').value,length,width,technique);
   const count=peers.length+(peers.length===1?' match':' matches');
-  const bounds=byTechnique?'':exploreNumber(area*0.7)+'–'+exploreNumber(area*1.3)+' m²';
-  status.textContent=byTechnique?count+' across all deck sizes. '+eligible+' of '+total+' applications have a recorded technique.':
-    count+' within '+bounds+'. '+eligible+' of '+total+' applications have an eligible area.';
+  status.replaceChildren(el('strong','',bandLabels[band]+' · '+count+'. '));
   if(!peers.length){
-    status.textContent+=!byTechnique&&total?' Try Similar technique to include other sizes.':' Try another structure or intervention.';
+    status.append(technique?'No matches for this technique. Try Any technique.':'No projects with a recorded length match this combination.');
     return;
   }
+  if(area==null)status.append('Showing the full length group.');
+  else if(focused)status.append('Showing '+close+' of '+total+' within ±30% of your deck area.');
+  else status.append(close+' within ±30% of your deck area. Showing the full length group because fewer than three matched.');
   results.hidden=false;
-  $('bench-heading').textContent=byTechnique?technique:'Closest matches by deck area';
-  $('bench-caption').textContent=byTechnique?'Most recent interventions first. Bridges with unknown deck areas are included.':
-    'Bars show deck area on a common scale. The vertical line marks your bridge.';
-  $('bench-difference').textContent=byTechnique?'Intervention year':'Difference';
+  $('bench-heading').textContent=area==null?'Closest matches by length':'Closest matches by deck area';
+  $('bench-caption').textContent=area==null?'Sorted by length difference.':'Bars show deck area. The vertical line marks your bridge. Missing areas appear last.';
+  $('bench-difference').hidden=area==null;
   function stat(label,main,note){
     const block=el('div');
     block.append(el('span','',label),el('strong','',main),el('small','',note));summary.append(block);
   }
-  if(byTechnique)stat('Applications',fmt(peers.length),'All deck sizes');
-  else stat('Your deck',exploreNumber(area)+' m²',bounds);
+  stat(area==null?'Your length':'Your deck',area==null?exploreNumber(length)+' m':exploreNumber(area)+' m²',bandLabels[band]);
   for(const [key,label,unit] of [['area','Median deck','m²'],['layer','Median layer','mm'],['carbon','Median GWP','kg CO₂e/m²'],['cost','Median cost','CHF/m²']]){
     const {n,median}=benchmarkSummary(peers,key);
     let note=n+' of '+peers.length+' matches';
     if(median==null)note+=n?' · fewer than 3 values':' · no data';
     stat(label,median==null?'—':fmt(median)+' '+unit,note);
   }
-  const max=byTechnique?null:Math.max(area,...peers.map(d=>d.area));
+  const max=Math.max(area,...peers.map(d=>d.area));
   for(const d of peers){
-    const tr=body.insertRow(),p=d.p,name=tr.insertCell();
-    name.append(makeLink(p,p.name),el('div','small',[p.canton,byTechnique?null:p.interventionYear,interventionOf(p).name].filter(Boolean).join(' · ')));
+    const tr=body.insertRow(),p=d.p,name=tr.insertCell(),geometry=atlasBridgeGeometry(p.id);
+    name.append(makeLink(p,p.name),el('div','small',[p.canton,p.interventionYear,interventionOf(p).name].filter(Boolean).join(' · ')));
+    const lengthCell=tr.insertCell();
+    lengthCell.textContent=(p.id==='CH-068'?'≈':'')+exploreNumber(d.length);
+    lengthCell.title=geometry?.basis||'';
+    if(/^Combined (intervention )?length/i.test(geometry?.basis||''))lengthCell.append(el('span','small','Combined'));
     const size=tr.insertCell();
     size.textContent=exploreNumber(d.area);
-    size.title=atlasBridgeGeometry(p.id)?.basis||'';
-    if(byTechnique)tr.insertCell().textContent=p.interventionYear??'—';
-    else{
-      const bar=el('div','bench-bar'),fill=el('i'),target=el('b');
-      fill.style.width=100*d.area/max+'%';target.style.left=100*area/max+'%';
-      bar.setAttribute('aria-hidden','true');bar.append(fill,target);size.append(bar);
-      tr.insertCell().textContent=(d.difference>0?'+':'')+fmt(100*d.difference)+'%';
+    size.title=geometry?.basis||'';
+    if(area!=null){
+      const delta=tr.insertCell();
+      if(d.difference==null)delta.textContent='—';
+      else{
+        const bar=el('div','bench-bar'),fill=el('i'),target=el('b');
+        fill.style.width=100*d.area/max+'%';target.style.left=100*area/max+'%';
+        bar.setAttribute('aria-hidden','true');bar.append(fill,target);size.append(bar);
+        delta.textContent=(d.difference>0?'+':'')+fmt(100*d.difference)+'%';
+      }
     }
     for(const key of ['layer','carbon','cost'])tr.insertCell().textContent=fmtOrDash(d[key]);
     tr.insertCell().append(compareButton(p));
@@ -315,7 +335,7 @@ function initExplore(){
   };
   $('heat-mode').onchange=()=>{renderHeatmap(current);syncUrl()};
   $('bench-inputs').oninput=e=>{
-    if(['bench-type','bench-role'].includes(e.target.id))fillTechniques($('bench-technique').value);
+    if(['bench-type','bench-role','bench-length'].includes(e.target.id))fillTechniques($('bench-technique').value);
     renderBenchmark();syncUrl();
   };
   $('bench-reset').onclick=()=>{
