@@ -1269,6 +1269,10 @@ const apps = [
     }
     await page.setViewportSize(atlasViewport);
     await page.goBack();
+    await guide.waitFor({state:'visible'});
+    assert.equal(await documentation.isVisible(),false);
+    assert.equal(await page.locator('#tab-uhpfrc').getAttribute('aria-selected'),'true');
+    await page.goBack();
     await page.locator('#view-lca').waitFor({state:'visible'});
     assert.equal(await documentation.isVisible(),false);
     assert.equal(await page.locator('#export-excel').isVisible(),true);
