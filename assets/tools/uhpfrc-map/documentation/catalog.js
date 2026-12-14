@@ -4363,6 +4363,12 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://static1.squarespace.com/static/5c9a1bdb809d8e7a7aa65e62/t/660ec0fb44271c07e0c81857/1712242942319/2024_Bericht-Rechnung-web.pdf#page=5",
    "status": "ok",
    "format": "pdf"
+  },
+  {
+   "url": "https://www.linkedin.com/posts/construction-gaezniecivil-innovation-ugcPost-7515279306252713985-Njyl/",
+   "status": "unavailable",
+   "format": "web",
+   "statusNote": "Marti construction photographs supplied with this post. Direct access to the LinkedIn post could not be verified."
   }
  ],
  "documents": {
@@ -12057,13 +12063,14 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-LI-PIED-CRET": {
-   "reviewed": "2026-12-12",
+   "reviewed": "2026-12-14",
    "sources": [
     7,
     106,
     530,
     539,
-    672
+    672,
+    702
    ],
    "documents": []
   },
