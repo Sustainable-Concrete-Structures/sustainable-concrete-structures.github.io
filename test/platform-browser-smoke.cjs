@@ -421,6 +421,16 @@ const apps = [
     const expectedCount=atlasRows.length, expectedDated=atlasRows.filter(p=>Number.isFinite(p.year)).length,
       expected2024=atlasRows.filter(p=>p.year===2024).length;
     await metric(page,'#total-count',expectedCount);
+    const atlasTabOrder=['map','grid','list','statistics','lca','compare','benchmark','documentation'];
+    const checkAtlasOrder=async()=>{
+      const tabs=await page.locator('.tabs [role=tab]').evaluateAll(nodes=>nodes.map(node=>{
+        const {top,left}=node.getBoundingClientRect();
+        return {name:node.dataset.view,top,left};
+      }));
+      assert.deepEqual(tabs.map(t=>t.name),atlasTabOrder,'Atlas navigation order');
+      assert.deepEqual(tabs.sort((a,b)=>a.top-b.top||a.left-b.left).map(t=>t.name),atlasTabOrder,'Visible Atlas tab order');
+    };
+    await checkAtlasOrder();
     assert.equal(await page.locator('#mapped-count').count(),0);
     const strengthCount=Number((await page.locator('#strengthening-count').innerText()).replace(/[^0-9]/g,''));
     const countFor=async id=>{
@@ -1324,6 +1334,7 @@ const apps = [
     await page.locator('#compare-clear').click();
     await page.locator('#compare-example').click();
     await page.setViewportSize({width:390,height:844});
+    await checkAtlasOrder();
     for(const view of ['compare','benchmark','statistics']){
       await page.locator('#tab-'+view).click();
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),view+' fits mobile viewport');
@@ -1331,6 +1342,10 @@ const apps = [
     await page.setViewportSize(atlasViewport);
     await page.locator('#tab-compare').click();
     await page.locator('#compare-clear').click();
+    await page.locator('#tab-compare').press('ArrowLeft');
+    assert.equal(await page.locator('#tab-lca').getAttribute('aria-selected'),'true');
+    await page.locator('#tab-lca').press('ArrowRight');
+    assert.equal(await page.locator('#tab-compare').getAttribute('aria-selected'),'true');
     await page.locator('[data-view=lca]').click();
     return '#lca-new-designs';
   }],
