@@ -1215,6 +1215,10 @@ const apps = [
     assert.equal(await page.locator('.filter-panel, .metrics, .project-downloads').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
     assert.equal(await guide.locator('a[href="/research-themes/#regenerative-strengthening"]').count(),1);
     assert.equal(await guide.locator('a[href="/assets/tools/uhpfrc-mix/"]').count(),1);
+    assert.match(await guide.locator('#sia-2052').innerText(),/SIA 2052/);
+    assert.equal(await guide.locator('#sia-2052 + p a[href^="https://shop.sia.ch/"]').innerText(),'SIA/TS 2052:2026');
+    assert.match(await guide.locator('.guide-properties').innerText(),/SIA 2052:2016/);
+    assert.match(await guide.locator('.guide-method').innerText(),/SIA\/TS 2052:2026/);
     assert.deepEqual(await guide.locator('.guide-terms dt').allTextContents(),['French · CFUP','French · BFUP','German · UHFB','US English · UHPC']);
     assert.match(await guide.locator('.guide-copy').first().innerText(),/service tensile strain limit of 1[.]0‰/);
     assert.match(await guide.locator('.guide-properties dl').innerText(),/2–5‰/);
