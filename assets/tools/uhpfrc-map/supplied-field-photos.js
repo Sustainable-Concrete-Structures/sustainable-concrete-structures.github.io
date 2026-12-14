@@ -104,6 +104,110 @@ for (const [id, photos] of Object.entries(ATLAS_SUPPLIED_FIELD_PHOTOS)) {
   detail.photos = [...photos, ...detail.photos.filter(photo => !incoming.has(photo.src))];
 }
 const ATLAS_SCHILTZ_ARCHIVE_PHOTOS = {
+  "CH-287": [
+    {
+      src: "photos/ch-287-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "The Aiguillon railway underpass viewed from the road between the stone abutments."
+    }
+  ],
+  "CH-285": [
+    {
+      src: "photos/ch-285-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "One of the footbridges at Schulhaus Gross, viewed from the path."
+    }
+  ],
+  "CH-056": [
+    {
+      src: "photos/ch-056-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "The timber road bridge across the Drostobel near Klosters."
+    }
+  ],
+  "CH-326": [
+    {
+      src: "photos/ch-326-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "View along the deck of the Kanderbrücke at Mülenen."
+    }
+  ],
+  "CH-273": [
+    {
+      src: "photos/ch-273-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "The elevated end of the Chaumény footbridge seen from the steps below."
+    }
+  ],
+  "CH-145": [
+    {
+      src: "photos/ch-145-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "The underside and slotted parapet of the Bouveret footbridge."
+    }
+  ],
+  "CH-390": [
+    {
+      src: "photos/ch-390-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "The perforated parapet of the Chemin de la Piscine footbridge over the Vièze."
+    }
+  ],
+  "CH-391": [
+    {
+      src: "photos/ch-391-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "The Piscine footbridge seen along the tree-lined Vièze in Monthey."
+    }
+  ],
+  "CH-241": [
+    {
+      src: "photos/ch-241-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "The Pont de Noës crossing the Rhône, viewed from the riverbank."
+    }
+  ],
+  "CH-198": [
+    {
+      src: "photos/ch-198-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "The Pont de la Vy-Creuse above the railway tracks in Gland."
+    },
+    {
+      src: "photos/ch-198-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "View along the underside of the Pont de la Vy-Creuse, showing the deck edge and piers."
+    }
+  ],
+  "CH-355": [
+    {
+      src: "photos/ch-355-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "Side view of the Pont Rouge culvert crossing and its red lattice parapets."
+    },
+    {
+      src: "photos/ch-355-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "Approach to the small Pont Rouge crossing, with the longer footbridge visible beyond."
+    }
+  ],
+  "CH-411": [
+    {
+      src: "photos/ch-411-philippe-schiltz-01.webp",
+      credit: "Philippe Schiltz",
+      caption: "The steel span of the Wipkinger railway viaduct meets the masonry arches in Zürich."
+    },
+    {
+      src: "photos/ch-411-philippe-schiltz-02.webp",
+      credit: "Philippe Schiltz",
+      caption: "View along the adjacent walkway toward the steel truss and masonry arches of the Wipkinger viaduct."
+    },
+    {
+      src: "photos/ch-411-philippe-schiltz-03.webp",
+      credit: "Philippe Schiltz",
+      caption: "A train crosses the steel span of the Wipkinger viaduct above the street."
+    }
+  ],
   "CH-332": [
     {
       src: "photos/ch-332-philippe-schiltz-01.webp",
