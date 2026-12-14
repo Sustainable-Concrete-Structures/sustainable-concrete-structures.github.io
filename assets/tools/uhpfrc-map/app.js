@@ -545,12 +545,12 @@ function renderActive(){
  if(activeView!=='map'){timelineYear=null;pauseTimeline()}
  $('timeline-open').disabled=!current.some(p=>Number.isFinite(p.interventionYear));
  document.querySelectorAll('[data-view]').forEach(b=>{const a=b.dataset.view===activeView;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));b.setAttribute('aria-selected',String(a));b.tabIndex=a?0:-1});
- const documentation = activeView === 'documentation';
+ const reading = activeView === 'documentation' || activeView === 'uhpfrc';
  const exploring=['compare','benchmark'].includes(activeView);
- document.querySelector('.project-downloads').hidden = documentation || exploring;
- document.querySelector('.filter-panel').hidden = documentation || useFullInventory();
+ document.querySelector('.project-downloads').hidden = reading || exploring;
+ document.querySelector('.filter-panel').hidden = reading || useFullInventory();
  renderSummary(useFullInventory()?records:current);
- document.querySelector('.metrics').hidden = documentation || useFullInventory();
+ document.querySelector('.metrics').hidden = reading || useFullInventory();
  updateCompareControls();
  $('export-filtered').hidden=useFullInventory()||!current.length||current.length===records.length;
  $('export-filtered').title='Download '+current.length+' matching applications on all five worksheets';

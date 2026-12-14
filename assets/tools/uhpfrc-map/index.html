@@ -8,7 +8,7 @@
 <meta property="og:title" content="Swiss UHPFRC Atlas">
 <meta property="og:description" content="Research inventory of Swiss UHPFRC applications, project evidence and sustainability assessments.">
 <meta property="og:image" content="https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/photos/ferpecle-completed-bertola.webp">
-<link rel="stylesheet" href="styles.css?v=20261214-adaptive">
+<link rel="stylesheet" href="styles.css?v=20261214-guide">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261212-project-sheets"></script>
@@ -22,7 +22,7 @@
 <script defer src="documentation/catalog.js?v=20261212-bridge-records"></script>
 <script defer src="project-documentation.js?v=20261211-quality3"></script>
 <script defer src="atlas-explore.js?v=20261214-adaptive"></script>
-<script defer src="app.js?v=20261213-explore"></script>
+<script defer src="app.js?v=20261214-guide"></script>
 </head>
 <body>
 <main>
@@ -49,6 +49,7 @@
 <button id="tab-lca" data-view="lca" role="tab" aria-controls="view-lca" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">LCA / LCC</button>
 <button id="tab-compare" data-view="compare" role="tab" aria-controls="view-compare" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Compare</button>
 <button id="tab-benchmark" data-view="benchmark" role="tab" aria-controls="view-benchmark" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Benchmark</button>
+<button id="tab-uhpfrc" data-view="uhpfrc" role="tab" aria-controls="view-uhpfrc" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">What is UHPFRC?</button>
 <button id="tab-documentation" data-view="documentation" role="tab" aria-controls="view-documentation" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Documentation</button>
 </div>
 <div class="project-downloads"><button id="export-excel" class="subtle" title="Download every application on all five worksheets">↓ Excel · All</button>
@@ -263,6 +264,66 @@
 </div>
 <p class="small" id="savings-cumulative-note"></p>
 </section>
+</section>
+<section class="view material-guide" role="tabpanel" id="view-uhpfrc" hidden aria-labelledby="tab-uhpfrc">
+  <div class="guide-row">
+    <div class="guide-copy">
+      <h2>What is UHPFRC?</h2>
+      <p><strong>Ultra-high-performance fibre-reinforced concrete</strong> (UHPFRC) combines a dense cement-based mix with short fibres, usually made of steel. On Swiss bridges, a layer just a few centimetres thick can protect the existing deck and help it carry heavier loads.</p>
+      <h3>Why do the fibres matter?</h3>
+      <p>When a bridge deck bends, one side stretches. Ordinary concrete cracks easily when stretched. In UHPFRC, short steel fibres bridge tiny cracks and keep transferring force across them. In a strain-hardening mix, the material can carry more force even as fine cracks form.</p>
+      <p>Short fibres are mixed into the grey material in the photograph. The larger steel bars add strength in the directions where the deck needs it most.</p>
+    </div>
+    <figure>
+      <a href="guide/fresh-uhpfrc-schiltz.webp" target="_blank" rel="noopener"><img src="guide/fresh-uhpfrc-schiltz.webp" width="1920" height="1088" alt="Fresh UHPFRC flowing around steel reinforcing bars above the rough surface of an existing concrete deck." loading="lazy"></a>
+      <figcaption>Placing UHPFRC around reinforcing bars. Photo © Philippe Schiltz</figcaption>
+    </figure>
+  </div>
+  <div class="guide-row guide-mix">
+    <div class="guide-copy">
+      <h2>What goes into the mix?</h2>
+      <p>In the mix shown here, fine sand replaces coarse gravel. Tiny particles of silica fume fill the gaps between cement grains. A water-reducing additive helps the mix flow with very little water. This leaves few connected pores through which water and de-icing salts can reach the steel inside the deck.</p>
+      <p>Cement and steel fibres contribute to the carbon footprint. Try changing their quantities to see how emissions per cubic metre change.</p>
+      <a class="guide-link" href="/assets/tools/uhpfrc-mix/">Explore the environmental impact of a mix <span aria-hidden="true">→</span></a>
+    </div>
+    <figure>
+      <a href="guide/mix-comparison-bertola.webp" target="_blank" rel="noopener"><img src="guide/mix-comparison-bertola.webp" width="958" height="430" alt="Conventional concrete contains coarse aggregate. The illustrated UHPFRC mix contains fine sand, cement, silica fume, water and short steel fibres." loading="lazy"></a>
+      <figcaption>Example mixes for conventional concrete and UHPFRC. Illustration © Numa Bertola</figcaption>
+    </figure>
+  </div>
+  <section class="guide-properties" aria-labelledby="guide-props">
+    <h2 id="guide-props">How does UHPFRC behave?</h2>
+    <p>ASTRA reports these typical values for steel-fibre UHPFRC. They vary with the mix, fibre orientation and curing conditions.</p>
+    <dl>
+      <div><dt>Peak tensile strength</dt><dd><strong>7–14 MPa</strong>The greatest pulling stress the material can carry.</dd></div>
+      <div><dt>Stretch at peak tension</dt><dd><strong>2–5 mm per metre</strong>How much a one-metre length can stretch before reaching peak tensile strength.</dd></div>
+      <div><dt>Mean compressive strength</dt><dd><strong>120–200 MPa</strong>Resistance to crushing. Values above 150 MPa usually require heat treatment.</dd></div>
+      <div><dt>Elastic modulus</dt><dd><strong>45–50 GPa</strong>A measure of stiffness. A higher value means less deformation under the same stress.</dd></div>
+    </dl>
+    <p class="guide-source">Source · <a href="documentation/files/astra-82022-fr.pdf#page=13" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022 (2023, v1.01), Fig. 3.1 and pp. 13–15 (PDF, FR)</a>. These ranges describe material tests. Engineers use project-specific values for design.</p>
+  </section>
+  <div class="guide-row guide-method">
+    <div class="guide-copy">
+      <h2>How does the Swiss method strengthen a bridge?</h2>
+      <p>The idea is to keep the sound concrete and bond a thin layer of UHPFRC to it. The bond lets the old deck and the new layer bend together and share the load.</p>
+      <h3>Protection</h3>
+      <p>A continuous layer, typically about <strong>30 mm</strong> on a road deck, limits how much water and de-icing salt can reach the existing reinforcement. This slows corrosion.</p>
+      <h3>Strengthening and protection</h3>
+      <p>Where the deck needs more capacity, engineers can add steel bars within a thicker layer. ASTRA illustrates a reinforced layer of <strong>40 mm or more</strong>. Over a supporting beam, for example, the top of the deck stretches under traffic. The fibres and bars there carry part of that pull, increasing the deck’s resistance to bending.</p>
+      <h3>How crews build the layer</h3>
+      <ol>
+        <li>Use high-pressure water to remove weak concrete and roughen the surface so the new layer can bond.</li>
+        <li>Install any additional reinforcing bars, then place and level the UHPFRC.</li>
+        <li>Protect the fresh layer from drying as it hardens, then lay the asphalt road surface.</li>
+      </ol>
+      <p class="guide-source"><a href="documentation/files/astra-82022-fr.pdf#page=33" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022, pp. 33–35</a> · <a href="documentation/files/astra-82022-fr.pdf#page=38" target="_blank" rel="noopener" hreflang="fr">Deck strengthening, Fig. 5.9</a></p>
+      <a class="guide-link" href="/research-themes/#regenerative-strengthening">Our research on strengthening concrete bridges <span aria-hidden="true">→</span></a>
+    </div>
+    <figure>
+      <a href="guide/bridge-intervention-bertola.webp" target="_blank" rel="noopener"><img src="guide/bridge-intervention-bertola.webp" width="1430" height="1100" alt="From premix to bridge deck. Crews prepare the old concrete, add reinforcing bars, place and cure the new layer, then pave the deck. Green marks the UHPFRC in the bridge sections." loading="lazy"></a>
+      <figcaption>From mixing to a finished bridge deck. Quantities shown are examples. Illustration © Numa Bertola · <a href="guide/bridge-intervention-bertola.webp" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+  </div>
 </section>
 <section class="view" role="tabpanel" id="view-documentation" hidden aria-labelledby="documentation-heading">
   <div class="section-bar"><h2 id="documentation-heading">Documentation</h2></div>
