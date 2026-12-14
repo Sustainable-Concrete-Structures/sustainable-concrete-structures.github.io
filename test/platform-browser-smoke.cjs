@@ -1222,6 +1222,10 @@ const apps = [
     assert.deepEqual(await guide.locator('.guide-terms dt').allTextContents(),['French · CFUP','French · BFUP','German · UHFB','US English · UHPC']);
     assert.match(await guide.locator('.guide-copy').first().innerText(),/service tensile strain limit of 1[.]0‰/);
     assert.match(await guide.locator('.guide-properties dl').innerText(),/2–5‰/);
+    const strengths=guide.locator('.guide-properties dl > div').filter({hasText:'Characteristic'});
+    assert.deepEqual(await strengths.locator('dt').allTextContents(),['Characteristic tensile strength','Characteristic compressive strength']);
+    assert.deepEqual(await strengths.locator('dd strong').allTextContents(),['10–12 MPa','140–180 MPa']);
+    assert.match(await guide.locator('.guide-method').innerText(),/40–80 mm/);
     const laws=guide.locator('.guide-laws svg[role="img"]');
     assert.equal(await laws.count(),2);
     assert.deepEqual(await laws.locator('title').allTextContents(),['UHPFRC in tension','UHPFRC in compression']);

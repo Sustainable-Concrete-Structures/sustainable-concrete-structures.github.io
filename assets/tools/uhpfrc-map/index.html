@@ -309,11 +309,11 @@
   </div>
   <section class="guide-properties" aria-labelledby="guide-props">
     <h2 id="guide-props">How does UHPFRC behave?</h2>
-    <p>ASTRA reports the following typical mechanical properties for steel-fibre UHPFRC. The values depend on mix design, fibre orientation and curing conditions.</p>
+    <p>The Atlas uses the following indicative ranges for steel-fibre UHPFRC. For structural design, verify the characteristic strengths for the specified mix, fibre orientation and curing conditions.</p>
     <dl>
-      <div><dt>Tensile strength</dt><dd><strong>7–14 MPa</strong>Peak stress <i>f</i><sub>Utu</sub> in uniaxial tension, reached at the end of strain hardening.</dd></div>
+      <div><dt>Characteristic tensile strength</dt><dd><strong>10–12 MPa</strong>Characteristic value of the peak stress in uniaxial tension at the end of strain hardening.</dd></div>
       <div><dt>Tensile strain at peak stress</dt><dd><strong>2–5‰</strong>Strain <i>ε</i><sub>Utu</sub> (0.2–0.5%) at the onset of crack localisation.</dd></div>
-      <div><dt>Mean compressive strength</dt><dd><strong>120–200 MPa</strong>Compressive strengths above 150 MPa generally require heat treatment.</dd></div>
+      <div><dt>Characteristic compressive strength</dt><dd><strong>140–180 MPa</strong>The idealised compression model uses the characteristic strength <i>f</i><sub>Uck</sub> as the plateau stress.</dd></div>
       <div><dt>Elastic modulus</dt><dd><strong>45–50 GPa</strong>Initial slope <i>E</i><sub>U</sub> of the stress–strain relationship in uniaxial tension and compression.</dd></div>
     </dl>
     <p><strong>SIA/TS 2052:2026</strong> addresses UHPFRC material properties in §3.2 and reinforced UHPFRC in §3.3. The idealised laws below follow ASTRA 82022 (2023), which cites SIA 2052:2016. They describe the fibre-reinforced composite alone. Section analysis accounts separately for the steel rebars.</p>
@@ -382,7 +382,7 @@
       <p><b>Tension.</b> At the elastic limit <i>f</i><sub>Ute</sub>, strain hardening begins. The stress reaches <i>f</i><sub>Utu</sub> at strain <i>ε</i><sub>Utu</sub>. The post-peak branch starts at this stress with zero localised crack opening. In ASTRA’s linear approximation, the stress falls to zero at half the maximum crack opening <i>w</i><sub>Ut,max</sub>.</p>
       <p><b>Compression.</b> The plateau starts at a strain of <i>f</i><sub>Uck</sub> / <i>E</i><sub>U</sub>, where <i>f</i><sub>Uck</sub> is the characteristic compressive strength. In the illustrated model, the limiting strain is <i>ε</i><sub>Ucu</sub> = 1.5 <i>f</i><sub>Uck</sub> / <i>E</i><sub>U</sub>.</p>
     </details>
-    <p class="guide-source">Source · <a href="documentation/files/astra-82022-fr.pdf#page=13" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022 (2023, v1.01), Fig. 3.1 and pp. 13–15 (PDF, FR)</a>. Structural design requires project-specific characteristic and design values.</p>
+    <p class="guide-source">Tensile strain and elastic modulus · <a href="documentation/files/astra-82022-fr.pdf#page=13" target="_blank" rel="noopener" hreflang="fr">ASTRA 82022 (2023, v1.01), Fig. 3.1 and pp. 13–15 (PDF, FR)</a>. The characteristic strength ranges are indicative Atlas values.</p>
   </section>
   <div class="guide-row guide-method">
     <div class="guide-copy">
@@ -392,7 +392,8 @@
       <h3>Waterproofing and protection</h3>
       <p>A continuous UHPFRC layer, typically <strong>30 mm</strong> thick on a road bridge deck, provides waterproofing without additional reinforcing bars. The detailing of construction joints, deck edges and transitions is critical to maintaining a continuous barrier against chloride ingress.</p>
       <h3>Structural strengthening and waterproofing</h3>
-      <p><strong>For structural strengthening, we add steel reinforcing bars (rebars) within the UHPFRC overlay.</strong> The bars supplement the dispersed steel fibres and follow the principal tensile force directions. ASTRA illustrates a reinforced overlay of <strong>40 mm or more</strong>. The required thickness depends on the bar arrangement, cover and structural demand.</p>
+      <p><strong>For structural strengthening, we add steel reinforcing bars (rebars) within the UHPFRC overlay.</strong> The bars supplement the steel fibres and increase the tensile strength of the additional UHPFRC layer. They are oriented along the principal tensile force directions.</p>
+      <p>ASTRA illustrates the reinforced overlay in <a href="documentation/files/astra-82022-fr.pdf#page=33" target="_blank" rel="noopener" hreflang="fr">Fig. 5.1b</a>. For bridge deck strengthening, <a href="https://infoscience.epfl.ch/server/api/core/bitstreams/564131dd-e937-4736-a9ab-b80585b242af/content#page=1" target="_blank" rel="noopener" hreflang="fr">Brühwiler et al.</a> describe an overlay thickness of <strong>40–80 mm</strong>. The required thickness depends on reinforcement layout, cover and structural demand.</p>
       <p>In a continuous slab over a longitudinal girder, negative transverse bending moments induce tension at the top of the deck. Transverse rebars and the surrounding UHPFRC carry additional tensile force in this zone, increasing the flexural resistance of the composite section.</p>
       <h3>Construction sequence</h3>
       <ol>
