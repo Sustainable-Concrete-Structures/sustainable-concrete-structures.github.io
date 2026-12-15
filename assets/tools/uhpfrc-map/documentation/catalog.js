@@ -4367,6 +4367,36 @@ const ATLAS_DOCUMENTATION = {
    "status": "unavailable",
    "format": "web",
    "statusNote": "Marti construction photographs supplied with this post. Direct access to the LinkedIn post could not be verified."
+  },
+  {
+   "url": "https://www.cbeton.ch/dalles",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.calcul.ch/couverture-de-terrasse",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.plan-les-ouates.ch/files/rapport_administratif_2022.pdf#page=71",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://www.calcul.ch/copie-de-passerelle-bfup",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=187",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=188",
+   "status": "ok",
+   "format": "pdf"
   }
  ],
  "documents": {
@@ -5704,6 +5734,13 @@ const ATLAS_DOCUMENTATION = {
    "web": "https://www.vs.ch/web/communication/w/route-cantonale-entre-le-fregnoley-et-lourtier",
    "pages": 1,
    "verification": "publisher PDF viewed"
+  },
+  "plan-les-ouates-2022": {
+   "title": "Rapport administratif 2022 · Aménagements paysagers du quartier des Sciers",
+   "creator": "Commune de Plan-les-Ouates",
+   "year": 2022,
+   "pdf": "https://www.plan-les-ouates.ch/files/rapport_administratif_2022.pdf",
+   "verification": "Municipal report, installation confirmed on p. 71"
   }
  },
  "projects": {
@@ -11518,9 +11555,12 @@ const ATLAS_DOCUMENTATION = {
    "documents": []
   },
   "CH-461": {
-   "reviewed": "2026-12-11",
-   "sources": [],
-   "documents": []
+   "sources": [
+    703,
+    704
+   ],
+   "documents": [],
+   "reviewed": "2026-12-15"
   },
   "CH-GLUR": {
    "reviewed": "2026-12-11",
@@ -12340,6 +12380,46 @@ const ATLAS_DOCUMENTATION = {
     }
    ],
    "reviewed": "2026-12-12"
+  },
+  "CH-PLAN-OUATES": {
+   "sources": [
+    706,
+    705
+   ],
+   "documents": [
+    {
+     "doc": "plan-les-ouates-2022",
+     "page": 71,
+     "evidence": "The municipality dates installation of the UHPFRC shelter at Les Sciers to April 2022.",
+     "sources": [
+      705
+     ]
+    }
+   ],
+   "reviewed": "2026-12-15"
+  },
+  "CH-VILLA-SAVIESE": {
+   "sources": [
+    707,
+    708
+   ],
+   "documents": [
+    {
+     "doc": "29483144456c",
+     "page": 187,
+     "evidence": "C. R. Dubuis documents the precast roof frames and pergola at Savièse. Figures 1 and 2 appear on PDF p. 188.",
+     "sources": [
+      707,
+      708
+     ]
+    }
+   ],
+   "reviewed": "2026-12-15"
+  },
+  "CH-VILLA-PETIT-PONT": {
+   "sources": [],
+   "documents": [],
+   "reviewed": "2026-12-15"
   }
  },
  "linkAudit": {

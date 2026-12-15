@@ -2,7 +2,7 @@
 // with undated applications last. Keep IDs when dates or names change.
 // Append the next unused number for each new application. Never reuse retired IDs.
 // The original keys still join source data and resolve previously published URLs.
-// Reserved outside the active inventory: 444, 493 and 514. Next new ID: 515.
+// Reserved outside the active inventory: 444, 493 and 514. Next new ID: 518.
 const ATLAS_IDS = Object.freeze({
   "CH-009": 1,
   "CH-010": 2,
@@ -514,5 +514,8 @@ const ATLAS_IDS = Object.freeze({
   "CH-LI-CHANDELAR-2026": 510,
   "CH-LI-PIED-CRET": 511,
   "CH-461": 512,
-  "CH-460": 513
+  "CH-460": 513,
+  "CH-PLAN-OUATES": 515,
+  "CH-VILLA-SAVIESE": 516,
+  "CH-VILLA-PETIT-PONT": 517
 });
