@@ -5735,12 +5735,13 @@ const ATLAS_DOCUMENTATION = {
    "pages": 1,
    "verification": "publisher PDF viewed"
   },
-  "plan-les-ouates-2022": {
+  "publisher-plan-les-ouates-2022": {
    "title": "Rapport administratif 2022 · Aménagements paysagers du quartier des Sciers",
    "creator": "Commune de Plan-les-Ouates",
    "year": 2022,
    "pdf": "https://www.plan-les-ouates.ch/files/rapport_administratif_2022.pdf",
-   "verification": "Municipal report, installation confirmed on p. 71"
+   "pages": 134,
+   "verification": "publisher PDF viewed"
   }
  },
  "projects": {
@@ -12388,7 +12389,7 @@ const ATLAS_DOCUMENTATION = {
    ],
    "documents": [
     {
-     "doc": "plan-les-ouates-2022",
+     "doc": "publisher-plan-les-ouates-2022",
      "page": 71,
      "evidence": "The municipality dates installation of the UHPFRC shelter at Les Sciers to April 2022.",
      "sources": [
