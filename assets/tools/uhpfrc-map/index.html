@@ -8,7 +8,7 @@
 <meta property="og:title" content="Swiss UHPFRC Atlas">
 <meta property="og:description" content="Research inventory of Swiss UHPFRC applications, project evidence and sustainability assessments.">
 <meta property="og:image" content="https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/photos/ferpecle-completed-bertola.webp">
-<link rel="stylesheet" href="styles.css?v=20261214-methodology">
+<link rel="stylesheet" href="styles.css?v=20261216-recent">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261215-buildings"></script>
@@ -17,12 +17,12 @@
 <script defer src="supplied-field-photos.js?v=20261214-schiltz-gallery"></script>
 <script defer src="atlas-research.js?v=20261215-buildings"></script>
 <script defer src="atlas-project-metrics.js?v=20261214-procurement"></script>
-<script defer src="atlas-ids.js?v=20261215-buildings"></script>
+<script defer src="atlas-ids.js?v=20261216-recent"></script>
 <script defer src="atlas-excel.js?v=20261214-procurement"></script>
 <script defer src="documentation/catalog.js?v=20261215-buildings"></script>
 <script defer src="project-documentation.js?v=20261211-quality3"></script>
 <script defer src="atlas-explore.js?v=20261214-adaptive"></script>
-<script defer src="app.js?v=20261215-buildings"></script>
+<script defer src="app.js?v=20261216-recent"></script>
 </head>
 <body>
 <main>
@@ -45,6 +45,7 @@
 <button id="tab-map" data-view="map" role="tab" aria-controls="view-map" class="tab active" aria-selected="true" aria-pressed="true" tabindex="0">Map</button>
 <button id="tab-grid" data-view="grid" role="tab" aria-controls="view-grid" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Project atlas</button>
 <button id="tab-list" data-view="list" role="tab" aria-controls="view-list" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Project register</button>
+<button id="tab-recent" data-view="recent" role="tab" aria-controls="view-recent" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Recent additions</button>
 <button id="tab-statistics" data-view="statistics" role="tab" aria-controls="view-statistics" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Statistics</button>
 <button id="tab-lca" data-view="lca" role="tab" aria-controls="view-lca" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">LCA / LCC</button>
 <button id="tab-compare" data-view="compare" role="tab" aria-controls="view-compare" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Compare</button>
@@ -106,6 +107,15 @@
 <section class="view" role="tabpanel" id="view-list" hidden aria-label="Project register">
 <div class="section-bar"><div><h2>Project register</h2><p id="results-count"></p></div><label class="inline-label">Sort by <select id="sort-list"><option value="photo">Photographs first · landmark cases</option><option value="built">Construction year (oldest first)</option><option value="updated">Intervention year (newest first)</option><option value="updated-asc">Intervention year (oldest first)</option><option value="span">Maximum span (largest first)</option><option value="intervention">Intervention type</option><option value="name">Name (A–Z)</option><option value="volume">Volume (largest first)</option></select></label></div>
 <p class="muted">New builds show the same year for construction and intervention. For existing structures, intervention year records the UHPFRC work. Open a project for date sources and provisional estimates.</p><div class="table-wrap"><table><thead><tr><th>Project</th><th>Canton</th><th>Construction year</th><th>Intervention year</th><th>Max span (m)</th><th>Structure</th><th>Intervention</th><th>Volume (m³)</th><th>Location</th></tr></thead><tbody id="project-table"></tbody></table></div><div id="list-pagination" class="pagination"></div>
+</section>
+<section class="view" role="tabpanel" id="view-recent" hidden aria-labelledby="tab-recent">
+ <div class="section-bar"><div><h2>Recent additions</h2><p>The last 20 applications added to the Atlas, with their project sources.</p></div></div>
+ <div class="table-wrap">
+  <table class="recent-table">
+   <thead><tr><th scope="col">Application</th><th scope="col">Added to the Atlas</th><th scope="col">Project sources</th></tr></thead>
+   <tbody id="recent-projects"></tbody>
+  </table>
+ </div>
 </section>
 <section class="view" role="tabpanel" id="view-compare" hidden aria-labelledby="tab-compare">
  <div class="section-bar">
