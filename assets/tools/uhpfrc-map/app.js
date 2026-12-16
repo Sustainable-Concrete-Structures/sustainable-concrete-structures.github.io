@@ -572,7 +572,7 @@ function renderRecentEntries(){
  const added=records.filter(p=>p.atlasId>ATLAS_ENTRY_HISTORY_END_ID)
    .sort((a,b)=>b.atlasId-a.atlasId).map(p=>[p.id,p.addedToAtlas]);
  const historic=ATLAS_ENTRY_HISTORY.flatMap(([date,ids])=>ids.map(id=>[id,date]));
- const entries=[...added,...historic].filter(([id])=>index.get(id)?.id===id).slice(0,20);
+ const entries=[...added,...historic].filter(([id])=>index.get(id)?.id===id).slice(0,25);
  const dateFormat=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
  const table=$('recent-projects');
  table.replaceChildren();
