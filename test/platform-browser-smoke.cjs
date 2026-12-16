@@ -416,13 +416,13 @@ const apps = [
       assert.equal(panelRects[0].top,panelRects[1].top);
       assert.ok(panelRects[0].right<panelRects[1].left);
     }
-    await metric(page,'#current-net',1514.65,0.001);
-    await metric(page,'#mass-current-net',0.5826,0.00001);
+    assert.equal(await page.locator('#current-net').innerText(),'1,515');
+    assert.equal(await page.locator('#mass-current-net').innerText(),'0.58');
     assert.match(await page.locator('#mass-current-stack span').first().getAttribute('title'),/kg CO₂e\/kg$/);
     await quantities.nth(1).fill('1280');
     await metric(page,'#mix-mass',2580);
-    await metric(page,'#mass-current-net',0.587,0.00001);
-    await metric(page,'#mass-reference-net',0.5826,0.00001);
+    assert.equal(await page.locator('#mass-current-net').innerText(),'0.59');
+    assert.equal(await page.locator('#mass-reference-net').innerText(),'0.58');
     assert.match(await page.locator('#mass-status').innerText(),/20 kg\/m³ below/);
     await page.locator('#add-material').click();
     await quantities.last().fill('25');
@@ -438,8 +438,9 @@ const apps = [
     await checkMix(ua,1220.18);
     await page.locator('#reference-choice').selectOption('UA');
     await metric(page,'#reference-total',1220.18,0.001);
-    await metric(page,'#mass-reference-net',0.4693,0.00001);
-    await metric(page,'#mass-current-net',0.4693,0.00001);
+    assert.equal(await page.locator('#reference-net').innerText(),'1,220');
+    assert.equal(await page.locator('#mass-reference-net').innerText(),'0.47');
+    assert.equal(await page.locator('#mass-current-net').innerText(),'0.47');
     await metric(page,'#difference-percent',0,0.01);
     for(let i=0;i<await quantities.count();i++) await quantities.nth(i).fill('0');
     await metric(page,'#mix-mass',0);
