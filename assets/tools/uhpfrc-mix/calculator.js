@@ -1,19 +1,20 @@
 "use strict";
 
-// Numa Bertola's UB Standard worksheet. Quantities are per m³ and production factors are per kg.
+// Indicative recipes per m³, with production factors per kg from Numa Bertola's worksheet.
 const swissConcreteSource = { label: "Swiss concrete calculator", url: "https://rechner.pawis.ch/betonrechner/frontend" };
 const habertSource = { label: "Habert et al. (2013)", url: "https://doi.org/10.1016/j.cemconcomp.2012.11.008" };
 const silicaSource = { label: "Silica Fume Association", url: "https://www.silicafume.org/pdf/silicafume-users-manual.pdf#page=175.99" };
 const referenceTransportRate = 10;
+const targetMass = 2600;
 const ubMix = [
-  { name: "CEM I cement", quantity: 1000, factor: 0.7565, source: swissConcreteSource },
-  { name: "Sand", quantity: 1000, factor: 0.003, source: swissConcreteSource },
+  { name: "CEM I cement", quantity: 700, factor: 0.7565, source: swissConcreteSource },
+  { name: "Sand", quantity: 1300, factor: 0.003, source: swissConcreteSource },
   { name: "Silica fume", quantity: 100, factor: 0.02, source: silicaSource },
   { name: "Steel fibres", quantity: 300, factor: 2.68, source: habertSource },
   { name: "Water", quantity: 150, factor: 0 },
   { name: "Superplasticizer (HRWRA)", quantity: 50, factor: 0.75, source: habertSource },
 ];
-const uaQuantities = { "CEM I cement": 700, "Sand": 1350, "Steel fibres": 250 };
+const uaQuantities = { "Sand": 1400, "Steel fibres": 200 };
 const mixes = {
   UB: { label: "UB (SIA 2052)", materials: ubMix },
   UA: { label: "UA (SIA 2052)", materials: ubMix.map((material) => ({ ...material, quantity: uaQuantities[material.name] ?? material.quantity })) },
@@ -41,7 +42,8 @@ const {evaluateMix,includeTransport,compareMixes}=UHPFRCMixCore;
 
 function displayImpact(value) {
   if (value !== 0 && (Math.abs(value) < 0.005 || Math.abs(value) >= 1e9)) return scientificFormat.format(value);
-  return impactFormat.format(value);
+  // Suppress floating-point noise before rounding values such as 1514.645 to two decimals.
+  return impactFormat.format(Number(value.toPrecision(15)));
 }
 
 function renderIntensity(id, mix) {
@@ -54,6 +56,23 @@ function renderIntensity(id, mix) {
 
 function renderDensity(id, mix) {
   byId(id).textContent = mix.massValid ? "Material mass: " + displayImpact(mix.mass) + " kg/m³" : "Material mass: —";
+}
+
+function renderMassCheck({ mass, massValid }) {
+  const target = impactFormat.format(targetMass) + " kg/m³";
+  const delta = mass - targetMass;
+  const matches = massValid && Math.abs(delta) < 0.5e-8;
+  byId("mix-mass").textContent = massValid ? factorFormat.format(mass) : "—";
+  byId("mass-check").classList.toggle("off-target", !matches);
+  const status = byId("mass-status");
+  if (!massValid) {
+    status.textContent = `Check quantities. Target is ${target}.`;
+  } else if (matches) {
+    status.textContent = "Target met";
+  } else {
+    const gap = factorFormat.format(Math.abs(delta));
+    status.textContent = `${gap} kg/m³ ${delta < 0 ? "below" : "above"} the ${target} target`;
+  }
 }
 
 function renderBreakdown(id, mix) {
@@ -272,6 +291,7 @@ function update() {
   const warning = byId("mass-warning");
   warning.hidden = !current.massValid || current.mass > 0;
   warning.textContent = warning.hidden ? "" : "Add a nonzero material quantity to compare complete mixes. A zero-mass inventory does not represent a cubic metre.";
+  renderMassCheck(production);
   renderDensity("current-density", current);
   byId("current-total").textContent = canCompare ? displayImpact(current.total) : "—";
   renderIntensity("current-mass-value", current);
@@ -333,6 +353,8 @@ function renderReference() {
   renderIntensity("reference-mass-value", reference);
   renderBreakdown("reference-breakdown", reference);
   renderDensity("reference-density", reference);
+  byId("reference-mass").textContent = impactFormat.format(production.mass);
+  byId("reference-production").textContent = displayImpact(production.total);
   const referenceRows = byId("reference-rows");
   referenceRows.replaceChildren();
   for (const [index, { name, quantity, factor, impact }] of production.contributions.entries()) {

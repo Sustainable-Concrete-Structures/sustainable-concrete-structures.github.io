@@ -399,18 +399,41 @@ const apps = [
     return '#results';
   }],
   ['uhpfrc-mix','/assets/tools/uhpfrc-mix/',async page => {
-    await metric(page,'#current-total',1763.30,0.011);
-    await page.locator('[data-load-mix="UA"]').click();
-    await metric(page,'#current-total',1367.41,0.011);
-    await page.locator('#reference-choice').selectOption('UA');
-    await metric(page,'#difference-percent',0,0.01);
     const quantities=page.locator('#inventory-rows [data-field=quantity]');
+    const checkMix=async (amounts,total)=>{
+      assert.deepEqual(await quantities.evaluateAll(inputs=>inputs.map(input=>input.valueAsNumber)),amounts);
+      await metric(page,'#mix-mass',2600);
+      assert.equal(await page.locator('#mass-status').innerText(),'Target met');
+      await metric(page,'#current-total',total,0.001);
+    };
+    const ub=[700,1300,100,300,150,50],ua=[700,1400,100,200,150,50];
+    await checkMix(ub,1514.65);
+    await metric(page,'#reference-total',1514.65,0.001);
+    await quantities.nth(1).fill('1280');
+    await metric(page,'#mix-mass',2580);
+    assert.match(await page.locator('#mass-status').innerText(),/20 kg\/m³ below/);
+    await page.locator('#add-material').click();
+    await quantities.last().fill('25');
+    await metric(page,'#mix-mass',2605);
+    assert.match(await page.locator('#mass-status').innerText(),/5 kg\/m³ above/);
+    await page.locator('#inventory-rows [data-remove]').last().click();
+    await metric(page,'#mix-mass',2580);
+    await quantities.first().fill('');
+    assert.equal(await page.locator('#mix-mass').innerText(),'—');
+    await page.locator('#reset').click();
+    await checkMix(ub,1514.65);
+    await page.locator('[data-load-mix="UA"]').click();
+    await checkMix(ua,1220.18);
+    await page.locator('#reference-choice').selectOption('UA');
+    await metric(page,'#reference-total',1220.18,0.001);
+    await metric(page,'#difference-percent',0,0.01);
     for(let i=0;i<await quantities.count();i++) await quantities.nth(i).fill('0');
+    await metric(page,'#mix-mass',0);
     await page.locator('#mass-warning').waitFor({state:'visible'});
     assert.equal(await page.locator('#current-total').innerText(),'—');
     assert.equal(await page.locator('#difference-percent').innerText(),'—');
-    await page.locator('[data-load-mix=UA]').click();
-    await metric(page,'#current-total',1367.41,0.011);
+    await page.locator('#reset').click();
+    await checkMix(ua,1220.18);
     return '#comparison-title';
   }],
   ['uhpfrc-map','/assets/tools/uhpfrc-map/',async page => {
