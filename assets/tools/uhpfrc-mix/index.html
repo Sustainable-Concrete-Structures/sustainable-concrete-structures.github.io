@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Compare the embodied carbon of a UHPFRC mix against a fixed reference per cubic metre." />
     <title>UHPFRC mix environmental impact · Sustainable Concrete Structures Laboratory</title>
-    <link rel="stylesheet" href="styles.css?v=8" />
+    <link rel="stylesheet" href="styles.css?v=9" />
     <script defer src="core.js?v=2"></script>
-    <script defer src="calculator.js?v=3"></script>
+    <script defer src="calculator.js?v=4"></script>
   <link rel="stylesheet" href="/assets/tools/applet-tabs.css?v=1">
 </head>
   <body>
@@ -56,20 +56,43 @@
           </dl>
           <p class="mix-basis">Comparison assumes each inventory represents a full cubic metre of material. A smaller sum of material quantities reduces GWP per m³ even if GWP per kg is unchanged.</p>
           <p id="mass-warning" class="mix-warning" role="status" hidden></p>
-          <figure class="stacked-comparison" id="stacked-comparison" hidden>
-            <figcaption>Embodied carbon by mix <span>kg CO₂e/m³</span></figcaption>
-            <div class="stacked-chart" aria-hidden="true">
-              <div id="stacked-axis" class="stacked-axis"></div>
-              <div class="stacked-columns">
-                <div id="stacked-grid" class="stacked-grid"></div>
-                <div id="current-stack" class="stacked-track"></div>
-                <div id="reference-stack" class="stacked-track"></div>
-              </div>
-              <div class="stacked-labels"><span>Your mix</span><span data-reference-label>UB (SIA 2052) reference</span></div>
+          <div class="stacked-comparison" id="stacked-comparison" hidden>
+            <h3>Embodied carbon by mix</h3>
+            <div class="carbon-charts">
+              <figure class="carbon-panel">
+                <figcaption>Per cubic metre <span>kg CO₂e/m³</span></figcaption>
+                <div class="stacked-chart">
+                  <div id="stacked-axis" class="stacked-axis" aria-hidden="true"></div>
+                  <div class="stacked-columns" aria-hidden="true">
+                    <div id="stacked-grid" class="stacked-grid"></div>
+                    <div id="current-stack" class="stacked-track"></div>
+                    <div id="reference-stack" class="stacked-track"></div>
+                  </div>
+                  <div class="stacked-labels">
+                    <div>Your mix<strong id="current-net"></strong></div>
+                    <div><span data-stack-reference>UB reference</span><strong id="reference-net"></strong></div>
+                  </div>
+                </div>
+              </figure>
+              <figure class="carbon-panel">
+                <figcaption>Per kilogram <span>kg CO₂e/kg</span></figcaption>
+                <div class="stacked-chart">
+                  <div id="mass-stacked-axis" class="stacked-axis" aria-hidden="true"></div>
+                  <div class="stacked-columns" aria-hidden="true">
+                    <div id="mass-stacked-grid" class="stacked-grid"></div>
+                    <div id="mass-current-stack" class="stacked-track"></div>
+                    <div id="mass-reference-stack" class="stacked-track"></div>
+                  </div>
+                  <div class="stacked-labels">
+                    <div>Your mix<strong id="mass-current-net"></strong></div>
+                    <div><span data-stack-reference>UB reference</span><strong id="mass-reference-net"></strong></div>
+                  </div>
+                </div>
+              </figure>
             </div>
             <ul id="stacked-legend" class="stacked-legend" aria-label="Materials in the stacked columns"></ul>
             <p class="pie-note" id="stacked-credits" hidden>Credits extend below zero. The horizontal net-total marker includes both positive contributions and credits.</p>
-          </figure>
+          </div>
         </section>
 
         <section class="panel" aria-labelledby="inventory-title">

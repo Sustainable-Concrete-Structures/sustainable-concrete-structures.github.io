@@ -122,7 +122,14 @@ function readRow(row) {
   };
 }
 
-function renderStack(id, mix, position) {
+const carbonPerKg = new Intl.NumberFormat("en", { maximumFractionDigits: 4 });
+function stackValue(value, perKg) {
+  if (!perKg || Math.abs(value) >= 1e9) return displayImpact(value);
+  return value !== 0 && Math.abs(value) < 0.00005 ? scientificFormat.format(value) : carbonPerKg.format(value);
+}
+
+function renderStack(id, mix, position, perKg) {
+  const unit = perKg ? "kg CO₂e/kg" : "kg CO₂e/m³";
   const column = byId(id);
   column.replaceChildren();
   let positive = 0;
@@ -135,7 +142,7 @@ function renderStack(id, mix, position) {
     segment.style.bottom = `${position(Math.min(start, end))}%`;
     segment.style.height = `${Math.abs(position(end) - position(start))}%`;
     segment.style.backgroundColor = color;
-    segment.title = `${name} · ${displayImpact(impact)} kg CO₂e/m³`;
+    segment.title = `${name} · ${stackValue(impact, perKg)} ${unit}`;
     if (impact > 0) positive = end;
     else negative = end;
     column.append(segment);
@@ -143,7 +150,7 @@ function renderStack(id, mix, position) {
   const marker = document.createElement("span");
   marker.className = "net-marker";
   marker.style.bottom = `${position(mix.total)}%`;
-  marker.title = `Net GWP · ${displayImpact(mix.total)} kg CO₂e/m³`;
+  marker.title = `Net GWP · ${stackValue(mix.total, perKg)} ${unit}`;
   column.append(marker);
 }
 
@@ -155,12 +162,19 @@ function materialSwatch(color) {
   return swatch;
 }
 
-function renderStacks(current, reference) {
-  const chart = byId("stacked-comparison");
-  if (!chart) return;
-  chart.hidden = !current.valid || current.mass === 0;
-  if (chart.hidden) return;
+function perKilogram(mix) {
+  return {
+    total: mix.total / mix.mass,
+    credits: mix.credits / mix.mass,
+    positive: mix.positive / mix.mass,
+    contributions: mix.contributions.map(row => ({ ...row, impact: row.impact / mix.mass })),
+  };
+}
 
+function renderCarbonChart(current, reference, perKg) {
+  const prefix = perKg ? "mass-" : "";
+  byId(prefix + "current-net").textContent = stackValue(current.total, perKg);
+  byId(prefix + "reference-net").textContent = stackValue(reference.total, perKg);
   const min = Math.min(current.credits, reference.credits);
   const max = Math.max(current.positive, reference.positive);
   // Normalize before scaling so the span remains finite for large signed values.
@@ -173,11 +187,11 @@ function renderStacks(current, reference) {
   const first = Math.floor(low / step);
   const last = Math.ceil(high / step);
   const position = (value) => 100 * (value / magnitude / step - first) / (last - first);
-  renderStack("current-stack", current, position);
-  renderStack("reference-stack", reference, position);
+  renderStack(prefix + "current-stack", current, position, perKg);
+  renderStack(prefix + "reference-stack", reference, position, perKg);
 
-  const axis = byId("stacked-axis");
-  const grid = byId("stacked-grid");
+  const axis = byId(prefix + "stacked-axis");
+  const grid = byId(prefix + "stacked-grid");
   axis.replaceChildren();
   grid.replaceChildren();
   for (let tick = first; tick <= last; tick++) {
@@ -185,11 +199,28 @@ function renderStacks(current, reference) {
     if (!Number.isFinite(value)) continue;
     const label = document.createElement("span");
     const line = document.createElement("span");
-    label.textContent = displayImpact(value);
+    label.textContent = stackValue(value, perKg);
     line.classList.toggle("zero", tick === 0);
     label.style.bottom = line.style.bottom = `${100 * (tick - first) / (last - first)}%`;
     axis.append(label);
     grid.append(line);
+  }
+}
+
+function renderStacks(current, reference) {
+  const chart = byId("stacked-comparison");
+  if (!chart) return;
+  chart.hidden = !current.valid || current.mass === 0;
+  if (chart.hidden) return;
+
+  const currentPerKg = perKilogram(current);
+  const referencePerKg = perKilogram(reference);
+  const massPanel = byId("mass-stacked-axis").closest("figure");
+  massPanel.hidden = ![currentPerKg.positive, currentPerKg.credits].every(Number.isFinite);
+  renderCarbonChart(current, reference, false);
+  if (!massPanel.hidden) renderCarbonChart(currentPerKg, referencePerKg, true);
+  for (const label of chart.querySelectorAll("[data-stack-reference]")) {
+    label.textContent = referenceChoice.value + " reference";
   }
 
   const legend = byId("stacked-legend");
@@ -209,7 +240,7 @@ function renderStacks(current, reference) {
   totalLine.setAttribute("aria-hidden", "true");
   totalKey.append(totalLine, "Net GWP");
   legend.append(totalKey);
-  byId("stacked-credits").hidden = min === 0;
+  byId("stacked-credits").hidden = current.credits === 0 && reference.credits === 0;
 }
 
 function renderPie(id, result, measure = "impact") {
