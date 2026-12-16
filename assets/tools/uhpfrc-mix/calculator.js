@@ -122,6 +122,7 @@ function readRow(row) {
   };
 }
 
+const wholeImpactFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
 const carbonPerKg = new Intl.NumberFormat("en", { maximumFractionDigits: 4 });
 function stackValue(value, perKg) {
   if (!perKg || Math.abs(value) >= 1e9) return displayImpact(value);
@@ -173,8 +174,9 @@ function perKilogram(mix) {
 
 function renderCarbonChart(current, reference, perKg) {
   const prefix = perKg ? "mass-" : "";
-  byId(prefix + "current-net").textContent = stackValue(current.total, perKg);
-  byId(prefix + "reference-net").textContent = stackValue(reference.total, perKg);
+  const netFormat = perKg ? intensityFormat : wholeImpactFormat;
+  byId(prefix + "current-net").textContent = netFormat.format(current.total);
+  byId(prefix + "reference-net").textContent = netFormat.format(reference.total);
   const min = Math.min(current.credits, reference.credits);
   const max = Math.max(current.positive, reference.positive);
   // Normalize before scaling so the span remains finite for large signed values.
