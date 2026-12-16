@@ -495,10 +495,10 @@ const apps = [
     await page.reload();
     await recentPanel.waitFor({state:'visible'});
     const recentRows=recentPanel.locator('tbody tr');
-    assert.equal(await recentRows.count(),20);
+    assert.equal(await recentRows.count(),25);
     const newerIds=atlasIds.filter(([,id])=>id>517).sort((a,b)=>b[1]-a[1]).map(([id])=>id);
     const expectedPrefix=[...newerIds,'CH-VILLA-PETIT-PONT','CH-VILLA-SAVIESE','CH-PLAN-OUATES','CH-LI-FREGNOLEY']
-      .filter(id=>numberFor.has(id)).slice(0,20);
+      .filter(id=>numberFor.has(id)).slice(0,25);
     assert.deepEqual((await recentRows.evaluateAll(rows=>rows.map(row=>row.dataset.project))).slice(0,expectedPrefix.length),expectedPrefix);
     const belvedere=recentRows.filter({hasText:'Belvédère des Sciers'});
     if(await belvedere.count()){

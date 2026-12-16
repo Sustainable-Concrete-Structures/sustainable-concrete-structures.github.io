@@ -4397,6 +4397,36 @@ const ATLAS_DOCUMENTATION = {
    "url": "https://www.heia-fr.ch/media/vmvibli0/gesamt-tagungsband-uhfb-2019.pdf#page=188",
    "status": "ok",
    "format": "pdf"
+  },
+  {
+   "url": "https://www.jura.ch/fr/Autorites/Administration/CHA/SIC/Centre-medias/Communiques-2022/Travaux-d-assainissement-du-pont-Saint-Germain-a-Porrentruy.html",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://rsju.jura.ch/fr/viewdocument.html?Download=1&id=38904&idn=9554&v=1#page=1",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://buchs-plumey.ch/refection-du-pont-saint-germain-a-porrentruy",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.openstreetmap.org/?mlat=47.419&mlon=7.0799#map=18/47.419/7.0799",
+   "status": "ok",
+   "format": "web"
+  },
+  {
+   "url": "https://www.jura.ch/Htdocs/Files/v/70ef4e835f8dc94790a4f0c3fdfdc38e459c345f9a76fbc81ff4307bd8cb6981.pdf/C2024_complets.pdf?download=1#page=149",
+   "status": "ok",
+   "format": "pdf"
+  },
+  {
+   "url": "https://www.openstreetmap.org/?mlat=47.3485&mlon=7.4565#map=18/47.3485/7.4565",
+   "status": "ok",
+   "format": "web"
   }
  ],
  "documents": {
@@ -5741,6 +5771,23 @@ const ATLAS_DOCUMENTATION = {
    "year": 2022,
    "pdf": "https://www.plan-les-ouates.ch/files/rapport_administratif_2022.pdf",
    "pages": 134,
+   "verification": "publisher PDF viewed"
+  },
+  "publisher-jura-2022-saint-germain": {
+   "title": "Journal officiel du canton du Jura, no 17, p. 345 · Pont Saint-Germain",
+   "creator": "République et Canton du Jura",
+   "year": 2022,
+   "pdf": "https://rsju.jura.ch/fr/viewdocument.html?Download=1&id=38904&idn=9554&v=1",
+   "web": "https://www.jura.ch/fr/Autorites/Administration/CHA/SIC/Centre-medias/Communiques-2022/Travaux-d-assainissement-du-pont-Saint-Germain-a-Porrentruy.html",
+   "pages": 19,
+   "verification": "publisher PDF viewed"
+  },
+  "publisher-jura-2024-scheulte": {
+   "title": "Comptes 2024 du Canton du Jura · RC 250.2, Pont sur la Scheulte",
+   "creator": "République et Canton du Jura",
+   "year": 2025,
+   "pdf": "https://www.jura.ch/Htdocs/Files/v/70ef4e835f8dc94790a4f0c3fdfdc38e459c345f9a76fbc81ff4307bd8cb6981.pdf/C2024_complets.pdf?download=1",
+   "pages": 222,
    "verification": "publisher PDF viewed"
   }
  },
@@ -12421,6 +12468,43 @@ const ATLAS_DOCUMENTATION = {
    "sources": [],
    "documents": [],
    "reviewed": "2026-12-15"
+  },
+  "CH-JU-SAINT-GERMAIN": {
+   "sources": [
+    709,
+    710,
+    711,
+    712
+   ],
+   "documents": [
+    {
+     "doc": "publisher-jura-2022-saint-germain",
+     "page": 1,
+     "evidence": "The roadworks notice names Pont Saint-Germain, road RC 247 and the 2022–23 closure.",
+     "sources": [
+      709,
+      710
+     ]
+    }
+   ],
+   "reviewed": "2026-12-16"
+  },
+  "CH-JU-SCHEULTE": {
+   "sources": [
+    713,
+    714
+   ],
+   "documents": [
+    {
+     "doc": "publisher-jura-2024-scheulte",
+     "page": 149,
+     "evidence": "The cantonal investment accounts identify the bridge on RC 250.2 in Courchapoix.",
+     "sources": [
+      713
+     ]
+    }
+   ],
+   "reviewed": "2026-12-16"
   }
  },
  "linkAudit": {
