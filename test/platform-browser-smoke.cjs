@@ -409,8 +409,20 @@ const apps = [
     const ub=[700,1300,100,300,150,50],ua=[700,1400,100,200,150,50];
     await checkMix(ub,1514.65);
     await metric(page,'#reference-total',1514.65,0.001);
+    const carbonPanels=page.locator('.carbon-charts figure');
+    assert.equal(await carbonPanels.count(),2);
+    const panelRects=await carbonPanels.evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
+    if(page.viewportSize().width>760){
+      assert.equal(panelRects[0].top,panelRects[1].top);
+      assert.ok(panelRects[0].right<panelRects[1].left);
+    }
+    await metric(page,'#current-net',1514.65,0.001);
+    await metric(page,'#mass-current-net',0.5826,0.00001);
+    assert.match(await page.locator('#mass-current-stack span').first().getAttribute('title'),/kg CO₂e\/kg$/);
     await quantities.nth(1).fill('1280');
     await metric(page,'#mix-mass',2580);
+    await metric(page,'#mass-current-net',0.587,0.00001);
+    await metric(page,'#mass-reference-net',0.5826,0.00001);
     assert.match(await page.locator('#mass-status').innerText(),/20 kg\/m³ below/);
     await page.locator('#add-material').click();
     await quantities.last().fill('25');
@@ -426,9 +438,12 @@ const apps = [
     await checkMix(ua,1220.18);
     await page.locator('#reference-choice').selectOption('UA');
     await metric(page,'#reference-total',1220.18,0.001);
+    await metric(page,'#mass-reference-net',0.4693,0.00001);
+    await metric(page,'#mass-current-net',0.4693,0.00001);
     await metric(page,'#difference-percent',0,0.01);
     for(let i=0;i<await quantities.count();i++) await quantities.nth(i).fill('0');
     await metric(page,'#mix-mass',0);
+    assert.ok(await page.locator('#stacked-comparison').isHidden());
     await page.locator('#mass-warning').waitFor({state:'visible'});
     assert.equal(await page.locator('#current-total').innerText(),'—');
     assert.equal(await page.locator('#difference-percent').innerText(),'—');
