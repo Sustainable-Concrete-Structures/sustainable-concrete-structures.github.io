@@ -460,7 +460,7 @@ const apps = [
     const expectedCount=atlasRows.length, expectedDated=atlasRows.filter(p=>Number.isFinite(p.year)).length,
       expected2024=atlasRows.filter(p=>p.year===2024).length;
     await metric(page,'#total-count',expectedCount);
-    const atlasTabOrder=['map','grid','list','statistics','lca','compare','benchmark','uhpfrc','methodology','documentation'];
+    const atlasTabOrder=['map','grid','list','recent','statistics','lca','compare','benchmark','uhpfrc','methodology','documentation'];
     const checkAtlasOrder=async()=>{
       const tabs=await page.locator('.tabs [role=tab]').evaluateAll(nodes=>nodes.map(node=>{
         const {top,left}=node.getBoundingClientRect();
@@ -489,6 +489,27 @@ const apps = [
     const keyFor=new Map(atlasIds.map(([key,id])=>[id,key]));
     assert.equal(keyFor.size,expectedCount,'Each application has its own Atlas ID');
     assert.ok(atlasRows.every(p=>Number.isSafeInteger(numberFor.get(p.id))&&numberFor.get(p.id)>0));
+    const recentPanel=page.locator('#view-recent');
+    await page.getByRole('tab',{name:'Recent additions',exact:true}).click();
+    assert.match(page.url(),/view=recent/);
+    await page.reload();
+    await recentPanel.waitFor({state:'visible'});
+    const recentRows=recentPanel.locator('tbody tr');
+    assert.equal(await recentRows.count(),20);
+    const newerIds=atlasIds.filter(([,id])=>id>517).sort((a,b)=>b[1]-a[1]).map(([id])=>id);
+    const expectedPrefix=[...newerIds,'CH-VILLA-PETIT-PONT','CH-VILLA-SAVIESE','CH-PLAN-OUATES','CH-LI-FREGNOLEY']
+      .filter(id=>numberFor.has(id)).slice(0,20);
+    assert.deepEqual((await recentRows.evaluateAll(rows=>rows.map(row=>row.dataset.project))).slice(0,expectedPrefix.length),expectedPrefix);
+    const belvedere=recentRows.filter({hasText:'Belvédère des Sciers'});
+    if(await belvedere.count()){
+      assert.equal(await belvedere.locator('time').getAttribute('datetime'),'2026-12-15');
+      assert.ok(await belvedere.locator('.recent-sources a[href*="rapport_administratif_2022.pdf"]').count());
+    }
+    await recentRows.first().getByRole('rowheader').getByRole('link').click();
+    await page.locator('#profile').waitFor({state:'visible'});
+    await page.goBack();
+    await recentPanel.waitFor({state:'visible'});
+    await page.getByRole('tab',{name:'Map',exact:true}).click();
     const baseMap = await page.locator('#map-base').inputValue();
     const activeMap = baseMap === 'osm' ? '#osm-map' : '#map';
     const highlights = page.locator('#preview .featured');

@@ -539,8 +539,63 @@ function photoBox(p,photo=p.details.photos[0],credit=true){const box=el('div','p
  if(!photo){placeholder();return box}const img=el('img','');img.alt=photo.caption+' — '+p.name;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=placeholder;img.onload=()=>{if(img.naturalHeight>img.naturalWidth)img.classList.add('portrait')};img.src=photo.src;box.append(img);if(credit)box.append(el('span','photo-source-mini','Source: '+photoDisplayCredit(photo)));return box}
 function showBrowser(){profileId=null;$('profile').hidden=true;$('atlas-browser').hidden=false;document.title='Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory';renderActive()}
 function switchView(v,push=true){activeView=v;showBrowser();if(push)syncUrl(true)}
-function useFullInventory(){return ['lca','compare','benchmark'].includes(activeView)}
+function useFullInventory(){return ['recent','lca','compare','benchmark'].includes(activeView)}
 document.querySelectorAll('[data-view]').forEach(b=>{b.onclick=()=>switchView(b.dataset.view);b.onkeydown=e=>{const tabs=[...document.querySelectorAll('.tabs [data-view]')],i=tabs.indexOf(b);const next=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(next>=0){e.preventDefault();tabs[next].focus();switchView(tabs[next].dataset.view)}}});
+function recentEntrySources(project){
+ const sources=el('td','recent-sources');
+ const links=new Map();
+ for(const ref of project.details.references){
+  if(ref.kind==='Location source'||ref.kind==='Location map')continue;
+  links.set(ref.url,ref.label);
+  if(ref.pdf&&!links.has(ref.pdf))links.set(ref.pdf,'PDF documentation');
+ }
+ for(const match of ATLAS_DOCUMENTATION.projects[project.id]?.documents||[]){
+  const doc=ATLAS_DOCUMENTATION.documents[match.doc];
+  if(!doc)continue;
+  const url=atlasPDFPage(doc.local||doc.pdf,match.page);
+  if(!links.has(url))links.set(url,doc.title+' (PDF)');
+ }
+ if(!links.size){
+  sources.append(el('span','muted',project.source?project.source+' · No public link':'No project source documented'));
+  return sources;
+ }
+ const list=el('ul');
+ for(const [url,label] of links){
+  const item=el('li');
+  item.append(atlasExternalRef(url,label));
+  list.append(item);
+ }
+ sources.append(list);
+ return sources;
+}
+function renderRecentEntries(){
+ const added=records.filter(p=>p.atlasId>ATLAS_ENTRY_HISTORY_END_ID)
+   .sort((a,b)=>b.atlasId-a.atlasId).map(p=>[p.id,p.addedToAtlas]);
+ const historic=ATLAS_ENTRY_HISTORY.flatMap(([date,ids])=>ids.map(id=>[id,date]));
+ const entries=[...added,...historic].filter(([id])=>index.get(id)?.id===id).slice(0,20);
+ const dateFormat=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+ const table=$('recent-projects');
+ table.replaceChildren();
+ for(const [id,date] of entries){
+  const project=index.get(id);
+  const row=el('tr');
+  row.dataset.project=id;
+  const name=el('th');
+  name.scope='row';
+  name.append(makeLink(project,project.name),el('div','muted',atlasIdLabel(project)+' · '+locationText(project)),el('div','muted',yearText(project)));
+  const registered=el('td');
+  const dateValue=Date.parse(date);
+  if(Number.isFinite(dateValue)){
+   const time=el('time','',dateFormat.format(dateValue));
+   time.dateTime=date;
+   registered.append(time);
+  }else{
+   registered.textContent='—';
+  }
+  row.append(name,registered,recentEntrySources(project));
+  table.append(row);
+ }
+}
 function renderMethodCoverage(){
  const list=$('method-coverage');
  if(list.childElementCount)return;
@@ -571,7 +626,7 @@ function renderActive(){
  if(activeView!=='map'){timelineYear=null;pauseTimeline()}
  $('timeline-open').disabled=!current.some(p=>Number.isFinite(p.interventionYear));
  document.querySelectorAll('[data-view]').forEach(b=>{const a=b.dataset.view===activeView;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));b.setAttribute('aria-selected',String(a));b.tabIndex=a?0:-1});
- const reading = ['documentation','uhpfrc','methodology'].includes(activeView);
+ const reading = ['recent','documentation','uhpfrc','methodology'].includes(activeView);
  const exploring=['compare','benchmark'].includes(activeView);
  document.querySelector('.project-downloads').hidden = reading || exploring;
  document.querySelector('.filter-panel').hidden = reading || useFullInventory();
@@ -581,7 +636,8 @@ function renderActive(){
  $('export-filtered').hidden=useFullInventory()||!current.length||current.length===records.length;
  $('export-filtered').title='Download '+current.length+' matching applications on all five worksheets';
  for(const v of viewNames)$('view-'+v).hidden=v!==activeView;
- if(activeView==='methodology')renderMethodCoverage();else if(activeView==='compare')renderComparison();else if(activeView==='benchmark')renderBenchmark();else if(activeView==='lca'){drawDeckComparison()}else if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
+ if(activeView==='recent')renderRecentEntries();
+ else if(activeView==='methodology')renderMethodCoverage();else if(activeView==='compare')renderComparison();else if(activeView==='benchmark')renderBenchmark();else if(activeView==='lca'){drawDeckComparison()}else if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
 }
 function refresh(updateURL=true){timelineYear=null;pauseTimeline();current=filtered();pages={grid:0,list:0};if(selected&&!current.some(x=>x.id===selected.id))selected=null;$('filter-count').textContent=fmt(current.length)+' of '+fmt(records.length)+' applications'+(hasFilters()&&records.length?' ('+atlasShare(current.length,records.length)+')':'');if(!profileId)renderActive();if(updateURL)syncUrl();}
 for(const id of fieldIds)$(id).addEventListener(id==='search'?'input':'change',()=>{if(+$('from').value>+$('to').value&&$('from').value&&$('to').value){if(id==='from')$('to').value=$('from').value;else $('from').value=$('to').value}refresh()});

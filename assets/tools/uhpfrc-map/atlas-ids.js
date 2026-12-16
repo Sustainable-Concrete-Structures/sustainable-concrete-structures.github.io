@@ -519,3 +519,31 @@ const ATLAS_IDS = Object.freeze({
   "CH-VILLA-SAVIESE": 516,
   "CH-VILLA-PETIT-PONT": 517
 });
+
+// Historic registrations from the data.js commit history, newest first.
+// Within a commit, use reverse insertion order. Later entries use the next
+// permanent Atlas IDs and may set addedToAtlas (YYYY-MM-DD) in data.js.
+const ATLAS_ENTRY_HISTORY_END_ID = 517;
+const ATLAS_ENTRY_HISTORY = [
+  // 5e28b9d
+  ['2026-12-15', ['CH-VILLA-PETIT-PONT', 'CH-VILLA-SAVIESE', 'CH-PLAN-OUATES']],
+  // 4804c98
+  ['2026-12-12', ['CH-LI-FREGNOLEY', 'CH-LI-ESCHENBERG']],
+  // 4411418
+  ['2026-12-12', ['CH-LI-PRAILLON', 'CH-LI-KOBIBODEN', 'CH-LI-ARCHEO-GE', 'CH-LI-HUESENBACH', 'CH-LI-ROSIERS', 'CH-LI-ERVERATTE']],
+  // b9ace16
+  ['2026-12-12', ['CH-LI-AULA-CEDRES']],
+  // ce9c698
+  ['2026-12-11', ['CH-WEB-HUNDSRUGGEN', 'CH-WEB-TSCHINGELBACH', 'CH-WEB-FELDECK']],
+  // c56a105
+  ['2026-12-11', ['CH-WEB-WOLHUSEN-MUEHLEKANAL', 'CH-WEB-BIBERHOELLE', 'CH-WEB-OLTEN-PASSERELLE', 'CH-WEB-SCHLUEIN']],
+  // e932220
+  ['2026-12-05', [
+    'CH-LI-KAEMMI', 'CH-LI-BIEL-METT', 'CH-LI-POSTPARK', 'CH-LI-PORT',
+    'CH-LI-VALAIS-FOUNDATIONS', 'CH-LI-UNITH', 'CH-LI-WETZIKON', 'CH-LI-CHANDELAR-2026',
+    'CH-LI-LIMPACH', 'CH-LI-UERIKON', 'CH-LI-WILLISAU', 'CH-LI-KAWEDE',
+    'CH-LI-PIED-CRET', 'CH-LI-FREZILLON', 'CH-LI-PENEY', 'CH-LI-SCHULHAUS',
+    'CH-LI-AMTSHAUS-II', 'CH-LI-A6-SPIEZ-THUN', 'CH-LI-SEPEY', 'CH-LI-GIACOMETTI',
+    'CH-LI-VERNIER', 'CH-LI-MAGGLINGEN'
+  ]]
+];
