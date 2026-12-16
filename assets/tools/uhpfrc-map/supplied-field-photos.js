@@ -1,5 +1,15 @@
 // Contributor-supplied project photographs. Individual credits accompany each image.
 const ATLAS_SUPPLIED_FIELD_PHOTOS = {
+  "CH-231": [
+    {
+      "src": "photos/ch-231-champel-mcs.jpg",
+      "credit": "MCS",
+      "licence": "Contributor-supplied photograph · copyright retained",
+      "licenceURL": null,
+      "source": null,
+      "caption": "Placing the 30 mm UHPFRC layer on the third floor at Avenue de Champel 14, Geneva, on 13 August 2020."
+    }
+  ],
   "CH-343": [
     {
       "src": "photos/grand-pont-lausanne-numa-bertola.webp",
