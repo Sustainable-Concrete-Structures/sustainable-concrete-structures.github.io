@@ -392,6 +392,43 @@ body:has(#compare-tray:not([hidden])) main{padding-bottom:95px}
  .guide-execution dl>div+div{border-top:1px solid #c1d9d2;padding-top:12px}
 }
 
+/* Recent additions */
+.recent-table :is(th,td) {
+ white-space:normal;
+ vertical-align:top;
+ overflow-wrap:anywhere;
+}
+.recent-table th:first-child {
+ width:36%;
+}
+.recent-table th:nth-child(2) {
+ width:17%;
+}
+.recent-table tbody th {
+ background:white;
+ font-size:inherit;
+ text-transform:none;
+ letter-spacing:normal;
+}
+.recent-table tbody th .muted {
+ font-weight:400;
+}
+.recent-sources ul {
+ display:grid;
+ gap:4px;
+ list-style:none;
+ margin:0;
+ padding:0;
+}
+@media(max-width:620px) {
+ .recent-table :is(th,td) {
+  padding:8px;
+ }
+ .recent-table th:nth-child(2) {
+  width:22%;
+ }
+}
+
 /* Atlas methodology */
 .atlas-method{max-width:1340px;margin:0 auto;line-height:1.6;overflow-wrap:anywhere}
 .atlas-method a{text-decoration:underline;text-underline-offset:3px}
