@@ -537,7 +537,15 @@ function photoDisplayLicence(photo){return String(photo.licence||'Reuse permissi
 function photoDisplayCaption(photo){return String(photo.caption||'').replace(/\s*; credit (?:retained|as stated on slide|as shown on slide)\.?$/i,'.').replace(/\s*(?:Photographer\/organisation credit supplied with image|Credit supplied with image)\.$/i,'').trim()}
 function photoBox(p,photo=p.details.photos[0],credit=true){const box=el('div','photo');const placeholder=()=>{box.replaceChildren();const h=el('div','placeholder');const icon=svgEl('svg',{viewBox:'0 0 48 48','aria-hidden':'true',fill:'none',stroke:'currentColor','stroke-width':1.4});icon.append(svgEl('rect',{x:5,y:8,width:38,height:32,rx:4}),svgEl('path',{d:'M5 34 L17 23 L25 29 L33 19 L43 30'}),svgEl('circle',{cx:17,cy:17,r:3}));h.append(icon,el('span','',photo?'Photograph unavailable':'No project photograph'));box.append(h)};
  if(!photo){placeholder();return box}const img=el('img','');img.alt=photo.caption+' — '+p.name;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=placeholder;img.onload=()=>{if(img.naturalHeight>img.naturalWidth)img.classList.add('portrait')};img.src=photo.src;box.append(img);if(credit)box.append(el('span','photo-source-mini','Source: '+photoDisplayCredit(photo)));return box}
-function showBrowser(){profileId=null;$('profile').hidden=true;$('atlas-browser').hidden=false;document.title='Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory';renderActive()}
+function showBrowser(){
+ const returningFromProfile=!$('profile').hidden;
+ profileId=null;
+ $('profile').hidden=true;
+ $('atlas-browser').hidden=false;
+ document.title='Swiss UHPFRC Atlas · Sustainable Concrete Structures Laboratory';
+ renderActive();
+ if(returningFromProfile)$('atlas-content').scrollIntoView({block:'start'});
+}
 function switchView(v,push=true){activeView=v;showBrowser();if(push)syncUrl(true)}
 function useFullInventory(){return ['recent','lca','compare','benchmark'].includes(activeView)}
 document.querySelectorAll('[data-view]').forEach(b=>{b.onclick=()=>switchView(b.dataset.view);b.onkeydown=e=>{const tabs=[...document.querySelectorAll('.tabs [data-view]')],i=tabs.indexOf(b);const next=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(next>=0){e.preventDefault();tabs[next].focus();switchView(tabs[next].dataset.view)}}});
@@ -622,19 +630,29 @@ function renderMethodCoverage(){
  }
  $('method-volume-note').textContent='Provisional construction years are excluded. Bridge applications include road, railway and pedestrian bridges. Of the '+fmt(volumes.length)+' volume entries, '+fmt(estimated)+' are flagged as estimates and '+fmt(grouped)+' cover groups of structures.';
 }
+function renderToolbar(hideDownloads=false){
+ for(const tab of document.querySelectorAll('.tabs [data-view]')){
+  const active=tab.dataset.view===activeView;
+  tab.classList.toggle('active',active);
+  tab.setAttribute('aria-pressed',String(active));
+  tab.setAttribute('aria-selected',String(active));
+  tab.setAttribute('aria-controls',active&&profileId?'profile':'view-'+tab.dataset.view);
+  tab.tabIndex=active?0:-1;
+ }
+ document.querySelector('.project-downloads').hidden=hideDownloads;
+ $('export-filtered').hidden=useFullInventory()||!current.length||current.length===records.length;
+ $('export-filtered').title='Download '+current.length+' matching applications on all five worksheets';
+}
 function renderActive(){
  if(activeView!=='map'){timelineYear=null;pauseTimeline()}
  $('timeline-open').disabled=!current.some(p=>Number.isFinite(p.interventionYear));
- document.querySelectorAll('[data-view]').forEach(b=>{const a=b.dataset.view===activeView;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));b.setAttribute('aria-selected',String(a));b.tabIndex=a?0:-1});
  const reading = ['recent','documentation','uhpfrc','methodology'].includes(activeView);
  const exploring=['compare','benchmark'].includes(activeView);
- document.querySelector('.project-downloads').hidden = reading || exploring;
+ renderToolbar(reading||exploring);
  document.querySelector('.filter-panel').hidden = reading || useFullInventory();
  renderSummary(useFullInventory()?records:current);
  document.querySelector('.metrics').hidden = reading || useFullInventory();
  updateCompareControls();
- $('export-filtered').hidden=useFullInventory()||!current.length||current.length===records.length;
- $('export-filtered').title='Download '+current.length+' matching applications on all five worksheets';
  for(const v of viewNames)$('view-'+v).hidden=v!==activeView;
  if(activeView==='recent')renderRecentEntries();
  else if(activeView==='methodology')renderMethodCoverage();else if(activeView==='compare')renderComparison();else if(activeView==='benchmark')renderBenchmark();else if(activeView==='lca'){drawDeckComparison()}else if(activeView==='map'){renderMap();renderPreview()}else if(activeView==='grid')renderGrid();else if(activeView==='list')renderList();else if(activeView==='statistics'){renderCantons();renderAnnual(current)}
@@ -902,14 +920,22 @@ function appendNearby(panel,p){
  for(const q of nearby)list.append(makeLink(q,q.name+' · '+yearText(q)));
  panel.append(el('p','','Other projects at or near this point'),list);
 }
-function openProfile(p){pauseTimeline();profileId=p.id;syncUrl(true);renderProfile(p);$('profile').scrollIntoView({block:'start'})}
+function openProfile(p){
+ pauseTimeline();
+ profileId=p.id;
+ syncUrl(true);
+ renderProfile(p);
+ $('atlas-content').scrollIntoView({block:'start'});
+ $('profile').focus({preventScroll:true});
+}
 function factGrid(rows){const dl=el('dl','fact-grid');for(const [key,val] of rows){dl.append(el('dt','',key),el('dd','',val??'Not documented'))}return dl}
 function renderProfile(p){
+ renderToolbar();
  renderSummary(useFullInventory()?records:current);document.querySelector('.metrics').hidden=false;
  const geometry=atlasBridgeGeometry(p.id),h=atlasStructureHistory(p);
  const dimension=value=>value.toLocaleString('en-CH',{minimumFractionDigits:2,maximumFractionDigits:4});
  const d=p.details,root=$('profile');root.replaceChildren();root.hidden=false;$('atlas-browser').hidden=true;document.title=p.name+' · Swiss UHPFRC Atlas';
- const nav=el('div','profile-nav'),back=el('button','','← Back to atlas'),share=el('button','','Copy project link');back.onclick=()=>{showBrowser();syncUrl(true)};share.onclick=async()=>{const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('project',p.atlasId);try{await navigator.clipboard.writeText(u.href);share.textContent='Link copied'}catch{share.textContent='Shareable link: '+p.atlasId;window.prompt('Copy this project link:',u.href)}};nav.append(back,el('span','eyebrow',atlasIdLabel(p)),compareButton(p),share);updateCompareControls();root.append(nav,el('h1','',p.name));const meta=el('div','profile-meta');meta.append(el('span','',locationText(p)),el('span','',String(yearText(p))),el('span','',byType[p.type]?.name),tag(p));root.append(meta);
+ const nav=el('div','profile-nav'),back=el('button','','← Back to atlas'),share=el('button','','Copy project link');back.onclick=()=>{showBrowser();syncUrl(true);$('tab-'+activeView).focus({preventScroll:true})};share.onclick=async()=>{const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('project',p.atlasId);try{await navigator.clipboard.writeText(u.href);share.textContent='Link copied'}catch{share.textContent='Shareable link: '+p.atlasId;window.prompt('Copy this project link:',u.href)}};nav.append(back,el('span','eyebrow',atlasIdLabel(p)),compareButton(p),share);updateCompareControls();root.append(nav,el('h1','',p.name));const meta=el('div','profile-meta');meta.append(el('span','',locationText(p)),el('span','',String(yearText(p))),el('span','',byType[p.type]?.name),tag(p));root.append(meta);
  const layout=el('div','profile-layout'),gallery=el('div','gallery');
  const photoReports=d.references.filter(ref=>ref.photoCredit);
  if(d.photos.length){for(const photo of d.photos){const fig=el('figure');fig.append(photoBox(p,photo,false));const cap=el('figcaption');cap.append(document.createTextNode(photoDisplayCaption(photo)+(photo.sourceOnly?' · Source: ':' · © / source: ')),photo.source?external(photo.source,photoDisplayCredit(photo)+' ↗'):document.createTextNode(photoDisplayCredit(photo)));const licence=photoDisplayLicence(photo);if(licence)cap.append(document.createTextNode(' · '),photo.licenceURL?external(photo.licenceURL,licence):document.createTextNode(licence));fig.append(cap);gallery.append(fig)}}else if(!photoReports.length){gallery.append(photoBox(p),el('p','small','No project photograph currently available. Project references, where known, are listed below.'))}
