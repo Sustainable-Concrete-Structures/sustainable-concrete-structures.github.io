@@ -738,7 +738,25 @@ const apps = [
     await page.locator('#profile h1').waitFor({state:'visible'});
     assert.ok((await page.locator('#profile h1').innerText()).includes('Merian'));
     await page.locator('#profile .project-documentation').waitFor({state:'visible'});
+    await page.getByRole('tab',{name:'Project register',selected:true}).waitFor({state:'visible'});
+    assert.equal(await page.locator('#tab-list').getAttribute('aria-controls'),'profile');
+    const profileViewport=page.viewportSize();
+    for(const viewport of [profileViewport,{width:390,height:844}]){
+      await page.setViewportSize(viewport);
+      await page.locator('#atlas-content').evaluate(content=>{
+        content.scrollIntoView({block:'start'});
+        window.scrollBy(0,120);
+      });
+      const toolbar=await page.locator('.toolbar').boundingBox();
+      assert.ok(toolbar&&Math.abs(toolbar.y)<=1,'Atlas tabs stay at the top while scrolling a project');
+    }
+    await page.setViewportSize(profileViewport);
     await page.getByRole('button',{name:'Back to atlas',exact:false}).click();
+    assert.equal(await page.locator('#search').inputValue(),'Peter Merian');
+    await page.locator('#project-table a').first().click();
+    await page.getByRole('tab',{name:'Project atlas',exact:true}).click();
+    await page.locator('#view-grid').waitFor({state:'visible'});
+    assert.equal(await page.locator('#profile').isVisible(),false,'selecting a tab closes the project profile');
     assert.equal(await page.locator('#search').inputValue(),'Peter Merian');
     await page.locator('#reset').click();
     await metric(page,'#total-count',expectedCount);
