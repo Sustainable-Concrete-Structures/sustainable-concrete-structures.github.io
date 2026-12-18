@@ -83,3 +83,5 @@ description: Department of Engineering · University of Luxembourg
 </details>
 
 [Case studies]({{ '/case-studies/' | relative_url }}) · [Research tools]({{ '/tools/' | relative_url }}) · [People]({{ '/people/' | relative_url }}) · [Publications]({{ '/publications/' | relative_url }}) · [University research group](https://www.uni.lu/fstm-en/research-groups/sustainable-concrete-structures/)
+
+<p class="small text-muted">We used large language models (LLMs) to help develop this website.</p>
