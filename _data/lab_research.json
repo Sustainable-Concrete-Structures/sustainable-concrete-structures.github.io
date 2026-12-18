@@ -240,13 +240,21 @@
       "research_type": "funded",
       "funding": {
         "year": 2021,
-        "funder": "EPFL ENAC · Interdisciplinary Cluster Grant (RE:CRETE Prognosis)",
-        "amount": "€35,000",
-        "scope": "allocated for collaborator time on RE:CRETE Prognosis",
+        "funder": "EPFL ENAC · Interdisciplinary Cluster Grant",
+        "amounts": [
+          [
+            "RE:CRETE Prognosis total",
+            "CHF 170,000"
+          ],
+          [
+            "Staff allocation",
+            "€35,000"
+          ]
+        ],
         "details": [
           [
             "Additional support",
-            "The FLO:RE study also acknowledges Célia Küpfer’s Swiss National Science Foundation Doc.CH fellowship, P0ELP1_192059. The €35,000 allocation covers staff time on the wider EPFL project."
+            "The FLO:RE study also acknowledges Célia Küpfer’s Swiss National Science Foundation Doc.CH fellowship, P0ELP1_192059."
           ]
         ],
         "sources": [
@@ -342,8 +350,12 @@
       "funding": {
         "year": 2024,
         "funder": "University of Luxembourg · Institute for Advanced Studies Audacity Grant",
-        "amount": "≈ €460,000",
-        "scope": "reported project funding",
+        "amounts": [
+          [
+            "Total project budget",
+            "≈ €460,000"
+          ]
+        ],
         "details": [
           [
             "Application budget",
@@ -435,16 +447,24 @@
       "funding": {
         "year": 2026,
         "funder": "European Union · Horizon Europe Innovation Action",
-        "amount": "€607,955",
-        "scope": "EU contribution to the University of Luxembourg",
-        "details": [
+        "amounts": [
           [
-            "Consortium EU contribution",
-            "€11,008,304.63"
+            "Total project budget",
+            "€12M"
           ],
+          [
+            "University of Luxembourg share",
+            "€607,955"
+          ]
+        ],
+        "details": [
           [
             "Total project cost",
             "€11,987,394.58"
+          ],
+          [
+            "Consortium EU contribution",
+            "€11,008,304.63"
           ],
           [
             "Grant agreement",
@@ -528,13 +548,21 @@
       "research_type": "funded",
       "funding": {
         "year": 2025,
-        "funder": "Luxembourg National Research Fund · CORE International",
-        "amount": "€449,000",
-        "scope": "maximum FNR contribution to the University of Luxembourg",
+        "funder": "FNR CORE International and Fonds de recherche du Québec",
+        "amounts": [
+          [
+            "Total grant funding",
+            "€449,000 + CAD 300,000"
+          ]
+        ],
         "details": [
           [
-            "Québec partner",
-            "The Fonds de recherche du Québec supports the Université Laval partnership separately."
+            "University of Luxembourg",
+            "€449,000 maximum contribution from the Luxembourg National Research Fund."
+          ],
+          [
+            "Université Laval",
+            "CAD 300,000 from the Fonds de recherche du Québec."
           ],
           [
             "FNR project reference",
@@ -606,8 +634,12 @@
       "funding": {
         "year": 2026,
         "funder": "European Research Council · Starting Grant",
-        "amount": "€1,700,000",
-        "scope": "awarded to the University of Luxembourg",
+        "amounts": [
+          [
+            "Total grant",
+            "€1,700,000"
+          ]
+        ],
         "details": [
           [
             "Grant agreement",
@@ -677,8 +709,12 @@
       "funding": {
         "year": 2025,
         "funder": "Luxembourg Ministry of the Environment, Climate and Biodiversity · Climate Nexus Framework Convention",
-        "amount": "€1,766,000",
-        "scope": "for the Enhanced Carbon Capture in Concrete project",
+        "amounts": [
+          [
+            "Total project budget",
+            "€1,766,000"
+          ]
+        ],
         "details": [
           [
             "Research allocation",

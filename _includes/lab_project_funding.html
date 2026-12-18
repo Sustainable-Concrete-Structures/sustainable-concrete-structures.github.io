@@ -1,0 +1,4 @@
+{{ include.funding.funder | escape }}{% if include.show_year %} ({{ include.funding.year }}){% endif %}
+{% for amount in include.funding.amounts %}
+  <br><span class="lab-funding-amount">{{ amount[0] | escape }} <strong>{{ amount[1] | escape }}</strong></span>
+{% endfor %}

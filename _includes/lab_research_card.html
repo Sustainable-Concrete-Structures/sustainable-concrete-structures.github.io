@@ -33,7 +33,7 @@
   </a>
   {% if thumbnail and thumbnail.omit_credit != true %}<p class="lab-image-credit"><small>Image source: <a href="{{ thumbnail.source | escape }}">{{ thumbnail.credit | escape }}</a>{% if thumbnail.license_url %} · <a href="{{ thumbnail.license_url | escape }}">{{ thumbnail.license | escape }}</a>{% elsif thumbnail.link_only %} · {{ thumbnail.license | default: 'Reproduction permission not confirmed' | escape }}{% endif %}</small></p>{% endif %}
   {% if project.funding %}
-  <p class="lab-project-funding">{{ project.funding.funder | escape }}<br><strong>{{ project.funding.amount | escape }}</strong> {{ project.funding.scope | escape }}</p>
+  <p class="lab-project-funding">{% include lab_project_funding.html funding=project.funding %}</p>
   {% elsif project.research_type == 'unfunded' %}
   <p class="lab-project-funding">No dedicated budget</p>
   {% endif %}

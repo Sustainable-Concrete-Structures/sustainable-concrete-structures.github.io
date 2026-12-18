@@ -83,6 +83,12 @@ const pages = [
     assert.equal(await page.locator('#navbar a[href="/code-and-papers/"]').count(),0,'no separate main navigation entry');
   }],['research-themes','/research-themes/'],
   ['projects','/research/',async page => {
+    const funded = require('../_data/lab_research.json').projects.filter(p => p.funding);
+    for (const {slug, funding} of funded) {
+      const rows = page.locator('#' + slug + ' .lab-funding-amount');
+      assert.ok(funding.amounts.length, slug + ' has a budget');
+      assert.deepEqual(await rows.allTextContents(), funding.amounts.map(([label, value]) => label + ' ' + value));
+    }
     const expected = {
       matters: ['/assets/projects/thumbnails/matters.webp', '/assets/projects/matters/bridge-deck-overlay.webp', '/assets/projects/matters/reclaimed-sleepers.webp', '/assets/papers/ferpecle-static-system-fig13.webp'],
       nexus: ['/assets/papers/bio-cementation-fig5.webp', '/assets/papers/bio-cementation-fig5.webp']
@@ -96,6 +102,8 @@ const pages = [
       const href = await card.locator('.lab-project-link').getAttribute('href');
       const detail = await page.context().newPage();
       await detail.goto(new URL(href, page.url()).href);
+      assert.deepEqual(await detail.locator('#funding + p .lab-funding-amount').allTextContents(),
+        await card.locator('.lab-funding-amount').allTextContents(), slug + ' funding matches its card');
       for (const asset of figures) {
         const figure = detail.locator('figure img[src="' + asset + '"]').first();
         await figure.scrollIntoViewIfNeeded();

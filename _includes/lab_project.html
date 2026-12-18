@@ -19,7 +19,7 @@
 {% if project.funding %}
 <section aria-labelledby="funding">
   <h2 id="funding">Funding</h2>
-  <p>{{ project.funding.funder | escape }} ({{ project.funding.year }}). <strong>{{ project.funding.amount | escape }}</strong> {{ project.funding.scope | escape }}.</p>
+  <p>{% include lab_project_funding.html funding=project.funding show_year=true %}</p>
   <dl>{% for item in project.funding.details %}<dt>{{ item[0] | escape }}</dt><dd>{{ item[1] | escape }}</dd>{% endfor %}</dl>
   <p>{% for source in project.funding.sources %}<a href="{{ source[1] | escape }}">{{ source[0] | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
 </section>
