@@ -1328,7 +1328,13 @@ const apps = [
     const laws=guide.locator('.guide-laws svg[role="img"]');
     assert.equal(await laws.count(),2);
     assert.deepEqual(await laws.locator('title').allTextContents(),['UHPFRC in tension','UHPFRC in compression']);
-    assert.match(await guide.locator('.guide-method').innerText(),/add steel reinforcing bars \(rebars\)/);
+    assert.match(await guide.locator('.guide-copy p').first().innerText(),/water-to-cement ratio.*0\.15 and 0\.20/);
+    assert.equal(await guide.locator('#guide-props').innerText(),'Mechanical properties');
+    assert.match(await guide.locator('#guide-props + p').innerText(),/3%.*250–300 kg\/m³/);
+    assert.match(await guide.locator('.guide-method').innerText(),/steel reinforcing bars \(rebars\)/);
+    assert.equal(await guide.locator('.guide-method strong').filter({hasText:'in the direction of the reinforcement'}).count(),1);
+    assert.equal(await guide.locator('.guide-method-intro a[href$="#page=47"]').innerText(),'Section 5.3.1');
+    assert.match(await guide.locator('.guide-method').innerText(),/cantilever root/);
     await guide.locator('.guide-model summary').click();
     await guide.locator('.guide-model p').first().waitFor({state:'visible'});
     const execution=guide.locator('.guide-execution');
@@ -1357,6 +1363,7 @@ const apps = [
     await page.reload();
     await methodView.waitFor({state:'visible'});
     assert.equal(await page.locator('.filter-panel, .metrics').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
+    assert.match(await methodView.locator('.method-overview').innerText(),/façade panels, drainage channels, utility vaults/);
     assert.equal(await methodView.locator('#method-coverage dd').count(),4);
     assert.ok((await methodView.locator('#method-coverage dd').nth(1).innerText()).includes(atlasRows.filter(p=>Number.isFinite(p.volume)).length+' / '+expectedCount));
     assert.equal(await methodView.locator('.method-case a[href*="project="]').count(),8);
