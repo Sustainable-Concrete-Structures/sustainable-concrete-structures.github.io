@@ -468,6 +468,12 @@ const apps = [
     const expectedCount=atlasRows.length, expectedDated=atlasRows.filter(p=>Number.isFinite(p.year)).length,
       expected2024=atlasRows.filter(p=>p.year===2024).length;
     await metric(page,'#total-count',expectedCount);
+    const excelControls='#export-projects, #export-excel, #export-filtered, #compare-export, #bench-export, a[href*=".xlsx"]';
+    assert.equal(await page.locator(excelControls).count(),0,'No public Atlas workbook downloads');
+    assert.equal(await page.evaluate(()=>typeof atlasWorkbookSheets),'undefined');
+    for(const file of ['assets/tools/uhpfrc-map/atlas-excel.js','bin/atlas-excel.js','test-results/swiss-uhpfrc-atlas.xlsx']){
+      assert.ok(!fs.existsSync(path.join(site,file)),file+' must stay outside the published site');
+    }
     const atlasTabOrder=['map','grid','list','recent','statistics','lca','compare','benchmark','uhpfrc','methodology','documentation'];
     const checkAtlasOrder=async()=>{
       const tabs=await page.locator('.tabs [role=tab]').evaluateAll(nodes=>nodes.map(node=>{
@@ -639,20 +645,6 @@ const apps = [
       infrastructure:['CH-LI-UERIKON','CH-168','CH-400','CH-MAST-SO','CH-207','CH-099'],other:['CH-327']};
     for(const [type,ids] of Object.entries(examples)){
       for(const id of ids)assert.equal(atlasRows.find(p=>p.id===id)?.type,type,id);
-    }
-    const conversions=[['CH-LI-KAEMMI',3750],['CH-LI-AMTSHAUS-II',34000+20000]];
-    for(const [id,mass] of conversions){
-      const p=atlasRows.find(row=>row.id===id);
-      assert.equal(p.uhpfrcMassKg,mass);
-      assert.equal(p.densityKgM3,2600);
-      assert.ok(Math.abs(p.volume-mass/2600)<1e-8);
-      const exported=await page.evaluate(id=>{
-        const project=records.find(p=>p.id===id);
-        const {headers,rows}=atlasWorkbookSheets([project]).find(s=>s.name==='Projects');
-        return {volume:rows[0][headers.indexOf('UHPFRC\nm³')],notes:rows[0][headers.indexOf('Additional information')]};
-      },id);
-      assert.equal(exported.volume,p.volume);
-      assert.match(exported.notes,/estimated from mass at 2,600 kg\/m³/);
     }
     const recordedVolume=atlasRows.reduce((total,record)=>total+(Number.isFinite(record.volume)?record.volume:0),0);
     assert.ok(Math.abs(Number.parseFloat(volume.replace(/[^0-9.]/g,''))-recordedVolume)<0.11,'rendered volume equals sum of recorded inventory volumes');
@@ -845,6 +837,22 @@ const apps = [
     const madelon=await page.evaluate(()=>ATLAS_DETAILS['CH-455']);
     assert.ok(madelon.photos.some(p=>p.credit==='OPAN concept SA'&&p.src.includes('Still009')));
     assert.ok(madelon.references.some(r=>r.url==='https://www.youtube.com/watch?v=c7l3MJSgPbo'),'Madelon project video is attached to the correct profile');
+    // Build the workbook from the same records as the published Atlas, only in this test browser.
+    await page.addScriptTag({path:path.join(__dirname,'../bin/atlas-excel.js')});
+    const conversions=[['CH-LI-KAEMMI',3750],['CH-LI-AMTSHAUS-II',34000+20000]];
+    for(const [id,mass] of conversions){
+      const p=atlasRows.find(row=>row.id===id);
+      assert.equal(p.uhpfrcMassKg,mass);
+      assert.equal(p.densityKgM3,2600);
+      assert.ok(Math.abs(p.volume-mass/2600)<1e-8);
+      const exported=await page.evaluate(id=>{
+        const project=records.find(p=>p.id===id);
+        const {headers,rows}=atlasWorkbookSheets([project]).find(s=>s.name==='Projects');
+        return {volume:rows[0][headers.indexOf('UHPFRC\nm³')],notes:rows[0][headers.indexOf('Additional information')]};
+      },id);
+      assert.equal(exported.volume,p.volume);
+      assert.match(exported.notes,/estimated from mass at 2,600 kg\/m³/);
+    }
     const linkErrors=await page.evaluate(()=>{
       const errors=[];
       const sources=atlasWorkbookSheets(records).find(sheet=>sheet.name==='Sources');
@@ -852,8 +860,8 @@ const apps = [
       for(const p of records){
         const seen=new Set();
         for(const ref of p.details.references){
-          const url=new URL(ref.url,location.href);
-          if(url.origin!==location.origin && url.protocol!=='https:') errors.push(p.id+' insecure '+url.href);
+          const url=new URL(ref.url,ATLAS_PUBLIC_URL);
+          if(url.protocol!=='https:') errors.push(p.id+' insecure '+url.href);
           if(seen.has(url.href)) errors.push(p.id+' duplicate '+url.href);
           if(!exported.has(p.atlasId+' '+url.href)) errors.push(p.id+' missing in Excel '+url.href);
           seen.add(url.href);
@@ -1029,7 +1037,7 @@ const apps = [
     assert.equal((savingsCSV.match(/"road-and-rail"/g)||[]).length,76);
     assert.doesNotMatch(savingsCSV,/"footbridge"|"CH-188"|"CH-334"|"CH-389"/);
     const excelDownload=page.waitForEvent('download');
-    await page.locator('#export-excel').click();
+    await page.evaluate(()=>downloadAtlasExcel(records));
     const excelFile=await excelDownload;
     assert.equal(excelFile.suggestedFilename(),'swiss-uhpfrc-atlas.xlsx');
     assert.equal(await excelFile.failure(),null);
@@ -1046,7 +1054,6 @@ const apps = [
     assert.ok(!citations.some(u=>/\/(?:www\.)?(?:mapcarta\.com|geonames\.org|getty\.edu)\//i.test(u)),'Exclude generic locality lookups from project sources');
     assert.ok(citations.some(u=>u.endsWith('AHADUR-UHFB.pdf#page=10')),'Wipkingerbrücke has a direct brochure page');
     assert.ok(citations.some(u=>u.includes('7442922305317437441')),'Uerikon has its own post');
-    assert.equal(await page.locator('#export-projects').count(),0,'One project download');
     assert.ok(xlsx.includes('autoFilter ref="A3:AN'+(atlasRows.length+3)+'"'),'Filter covers all 40 project fields');
     // The Atlas writes uncompressed XLSX entries. Check the actual saved sheet and column outline.
     const xmlStart=xlsx.indexOf('<worksheet '),xmlEnd=xlsx.indexOf('</worksheet>',xmlStart);
@@ -1068,7 +1075,7 @@ const apps = [
       name:sheet.name,ids:[...new Set(sheet.rows.map(r=>r[0]))],
       namesMatch:sheet.rows.every(r=>index.get(String(r[0]))?.name===r[1])
     })));
-    assert.equal(coverage.length,5);
+    assert.deepEqual(coverage.map(sheet=>sheet.name),['Projects','Evidence','Details','Notes','Sources']);
     for(const sheet of coverage){
       assert.deepEqual(sheet.ids,orderedIds,sheet.name+' includes all applications in ID order');
       assert.ok(sheet.namesMatch,sheet.name+' IDs match the project names');
@@ -1167,9 +1174,12 @@ const apps = [
     const subset=await page.evaluate(()=>atlasWorkbookSheets(sorted()).map(s=>[s.name,s.rows.length,s.rows.every(r=>r[0]===ATLAS_IDS['CH-357'])]));
     assert.deepEqual(subset.slice(0,4),[['Projects',1,true],['Evidence',1,true],['Details',1,true],['Notes',1,true]]);
     assert.ok(subset[4][1]>0&&subset[4][2]);
-    await download(page,'#export-filtered');
+    assert.equal(await page.locator(excelControls).count(),0,'Filters must not expose the workbook');
+    const filteredFile=page.waitForEvent('download');
+    await page.evaluate(()=>downloadAtlasExcel(sorted(),'-filtered'));
+    assert.ok(fs.readFileSync(await (await filteredFile).path()).includes('autoFilter ref="A3:AN4"'));
     const allFile=page.waitForEvent('download');
-    await page.locator('#export-excel').click();
+    await page.evaluate(()=>downloadAtlasExcel(records));
     assert.ok(fs.readFileSync(await (await allFile).path()).includes('autoFilter ref="A3:AN'+(expectedCount+3)+'"'));
     await page.locator('#search').fill(String(numberFor.get('CH-357')));
     assert.deepEqual(await page.evaluate(()=>current.map(p=>p.id)),['CH-357']);
@@ -1228,6 +1238,8 @@ const apps = [
       assert.ok(rateFields.every(k=>rows.get(id)[k]===''));
       assert.match(rows.get(id).cost_scope_basis_and_sources,/Shared tender/);
     }
+    // Save beside the uploaded browser report directory, never in the website or the report itself.
+    await excelFile.saveAs(path.resolve('test-results/swiss-uhpfrc-atlas.xlsx'));
     const exportPhotos=await page.evaluate(()=>({croix:ATLAS_DETAILS['CH-456'].photos,sepey:ATLAS_DETAILS['CH-LI-SEPEY'].photos}));
     assert.ok(exportPhotos.croix.some(p=>p.credit==='Ingphi'&&p.src.includes('croix-dor-ingphi')));
     assert.equal(exportPhotos.sepey.filter(p=>p.credit==='Frutiger').length,2);
@@ -1299,7 +1311,7 @@ const apps = [
     assert.match(page.url(), /view=uhpfrc/);
     await page.reload();
     await guide.waitFor({state:'visible'});
-    assert.equal(await page.locator('.filter-panel, .metrics, .project-downloads').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
+    assert.equal(await page.locator('.filter-panel, .metrics').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
     assert.equal(await guide.locator('a[href="/research-themes/#regenerative-strengthening"]').count(),1);
     assert.equal(await guide.locator('a[href="/assets/tools/uhpfrc-mix/"]').count(),1);
     assert.match(await guide.locator('#sia-2052').innerText(),/SIA 2052/);
@@ -1344,7 +1356,7 @@ const apps = [
     assert.match(page.url(), /view=methodology/);
     await page.reload();
     await methodView.waitFor({state:'visible'});
-    assert.equal(await page.locator('.filter-panel, .metrics, .project-downloads').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
+    assert.equal(await page.locator('.filter-panel, .metrics').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
     assert.equal(await methodView.locator('#method-coverage dd').count(),4);
     assert.ok((await methodView.locator('#method-coverage dd').nth(1).innerText()).includes(atlasRows.filter(p=>Number.isFinite(p.volume)).length+' / '+expectedCount));
     assert.equal(await methodView.locator('.method-case a[href*="project="]').count(),8);
@@ -1363,7 +1375,7 @@ const apps = [
     await page.reload();
     await documentation.waitFor({state:'visible'});
     assert.equal(await page.locator('[data-view=documentation]').getAttribute('aria-pressed'),'true');
-    assert.equal(await page.locator('.filter-panel, .metrics, .project-downloads').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
+    assert.equal(await page.locator('.filter-panel, .metrics').evaluateAll(nodes=>nodes.every(node=>node.hidden)),true);
     assert.equal(await documentation.getByRole('article').count(),4);
     assert.equal(await documentation.locator('#reference-audit-summary, #download-reference-audit').count(),0,'Reference audit is no longer visible on the Documentation tab');
     const coverImages= documentation.locator('img.document-cover-image');
@@ -1413,7 +1425,7 @@ const apps = [
     await page.goBack();
     await page.locator('#view-lca').waitFor({state:'visible'});
     assert.equal(await documentation.isVisible(),false);
-    assert.equal(await page.locator('#export-excel').isVisible(),true);
+    assert.equal(await page.locator(excelControls).count(),0,'LCA must not expose the workbook');
     await page.locator('[data-view=statistics]').click();
     assert.equal(await page.locator('.filter-panel').isVisible(),true);
     // The heatmap uses separate functions so each cell opens an exact register filter.
