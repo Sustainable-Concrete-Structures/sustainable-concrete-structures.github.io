@@ -56,7 +56,7 @@ tool_groups:
         id: uhpfrc-map
         url: /assets/tools/uhpfrc-map/
         launch_label: Explore the atlas
-        description: Explore 503 documented Swiss applications through a clustered map, photographic atlas, searchable project register and annual statistics. Filter by year, canton, structure and intervention; open individual project profiles or download the filtered inventory.
+        description: Explore Swiss UHPFRC applications on the map, browse photographs or search the project register. Filter by year, canton, structure and intervention to view project profiles and annual statistics.
         references:
           - [Code & Papers, /assets/tools/uhpfrc-map/code-and-papers.html]
           - [Map of UHPFRC applications at MCS-EPFL, "https://www.epfl.ch/labs/mcs/mcs-laboratory-for-maintenance-and-safety-of-structures/uhpfrc-map-switzerland/"]

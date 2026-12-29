@@ -630,7 +630,7 @@ function renderMethodCoverage(){
  }
  $('method-volume-note').textContent='Provisional construction years are excluded. Bridge applications include road, railway and pedestrian bridges. Of the '+fmt(volumes.length)+' volume entries, '+fmt(estimated)+' are flagged as estimates and '+fmt(grouped)+' cover groups of structures.';
 }
-function renderToolbar(hideDownloads=false){
+function renderToolbar(){
  for(const tab of document.querySelectorAll('.tabs [data-view]')){
   const active=tab.dataset.view===activeView;
   tab.classList.toggle('active',active);
@@ -639,16 +639,12 @@ function renderToolbar(hideDownloads=false){
   tab.setAttribute('aria-controls',active&&profileId?'profile':'view-'+tab.dataset.view);
   tab.tabIndex=active?0:-1;
  }
- document.querySelector('.project-downloads').hidden=hideDownloads;
- $('export-filtered').hidden=useFullInventory()||!current.length||current.length===records.length;
- $('export-filtered').title='Download '+current.length+' matching applications on all five worksheets';
 }
 function renderActive(){
  if(activeView!=='map'){timelineYear=null;pauseTimeline()}
  $('timeline-open').disabled=!current.some(p=>Number.isFinite(p.interventionYear));
  const reading = ['recent','documentation','uhpfrc','methodology'].includes(activeView);
- const exploring=['compare','benchmark'].includes(activeView);
- renderToolbar(reading||exploring);
+ renderToolbar();
  document.querySelector('.filter-panel').hidden = reading || useFullInventory();
  renderSummary(useFullInventory()?records:current);
  document.querySelector('.metrics').hidden = reading || useFullInventory();
@@ -1125,30 +1121,6 @@ for(const source of document.querySelectorAll('#view-statistics svg, #deck-compa
 
 function escapeCSV(v){if(v===null||v===undefined)return '';let s=typeof v==='number'?String(v):String(v);if(typeof v!=='number'&&/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function downloadCSV(name,lines){const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(r=>r.map(escapeCSV).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
-const atlasLabelled = items => items.filter(([,v])=>v !== null && v !== undefined && v !== '').map(([label,v])=>label+': '+v).join(' | ');
-function atlasExportInfo(p){
-  const d=p.details,u=new URL(location.href);
-  u.search='';u.hash='';u.searchParams.set('project',p.atlasId);
-  const original=PROJECTS.find(x=>x.id===p.id)?.intervention;
-  const team=atlasLabelled([['Client',d.client],['Engineer',d.projectAuthor],['Contractor',d.contractor],['Supplier',d.supplier]]);
-  const notes=atlasLabelled([
-    ['Location accuracy',locationPrecision(p)],
-    ['Project status',d.status],['Project documentation',d.datasheetNote],['Application detail',d.applicationSpecific],['Application evidence',d.applicationNote],['Merged inventory IDs',d.mergedRecords?.join(', ')],['Quantity',d.quantityNote],['Volume basis',d.volumeBasis],['Project note',p.note],
-    ['Original intervention',original!==p.intervention?original:null],['Intervention note',p.interventionNote],
-    ['Archive note',d.archiveNote],['Role evidence',d.roleEvidence],['Role note',d.roleNote],
-    ['Uncertain applications',d.uncertainApplications?.join('; ')],
-    ['Material uncertain',d.materialUncertain?'Yes':null],['Intervention year note',d.yearNote]
-  ]);
-  return {team,notes,profile:u.href};
-}
-$('export-excel').onclick=()=>downloadAtlasExcel(records);
-$('export-filtered').onclick=()=>downloadAtlasExcel(current,'-filtered');
-function downloadAtlasExcel(projects,suffix=''){
-  if(!projects.length)return;
-  const url=URL.createObjectURL(atlasExcelFile(atlasWorkbookSheets(projects)));
-  const link=el('a');link.href=url;link.download='swiss-uhpfrc-atlas'+suffix+'.xlsx';link.click();
-  setTimeout(()=>URL.revokeObjectURL(url),10000);
-}
 $('export-savings').onclick=()=>{const rows=[['atlas_id','project','intervention_year','intervention','structure','benchmark_scope','reported_uhpfrc_volume_m3','surface_area_m2','surface_method','area_basis','area_source','estimated_avoided_tCO2e','estimated_avoided_cost_CHF','replacement_GWP_kgCO2e_m2','intervention_GWP_kgCO2e_m2','replacement_cost_CHF_m2','intervention_cost_CHF_m2','benchmark_source']];for(const p of current){const t=atlasSavings(p);if(!t)continue;rows.push([p.atlasId,p.name,p.interventionYear,p.intervention,p.type,t.scope,p.volume,t.area===null?null:+t.area.toFixed(3),t.method,t.basis,t.source,t.carbon===null?null:+t.carbon.toFixed(3),t.cost===null?null:+t.cost.toFixed(2),ATLAS_SAVINGS_MODEL.replacementGwp,ATLAS_SAVINGS_MODEL.interventionGwp,ATLAS_SAVINGS_MODEL.replacementCost,ATLAS_SAVINGS_MODEL.interventionCost,ATLAS_SAVINGS_MODEL.url])}downloadCSV('swiss-uhpfrc-indicative-bridge-savings.csv',rows)};
 $('export').onclick=()=>{const header=['intervention_year','applications','recorded_volume_m3','volume_known','volume_missing','volume_coverage_percent',...TYPES.flatMap(t=>[t.id+'_applications',t.id+'_recorded_m3',t.id+'_volume_known']),...INTERVENTIONS.flatMap(t=>['intervention_'+t.id+'_applications','intervention_'+t.id+'_recorded_m3','intervention_'+t.id+'_volume_known'])];const rows=summarize(current),undated=current.filter(missingInterventionYear);if(undated.length)rows.push({year:'Unknown',count:undated.length,known:undated.filter(hasVolume).length,volume:sumVolume(undated),byType:groupStats(undated,TYPES,p=>p.type),byIntervention:groupStats(undated,INTERVENTIONS,p=>p.intervention)});downloadCSV('swiss-uhpfrc-annual-statistics.csv',[header,...rows.map(a=>[a.year,a.count,a.known?+a.volume.toFixed(6):'',a.known,a.count-a.known,a.count?+(100*a.known/a.count).toFixed(2):'',...a.byType.flatMap(t=>[t.count,t.known?+t.volume.toFixed(6):'',t.known]),...a.byIntervention.flatMap(t=>[t.count,t.known?+t.volume.toFixed(6):'',t.known])])])};
 function openContribution(p){$('contribute').hidden=false;if(p)$('submission-form').elements.project.value=atlasIdLabel(p)+' · '+p.name;$('contribute').scrollIntoView({block:'start'})}

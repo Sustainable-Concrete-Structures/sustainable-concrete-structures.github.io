@@ -1,3 +1,29 @@
+// Loaded only by test/platform-browser-smoke.cjs. The build writes the workbook to
+// test-results/swiss-uhpfrc-atlas.xlsx, outside the site and uploaded test report.
+const ATLAS_PUBLIC_URL = 'https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/';
+
+const atlasLabelled = items => items.filter(([,v])=>v !== null && v !== undefined && v !== '').map(([label,v])=>label+': '+v).join(' | ');
+function atlasExportInfo(p){
+  const d=p.details,u=new URL('?project='+p.atlasId,ATLAS_PUBLIC_URL);
+  const original=PROJECTS.find(x=>x.id===p.id)?.intervention;
+  const team=atlasLabelled([['Client',d.client],['Engineer',d.projectAuthor],['Contractor',d.contractor],['Supplier',d.supplier]]);
+  const notes=atlasLabelled([
+    ['Location accuracy',locationPrecision(p)],
+    ['Project status',d.status],['Project documentation',d.datasheetNote],['Application detail',d.applicationSpecific],['Application evidence',d.applicationNote],['Merged inventory IDs',d.mergedRecords?.join(', ')],['Quantity',d.quantityNote],['Volume basis',d.volumeBasis],['Project note',p.note],
+    ['Original intervention',original!==p.intervention?original:null],['Intervention note',p.interventionNote],
+    ['Archive note',d.archiveNote],['Role evidence',d.roleEvidence],['Role note',d.roleNote],
+    ['Uncertain applications',d.uncertainApplications?.join('; ')],
+    ['Material uncertain',d.materialUncertain?'Yes':null],['Intervention year note',d.yearNote]
+  ]);
+  return {team,notes,profile:u.href};
+}
+function downloadAtlasExcel(projects,suffix=''){
+  if(!projects.length)return;
+  const url=URL.createObjectURL(atlasExcelFile(atlasWorkbookSheets(projects)));
+  const link=el('a');link.href=url;link.download='swiss-uhpfrc-atlas'+suffix+'.xlsx';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+
 // Projects opens in compact form. Its column outline exposes the full register.
 // Every tab covers the same applications in Atlas ID order. Keep individual
 // findings and links on separate rows so each remains filterable and clickable.
@@ -11,12 +37,12 @@ function atlasWorkbookSheets(projects) {
     return (values, target, column = 1) => {
       rows.push(values);
       if (target && /^(https?:\/\/|\/[^/])/i.test(target)) {
-        links.push({row:rows.length + 3, column, url:new URL(target, location.href).href});
+        links.push({row:rows.length + 3, column, url:new URL(target, ATLAS_PUBLIC_URL).href});
       }
     };
   }
   const main = sheet('Projects', 'Swiss UHPFRC Atlas  /  '+projects.length+(projects.length===1?' application':' applications'),
-    'Updated 16 December 2026. Bertola, Schiltz & Brühwiler (2026), Swiss UHPFRC Atlas. https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/. Details lists former IDs. Blank cells indicate unavailable data. CHF amounts may overlap. Sources and photos retain their copyrights.',
+    'Generated '+new Date().toISOString().slice(0,10)+'. Bertola, Schiltz & Brühwiler (2026), Swiss UHPFRC Atlas. '+ATLAS_PUBLIC_URL+'. Details lists former IDs. Blank cells indicate unavailable data. CHF amounts may overlap. Sources and photos retain their copyrights.',
     ['Atlas ID','Project','Canton','Construction\nyear','Intervention\nyear','Structure','Intervention','Length\nm','Width\nm','Max span\nm','Bridge area\nm²','UHPFRC\nm³','GWP\nkg CO₂e/m²','Total cost\nCHF','Total cost\nCHF/m²','Partial works\nCHF','Partial works\nCHF/m²','Material only\nCHF','Material only\nCHF/m²','Unclear scope\nCHF','Unclear scope\nCHF/m²',
      'Contract or tender\nCHF','Budget or estimate\nCHF','Interim amount\nCHF','Amount basis',
      'Locality','Completion year','Latitude','Longitude','Material class','Product','Layer thickness','Application functions',
