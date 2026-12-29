@@ -96,7 +96,7 @@ function fmtOrDash(x){return Number.isFinite(x)?fmt(x):'—'}
 function renderComparison(){
   updatePicker();
   const table=$('compare-table'),n=comparison.length;
-  $('compare-clear').disabled=$('compare-export').disabled=!n;
+  $('compare-clear').disabled=!n;
   $('compare-empty').hidden=!!n;
   $('compare-wrap').hidden=$('compare-note').hidden=!n;
   table.replaceChildren();
@@ -257,7 +257,6 @@ function renderBenchmark(){
   const length=input('length').valueAsNumber,width=input('width').valueAsNumber;
   const status=$('bench-status'),results=$('bench-results'),body=$('bench-rows'),summary=$('bench-summary');
   results.hidden=true;body.replaceChildren();summary.replaceChildren();
-  $('bench-export').onclick=null;
   if(!bridgeBand(length)||input('width').validity.badInput||
     (input('width').value!==''&&!(width>0&&Number.isFinite(length*width)&&length*width>0))){
     status.textContent='Enter a positive length. Width may be left blank.';return;
@@ -312,7 +311,6 @@ function renderBenchmark(){
     for(const key of ['layer','carbon','cost'])tr.insertCell().textContent=fmtOrDash(d[key]);
     tr.insertCell().append(compareButton(p));
   }
-  $('bench-export').onclick=()=>downloadAtlasExcel(peers.map(d=>d.p),'-benchmark');
 }
 function initExplore(){
   $('tray-open').onclick=()=>{
@@ -329,7 +327,6 @@ function initExplore(){
     comparison=['CH-085','CH-307','CH-375'].map(id=>index.get(id)).filter(Boolean);
     $('compare-query').value='';renderComparison();updateCompareControls();syncUrl();
   };
-  $('compare-export').onclick=()=>downloadAtlasExcel(comparison,'-comparison');
   $('compare-clear').onclick=()=>{
     comparison=[];$('compare-query').value='';renderComparison();updateCompareControls();syncUrl();
   };

@@ -8,7 +8,7 @@
 <meta property="og:title" content="Swiss UHPFRC Atlas">
 <meta property="og:description" content="Research inventory of Swiss UHPFRC applications, project evidence and sustainability assessments.">
 <meta property="og:image" content="https://sustainable-concrete-structures.github.io/assets/tools/uhpfrc-map/photos/ferpecle-completed-bertola.webp">
-<link rel="stylesheet" href="styles.css?v=20261217-project-navigation">
+<link rel="stylesheet" href="styles.css?v=20261229-atlas">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="data.js?v=20261222-scheulte-sources"></script>
@@ -18,11 +18,10 @@
 <script defer src="atlas-research.js?v=20261216-jura"></script>
 <script defer src="atlas-project-metrics.js?v=20261214-procurement"></script>
 <script defer src="atlas-ids.js?v=20261216-jura"></script>
-<script defer src="atlas-excel.js?v=20261216-jura"></script>
 <script defer src="documentation/catalog.js?v=20261222-scheulte-sources"></script>
 <script defer src="project-documentation.js?v=20261211-quality3"></script>
-<script defer src="atlas-explore.js?v=20261214-adaptive"></script>
-<script defer src="app.js?v=20261217-project-navigation"></script>
+<script defer src="atlas-explore.js?v=20261229-atlas"></script>
+<script defer src="app.js?v=20261229-atlas"></script>
 </head>
 <body>
 <main>
@@ -54,8 +53,6 @@
 <button id="tab-methodology" data-view="methodology" role="tab" aria-controls="view-methodology" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Atlas methodology</button>
 <button id="tab-documentation" data-view="documentation" role="tab" aria-controls="view-documentation" class="tab" aria-selected="false" aria-pressed="false" tabindex="-1">Documentation</button>
 </div>
-<div class="project-downloads"><button id="export-excel" class="subtle" title="Download every application on all five worksheets">↓ Excel · All</button>
-<button id="export-filtered" class="subtle" hidden>↓ Excel · Filtered</button></div>
 </div>
 <section id="atlas-browser">
 <div class="filter-panel" style="align-items:end" aria-label="Shared project filters">
@@ -121,7 +118,7 @@
 <section class="view" role="tabpanel" id="view-compare" hidden aria-labelledby="tab-compare">
  <div class="section-bar">
   <div><h2>Compare projects</h2><p>Select up to four applications from the full Atlas. Open a project name to check its sources.</p></div>
-  <div class="explore-actions"><button id="compare-clear">Clear selection</button><button id="compare-export">↓ Excel · Selected</button></div>
+  <div class="explore-actions"><button id="compare-clear">Clear selection</button></div>
  </div>
  <div class="compare-picker panel">
   <label>Find a project<input id="compare-query" type="search" autocomplete="off" placeholder="Name, place or Atlas ID"></label>
@@ -154,7 +151,7 @@
  <p id="bench-status" class="explore-note" role="status"></p>
  <div id="bench-results" hidden>
   <div id="bench-summary" class="bench-summary"></div>
-  <div class="section-bar"><div><h3 id="bench-heading">Closest matches by deck area</h3><p id="bench-caption"></p></div><button id="bench-export">↓ Excel · Matches</button></div>
+  <div class="section-bar"><div><h3 id="bench-heading">Closest matches by deck area</h3><p id="bench-caption"></p></div></div>
   <div class="table-wrap" role="region" aria-label="Matching bridges" tabindex="0">
    <table id="bench-table"><thead><tr><th>Application</th><th>Length (m)</th><th>Deck area (m²)</th><th id="bench-difference">Area difference</th><th>Equivalent layer (mm)</th><th>GWP (kg CO₂e/m²)</th><th>Total cost (CHF/m²)</th><th>Compare</th></tr></thead><tbody id="bench-rows"></tbody></table>
   </div>
@@ -559,7 +556,7 @@
   </section>
   <section class="method-trace">
     <h3>Check a value or suggest a correction</h3>
-    <p>Open a project’s <strong>References and data provenance</strong> section. In the Excel download, match the Atlas ID across <strong>Projects</strong>, <strong>Details</strong> for dimensions and dates, <strong>Notes</strong> for quantity decisions, <strong>Evidence</strong> for LCA and costs, and <strong>Sources</strong> for references. For a correction, include the project ID, source, units and extent of the work.</p>
+    <p>Open a project’s <strong>References and data provenance</strong> section to check the source. When suggesting a correction, include the Atlas ID, source, units and extent of the work.</p>
     <p><a href="?view=list">Project register</a> · <a href="code-and-papers.html#duplicate-review">Inventory reconciliation</a> · <a href="code-and-papers.html#atlas-provenance">Citation and reuse</a> · <a href="#contribute" class="open-contribute">Submit a correction</a></p>
   </section>
 </section>
@@ -653,7 +650,7 @@
 <label class="wide">Photograph URL, author and reuse permission / licence (optional)<textarea name="photo" rows="2"></textarea></label><label class="wide">Your contact details (optional)<input name="contact"></label>
 </div><div class="form-actions"><button id="send-submission" class="primary" type="submit">Open email draft</button><button id="copy-submission" type="button">Copy submission text</button><span id="submission-status" role="status"></span></div></form>
 </section>
-<footer><div><strong>Swiss UHPFRC Atlas</strong><p>The Sustainable Concrete Structures Laboratory expanded the original MCS–EPFL inventory using archived application sheets and public sources. Coverage is incomplete. Filters, charts and downloads use the intervention year. The register also shows the original construction year. Project status, quantities and location accuracy vary.</p>
+<footer><div><strong>Swiss UHPFRC Atlas</strong><p>The Sustainable Concrete Structures Laboratory expanded the original MCS–EPFL inventory using archived application sheets and public sources. Coverage is incomplete. Filters, charts and CSV downloads use the intervention year. The register also shows the original construction year. Project status, quantities and location accuracy vary.</p>
 <p>We used large language models (LLMs) to help develop this website.</p></div><div><a href="?view=methodology">How the Atlas was built</a><a href="#contribute" class="open-contribute">Contribute a project</a><a href="/case-studies/">Laboratory case studies</a></div></footer>
 </main>
 </body>
