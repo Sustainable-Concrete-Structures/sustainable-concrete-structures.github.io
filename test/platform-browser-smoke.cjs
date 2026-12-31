@@ -1332,7 +1332,8 @@ const apps = [
     assert.equal(await guide.locator('#guide-props').innerText(),'Mechanical properties');
     assert.match(await guide.locator('#guide-props + p').innerText(),/3%.*250–300 kg\/m³/);
     assert.match(await guide.locator('.guide-method').innerText(),/steel reinforcing bars \(rebars\)/);
-    assert.equal(await guide.locator('.guide-method strong').filter({hasText:'in the direction of the reinforcement'}).count(),1);
+    assert.equal(await guide.locator('.guide-method p').filter({hasText:'For structural strengthening,'}).innerText(),
+      'For structural strengthening, steel reinforcing bars (rebars) are incorporated into the UHPFRC overlay. These bars complement the UHPFRC tensile strength and increase the tensile resistance of the reinforced layer (R-UHPFRC).');
     assert.equal(await guide.locator('.guide-method-intro a[href$="#page=47"]').innerText(),'Section 5.3.1');
     assert.match(await guide.locator('.guide-method').innerText(),/cantilever root/);
     await guide.locator('.guide-model summary').click();
