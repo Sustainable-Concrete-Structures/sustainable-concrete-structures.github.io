@@ -637,6 +637,9 @@ const apps = [
       assert.equal(atlasRows.find(p=>p.id===id).volume,m3,id);
     }
     assert.equal(atlasRows.find(p=>p.id==='CH-368').intervention,'both');
+    assert.equal(atlasRows.find(p=>p.id==='CH-170').intervention,'both');
+    assert.deepEqual(await page.evaluate(()=>ATLAS_DETAILS['CH-170'].application),
+      ['Structural strengthening','Surface protection / repair'],'Gsteigstrasse pier protection is separate from deck waterproofing');
     assert.equal(atlasRows.find(p=>p.id==='CH-116').intervention,'protection');
     assert.equal(atlasRows.find(p=>p.id==='CH-394').volume,165);
     assert.equal(atlasRows.find(p=>p.id==='CH-402').volume,null);
@@ -709,8 +712,8 @@ const apps = [
     await page.locator('#reset').click();
     // Check the register itself, including local deck repairs and non-deck work.
     for(const [role,ids] of [
-      ['both',['CH-155','CH-196','CH-277','CH-359','CH-360','CH-361','CH-376','CH-380','CH-MUEHL-ST','CH-LI-PORT','CH-LI-AULA-CEDRES']],
-      ['strengthening',['CH-170']],
+      ['both',['CH-155','CH-170','CH-196','CH-277','CH-359','CH-360','CH-361','CH-376','CH-380','CH-MUEHL-ST','CH-LI-PORT','CH-LI-AULA-CEDRES']],
+      ['strengthening',['CH-088']],
       ['protection',['CH-386']]
     ]){
       await page.locator('#intervention').selectOption(role);
